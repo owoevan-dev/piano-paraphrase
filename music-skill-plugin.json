@@ -1,0 +1,191 @@
+{
+  "interface": 1,
+  "name": "piano-paraphrase",
+  "version": "0.1.0",
+  "description": "Turn a song you have into a version for solo piano, from plain to florid: a tune with its chords in (a lead sheet, MusicXML, MIDI or a music-skill project), a playable score with fingering, a MIDI file and a plan you can change out. Every note comes from rules you can read. No audio model and no neural network is involved.",
+  "author": "owoevan-dev",
+  "license": "MIT",
+  "homepage": "https://github.com/owoevan-dev/piano-paraphrase",
+  "needs": {
+    "skill": ">=0.14"
+  },
+  "runs_code": true,
+  "entry": "plugin_entry.py",
+  "python_needs": {},
+  "timeout_s": 3600,
+  "provides": {
+    "commands": {
+      "arrange": {
+        "help": "a solo-piano version of a project (--project <song.json>), or of a lead sheet, a MusicXML or a MIDI file (--song): the plan, the notes, the score, the MIDI and the report",
+        "args": [
+          {
+            "name": "--setting",
+            "type": "number",
+            "help": "plain to florid, 1 to 5; without it the settings are estimated from the song"
+          },
+          {
+            "name": "--preset",
+            "type": "number",
+            "help": "all four settings at once, 1 to 5 (for a song with other parts than its tune, --setting does the same)"
+          },
+          {
+            "name": "--difficulty",
+            "type": "number",
+            "help": "how hard the hands work, 1.0 to 5.0"
+          },
+          {
+            "name": "--floridness",
+            "type": "number",
+            "help": "how florid the texture is, 1.0 to 5.0"
+          },
+          {
+            "name": "--freedom",
+            "type": "number",
+            "help": "how much is added: an opening, a run into the high point, an ending; 1.0 to 5.0"
+          },
+          {
+            "name": "--arc",
+            "type": "number",
+            "help": "how wide the dynamics go, 1.0 to 5.0"
+          },
+          {
+            "name": "--seed",
+            "type": "number",
+            "help": "another whole number gives another version"
+          },
+          {
+            "name": "--song",
+            "type": "text",
+            "help": "the full path of a lead sheet, a MusicXML or a MIDI file, where there is no --project"
+          },
+          {
+            "name": "--tune",
+            "type": "text",
+            "help": "the part that carries the tune"
+          },
+          {
+            "name": "--chords",
+            "type": "text",
+            "help": "the MIDI text stream that holds the chords, as 0:markers"
+          },
+          {
+            "name": "--parts",
+            "type": "text",
+            "help": "none, or which of the song's own parts to take: double,comp,drums,bass,counter"
+          },
+          {
+            "name": "--wishes",
+            "type": "text",
+            "help": "the full path of a wishes file"
+          },
+          {
+            "name": "--plan",
+            "type": "text",
+            "help": "the full path of an earlier version's plan.json, whose locked rows are kept"
+          },
+          {
+            "name": "--hand",
+            "type": "text",
+            "help": "the widest chord a hand strikes: octave, ninth or tenth"
+          },
+          {
+            "name": "--form",
+            "type": "text",
+            "help": "own: the song's own form, with nothing added"
+          },
+          {
+            "name": "--colour",
+            "type": "text",
+            "help": "on: at most two cadences with a richer chord"
+          },
+          {
+            "name": "--fingering",
+            "type": "text",
+            "help": "the fingers to print: key (where a pianist needs one), all or none"
+          }
+        ]
+      },
+      "build": {
+        "help": "a version of the same song (--project or --song) from a plan you changed (--plan), every row as written",
+        "args": [
+          {
+            "name": "--plan",
+            "type": "text",
+            "help": "the full path of the plan.json you changed"
+          },
+          {
+            "name": "--song",
+            "type": "text",
+            "help": "the full path of a lead sheet, a MusicXML or a MIDI file, where there is no --project"
+          },
+          {
+            "name": "--tune",
+            "type": "text",
+            "help": "the part that carries the tune"
+          },
+          {
+            "name": "--chords",
+            "type": "text",
+            "help": "the MIDI text stream that holds the chords, as 0:markers"
+          },
+          {
+            "name": "--fingering",
+            "type": "text",
+            "help": "the fingers to print: key, all or none"
+          }
+        ]
+      }
+    }
+  },
+  "files": {
+    "LICENSE": "f131ec4b54657981743dd7f5f9f5daaba85c6e57feea577a7445d8debdd6553a",
+    "plugin_entry.py": "3141af60034ce04b2678bdd27c20a6046be7ee21c009b23a12069b5a350f9880",
+    "skills/piano-paraphrase/CREDITS.md": "2a356054d350874b215d2742c99ca47cb71e316a3eea919ab25959ea9fbb06f1",
+    "skills/piano-paraphrase/LICENSE": "f131ec4b54657981743dd7f5f9f5daaba85c6e57feea577a7445d8debdd6553a",
+    "skills/piano-paraphrase/MANIFEST.sha256": "92e17637964971d9e3a057565c65352f397e69be6b0fe33c44567494b3c4b420",
+    "skills/piano-paraphrase/SKILL.md": "0ec42d1970f6a1b73a83593e8ab1cc13ce05d0b883af47ce412de7d6f9948889",
+    "skills/piano-paraphrase/agents/openai.yaml": "91120fa573598336bd510c1cd55e13e2542bf169a3fb1654833cb1c9d6affdde",
+    "skills/piano-paraphrase/assets/icon-512.png": "d2c4ce2962fd47a519fa4ae2795243ca1f15dde1e52bd1227da07aa250413303",
+    "skills/piano-paraphrase/assets/icon.svg": "7e2a7f44c7afa3f694cf24b67e29d7243ad9ab874047a0c04e1e7134492a5aac",
+    "skills/piano-paraphrase/examples/greensleeves.lead.txt": "b440d9a38dc0debfed0cebf11489600d2d885489b1c2e3066236a9ec828a9a68",
+    "skills/piano-paraphrase/piano_paraphrase/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skills/piano-paraphrase/piano_paraphrase/borrow.py": "3c41f7872b884bef3487732ad4fa782e8c55331a157bf09f057c4b949d86c701",
+    "skills/piano-paraphrase/piano_paraphrase/cards.json": "4f6ad40ae53ad2e03fb6705549c5f76056798e5bc4930a67954c29294eda7419",
+    "skills/piano-paraphrase/piano_paraphrase/cards.py": "888b5bd5360c1e67f9ad93385f4eb40277b0176c01f5d7999abf35264c33dd94",
+    "skills/piano-paraphrase/piano_paraphrase/check.py": "a422521c27d9de9495a31453df9e381476f5748e14b300de3b95b1bddfb7f984",
+    "skills/piano-paraphrase/piano_paraphrase/chords.py": "562b9f229babb5b0fc5fe4f0c04e57efa4f2cb41a36ea1d0172eb8abd9697d20",
+    "skills/piano-paraphrase/piano_paraphrase/colour.py": "77af6c062e9b62c311a91ebbfb66d1b4f43434a342b58b9d8a3c79376da6dfae",
+    "skills/piano-paraphrase/piano_paraphrase/engine.py": "a2e916e456b0b3728c17aa99f3302d5b369806a645bea7dc121ee11d6e9cd5f6",
+    "skills/piano-paraphrase/piano_paraphrase/families.py": "78744046e420d3de22094504ba8407d1936b2de862a8f3bf2e1fe8581bc5bb5c",
+    "skills/piano-paraphrase/piano_paraphrase/figures.py": "6e781e12684796f87e756f514750864d5bf076313a112e1bcc67ded98f0448b4",
+    "skills/piano-paraphrase/piano_paraphrase/fingering.py": "f3a1c4c2706c54955918d6ace2c32abfb046b86d9f161506b5bb1601bc6916d8",
+    "skills/piano-paraphrase/piano_paraphrase/hands.py": "d6bec8427962505c3403a402eae2df76d564a43d6b6716f7f3c021d9ea06315e",
+    "skills/piano-paraphrase/piano_paraphrase/joins.py": "10e5841edd166bb411ab263e46d836aadfb8b910279dd0486c9a50ac4a1df69c",
+    "skills/piano-paraphrase/piano_paraphrase/leadsheet.py": "324e068b788ea86653e8a1399b8454ce365dd94a81c987b8ad9d1270bc57d156",
+    "skills/piano-paraphrase/piano_paraphrase/left.py": "167e0e9619cc2af084d458a8b67749ee4f84ae85db5ceaf1cc9d4e92b3b9c09e",
+    "skills/piano-paraphrase/piano_paraphrase/make.py": "1f5a89f970b0bb5421c335451a3e57a7d6ce6e95269fcd8c5f39fde7e0c9b77e",
+    "skills/piano-paraphrase/piano_paraphrase/marks.py": "1483fef8cfd52dd085f2d6022721fd3010e9fae18737920b20117a2e4b9d9482",
+    "skills/piano-paraphrase/piano_paraphrase/measures.py": "a3b90ddcf6f54f257d10b3a482cda6779b40eab8c7d5df5c2044d077ef0bcd44",
+    "skills/piano-paraphrase/piano_paraphrase/melody.py": "8c4ceb497a436d211663dd8d7e6e7c36f7637c4b175c5bc482d7b56f03f9e3ff",
+    "skills/piano-paraphrase/piano_paraphrase/meter.py": "674c3d6478d3ddc46b106ca9252b6a98b4e7d434138a04c886d7b623d6f2cf4f",
+    "skills/piano-paraphrase/piano_paraphrase/midifile.py": "bb5ab024e6425573cc0f8bd1cd0e63066061ef94adb316aa268791ad68d762e3",
+    "skills/piano-paraphrase/piano_paraphrase/musicxml.py": "59b9399276f182f561f839a6c3487bc564a46867bf8892232f1df272218f2e1b",
+    "skills/piano-paraphrase/piano_paraphrase/notation.py": "bd6234378f4ed46f81063ef4f21c67b80c199c315b3b468bc1853f40df58f28d",
+    "skills/piano-paraphrase/piano_paraphrase/parts.py": "83eab75bb6964c856a009e8aec1211eef3d421b1382c082c3df84fa306838277",
+    "skills/piano-paraphrase/piano_paraphrase/perform.py": "bede51452b19b95881bdc2de129a8d5a3fc8a819cd66d2f64feb5086f9bf14ef",
+    "skills/piano-paraphrase/piano_paraphrase/pieces.py": "780840762f6177641d90224dcc2c232aa94e5528b6effce5323834269f087fb1",
+    "skills/piano-paraphrase/piano_paraphrase/plan.py": "411b3b34a724cb2930c24107f8686626dce9bbaee802c7191261136c7146634a",
+    "skills/piano-paraphrase/piano_paraphrase/profile.py": "bdb2abbf9a87d87c5e4c3cca0df96be2b20b8733ae84dd1e3a25c564d0cba89e",
+    "skills/piano-paraphrase/piano_paraphrase/recognise.py": "206c9d4a129d7a1ef305699b468d90a0c358c9782d3c5acce70462c7b5467d45",
+    "skills/piano-paraphrase/piano_paraphrase/resolve.py": "8ef73eed3b9bef9ed6e865745141341f87e5be0cf13781ec0b864384a004c17e",
+    "skills/piano-paraphrase/piano_paraphrase/rules.py": "9e36f81ba02b06c900d3934dd4b7953442964c349cb48e90f0582cd5ba5d7fda",
+    "skills/piano-paraphrase/piano_paraphrase/score.py": "8709b961e578891002ccc781f3d8d6a40e9079fe5ff19fa99c2e69b73eae4460",
+    "skills/piano-paraphrase/piano_paraphrase/settle.py": "7ad5b52f949443f101f31349c4ab90de28a07c57dd368d9d9e4bb4c41e7cbf63",
+    "skills/piano-paraphrase/piano_paraphrase/song.py": "0472e35133dd77cefc6bdfcb32caaabee8df66b863406d0cf36f67efa5deaac9",
+    "skills/piano-paraphrase/piano_paraphrase/sources.py": "f479071367d6b16aa8b57d494ddc456fc9c089dababcbcb5b215c5fa015aee91",
+    "skills/piano-paraphrase/piano_paraphrase/swing.py": "5f61fab9cf3341630ea5571866e47230d02151da5333b3e41a8c4050808a0953",
+    "skills/piano-paraphrase/piano_paraphrase/variants.py": "92eaf084cf8241f01b435451a46b0cd75321f6bf10c61c11d6924417b3856952",
+    "skills/piano-paraphrase/piano_paraphrase/write.py": "aaec0326b928f5b965d0bfba260d88b11772a7e429856908a41ef70941ad33a6",
+    "skills/piano-paraphrase/scripts/piano.py": "bc58dcff967dbe9fb8aedb2e37bc1dc2363534027ad4b9962f833370837cbb79"
+  }
+}

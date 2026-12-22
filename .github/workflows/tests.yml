@@ -1,0 +1,81 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:   # by hand from the Actions tab, which is how a fork runs the tests on its own branch
+
+# A pull request's newer commit cancels its older run. Each push to main is its own group, so a waiting run is never
+# replaced by a later push.
+concurrency:
+  group: tests-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            python-version: "3.10"
+          - os: ubuntu-24.04
+            python-version: "3.13"
+          - os: ubuntu-24.04
+            python-version: "3.14"
+          - os: macos-latest
+            python-version: "3.13"
+          - os: windows-latest
+            python-version: "3.13"
+    steps:
+      # Each action by its commit, so a tag moved later cannot change what runs here. The releases those commits are:
+      # checkout v7.0.1, setup-python v7.1.0.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false   # the code under test runs after this step: no token stays in git's configuration
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Compile every script
+        run: python -m compileall -q skills tests tools plugin_entry.py
+      - name: The skill's own check of an install
+        run: python skills/piano-paraphrase/scripts/piano.py doctor
+      - name: Run the tests
+        run: python -m unittest discover -s tests
+
+  # A name that is not defined, which Python says only when the line runs, an import or a variable that nothing uses, and
+  # the code's one layout, its formatter's. ruff.toml has the settings. It reads the code and runs none of it: pip is kept
+  # from looking in the tree (-I), and the program it installs is called by its name, where `python -m ruff` would take a
+  # ruff.py of the tree in its place.
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.13"
+      - name: Install Ruff
+        # One version, named on the two pages that give its command too, and by the hash of PyPI's wheel for this runner,
+        # so that a later release or a replaced file cannot change what is checked here.
+        run: |
+          echo "ruff==0.17.7 --hash=sha256:2efb76d650e55ea77211887e8ebfad1ba419e289fe17ec2db543bdc07553489f" > "$RUNNER_TEMP/ruff.txt"
+          python -I -m pip install --require-hashes --only-binary ":all:" -r "$RUNNER_TEMP/ruff.txt"
+      - name: Check the code
+        run: ruff check --no-cache .
+      - name: Check its layout
+        run: ruff format --check --no-cache .

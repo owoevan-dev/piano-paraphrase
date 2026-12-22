@@ -1,0 +1,3453 @@
+{
+ "schema": "piano-paraphrase/cards-1",
+ "about": "Every technique: its kind, what it is, the meters, settings and tempi it allows, its refusals (each with its reason), its source and its defining pattern in the final events (a shape of piano_paraphrase/cards.py over its own surviving events in a row). Checked by the plug-in's own tests and its registry run, in its development repository (not shipped with the package).",
+ "combinations": {
+  "meters": [
+   "4/4",
+   "3/4",
+   "6/8",
+   "12/8",
+   "5/8 = 2+3",
+   "5/8 = 3+2",
+   "7/8 = 2+2+3",
+   "7/8 = 3+2+2",
+   "5/4 = 3+2",
+   "7/4 = 4+3",
+   "2/4",
+   "2/2",
+   "3/8",
+   "9/8",
+   "9/8 = 2+2+2+3",
+   "12/8 = 3+2+2+3+2",
+   "5/4 = 2+3",
+   "7/4 = 3+4",
+   "7/4 = 2+2+3",
+   "6/4",
+   "6/4 = 2+2+2",
+   "6/8 = 2+2+2",
+   "7/8 = 2+3+2",
+   "8/8 = 2+2+2+2",
+   "8/8 = 2+3+3",
+   "8/8 = 3+2+3",
+   "8/8 = 3+3+2",
+   "9/8 = 2+2+3+2",
+   "9/8 = 2+3+2+2",
+   "9/8 = 3+2+2+2",
+   "10/8",
+   "10/8 = 2+2+3+3",
+   "10/8 = 2+3+2+3",
+   "10/8 = 2+3+3+2",
+   "10/8 = 3+2+2+3",
+   "10/8 = 3+2+3+2",
+   "10/8 = 3+3+2+2",
+   "11/8 = 2+2+2+2+3",
+   "11/8 = 2+2+2+3+2",
+   "11/8 = 2+2+3+2+2",
+   "11/8 = 2+3+2+2+2",
+   "11/8 = 2+3+3+3",
+   "11/8 = 3+2+2+2+2",
+   "11/8 = 3+2+3+3",
+   "11/8 = 3+3+2+3",
+   "11/8 = 3+3+3+2",
+   "12/8 = 2+2+2+2+2+2",
+   "12/8 = 2+2+2+3+3",
+   "12/8 = 2+2+3+2+3",
+   "12/8 = 2+2+3+3+2",
+   "12/8 = 2+3+2+2+3",
+   "12/8 = 2+3+2+3+2",
+   "12/8 = 2+3+3+2+2",
+   "12/8 = 3+2+2+2+3",
+   "12/8 = 3+2+3+2+2",
+   "12/8 = 3+3+2+2+2",
+   "7/4 = 2+3+2",
+   "7/4 = 3+2+2"
+  ],
+  "settings": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "tempi": {
+   "slow": 72,
+   "middle": null,
+   "fast": 170
+  }
+ },
+ "cards": [
+  {
+   "kind": "left",
+   "name": "hold",
+   "what": "a bass and its chord rolled through it, or placed after it",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "held_chord"
+   }
+  },
+  {
+   "kind": "left",
+   "name": "bells",
+   "what": "a deep fifth held; the hand crosses over for one soft chord high up",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ],
+    "except": [
+     {
+      "setting": 1,
+      "tempo": "fast",
+      "meters": [
+       "3/8"
+      ],
+      "why": "a fast 3/8 bar is one short pulse: setting 1's hand has no time for a chord's third beside this figure (the registry found a chord without it)"
+     }
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "pulses",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "deep_and_high"
+   }
+  },
+  {
+   "kind": "left",
+   "name": "rock",
+   "what": "a chord broken over an octave and a half, in eighths or thereabouts",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "pulses",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "broken"
+   }
+  },
+  {
+   "kind": "left",
+   "name": "wave",
+   "what": "the whole stack up and back",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "pulses",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "arch"
+   }
+  },
+  {
+   "kind": "left",
+   "name": "rush",
+   "what": "the stack up and back at full speed from a deeper bass",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "pulses",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "arch"
+   }
+  },
+  {
+   "kind": "left",
+   "name": "bounce",
+   "what": "bass and chord in turn by token patterns",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "pulses",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "alternate"
+   }
+  },
+  {
+   "kind": "left",
+   "name": "leap",
+   "what": "a deep bass octave, then chords, leaping",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "pulses",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "alternate"
+   }
+  },
+  {
+   "kind": "left",
+   "name": "pillar",
+   "what": "the bass octave and chord strokes over it",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ],
+    "except": [
+     {
+      "setting": 1,
+      "tempo": "fast",
+      "meters": [
+       "2/4",
+       "3/8"
+      ],
+      "why": "a fast bar of two short pulses leaves setting 1's hand no time for a chord's third beside the pillar's strokes (the registry found a chord without it)"
+     },
+     {
+      "setting": 1,
+      "tempo": "fast",
+      "meters": [
+       "6/8 = 2+2+2"
+      ],
+      "why": "in 6/8 as three quarters, fast, the pillars leave a chord without its third (a sweep of every card over 58 meters: H7)"
+     }
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "pulses",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "octave_bass"
+   }
+  },
+  {
+   "kind": "left",
+   "name": "pulse",
+   "what": "the middle chord repeated over a bass that comes back with every group",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "pulses",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "repeated_chords"
+   }
+  },
+  {
+   "kind": "left",
+   "name": "line",
+   "what": "the song's own bass line, a middle chord where it leaves a pulse free",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ],
+    "except": [
+     {
+      "setting": 1,
+      "tempo": "fast",
+      "meters": [
+       "3/8"
+      ],
+      "why": "a fast 3/8 bar is one short pulse: setting 1's hand has no time for a chord's third beside this figure (the registry found a chord without it)"
+     }
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "bass",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "pulses",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "follows_bass"
+   }
+  },
+  {
+   "kind": "left",
+   "name": "kit",
+   "what": "the left hand as the drummer: bass on the song's kick, chords on its snare",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "drums",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "pulses",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "kick_snare"
+   }
+  },
+  {
+   "kind": "left",
+   "name": "tremolo",
+   "what": "the bass octave in alternation, growing",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "pulses",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "octave_tremolo"
+   }
+  },
+  {
+   "kind": "left",
+   "name": "march",
+   "what": "octaves stepping from this bass to the next",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ],
+    "except": [
+     {
+      "setting": 1,
+      "tempo": "fast",
+      "why": "octaves on every pulse of a fast tempo leave setting 1's hand no time for a chord's third"
+     }
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "pulses",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "octave_steps"
+   }
+  },
+  {
+   "kind": "tune",
+   "name": "single",
+   "what": "the tune alone, an inner tone under its long notes",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "rest",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "tune_alone"
+   }
+  },
+  {
+   "kind": "tune",
+   "name": "sixths",
+   "what": "a sixth, else a third, under the tune",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "rest",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "below"
+   }
+  },
+  {
+   "kind": "tune",
+   "name": "octaves",
+   "what": "the tune in octaves",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "rest",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "octave_below"
+   }
+  },
+  {
+   "kind": "tune",
+   "name": "chords",
+   "what": "the tune on top of chords",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "rest",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "chord_under"
+   }
+  },
+  {
+   "kind": "tune",
+   "name": "drive",
+   "what": "chords struck again under held tune notes",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "rest",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "restrike"
+   }
+  },
+  {
+   "kind": "tune",
+   "name": "shake",
+   "what": "the held notes shaken: chords and the lower octave again between",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "rest",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "restrike"
+   }
+  },
+  {
+   "kind": "tune",
+   "name": "ripple",
+   "what": "the tune on top of a running broken chord in the same hand",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "room",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "rest",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "ripple"
+   }
+  },
+  {
+   "kind": "tune",
+   "name": "tenor",
+   "what": "the tune in the middle, taken by both thumbs, a lace of chord tones over it",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ],
+    "except": [
+     {
+      "setting": 3,
+      "tempo": "slow",
+      "meters": [
+       "3/8"
+      ],
+      "why": "in 3/8, a chord to a bar, the tune in the middle leaves no room for every chord's third at this setting (the registry found a chord without it)"
+     },
+     {
+      "setting": 3,
+      "tempo": "middle",
+      "meters": [
+       "3/8"
+      ],
+      "why": "in 3/8, a chord to a bar, the tune in the middle leaves no room for every chord's third at this setting (the registry found a chord without it)"
+     },
+     {
+      "setting": 4,
+      "tempo": "middle",
+      "meters": [
+       "3/8"
+      ],
+      "why": "in 3/8, a chord to a bar, the tune in the middle leaves no room for every chord's third at this setting (the registry found a chord without it)"
+     }
+    ]
+   },
+   "refuses": [
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "rest",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "tune_middle"
+   }
+  },
+  {
+   "kind": "tune",
+   "name": "left",
+   "what": "the tune in the left hand",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "rest",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "tune_in_left"
+   }
+  },
+  {
+   "kind": "tune",
+   "name": "layers",
+   "what": "the tune doubled an octave under it with tones between, in both hands",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "rest",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "layered"
+   }
+  },
+  {
+   "kind": "tune",
+   "name": "hammer",
+   "what": "tune notes hammered again by the hands in turn",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ],
+    "except": [
+     {
+      "setting": 4,
+      "tempo": "middle",
+      "meters": [
+       "12/8"
+      ],
+      "why": "in 12/8 at setting 4 the chords under the tune and its octave leave no room for a seventh, and the left hand strikes octaves (the registry found a chord without it)"
+     },
+     {
+      "setting": 4,
+      "tempo": "fast",
+      "meters": [
+       "12/8"
+      ],
+      "why": "in 12/8 at setting 4 the chords under the tune and its octave leave no room for a seventh, and the left hand strikes octaves (the registry found a chord without it)"
+     },
+     {
+      "meters": [
+       "12/8 = 3+2+2+3+2"
+      ],
+      "why": "in 12/8 as 3+2+2+3+2 the hammered chords leave a chord without its third or seventh (the sweep found it at 4 and 5, middle and fast)"
+     },
+     {
+      "tempo": "middle",
+      "meters": [
+       "12/8 = 2+2+2+2+2+2",
+       "12/8 = 2+2+2+3+3",
+       "12/8 = 2+2+3+2+3",
+       "12/8 = 2+2+3+3+2",
+       "12/8 = 2+3+2+2+3",
+       "12/8 = 2+3+2+3+2",
+       "12/8 = 2+3+3+2+2",
+       "12/8 = 3+2+2+2+3",
+       "12/8 = 3+2+3+2+2",
+       "12/8 = 3+3+2+2+2"
+      ],
+      "why": "in 12/8 grouped otherwise than in four threes the hammered chords leave a chord without its third or seventh (a sweep of every card over 58 meters: H7 at settings 4 and 5, middle and fast)"
+     },
+     {
+      "tempo": "fast",
+      "meters": [
+       "12/8 = 2+2+2+2+2+2",
+       "12/8 = 2+2+2+3+3",
+       "12/8 = 2+2+3+2+3",
+       "12/8 = 2+2+3+3+2",
+       "12/8 = 2+3+2+2+3",
+       "12/8 = 2+3+2+3+2",
+       "12/8 = 2+3+3+2+2",
+       "12/8 = 3+2+2+2+3",
+       "12/8 = 3+2+3+2+2",
+       "12/8 = 3+3+2+2+2"
+      ],
+      "why": "in 12/8 grouped otherwise than in four threes the hammered chords leave a chord without its third or seventh (a sweep of every card over 58 meters: H7 at settings 4 and 5, middle and fast)"
+     }
+    ]
+   },
+   "refuses": [
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "rest",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "hammered"
+   }
+  },
+  {
+   "kind": "fill",
+   "name": "scale",
+   "what": "a scale run where the tune rests or holds",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "altered",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "room",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "run_steps"
+   }
+  },
+  {
+   "kind": "fill",
+   "name": "arpeggio",
+   "what": "an arpeggio run",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "room",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "run_leaps"
+   }
+  },
+  {
+   "kind": "fill",
+   "name": "chromatic",
+   "what": "a chromatic run, dry",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "pedal",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "room",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "run_semitones"
+   }
+  },
+  {
+   "kind": "fill",
+   "name": "cascade",
+   "what": "an arpeggio falling from above",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "room",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "run_leaps_down"
+   }
+  },
+  {
+   "kind": "fill",
+   "name": "echo",
+   "what": "the song's own second line there, else the tune's last notes an octave higher",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "second",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "room",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "some_notes"
+   }
+  },
+  {
+   "kind": "fill",
+   "name": "turn",
+   "what": "a turn into the next tune note",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ],
+    "except": [
+     {
+      "meters": [
+       "9/8 = 2+2+2+3"
+      ],
+      "why": "in 9/8 as 2+2+2+3 the turn's held notes ring against the tune past the old scores' limit (the registry's sweep of this grouping found it at settings 1 to 5, slow and middle)"
+     },
+     {
+      "tempo": "slow",
+      "meters": [
+       "9/8 = 2+2+3+2"
+      ],
+      "why": "in 9/8 as 2+2+3+2 the turn's held notes ring against the tune past the old scores' limit (a sweep of every card over 58 meters: H6, slow at every setting, middle at 3 to 5)"
+     },
+     {
+      "setting": 3,
+      "tempo": "middle",
+      "meters": [
+       "9/8 = 2+2+3+2"
+      ],
+      "why": "in 9/8 as 2+2+3+2 the turn's held notes ring against the tune past the old scores' limit (a sweep of every card over 58 meters: H6)"
+     },
+     {
+      "setting": 4,
+      "tempo": "middle",
+      "meters": [
+       "9/8 = 2+2+3+2"
+      ],
+      "why": "in 9/8 as 2+2+3+2 the turn's held notes ring against the tune past the old scores' limit (a sweep of every card over 58 meters: H6)"
+     },
+     {
+      "setting": 5,
+      "tempo": "middle",
+      "meters": [
+       "9/8 = 2+2+3+2"
+      ],
+      "why": "in 9/8 as 2+2+3+2 the turn's held notes ring against the tune past the old scores' limit (a sweep of every card over 58 meters: H6)"
+     }
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "room",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "turned"
+   }
+  },
+  {
+   "kind": "fill",
+   "name": "call",
+   "what": "the motif called back in the gap",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "motif",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "room",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "some_notes"
+   }
+  },
+  {
+   "kind": "join",
+   "name": "walk",
+   "what": "the bass walks into the next row in octaves",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ],
+    "except": [
+     {
+      "setting": 1,
+      "meters": [
+       "12/8 = 3+2+2+3+2"
+      ],
+      "why": "in 12/8 as 3+2+2+3+2 setting 1's hand strikes a key still down at the join (the sweep found it, middle and fast)"
+     },
+     {
+      "setting": 1,
+      "tempo": "middle",
+      "meters": [
+       "12/8 = 2+2+3+2+3",
+       "12/8 = 2+2+3+3+2",
+       "12/8 = 2+3+2+2+3",
+       "12/8 = 2+3+2+3+2",
+       "12/8 = 3+2+2+2+3"
+      ],
+      "why": "in these 12/8 groupings setting 1's hand strikes a key still down at the join (a sweep of every card over 58 meters: H2, middle and fast)"
+     },
+     {
+      "setting": 1,
+      "tempo": "fast",
+      "meters": [
+       "12/8 = 2+2+3+2+3",
+       "12/8 = 2+2+3+3+2",
+       "12/8 = 2+3+2+2+3",
+       "12/8 = 2+3+2+3+2",
+       "12/8 = 3+2+2+2+3"
+      ],
+      "why": "in these 12/8 groupings setting 1's hand strikes a key still down at the join (a sweep of every card over 58 meters: H2, middle and fast)"
+     }
+    ]
+   },
+   "refuses": [
+    {
+     "why": "left tune",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "end",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "silence",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "walked"
+   }
+  },
+  {
+   "kind": "join",
+   "name": "rush_up",
+   "what": "a run rising into the next row",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ],
+    "except": [
+     {
+      "setting": 1,
+      "meters": [
+       "12/8 = 3+2+2+3+2"
+      ],
+      "why": "in 12/8 as 3+2+2+3+2 setting 1's hand strikes a key still down at the join (the sweep found it, middle and fast)"
+     },
+     {
+      "setting": 1,
+      "tempo": "middle",
+      "meters": [
+       "12/8 = 2+2+3+2+3",
+       "12/8 = 2+2+3+3+2",
+       "12/8 = 2+3+2+2+3",
+       "12/8 = 2+3+2+3+2",
+       "12/8 = 3+2+2+2+3"
+      ],
+      "why": "in these 12/8 groupings setting 1's hand strikes a key still down at the join (a sweep of every card over 58 meters: H2, middle and fast)"
+     },
+     {
+      "setting": 1,
+      "tempo": "fast",
+      "meters": [
+       "12/8 = 2+2+3+2+3",
+       "12/8 = 2+2+3+3+2",
+       "12/8 = 2+3+2+2+3",
+       "12/8 = 2+3+2+3+2",
+       "12/8 = 3+2+2+2+3"
+      ],
+      "why": "in these 12/8 groupings setting 1's hand strikes a key still down at the join (a sweep of every card over 58 meters: H2, middle and fast)"
+     }
+    ]
+   },
+   "refuses": [
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "left tune",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "end",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "silence",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "run_up"
+   }
+  },
+  {
+   "kind": "join",
+   "name": "fall",
+   "what": "a run falling from above into the next row",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ],
+    "except": [
+     {
+      "setting": 1,
+      "meters": [
+       "12/8 = 3+2+2+3+2"
+      ],
+      "why": "in 12/8 as 3+2+2+3+2 setting 1's hand strikes a key still down at the join (the sweep found it, middle and fast)"
+     },
+     {
+      "setting": 1,
+      "tempo": "middle",
+      "meters": [
+       "12/8 = 2+2+3+2+3",
+       "12/8 = 2+2+3+3+2",
+       "12/8 = 2+3+2+2+3",
+       "12/8 = 2+3+2+3+2",
+       "12/8 = 3+2+2+2+3"
+      ],
+      "why": "in these 12/8 groupings setting 1's hand strikes a key still down at the join (a sweep of every card over 58 meters: H2, middle and fast)"
+     },
+     {
+      "setting": 1,
+      "tempo": "fast",
+      "meters": [
+       "12/8 = 2+2+3+2+3",
+       "12/8 = 2+2+3+3+2",
+       "12/8 = 2+3+2+2+3",
+       "12/8 = 2+3+2+3+2",
+       "12/8 = 3+2+2+2+3"
+      ],
+      "why": "in these 12/8 groupings setting 1's hand strikes a key still down at the join (a sweep of every card over 58 meters: H2, middle and fast)"
+     }
+    ]
+   },
+   "refuses": [
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "left tune",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "end",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "silence",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "tune",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "run_down"
+   }
+  },
+  {
+   "kind": "join",
+   "name": "closing",
+   "what": "chromatic lines closing in contrary motion",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ],
+    "except": [
+     {
+      "setting": 1,
+      "meters": [
+       "12/8 = 3+2+2+3+2"
+      ],
+      "why": "in 12/8 as 3+2+2+3+2 setting 1's hand strikes a key still down at the join (the sweep found it, middle and fast)"
+     },
+     {
+      "setting": 1,
+      "tempo": "middle",
+      "meters": [
+       "12/8 = 2+2+3+2+3",
+       "12/8 = 2+2+3+3+2",
+       "12/8 = 2+3+2+2+3",
+       "12/8 = 2+3+2+3+2",
+       "12/8 = 3+2+2+2+3"
+      ],
+      "why": "in these 12/8 groupings setting 1's hand strikes a key still down at the join (a sweep of every card over 58 meters: H2, middle and fast)"
+     },
+     {
+      "setting": 1,
+      "tempo": "fast",
+      "meters": [
+       "12/8 = 2+2+3+2+3",
+       "12/8 = 2+2+3+3+2",
+       "12/8 = 2+3+2+2+3",
+       "12/8 = 2+3+2+3+2",
+       "12/8 = 3+2+2+2+3"
+      ],
+      "why": "in these 12/8 groupings setting 1's hand strikes a key still down at the join (a sweep of every card over 58 meters: H2, middle and fast)"
+     }
+    ]
+   },
+   "refuses": [
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "left tune",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "end",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "silence",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "contrary"
+   }
+  },
+  {
+   "kind": "join",
+   "name": "swell",
+   "what": "the bass in octaves, swelling over the last bar",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ],
+    "except": [
+     {
+      "setting": 1,
+      "meters": [
+       "12/8 = 3+2+2+3+2"
+      ],
+      "why": "in 12/8 as 3+2+2+3+2 setting 1's hand strikes a key still down at the join (the sweep found it, middle and fast)"
+     },
+     {
+      "setting": 1,
+      "tempo": "fast",
+      "meters": [
+       "12/8 = 2+2+3+2+3",
+       "12/8 = 2+2+3+3+2",
+       "12/8 = 2+3+2+2+3",
+       "12/8 = 2+3+2+3+2",
+       "12/8 = 3+2+2+2+3"
+      ],
+      "why": "in these 12/8 groupings setting 1's hand strikes a key still down at the join (a sweep of every card over 58 meters: H2, fast)"
+     }
+    ]
+   },
+   "refuses": [
+    {
+     "why": "left tune",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "end",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "silence",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "octave_tremolo"
+   }
+  },
+  {
+   "kind": "join",
+   "name": "breath",
+   "what": "a short silence before the next row",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "tune",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "end",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "kept",
+     "when": "a silence the song keeps covers the row's end already"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "silence"
+   }
+  },
+  {
+   "kind": "join",
+   "name": "broaden",
+   "what": "the time broadens into the next row",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "end",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "silence",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "slows",
+     "when": "the row has a rit of its own"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "slower"
+   }
+  },
+  {
+   "kind": "piece",
+   "name": "flourish",
+   "what": "a run hand over hand, a prelude or an inserted bar: the chord broken, or in new mode the scale of a tune that goes by step",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "hands_alternate"
+   }
+  },
+  {
+   "kind": "piece",
+   "name": "cadenza",
+   "what": "low octave and chord, the chord hand over hand gathering speed, a closing run",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "cadenza"
+   }
+  },
+  {
+   "kind": "piece",
+   "name": "plunge",
+   "what": "the chord from the top of the keyboard to the bottom, both hands",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "top_to_bottom"
+   }
+  },
+  {
+   "kind": "piece",
+   "name": "last_chords",
+   "what": "the close, in the row's last bar: a loud one, in new mode, in the rhythm the song's band last strikes together in",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "closing_chords"
+   }
+  },
+  {
+   "kind": "piece",
+   "name": "vamp",
+   "what": "no tune: the left hand's figure and the chord answering it high in the right hand; where the band stops, hits in both hands together",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "answers"
+   }
+  },
+  {
+   "kind": "left",
+   "name": "alberti",
+   "what": "the chord broken low, high, middle, high in close position",
+   "allows": {
+    "meters": [
+     "4/4",
+     "3/4",
+     "5/4 = 3+2",
+     "5/4 = 2+3",
+     "7/4 = 4+3",
+     "7/4 = 3+4",
+     "7/4 = 2+2+3",
+     "2/4",
+     "2/2"
+    ],
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "pulses",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "Czerny, School of Practical Composition, Op. 600 (public domain): the broken low-high-middle-high figure",
+   "pattern": {
+    "shape": "low_high_mid_high"
+   },
+   "batch": 1
+  },
+  {
+   "kind": "left",
+   "name": "nocturne",
+   "what": "six eighths of a wide broken chord: bass, fifth, tenth and over it, and back",
+   "allows": {
+    "meters": [
+     "4/4",
+     "3/4",
+     "6/8",
+     "12/8",
+     "5/4 = 3+2",
+     "5/4 = 2+3",
+     "7/4 = 4+3",
+     "7/4 = 3+4",
+     "7/4 = 2+2+3",
+     "2/4",
+     "2/2",
+     "9/8",
+     "3/8"
+    ],
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "pulses",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "our own piano pieces (a rolled left hand), generalised; Romantic practice of the wide broken left hand",
+   "pattern": {
+    "shape": "wide_arch"
+   },
+   "batch": 1
+  },
+  {
+   "kind": "left",
+   "name": "boogie",
+   "what": "a boogie bass line over the chord, a note a step (in compound time, long and short)",
+   "allows": {
+    "meters": [
+     "4/4",
+     "3/4",
+     "6/8",
+     "12/8",
+     "5/4 = 3+2",
+     "5/4 = 2+3",
+     "7/4 = 4+3",
+     "7/4 = 3+4",
+     "7/4 = 2+2+3",
+     "2/4",
+     "2/2",
+     "9/8",
+     "3/8"
+    ],
+    "settings": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "pulses",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "blues and boogie-woogie practice (the literature of blues piano): root, third, fifth, sixth, flat seventh",
+   "pattern": {
+    "shape": "boogie_line"
+   },
+   "batch": 1
+  },
+  {
+   "kind": "left",
+   "name": "walking",
+   "what": "a walking bass, a note a pulse, into the next chord",
+   "allows": {
+    "meters": [
+     "4/4",
+     "3/4",
+     "6/8",
+     "12/8",
+     "5/4 = 3+2",
+     "5/4 = 2+3",
+     "7/4 = 4+3",
+     "7/4 = 3+4",
+     "7/4 = 2+2+3",
+     "2/4",
+     "2/2",
+     "9/8",
+     "3/8"
+    ],
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "pulses",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "Levine, The Jazz Piano Book (1989): the conventions of the walking bass (root first, chord tones and steps, the approach)",
+   "pattern": {
+    "shape": "a_note_a_pulse"
+   },
+   "batch": 1
+  },
+  {
+   "kind": "left",
+   "name": "shell",
+   "what": "the bass, then the third and seventh over it",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "pulses",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "Levine, The Jazz Piano Book (1989): the shell voicing of root, third and seventh",
+   "pattern": {
+    "shape": "shell_dyad"
+   },
+   "batch": 1
+  },
+  {
+   "kind": "left",
+   "name": "drone",
+   "what": "an open fifth held and struck again",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ],
+    "except": [
+     {
+      "setting": 1,
+      "tempo": "fast",
+      "why": "an open fifth low down leaves setting 1's hand no room for a chord's third, nor a fast tune the right hand time for it"
+     }
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "pulses",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "folk and Celtic practice (the literature): an open fifth held under the tune",
+   "pattern": {
+    "shape": "open_fifths"
+   },
+   "batch": 1
+  },
+  {
+   "kind": "left",
+   "name": "hemiola",
+   "what": "two bars of three beats as three halves",
+   "allows": {
+    "meters": [
+     "3/4"
+    ],
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "pulses",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "our own piano pieces (a left-hand hemiola), generalised; the Baroque and Classical cadential hemiola",
+   "pattern": {
+    "shape": "three_halves"
+   },
+   "batch": 1
+  },
+  {
+   "kind": "left",
+   "name": "stride",
+   "what": "a deep bass on the strong pulses and the chord between, leaping",
+   "allows": {
+    "meters": [
+     "4/4",
+     "2/4",
+     "2/2"
+    ],
+    "settings": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ],
+    "bpm": [
+     88,
+     999
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "pulses",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the literature of stride piano: bass on the strong beats, the chord between, the hand leaping",
+   "pattern": {
+    "shape": "stride_leaps"
+   },
+   "batch": 1
+  },
+  {
+   "kind": "left",
+   "name": "habanera",
+   "what": "the habanera bass: dotted eighth, sixteenth, two eighths",
+   "allows": {
+    "meters": [
+     "4/4",
+     "2/4",
+     "2/2"
+    ],
+    "settings": [
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "pulses",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the habanera rhythm (dotted eighth, sixteenth, two eighths) in the literature of Latin American music",
+   "pattern": {
+    "shape": "habanera_rhythm"
+   },
+   "batch": 1
+  },
+  {
+   "kind": "left",
+   "name": "montuno",
+   "what": "a bass, then chords off the beat in turns",
+   "allows": {
+    "meters": [
+     "4/4",
+     "2/4",
+     "2/2"
+    ],
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "pulses",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the literature of Latin piano: chords off the beat in turns over two groups",
+   "pattern": {
+    "shape": "offbeat_chords"
+   },
+   "batch": 1
+  },
+  {
+   "kind": "tune",
+   "name": "thirds",
+   "what": "the tune with a third under it",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "room",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "rest",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "our own piano pieces, generalised: a third under the tune",
+   "pattern": {
+    "shape": "below",
+    "low": 3,
+    "high": 4
+   },
+   "batch": 1
+  },
+  {
+   "kind": "tune",
+   "name": "restruck",
+   "what": "the tune on top of close chords struck again between its notes",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "room",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "rest",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "our own piano pieces, generalised: the tune on top of close chords struck again on the steps between",
+   "pattern": {
+    "shape": "restruck_chords"
+   },
+   "batch": 1
+  },
+  {
+   "kind": "tune",
+   "name": "moving_inner",
+   "what": "the tune in octaves with an inner voice moving between them",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "room",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "rest",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "our own piano pieces, generalised: octaves with an inner voice moving in eighths",
+   "pattern": {
+    "shape": "inner_voice"
+   },
+   "batch": 1
+  },
+  {
+   "kind": "tune",
+   "name": "ornament",
+   "what": "grace notes and turns on the tune's long notes",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     2,
+     3,
+     4
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "room",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "rest",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "our own piano pieces (turns, grace notes), generalised; turns and grace notes of the common practice",
+   "pattern": {
+    "shape": "ornaments"
+   },
+   "batch": 1
+  },
+  {
+   "kind": "tune",
+   "name": "block",
+   "what": "locked hands: the tune over a close chord, the left hand an octave under it",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "room",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "rest",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the literature of jazz piano: locked hands (the tune doubled an octave under with chord tones between)",
+   "pattern": {
+    "shape": "locked"
+   },
+   "batch": 1
+  },
+  {
+   "kind": "fill",
+   "name": "octave_run",
+   "what": "a scale run in octaves into the next note",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "room",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "our own piano pieces (runs in octaves), generalised",
+   "pattern": {
+    "shape": "octaves_run"
+   },
+   "batch": 1
+  },
+  {
+   "kind": "fill",
+   "name": "hand_over_hand",
+   "what": "the chord's arpeggio across the keyboard, the hands in turns, where both are free",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "room",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "our own piano pieces (sweeps with the hands in turn), generalised",
+   "pattern": {
+    "shape": "hands_turns"
+   },
+   "batch": 1
+  },
+  {
+   "kind": "join",
+   "name": "pickup_run",
+   "what": "a run faster and faster into the next row, where the tune leaves the hand free",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "tune",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "end",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "silence",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "left tune",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "our own piano pieces (a run that leads into the next section), generalised",
+   "pattern": {
+    "shape": "accelerating"
+   },
+   "batch": 1
+  },
+  {
+   "kind": "piece",
+   "name": "tag_ending",
+   "what": "the last phrase again, softly and an octave higher",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "settings of the old mode": [
+     1,
+     2,
+     3
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ],
+    "except": [
+     {
+      "setting": 3,
+      "tempo": "fast",
+      "meters": [
+       "12/8 = 2+3+3+2+2",
+       "12/8 = 3+2+3+2+2",
+       "12/8 = 3+3+2+2+2"
+      ],
+      "why": "in these 12/8 groupings, fast, the tag leaves a chord without its third or seventh (a sweep of every card over 58 meters: H7 at setting 3)"
+     },
+     {
+      "setting": 4,
+      "tempo": "fast",
+      "meters": [
+       "12/8 = 2+3+3+2+2",
+       "12/8 = 3+2+3+2+2",
+       "12/8 = 3+3+2+2+2"
+      ],
+      "why": "the same at setting 4 (the sweep at settings 4 and 5: H7, 8 of 9 chords)"
+     },
+     {
+      "setting": 5,
+      "tempo": "fast",
+      "meters": [
+       "12/8 = 2+3+3+2+2",
+       "12/8 = 3+2+3+2+2",
+       "12/8 = 3+3+2+2+2"
+      ],
+      "why": "withheld from the band where it first fails upward, so a higher freedom never adds a tag and then drops it"
+     }
+    ]
+   },
+   "refuses": [
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "our own piano pieces (their endings), generalised",
+   "pattern": {
+    "shape": "tag_again"
+   },
+   "batch": 1
+  },
+  {
+   "kind": "left",
+   "name": "motor",
+   "what": "the bass, its fifth, its octave and the fifth again, in even steps",
+   "allows": {
+    "meters": [
+     "4/4",
+     "3/4",
+     "6/8",
+     "12/8",
+     "5/4 = 3+2",
+     "5/4 = 2+3",
+     "7/4 = 4+3",
+     "7/4 = 3+4",
+     "7/4 = 2+2+3",
+     "2/4",
+     "2/2",
+     "9/8",
+     "3/8"
+    ],
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "pulses",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "our own piano pieces (the root-fifth-octave motor), generalised; rock and pop practice",
+   "pattern": {
+    "shape": "motor_steps"
+   },
+   "batch": 2
+  },
+  {
+   "kind": "left",
+   "name": "deep_dyads",
+   "what": "a deep bass in octave, then light two-note chords over it",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "pulses",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "our own piano pieces (deep octaves with light dyads), generalised",
+   "pattern": {
+    "shape": "octave_and_dyads"
+   },
+   "batch": 2
+  },
+  {
+   "kind": "left",
+   "name": "pedal_line",
+   "what": "a bass held through the chord, one voice moving over it",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "pulses",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "common practice of a held bass under a moving inner part",
+   "pattern": {
+    "shape": "held_and_moving"
+   },
+   "batch": 2
+  },
+  {
+   "kind": "tune",
+   "name": "chorale",
+   "what": "the tune on top of four-part chords, both hands struck together",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ],
+    "bpm": [
+     0,
+     112
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "room",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "rest",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "common practice of four-part writing (the chorale)",
+   "pattern": {
+    "shape": "four_parts"
+   },
+   "batch": 2
+  },
+  {
+   "kind": "tune",
+   "name": "rolled",
+   "what": "the tune on top of a quick roll from below on its strong long notes, in slow tempi (the roll lies within a seventh of a beat before the note)",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "room",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "rest",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "our own piano pieces (rolled chords), generalised",
+   "pattern": {
+    "shape": "rolls_under"
+   },
+   "batch": 2
+  },
+  {
+   "kind": "fill",
+   "name": "ladder",
+   "what": "two tones a third apart stepping together through the scale to the next note",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "room",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "our own piano pieces (the chord ladder), generalised",
+   "pattern": {
+    "shape": "chord_steps"
+   },
+   "batch": 2
+  },
+  {
+   "kind": "piece",
+   "name": "bells_intro",
+   "what": "open fifths low and high, like bells, before the song",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "our own piano pieces (the bell opening of open fifths), generalised",
+   "pattern": {
+    "shape": "bell_fifths"
+   },
+   "batch": 2
+  },
+  {
+   "kind": "piece",
+   "name": "final_arpeggio",
+   "what": "the last chord broken from its bass to the top of the keyboard, the hands in turn",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "our own piano pieces (the final arpeggio), generalised",
+   "pattern": {
+    "shape": "last_arpeggio"
+   },
+   "batch": 2
+  }
+ ],
+ "reasons": {
+  "hand": "the hand cannot keep it at this setting and tempo: a simpler figure stands in",
+  "pulses": "no pattern for the bar's pulses: hold stands in",
+  "drums": "the song has too few drum strokes for it",
+  "bass": "the song has no bass line there",
+  "pedal": "a note held there wants the pedal, and the run cannot wait for it to end",
+  "altered": "over an altered chord the steps of a scale lie too close for the pedal",
+  "second": "no second line of the song there to echo",
+  "motif": "no motif in the plan, or no room for its head",
+  "steps": "too few steps at this setting and tempo for its own shape (a run, an arch, a chord struck again): a simpler figure or the bass walking stands in",
+  "tune": "the tune goes on there",
+  "left tune": "the left hand has the tune there",
+  "room": "the tune leaves no room for it there",
+  "end": "the song ends there: nothing to join into",
+  "silence": "the song keeps a silence there, and too little time is left before it",
+  "slows": "the row slows by its own time already: nothing for the join to add",
+  "kept": "the song keeps that silence already: nothing for the join to add",
+  "cleanup": "cleanup took away part of it (what the hand cannot play, or what rubs against the tune), and its pattern is not left there",
+  "hands": "the row's setting of the tune takes both hands there",
+  "rest": "the song's tune rests through the row: nothing to set"
+ },
+ "tempo bands": {
+  "slow": "under 90 quarters a minute",
+  "middle": "90 to 150",
+  "fast": "over 150"
+ }
+}

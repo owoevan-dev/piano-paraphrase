@@ -1,0 +1,14 @@
+# Ruff's settings for the code (https://docs.astral.sh/ruff/): CONTRIBUTING.md has the command, and CI runs it.
+line-length = 120
+target-version = "py310"
+
+[lint]
+# F: a name that is not defined, an import or a variable that nothing uses, a faulty format string. PLR0915: a function
+# of more statements than the longest one when the rule came in, rounded up to the next ten: none grows past that.
+select = ["F", "PLR0915"]
+
+[lint.pylint]
+max-statements = 310
+
+[format]
+quote-style = "single"

@@ -1,0 +1,11672 @@
+{
+ "schema": "piano-paraphrase/plan-1",
+ "title": "Noon Comes Down the Canyon",
+ "written_by": "rules",
+ "floridness": 5,
+ "settings": {
+  "schema": "piano-paraphrase/settings-1",
+  "difficulty": 5.0,
+  "floridness": 5.0,
+  "freedom": 5.0,
+  "arc": 5.0,
+  "parts": [
+   "double",
+   "comp",
+   "drums",
+   "bass",
+   "counter"
+  ],
+  "colour": false,
+  "hand": "octave",
+  "form": null,
+  "estimated": {
+   "difficulty": 3.0,
+   "floridness": 4.0,
+   "freedom": 3.0,
+   "arc": 3.0,
+   "tune_rate": 5
+  },
+  "reasons": {
+   "difficulty": "preset 5",
+   "floridness": "preset 5",
+   "freedom": "preset 5",
+   "arc": "preset 5"
+  }
+ },
+ "seed": 1,
+ "character": {
+  "leading": [
+   "driving",
+   "singing"
+  ],
+  "weights": {
+   "flowing": 0.248,
+   "leaping": 0.101,
+   "driving": 1.0,
+   "singing": 0.429
+  },
+  "kept": null
+ },
+ "rows": [
+  {
+   "section": "intro",
+   "from": 1,
+   "to": 4,
+   "energy": 0.38,
+   "does": "statement",
+   "tune": {
+    "set": "sixths",
+    "octave": 1
+   },
+   "left": {
+    "fig": "habanera",
+    "low": 35
+   },
+   "fill": {
+    "kinds": [
+     "scale",
+     "call",
+     "echo"
+    ],
+    "amount": 0.51
+   },
+   "dyn": {
+    "from": 72.44,
+    "to": 76.44,
+    "shape": "arch"
+   },
+   "why": "the theme",
+   "occurrence": {
+    "span": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
+   },
+   "parts": {
+    "schema": "parts-1",
+    "found": [
+     {
+      "window": [
+       [
+        1,
+        1.0
+       ],
+       [
+        5,
+        1.0
+       ]
+      ],
+      "tune": {
+       "parts": [
+        "riff"
+       ],
+       "notes": 32
+      },
+      "bass": null,
+      "parts": {
+       "ac1": {
+        "reading": "accents",
+        "attacks": 2,
+        "coincidence": 1.0,
+        "octave": 0.0,
+        "third": 0.5,
+        "poly": 5.0,
+        "repeat": 1.0,
+        "bars": 2,
+        "shape": 0.0,
+        "chord_tones": 1.0,
+        "median_dur": 4.0,
+        "kept": null,
+        "matched": [
+         [
+          "ac1_b003_t000_p69",
+          "riff/riff_b003_t000_p74"
+         ],
+         [
+          "ac1_b004_t000_p69",
+          "riff/riff_b004_t000_p66"
+         ]
+        ],
+        "over": "row"
+       }
+      },
+      "drums": {
+       "strokes": 3,
+       "kick": [],
+       "snare": [
+        [
+         4,
+         4.0
+        ],
+        [
+         4,
+         4.25
+        ],
+        [
+         4,
+         4.5
+        ]
+       ],
+       "fills": [
+        [
+         [
+          4,
+          3.0
+         ],
+         [
+          5,
+          1.0
+         ]
+        ]
+       ],
+       "hits": []
+      }
+     }
+    ],
+    "take": [
+     {
+      "window": 1,
+      "drum_fill": {
+       "part": "drums"
+      },
+      "accent": {
+       "part": "ac1"
+      },
+      "left": {
+       "variant": null,
+       "why": "too few drum strokes"
+      }
+     }
+    ],
+    "for": {
+     "left": {
+      "fig": "habanera",
+      "low": 35
+     },
+     "fill": {
+      "kinds": [
+       "scale",
+       "call",
+       "echo"
+      ],
+      "amount": 0.51
+     }
+    },
+    "played": [
+     {
+      "window": 1,
+      "drum_fill": {
+       "written": 1,
+       "of": 1
+      },
+      "accent": {
+       "written": 2,
+       "heard": 2,
+       "of": 2
+      }
+     }
+    ]
+   }
+  },
+  {
+   "section": "intro",
+   "from": 5,
+   "to": 8,
+   "energy": 0.5,
+   "does": "answer",
+   "tune": {
+    "set": "restruck",
+    "octave": 1
+   },
+   "left": {
+    "fig": "habanera",
+    "low": 33
+   },
+   "fill": {
+    "kinds": [
+     "scale",
+     "call",
+     "echo"
+    ],
+    "amount": 0.58
+   },
+   "join": {
+    "kind": "broaden"
+   },
+   "dyn": {
+    "from": 79.88,
+    "to": 83.88,
+    "shape": "arch"
+   },
+   "why": "the phrase goes on; kept from last time: left hand, octave; new: setting",
+   "occurrence": {
+    "span": [
+     [
+      5,
+      1
+     ],
+     [
+      9,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
+   },
+   "parts": {
+    "schema": "parts-1",
+    "found": [
+     {
+      "window": [
+       [
+        5,
+        1.0
+       ],
+       [
+        9,
+        1.0
+       ]
+      ],
+      "tune": {
+       "parts": [
+        "riff"
+       ],
+       "notes": 32
+      },
+      "bass": "bass",
+      "parts": {
+       "bass": {
+        "reading": "bass",
+        "attacks": 24,
+        "coincidence": 1.0,
+        "octave": 0.375,
+        "third": 0.208,
+        "poly": 1.0,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 0.875,
+        "median_dur": 0.45,
+        "kept": 0.0,
+        "tag": "bass",
+        "source": "file",
+        "lowest": 1.0,
+        "over": "row"
+       },
+       "ac1": {
+        "reading": "chords in a rhythm",
+        "attacks": 26,
+        "coincidence": 1.0,
+        "octave": 0.231,
+        "third": 0.154,
+        "poly": 4.538,
+        "repeat": 0.5,
+        "bars": 4,
+        "shape": 0.5,
+        "chord_tones": 1.0,
+        "median_dur": 0.5,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "arp": {
+        "reading": "chords in a rhythm",
+        "attacks": 12,
+        "coincidence": 1.0,
+        "octave": 0.583,
+        "third": 0.083,
+        "poly": 3.667,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 1.0,
+        "chord_tones": 1.0,
+        "median_dur": 1.0,
+        "kept": 1.0,
+        "over": "row"
+       }
+      },
+      "drums": {
+       "strokes": 22,
+       "kick": [
+        [
+         5,
+         1.0
+        ],
+        [
+         5,
+         2.5
+        ],
+        [
+         5,
+         3.5
+        ],
+        [
+         6,
+         1.5
+        ],
+        [
+         6,
+         3.0
+        ],
+        [
+         7,
+         1.0
+        ],
+        [
+         7,
+         2.5
+        ],
+        [
+         7,
+         3.5
+        ],
+        [
+         8,
+         1.5
+        ],
+        [
+         8,
+         3.0
+        ]
+       ],
+       "snare": [
+        [
+         5,
+         1.75
+        ],
+        [
+         5,
+         2.0
+        ],
+        [
+         5,
+         4.0
+        ],
+        [
+         6,
+         2.0
+        ],
+        [
+         6,
+         2.75
+        ],
+        [
+         6,
+         4.0
+        ],
+        [
+         7,
+         1.75
+        ],
+        [
+         7,
+         2.0
+        ],
+        [
+         7,
+         4.0
+        ],
+        [
+         8,
+         2.0
+        ],
+        [
+         8,
+         4.0
+        ],
+        [
+         8,
+         4.25
+        ]
+       ],
+       "fills": [
+        [
+         [
+          8,
+          4.0
+         ],
+         [
+          9,
+          1.0
+         ]
+        ]
+       ],
+       "hits": []
+      }
+     }
+    ],
+    "take": [
+     {
+      "window": 1,
+      "drum_fill": {
+       "part": "drums"
+      },
+      "comp": {
+       "part": "ac1"
+      },
+      "left": {
+       "variant": "drums",
+       "part": "drums"
+      }
+     }
+    ],
+    "for": {
+     "left": {
+      "fig": "habanera",
+      "low": 33
+     },
+     "fill": {
+      "kinds": [
+       "scale",
+       "call",
+       "echo"
+      ],
+      "amount": 0.58
+     }
+    },
+    "played": [
+     {
+      "window": 1,
+      "drum_fill": {
+       "written": 0,
+       "of": 1
+      },
+      "comp": {
+       "written": 0,
+       "heard": 0,
+       "of": 26
+      }
+     }
+    ]
+   }
+  },
+  {
+   "section": "verse1",
+   "from": 9,
+   "to": 12,
+   "energy": 0.22,
+   "does": "statement",
+   "tune": {
+    "set": "tenor",
+    "octave": 0
+   },
+   "left": {
+    "fig": "none",
+    "low": 37
+   },
+   "fill": {
+    "kinds": [
+     "none"
+    ],
+    "amount": 0
+   },
+   "dyn": {
+    "from": 62.52,
+    "to": 66.52,
+    "shape": "arch"
+   },
+   "time": {
+    "feel": "free",
+    "tempo": 0.86
+   },
+   "why": "the theme",
+   "occurrence": {
+    "span": [
+     [
+      9,
+      1
+     ],
+     [
+      13,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
+   },
+   "parts": {
+    "schema": "parts-1",
+    "found": [
+     {
+      "window": [
+       [
+        9,
+        1.0
+       ],
+       [
+        13,
+        1.0
+       ]
+      ],
+      "tune": {
+       "parts": [
+        "lead"
+       ],
+       "notes": 14
+      },
+      "bass": "bass",
+      "parts": {
+       "bass": {
+        "reading": "bass",
+        "attacks": 16,
+        "coincidence": 0.25,
+        "octave": 0.0,
+        "third": 0.0,
+        "poly": 1.0,
+        "repeat": 0.5,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 0.688,
+        "median_dur": 0.45,
+        "kept": 0.0,
+        "tag": "bass",
+        "source": "file",
+        "lowest": 1.0,
+        "over": "row"
+       },
+       "ac1": {
+        "reading": "chords in a rhythm",
+        "attacks": 24,
+        "coincidence": 0.417,
+        "octave": 0.0,
+        "third": 0.208,
+        "poly": 4.5,
+        "repeat": 0.75,
+        "bars": 4,
+        "shape": 1.0,
+        "chord_tones": 1.0,
+        "median_dur": 0.5,
+        "kept": 1.0,
+        "over": "row"
+       },
+       "riff": {
+        "reading": "a line of its own",
+        "attacks": 14,
+        "coincidence": 0.0,
+        "octave": 0.0,
+        "third": 0.0,
+        "poly": 1.0,
+        "repeat": 1.0,
+        "bars": 2,
+        "shape": 0.5,
+        "chord_tones": 1.0,
+        "median_dur": 1.0,
+        "kept": null,
+        "over": "row"
+       }
+      },
+      "drums": {
+       "strokes": 18,
+       "kick": [
+        [
+         9,
+         1.0
+        ],
+        [
+         9,
+         3.0
+        ],
+        [
+         10,
+         1.0
+        ],
+        [
+         10,
+         2.5
+        ],
+        [
+         10,
+         3.0
+        ],
+        [
+         11,
+         1.0
+        ],
+        [
+         11,
+         3.0
+        ],
+        [
+         12,
+         1.0
+        ],
+        [
+         12,
+         2.5
+        ],
+        [
+         12,
+         3.0
+        ]
+       ],
+       "snare": [
+        [
+         9,
+         2.0
+        ],
+        [
+         9,
+         4.0
+        ],
+        [
+         10,
+         2.0
+        ],
+        [
+         10,
+         4.0
+        ],
+        [
+         11,
+         2.0
+        ],
+        [
+         11,
+         4.0
+        ],
+        [
+         12,
+         2.0
+        ],
+        [
+         12,
+         4.0
+        ]
+       ],
+       "fills": [],
+       "hits": []
+      }
+     }
+    ],
+    "take": [
+     {
+      "window": 1,
+      "left": {
+       "variant": null,
+       "why": "the tune setting tenor places both hands"
+      }
+     }
+    ],
+    "for": {
+     "left": {
+      "fig": "none",
+      "low": 37
+     },
+     "fill": {
+      "kinds": [
+       "none"
+      ],
+      "amount": 0
+     }
+    },
+    "played": [
+     {
+      "window": 1
+     }
+    ],
+    "refused": [
+     "comp: the tune setting tenor places both hands",
+     "counter: the tune setting tenor places both hands"
+    ]
+   }
+  },
+  {
+   "section": "verse1",
+   "from": 13,
+   "to": 16,
+   "energy": 0.44,
+   "does": "answer",
+   "tune": {
+    "set": "restruck",
+    "octave": 1
+   },
+   "left": {
+    "fig": "march",
+    "low": 34,
+    "rate": 3.9
+   },
+   "fill": {
+    "kinds": [
+     "scale",
+     "call",
+     "echo"
+    ],
+    "amount": 0.54
+   },
+   "join": {
+    "kind": "walk"
+   },
+   "dyn": {
+    "from": 76.16,
+    "to": 80.16,
+    "shape": "arch"
+   },
+   "time": {
+    "feel": "free",
+    "tempo": 0.86
+   },
+   "why": "the phrase goes on; kept from last time: the tune only; new: left hand, setting, octave",
+   "occurrence": {
+    "span": [
+     [
+      13,
+      1
+     ],
+     [
+      17,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
+   },
+   "parts": {
+    "schema": "parts-1",
+    "found": [
+     {
+      "window": [
+       [
+        13,
+        1.0
+       ],
+       [
+        17,
+        1.0
+       ]
+      ],
+      "tune": {
+       "parts": [
+        "lead"
+       ],
+       "notes": 17
+      },
+      "bass": "bass",
+      "parts": {
+       "bass": {
+        "reading": "bass",
+        "attacks": 19,
+        "coincidence": 0.526,
+        "octave": 0.105,
+        "third": 0.105,
+        "poly": 1.0,
+        "repeat": 0.75,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 0.895,
+        "median_dur": 0.45,
+        "kept": 0.0,
+        "tag": "bass",
+        "source": "file",
+        "lowest": 1.0,
+        "over": "row"
+       },
+       "ac1": {
+        "reading": "chords in a rhythm",
+        "attacks": 24,
+        "coincidence": 0.542,
+        "octave": 0.083,
+        "third": 0.125,
+        "poly": 4.5,
+        "repeat": 0.75,
+        "bars": 4,
+        "shape": 1.0,
+        "chord_tones": 1.0,
+        "median_dur": 0.5,
+        "kept": 1.0,
+        "over": "row"
+       },
+       "riff": {
+        "reading": "a line of its own",
+        "attacks": 7,
+        "coincidence": 0.0,
+        "octave": 0.0,
+        "third": 0.0,
+        "poly": 1.0,
+        "repeat": 1.0,
+        "bars": 1,
+        "shape": 1.0,
+        "chord_tones": 1.0,
+        "median_dur": 1.0,
+        "kept": null,
+        "over": "row"
+       },
+       "arp": {
+        "reading": "figuration",
+        "attacks": 32,
+        "coincidence": 0.531,
+        "octave": 0.094,
+        "third": 0.062,
+        "poly": 1.0,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 0.5,
+        "chord_tones": 1.0,
+        "median_dur": 1.5,
+        "kept": 0.0,
+        "over": "row"
+       }
+      },
+      "drums": {
+       "strokes": 23,
+       "kick": [
+        [
+         13,
+         1.0
+        ],
+        [
+         13,
+         2.5
+        ],
+        [
+         13,
+         3.0
+        ],
+        [
+         14,
+         1.0
+        ],
+        [
+         14,
+         2.5
+        ],
+        [
+         14,
+         3.0
+        ],
+        [
+         14,
+         4.5
+        ],
+        [
+         15,
+         1.0
+        ],
+        [
+         15,
+         2.5
+        ],
+        [
+         15,
+         3.0
+        ],
+        [
+         16,
+         1.0
+        ],
+        [
+         16,
+         2.5
+        ],
+        [
+         16,
+         3.0
+        ],
+        [
+         16,
+         4.5
+        ]
+       ],
+       "snare": [
+        [
+         13,
+         2.0
+        ],
+        [
+         13,
+         4.0
+        ],
+        [
+         14,
+         2.0
+        ],
+        [
+         14,
+         4.0
+        ],
+        [
+         15,
+         2.0
+        ],
+        [
+         15,
+         4.0
+        ],
+        [
+         16,
+         2.0
+        ],
+        [
+         16,
+         4.0
+        ],
+        [
+         16,
+         4.25
+        ]
+       ],
+       "fills": [
+        [
+         [
+          16,
+          4.0
+         ],
+         [
+          17,
+          1.0
+         ]
+        ]
+       ],
+       "hits": []
+      }
+     }
+    ],
+    "take": [
+     {
+      "window": 1,
+      "drum_fill": {
+       "part": "drums"
+      },
+      "comp": {
+       "part": "ac1"
+      },
+      "figure": {
+       "part": "arp"
+      },
+      "counter": {
+       "part": "riff"
+      },
+      "left": {
+       "variant": "bass",
+       "part": "bass"
+      }
+     }
+    ],
+    "for": {
+     "left": {
+      "fig": "march",
+      "low": 34,
+      "rate": 3.9
+     },
+     "fill": {
+      "kinds": [
+       "scale",
+       "call",
+       "echo"
+      ],
+      "amount": 0.54
+     }
+    },
+    "played": [
+     {
+      "window": 1,
+      "drum_fill": {
+       "written": 0,
+       "of": 1
+      },
+      "comp": {
+       "written": 2,
+       "heard": 2,
+       "of": 24
+      },
+      "figure": {
+       "written": 13,
+       "heard": 13,
+       "of": 32
+      },
+      "counter": {
+       "written": 2,
+       "heard": 2,
+       "of": 7
+      }
+     }
+    ]
+   }
+  },
+  {
+   "section": "lift1",
+   "from": 17,
+   "to": 20,
+   "energy": 0.55,
+   "does": "build",
+   "tune": {
+    "set": "restruck",
+    "octave": 1
+   },
+   "left": {
+    "fig": "montuno",
+    "low": 32
+   },
+   "fill": {
+    "kinds": [
+     "scale",
+     "call",
+     "echo",
+     "ladder"
+    ],
+    "amount": 0.61
+   },
+   "join": {
+    "kind": "walk"
+   },
+   "dyn": {
+    "from": 78.1,
+    "to": 90.1,
+    "shape": "grow"
+   },
+   "why": "it gathers",
+   "occurrence": {
+    "span": [
+     [
+      17,
+      1
+     ],
+     [
+      21,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
+   },
+   "parts": {
+    "schema": "parts-1",
+    "found": [
+     {
+      "window": [
+       [
+        17,
+        1.0
+       ],
+       [
+        21,
+        1.0
+       ]
+      ],
+      "tune": {
+       "parts": [
+        "lead"
+       ],
+       "notes": 20
+      },
+      "bass": "bass",
+      "parts": {
+       "bass": {
+        "reading": "bass",
+        "attacks": 27,
+        "coincidence": 0.741,
+        "octave": 0.148,
+        "third": 0.444,
+        "poly": 1.0,
+        "repeat": 0.75,
+        "bars": 4,
+        "shape": 0.5,
+        "chord_tones": 1.0,
+        "median_dur": 0.45,
+        "kept": 0.0,
+        "tag": "bass",
+        "source": "file",
+        "lowest": 0.963,
+        "over": "row"
+       },
+       "ac1": {
+        "reading": "chords in a rhythm",
+        "attacks": 27,
+        "coincidence": 0.741,
+        "octave": 0.111,
+        "third": 0.222,
+        "poly": 4.704,
+        "repeat": 0.75,
+        "bars": 4,
+        "shape": 0.75,
+        "chord_tones": 0.992,
+        "median_dur": 0.5,
+        "kept": 0.667,
+        "over": "row"
+       },
+       "riff": {
+        "reading": "comping",
+        "attacks": 6,
+        "coincidence": 1.0,
+        "octave": 0.167,
+        "third": 0.333,
+        "poly": 2.0,
+        "repeat": 0.5,
+        "bars": 2,
+        "shape": 1.0,
+        "chord_tones": 1.0,
+        "median_dur": 1.25,
+        "kept": null,
+        "over": "row"
+       },
+       "arp": {
+        "reading": "second line",
+        "attacks": 18,
+        "coincidence": 0.889,
+        "octave": 0.278,
+        "third": 0.278,
+        "poly": 1.333,
+        "repeat": 0.5,
+        "bars": 4,
+        "shape": 0.5,
+        "chord_tones": 1.0,
+        "median_dur": 1.0,
+        "kept": 0.333,
+        "over": "row"
+       },
+       "grit": {
+        "reading": "chords in a rhythm",
+        "attacks": 27,
+        "coincidence": 0.741,
+        "octave": 0.0,
+        "third": 0.296,
+        "poly": 2.111,
+        "repeat": 0.75,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 1.0,
+        "median_dur": 0.45,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "hook": {
+        "reading": "comping",
+        "attacks": 4,
+        "coincidence": 0.0,
+        "octave": 0.0,
+        "third": 0.0,
+        "poly": 2.25,
+        "repeat": 1.0,
+        "bars": 1,
+        "shape": 1.0,
+        "chord_tones": 0.444,
+        "median_dur": 0.39,
+        "kept": null,
+        "over": "row"
+       }
+      },
+      "drums": {
+       "strokes": 28,
+       "kick": [
+        [
+         17,
+         1.0
+        ],
+        [
+         17,
+         3.0
+        ],
+        [
+         18,
+         1.0
+        ],
+        [
+         18,
+         3.0
+        ],
+        [
+         19,
+         1.0
+        ],
+        [
+         19,
+         2.0
+        ],
+        [
+         19,
+         3.0
+        ],
+        [
+         19,
+         4.0
+        ],
+        [
+         20,
+         1.0
+        ],
+        [
+         20,
+         2.5
+        ],
+        [
+         20,
+         4.5
+        ]
+       ],
+       "snare": [
+        [
+         17,
+         2.0
+        ],
+        [
+         17,
+         4.0
+        ],
+        [
+         18,
+         2.0
+        ],
+        [
+         18,
+         4.0
+        ],
+        [
+         19,
+         1.0
+        ],
+        [
+         19,
+         1.5
+        ],
+        [
+         19,
+         2.0
+        ],
+        [
+         19,
+         2.5
+        ],
+        [
+         19,
+         3.0
+        ],
+        [
+         19,
+         3.5
+        ],
+        [
+         19,
+         4.0
+        ],
+        [
+         19,
+         4.5
+        ],
+        [
+         19,
+         4.75
+        ],
+        [
+         20,
+         1.0
+        ],
+        [
+         20,
+         2.5
+        ],
+        [
+         20,
+         4.25
+        ],
+        [
+         20,
+         4.5
+        ]
+       ],
+       "fills": [
+        [
+         [
+          17,
+          2.0
+         ],
+         [
+          18,
+          1.0
+         ]
+        ],
+        [
+         [
+          18,
+          2.0
+         ],
+         [
+          19,
+          1.0
+         ]
+        ],
+        [
+         [
+          19,
+          2.0
+         ],
+         [
+          20,
+          1.0
+         ]
+        ]
+       ],
+       "hits": [
+        [
+         20,
+         1.0
+        ],
+        [
+         20,
+         2.5
+        ],
+        [
+         20,
+         4.5
+        ]
+       ]
+      }
+     }
+    ],
+    "take": [
+     {
+      "window": 1,
+      "drum_fill": {
+       "part": "drums"
+      },
+      "hit": {
+       "part": "drums"
+      },
+      "comp": {
+       "part": "ac1"
+      },
+      "second": {
+       "part": "arp"
+      },
+      "left": {
+       "variant": "drums",
+       "part": "drums"
+      }
+     }
+    ],
+    "for": {
+     "left": {
+      "fig": "montuno",
+      "low": 32
+     },
+     "fill": {
+      "kinds": [
+       "scale",
+       "call",
+       "echo",
+       "ladder"
+      ],
+      "amount": 0.61
+     }
+    },
+    "played": [
+     {
+      "window": 1,
+      "drum_fill": {
+       "written": 0,
+       "of": 3
+      },
+      "hit": {
+       "written": 0,
+       "heard": 0,
+       "of": 3
+      },
+      "comp": {
+       "written": 2,
+       "heard": 2,
+       "of": 27
+      },
+      "second": {
+       "written": 11,
+       "heard": 11,
+       "of": 18
+      }
+     }
+    ]
+   }
+  },
+  {
+   "section": "chorus1",
+   "from": 21,
+   "to": 24,
+   "energy": 0.68,
+   "does": "statement",
+   "tune": {
+    "set": "shake",
+    "octave": 1,
+    "inner": 2
+   },
+   "left": {
+    "fig": "march",
+    "low": 31,
+    "rate": 4.7
+   },
+   "fill": {
+    "kinds": [
+     "octave_run",
+     "call",
+     "echo"
+    ],
+    "amount": 0.69
+   },
+   "dyn": {
+    "from": 91.04,
+    "to": 95.04,
+    "shape": "arch"
+   },
+   "why": "the theme",
+   "occurrence": {
+    "span": [
+     [
+      21,
+      1
+     ],
+     [
+      25,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
+   },
+   "parts": {
+    "schema": "parts-1",
+    "found": [
+     {
+      "window": [
+       [
+        21,
+        1.0
+       ],
+       [
+        25,
+        1.0
+       ]
+      ],
+      "tune": {
+       "parts": [
+        "hook"
+       ],
+       "notes": 10
+      },
+      "bass": "bass",
+      "parts": {
+       "bass": {
+        "reading": "bass",
+        "attacks": 31,
+        "coincidence": 0.323,
+        "octave": 0.032,
+        "third": 0.097,
+        "poly": 1.0,
+        "repeat": 0.75,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 0.935,
+        "median_dur": 0.45,
+        "kept": 0.0,
+        "tag": "bass",
+        "source": "file",
+        "lowest": 1.0,
+        "over": "row"
+       },
+       "ac1": {
+        "reading": "chords in a rhythm",
+        "attacks": 28,
+        "coincidence": 0.357,
+        "octave": 0.071,
+        "third": 0.071,
+        "poly": 4.571,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 1.0,
+        "chord_tones": 0.984,
+        "median_dur": 0.5,
+        "kept": 1.0,
+        "over": "row"
+       },
+       "ac2": {
+        "reading": "chords in a rhythm",
+        "attacks": 16,
+        "coincidence": 0.375,
+        "octave": 0.062,
+        "third": 0.062,
+        "poly": 3.5,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 1.0,
+        "chord_tones": 1.0,
+        "median_dur": 0.75,
+        "kept": 1.0,
+        "over": "row"
+       },
+       "riff": {
+        "reading": "riff",
+        "attacks": 16,
+        "coincidence": 0.25,
+        "octave": 0.0,
+        "third": 0.0,
+        "poly": 1.562,
+        "repeat": 0.5,
+        "bars": 4,
+        "shape": 0.75,
+        "chord_tones": 1.0,
+        "median_dur": 1.5,
+        "kept": 0.667,
+        "over": "row"
+       },
+       "arp": {
+        "reading": "figuration",
+        "attacks": 32,
+        "coincidence": 0.312,
+        "octave": 0.094,
+        "third": 0.0,
+        "poly": 1.0,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 1.0,
+        "median_dur": 1.5,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "grit": {
+        "reading": "chords in a rhythm",
+        "attacks": 13,
+        "coincidence": 0.615,
+        "octave": 0.231,
+        "third": 0.077,
+        "poly": 3.0,
+        "repeat": 0.5,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 0.923,
+        "median_dur": 1.0,
+        "kept": 0.0,
+        "over": "row"
+       }
+      },
+      "drums": {
+       "strokes": 28,
+       "kick": [
+        [
+         21,
+         1.0
+        ],
+        [
+         21,
+         2.5
+        ],
+        [
+         21,
+         3.0
+        ],
+        [
+         21,
+         4.5
+        ],
+        [
+         22,
+         1.0
+        ],
+        [
+         22,
+         2.5
+        ],
+        [
+         22,
+         3.0
+        ],
+        [
+         22,
+         4.5
+        ],
+        [
+         23,
+         1.0
+        ],
+        [
+         23,
+         2.5
+        ],
+        [
+         23,
+         3.0
+        ],
+        [
+         23,
+         4.5
+        ],
+        [
+         24,
+         1.0
+        ],
+        [
+         24,
+         2.5
+        ],
+        [
+         24,
+         3.0
+        ],
+        [
+         24,
+         3.5
+        ]
+       ],
+       "snare": [
+        [
+         21,
+         1.75
+        ],
+        [
+         21,
+         2.0
+        ],
+        [
+         21,
+         4.0
+        ],
+        [
+         22,
+         2.0
+        ],
+        [
+         22,
+         3.25
+        ],
+        [
+         22,
+         4.0
+        ],
+        [
+         23,
+         1.75
+        ],
+        [
+         23,
+         2.0
+        ],
+        [
+         23,
+         3.75
+        ],
+        [
+         23,
+         4.0
+        ],
+        [
+         24,
+         2.0
+        ],
+        [
+         24,
+         4.0
+        ]
+       ],
+       "fills": [],
+       "hits": []
+      }
+     }
+    ],
+    "take": [
+     {
+      "window": 1,
+      "comp": {
+       "part": "ac1"
+      },
+      "figure": {
+       "part": "arp"
+      },
+      "riff": {
+       "part": "riff"
+      },
+      "left": {
+       "variant": "bass",
+       "part": "bass"
+      }
+     }
+    ],
+    "for": {
+     "left": {
+      "fig": "march",
+      "low": 31,
+      "rate": 4.7
+     },
+     "fill": {
+      "kinds": [
+       "octave_run",
+       "call",
+       "echo"
+      ],
+      "amount": 0.69
+     }
+    },
+    "played": [
+     {
+      "window": 1,
+      "comp": {
+       "written": 7,
+       "heard": 7,
+       "of": 28
+      },
+      "figure": {
+       "written": 9,
+       "heard": 9,
+       "of": 32
+      },
+      "riff": {
+       "written": 1,
+       "heard": 1,
+       "of": 16
+      }
+     }
+    ]
+   }
+  },
+  {
+   "section": "chorus1",
+   "from": 25,
+   "to": 28,
+   "energy": 0.8,
+   "does": "answer",
+   "tune": {
+    "set": "shake",
+    "octave": 1,
+    "inner": 2
+   },
+   "left": {
+    "fig": "march",
+    "low": 29,
+    "rate": 5.1
+   },
+   "pedal": "pulse",
+   "fill": {
+    "kinds": [
+     "octave_run",
+     "call",
+     "echo"
+    ],
+    "amount": 0.76
+   },
+   "join": {
+    "kind": "walk"
+   },
+   "dyn": {
+    "from": 98.48,
+    "to": 102.48,
+    "shape": "arch"
+   },
+   "why": "the phrase goes on",
+   "occurrence": {
+    "span": [
+     [
+      25,
+      1
+     ],
+     [
+      29,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
+   },
+   "parts": {
+    "schema": "parts-1",
+    "found": [
+     {
+      "window": [
+       [
+        25,
+        1.0
+       ],
+       [
+        29,
+        1.0
+       ]
+      ],
+      "tune": {
+       "parts": [
+        "hook"
+       ],
+       "notes": 14
+      },
+      "bass": "bass",
+      "parts": {
+       "bass": {
+        "reading": "bass",
+        "attacks": 30,
+        "coincidence": 0.467,
+        "octave": 0.033,
+        "third": 0.067,
+        "poly": 1.0,
+        "repeat": 0.5,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 0.933,
+        "median_dur": 0.45,
+        "kept": 0.0,
+        "tag": "bass",
+        "source": "file",
+        "lowest": 1.0,
+        "over": "row"
+       },
+       "ac1": {
+        "reading": "chords in a rhythm",
+        "attacks": 28,
+        "coincidence": 0.464,
+        "octave": 0.036,
+        "third": 0.143,
+        "poly": 4.571,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 1.0,
+        "chord_tones": 0.992,
+        "median_dur": 0.5,
+        "kept": 1.0,
+        "over": "row"
+       },
+       "ac2": {
+        "reading": "chords in a rhythm",
+        "attacks": 16,
+        "coincidence": 0.5,
+        "octave": 0.062,
+        "third": 0.188,
+        "poly": 3.5,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 1.0,
+        "chord_tones": 1.0,
+        "median_dur": 0.75,
+        "kept": 1.0,
+        "over": "row"
+       },
+       "riff": {
+        "reading": "comping",
+        "attacks": 9,
+        "coincidence": 0.667,
+        "octave": 0.111,
+        "third": 0.111,
+        "poly": 2.0,
+        "repeat": 0.667,
+        "bars": 3,
+        "shape": 1.0,
+        "chord_tones": 1.0,
+        "median_dur": 1.5,
+        "kept": 1.0,
+        "over": "row"
+       },
+       "arp": {
+        "reading": "figuration",
+        "attacks": 32,
+        "coincidence": 0.438,
+        "octave": 0.062,
+        "third": 0.062,
+        "poly": 1.0,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 1.0,
+        "median_dur": 1.5,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "grit": {
+        "reading": "chords in a rhythm",
+        "attacks": 11,
+        "coincidence": 0.636,
+        "octave": 0.0,
+        "third": 0.273,
+        "poly": 3.0,
+        "repeat": 0.75,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 0.97,
+        "median_dur": 1.0,
+        "kept": 0.0,
+        "over": "row"
+       }
+      },
+      "drums": {
+       "strokes": 26,
+       "kick": [
+        [
+         25,
+         1.0
+        ],
+        [
+         25,
+         2.5
+        ],
+        [
+         25,
+         3.0
+        ],
+        [
+         25,
+         4.5
+        ],
+        [
+         26,
+         1.0
+        ],
+        [
+         26,
+         2.5
+        ],
+        [
+         26,
+         3.0
+        ],
+        [
+         26,
+         4.5
+        ],
+        [
+         27,
+         1.0
+        ],
+        [
+         27,
+         2.5
+        ],
+        [
+         27,
+         3.0
+        ],
+        [
+         27,
+         4.5
+        ],
+        [
+         28,
+         1.0
+        ],
+        [
+         28,
+         2.5
+        ]
+       ],
+       "snare": [
+        [
+         25,
+         1.75
+        ],
+        [
+         25,
+         2.0
+        ],
+        [
+         25,
+         4.0
+        ],
+        [
+         26,
+         2.0
+        ],
+        [
+         26,
+         3.25
+        ],
+        [
+         26,
+         4.0
+        ],
+        [
+         27,
+         1.75
+        ],
+        [
+         27,
+         2.0
+        ],
+        [
+         27,
+         3.75
+        ],
+        [
+         27,
+         4.0
+        ],
+        [
+         28,
+         2.0
+        ],
+        [
+         28,
+         4.25
+        ]
+       ],
+       "fills": [
+        [
+         [
+          28,
+          3.0
+         ],
+         [
+          29,
+          1.0
+         ]
+        ]
+       ],
+       "hits": []
+      }
+     }
+    ],
+    "take": [
+     {
+      "window": 1,
+      "drum_fill": {
+       "part": "drums"
+      },
+      "comp": {
+       "part": "ac1"
+      },
+      "figure": {
+       "part": "arp"
+      },
+      "left": {
+       "variant": "bass",
+       "part": "bass"
+      }
+     }
+    ],
+    "for": {
+     "left": {
+      "fig": "march",
+      "low": 29,
+      "rate": 5.1
+     },
+     "fill": {
+      "kinds": [
+       "octave_run",
+       "call",
+       "echo"
+      ],
+      "amount": 0.76
+     }
+    },
+    "played": [
+     {
+      "window": 1,
+      "drum_fill": {
+       "written": 0,
+       "of": 1
+      },
+      "comp": {
+       "written": 9,
+       "heard": 9,
+       "of": 28
+      },
+      "figure": {
+       "written": 10,
+       "heard": 10,
+       "of": 32
+      }
+     }
+    ]
+   }
+  },
+  {
+   "section": "turn",
+   "from": 29,
+   "to": 32,
+   "energy": 0.65,
+   "does": "return",
+   "tune": {
+    "set": "drive",
+    "octave": 1,
+    "inner": 2
+   },
+   "left": {
+    "fig": "habanera",
+    "low": 31
+   },
+   "fill": {
+    "kinds": [
+     "scale",
+     "call",
+     "echo"
+    ],
+    "amount": 0.67
+   },
+   "join": {
+    "kind": "broaden"
+   },
+   "dyn": {
+    "from": 89.3,
+    "to": 93.3,
+    "shape": "arch"
+   },
+   "why": "the theme again; kept from last time: left hand, octave; new: setting",
+   "occurrence": {
+    "span": [
+     [
+      29,
+      1
+     ],
+     [
+      33,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
+   },
+   "parts": {
+    "schema": "parts-1",
+    "found": [
+     {
+      "window": [
+       [
+        29,
+        1.0
+       ],
+       [
+        33,
+        1.0
+       ]
+      ],
+      "tune": {
+       "parts": [
+        "riff"
+       ],
+       "notes": 32
+      },
+      "bass": "bass",
+      "parts": {
+       "bass": {
+        "reading": "bass",
+        "attacks": 24,
+        "coincidence": 1.0,
+        "octave": 0.375,
+        "third": 0.208,
+        "poly": 1.0,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 0.875,
+        "median_dur": 0.45,
+        "kept": 0.0,
+        "tag": "bass",
+        "source": "file",
+        "lowest": 1.0,
+        "over": "row"
+       },
+       "ac1": {
+        "reading": "chords in a rhythm",
+        "attacks": 26,
+        "coincidence": 1.0,
+        "octave": 0.231,
+        "third": 0.154,
+        "poly": 4.538,
+        "repeat": 0.5,
+        "bars": 4,
+        "shape": 0.5,
+        "chord_tones": 1.0,
+        "median_dur": 0.5,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "ac2": {
+        "reading": "chords in a rhythm",
+        "attacks": 16,
+        "coincidence": 1.0,
+        "octave": 0.25,
+        "third": 0.125,
+        "poly": 3.5,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 1.0,
+        "chord_tones": 1.0,
+        "median_dur": 0.75,
+        "kept": 1.0,
+        "over": "row"
+       },
+       "arp": {
+        "reading": "chords in a rhythm",
+        "attacks": 12,
+        "coincidence": 1.0,
+        "octave": 0.583,
+        "third": 0.083,
+        "poly": 3.667,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 1.0,
+        "chord_tones": 1.0,
+        "median_dur": 1.0,
+        "kept": 1.0,
+        "over": "row"
+       },
+       "grit": {
+        "reading": "chords in a rhythm",
+        "attacks": 12,
+        "coincidence": 1.0,
+        "octave": 0.083,
+        "third": 0.167,
+        "poly": 3.0,
+        "repeat": 0.5,
+        "bars": 4,
+        "shape": 1.0,
+        "chord_tones": 1.0,
+        "median_dur": 1.25,
+        "kept": 0.0,
+        "over": "row"
+       }
+      },
+      "drums": {
+       "strokes": 22,
+       "kick": [
+        [
+         29,
+         1.0
+        ],
+        [
+         29,
+         2.5
+        ],
+        [
+         29,
+         3.5
+        ],
+        [
+         30,
+         1.5
+        ],
+        [
+         30,
+         3.0
+        ],
+        [
+         31,
+         1.0
+        ],
+        [
+         31,
+         2.5
+        ],
+        [
+         31,
+         3.5
+        ],
+        [
+         32,
+         1.5
+        ],
+        [
+         32,
+         3.0
+        ]
+       ],
+       "snare": [
+        [
+         29,
+         1.75
+        ],
+        [
+         29,
+         2.0
+        ],
+        [
+         29,
+         4.0
+        ],
+        [
+         30,
+         2.0
+        ],
+        [
+         30,
+         2.75
+        ],
+        [
+         30,
+         4.0
+        ],
+        [
+         31,
+         1.75
+        ],
+        [
+         31,
+         2.0
+        ],
+        [
+         31,
+         4.0
+        ],
+        [
+         32,
+         2.0
+        ],
+        [
+         32,
+         4.0
+        ],
+        [
+         32,
+         4.5
+        ]
+       ],
+       "fills": [
+        [
+         [
+          32,
+          4.0
+         ],
+         [
+          33,
+          1.0
+         ]
+        ]
+       ],
+       "hits": []
+      }
+     }
+    ],
+    "take": [
+     {
+      "window": 1,
+      "drum_fill": {
+       "part": "drums"
+      },
+      "comp": {
+       "part": "ac1"
+      },
+      "left": {
+       "variant": "drums",
+       "part": "drums"
+      }
+     }
+    ],
+    "for": {
+     "left": {
+      "fig": "habanera",
+      "low": 31
+     },
+     "fill": {
+      "kinds": [
+       "scale",
+       "call",
+       "echo"
+      ],
+      "amount": 0.67
+     }
+    },
+    "played": [
+     {
+      "window": 1,
+      "drum_fill": {
+       "written": 0,
+       "of": 1
+      },
+      "comp": {
+       "written": 0,
+       "heard": 0,
+       "of": 26
+      }
+     }
+    ]
+   }
+  },
+  {
+   "section": "verse2",
+   "from": 33,
+   "to": 36,
+   "energy": 0.32,
+   "does": "return",
+   "tune": {
+    "set": "sixths",
+    "octave": 1
+   },
+   "left": {
+    "fig": "montuno",
+    "low": 36
+   },
+   "fill": {
+    "kinds": [
+     "scale",
+     "turn",
+     "echo"
+    ],
+    "amount": 0.47
+   },
+   "dyn": {
+    "from": 68.72,
+    "to": 72.72,
+    "shape": "arch"
+   },
+   "why": "the theme again; kept from last time: octave; new: left hand, setting",
+   "occurrence": {
+    "span": [
+     [
+      33,
+      1
+     ],
+     [
+      37,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
+   },
+   "parts": {
+    "schema": "parts-1",
+    "found": [
+     {
+      "window": [
+       [
+        33,
+        1.0
+       ],
+       [
+        37,
+        1.0
+       ]
+      ],
+      "tune": {
+       "parts": [
+        "tpt"
+       ],
+       "notes": 14
+      },
+      "bass": "bass",
+      "parts": {
+       "bass": {
+        "reading": "bass",
+        "attacks": 22,
+        "coincidence": 0.364,
+        "octave": 0.045,
+        "third": 0.136,
+        "poly": 1.0,
+        "repeat": 0.5,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 0.864,
+        "median_dur": 0.45,
+        "kept": 0.0,
+        "tag": "bass",
+        "source": "file",
+        "lowest": 1.0,
+        "over": "row"
+       },
+       "ac1": {
+        "reading": "chords in a rhythm",
+        "attacks": 24,
+        "coincidence": 0.417,
+        "octave": 0.083,
+        "third": 0.125,
+        "poly": 4.5,
+        "repeat": 0.5,
+        "bars": 4,
+        "shape": 1.0,
+        "chord_tones": 1.0,
+        "median_dur": 0.5,
+        "kept": 1.0,
+        "over": "row"
+       },
+       "riff": {
+        "reading": "a line of its own",
+        "attacks": 7,
+        "coincidence": 0.0,
+        "octave": 0.0,
+        "third": 0.0,
+        "poly": 1.0,
+        "repeat": 1.0,
+        "bars": 1,
+        "shape": 1.0,
+        "chord_tones": 1.0,
+        "median_dur": 1.0,
+        "kept": null,
+        "over": "row"
+       },
+       "arp": {
+        "reading": "figuration",
+        "attacks": 32,
+        "coincidence": 0.438,
+        "octave": 0.062,
+        "third": 0.031,
+        "poly": 1.0,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 1.0,
+        "median_dur": 1.5,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "lead": {
+        "reading": "a line of its own",
+        "attacks": 4,
+        "coincidence": 0.0,
+        "octave": 0.0,
+        "third": 0.0,
+        "poly": 1.0,
+        "repeat": 1.0,
+        "bars": 1,
+        "shape": 1.0,
+        "chord_tones": 1.0,
+        "median_dur": 0.5,
+        "kept": null,
+        "over": "row"
+       }
+      },
+      "drums": {
+       "strokes": 26,
+       "kick": [
+        [
+         33,
+         1.0
+        ],
+        [
+         33,
+         2.5
+        ],
+        [
+         33,
+         3.5
+        ],
+        [
+         34,
+         1.0
+        ],
+        [
+         34,
+         2.5
+        ],
+        [
+         34,
+         4.5
+        ],
+        [
+         35,
+         1.0
+        ],
+        [
+         35,
+         2.5
+        ],
+        [
+         35,
+         3.5
+        ],
+        [
+         36,
+         1.0
+        ],
+        [
+         36,
+         2.5
+        ],
+        [
+         36,
+         4.5
+        ]
+       ],
+       "snare": [
+        [
+         33,
+         2.0
+        ],
+        [
+         33,
+         2.75
+        ],
+        [
+         33,
+         4.0
+        ],
+        [
+         34,
+         1.75
+        ],
+        [
+         34,
+         2.0
+        ],
+        [
+         34,
+         3.75
+        ],
+        [
+         34,
+         4.0
+        ],
+        [
+         35,
+         2.0
+        ],
+        [
+         35,
+         2.75
+        ],
+        [
+         35,
+         4.0
+        ],
+        [
+         36,
+         1.75
+        ],
+        [
+         36,
+         2.0
+        ],
+        [
+         36,
+         3.75
+        ],
+        [
+         36,
+         4.0
+        ]
+       ],
+       "fills": [],
+       "hits": []
+      }
+     }
+    ],
+    "take": [
+     {
+      "window": 1,
+      "comp": {
+       "part": "ac1"
+      },
+      "figure": {
+       "part": "arp"
+      },
+      "counter": {
+       "part": "riff"
+      },
+      "left": {
+       "variant": "drums",
+       "part": "drums"
+      }
+     }
+    ],
+    "for": {
+     "left": {
+      "fig": "montuno",
+      "low": 36
+     },
+     "fill": {
+      "kinds": [
+       "scale",
+       "turn",
+       "echo"
+      ],
+      "amount": 0.47
+     }
+    },
+    "played": [
+     {
+      "window": 1,
+      "comp": {
+       "written": 18,
+       "heard": 18,
+       "of": 24
+      },
+      "figure": {
+       "written": 15,
+       "heard": 15,
+       "of": 32
+      },
+      "counter": {
+       "written": 2,
+       "heard": 2,
+       "of": 7
+      }
+     }
+    ]
+   }
+  },
+  {
+   "section": "verse2",
+   "from": 37,
+   "to": 40,
+   "energy": 0.54,
+   "does": "answer",
+   "tune": {
+    "set": "drive",
+    "octave": 1,
+    "inner": 2
+   },
+   "left": {
+    "fig": "march",
+    "low": 32,
+    "rate": 4.2
+   },
+   "fill": {
+    "kinds": [
+     "scale",
+     "call",
+     "echo"
+    ],
+    "amount": 0.6
+   },
+   "join": {
+    "kind": "rush_up"
+   },
+   "dyn": {
+    "from": 82.36,
+    "to": 86.36,
+    "shape": "arch"
+   },
+   "why": "the phrase goes on; kept from last time: octave; new: left hand, setting",
+   "occurrence": {
+    "span": [
+     [
+      37,
+      1
+     ],
+     [
+      41,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
+   },
+   "parts": {
+    "schema": "parts-1",
+    "found": [
+     {
+      "window": [
+       [
+        37,
+        1.0
+       ],
+       [
+        41,
+        1.0
+       ]
+      ],
+      "tune": {
+       "parts": [
+        "tpt"
+       ],
+       "notes": 17
+      },
+      "bass": "bass",
+      "parts": {
+       "bass": {
+        "reading": "bass",
+        "attacks": 22,
+        "coincidence": 0.591,
+        "octave": 0.182,
+        "third": 0.091,
+        "poly": 1.0,
+        "repeat": 0.25,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 0.909,
+        "median_dur": 0.45,
+        "kept": 0.0,
+        "tag": "bass",
+        "source": "file",
+        "lowest": 1.0,
+        "over": "row"
+       },
+       "ac1": {
+        "reading": "chords in a rhythm",
+        "attacks": 24,
+        "coincidence": 0.542,
+        "octave": 0.125,
+        "third": 0.125,
+        "poly": 4.5,
+        "repeat": 0.5,
+        "bars": 4,
+        "shape": 1.0,
+        "chord_tones": 1.0,
+        "median_dur": 0.5,
+        "kept": 1.0,
+        "over": "row"
+       },
+       "arp": {
+        "reading": "figuration",
+        "attacks": 32,
+        "coincidence": 0.531,
+        "octave": 0.062,
+        "third": 0.062,
+        "poly": 1.0,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 0.5,
+        "chord_tones": 1.0,
+        "median_dur": 1.5,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "lead": {
+        "reading": "a line of its own",
+        "attacks": 4,
+        "coincidence": 0.0,
+        "octave": 0.0,
+        "third": 0.0,
+        "poly": 1.0,
+        "repeat": 1.0,
+        "bars": 1,
+        "shape": 1.0,
+        "chord_tones": 1.0,
+        "median_dur": 0.5,
+        "kept": null,
+        "over": "row"
+       }
+      },
+      "drums": {
+       "strokes": 27,
+       "kick": [
+        [
+         37,
+         1.0
+        ],
+        [
+         37,
+         2.5
+        ],
+        [
+         37,
+         3.5
+        ],
+        [
+         38,
+         1.0
+        ],
+        [
+         38,
+         2.5
+        ],
+        [
+         38,
+         4.5
+        ],
+        [
+         39,
+         1.0
+        ],
+        [
+         39,
+         2.5
+        ],
+        [
+         39,
+         3.5
+        ],
+        [
+         40,
+         1.0
+        ],
+        [
+         40,
+         2.5
+        ],
+        [
+         40,
+         4.5
+        ]
+       ],
+       "snare": [
+        [
+         37,
+         2.0
+        ],
+        [
+         37,
+         2.75
+        ],
+        [
+         37,
+         4.0
+        ],
+        [
+         38,
+         1.75
+        ],
+        [
+         38,
+         2.0
+        ],
+        [
+         38,
+         3.75
+        ],
+        [
+         38,
+         4.0
+        ],
+        [
+         39,
+         2.0
+        ],
+        [
+         39,
+         2.75
+        ],
+        [
+         39,
+         4.0
+        ],
+        [
+         40,
+         1.75
+        ],
+        [
+         40,
+         2.0
+        ],
+        [
+         40,
+         3.75
+        ],
+        [
+         40,
+         4.0
+        ],
+        [
+         40,
+         4.25
+        ]
+       ],
+       "fills": [
+        [
+         [
+          40,
+          3.75
+         ],
+         [
+          41,
+          1.0
+         ]
+        ]
+       ],
+       "hits": []
+      }
+     }
+    ],
+    "take": [
+     {
+      "window": 1,
+      "drum_fill": {
+       "part": "drums"
+      },
+      "comp": {
+       "part": "ac1"
+      },
+      "figure": {
+       "part": "arp"
+      },
+      "counter": {
+       "part": "lead"
+      },
+      "left": {
+       "variant": "bass",
+       "part": "bass"
+      }
+     }
+    ],
+    "for": {
+     "left": {
+      "fig": "march",
+      "low": 32,
+      "rate": 4.2
+     },
+     "fill": {
+      "kinds": [
+       "scale",
+       "call",
+       "echo"
+      ],
+      "amount": 0.6
+     }
+    },
+    "played": [
+     {
+      "window": 1,
+      "drum_fill": {
+       "written": 0,
+       "of": 1
+      },
+      "comp": {
+       "written": 2,
+       "heard": 2,
+       "of": 24
+      },
+      "figure": {
+       "written": 9,
+       "heard": 9,
+       "of": 32
+      },
+      "counter": {
+       "written": 0,
+       "heard": 0,
+       "of": 4
+      }
+     }
+    ]
+   }
+  },
+  {
+   "section": "lift2",
+   "from": 41,
+   "to": 44,
+   "energy": 0.65,
+   "does": "build",
+   "tune": {
+    "set": "drive",
+    "octave": 1,
+    "inner": 2
+   },
+   "left": {
+    "fig": "montuno",
+    "low": 31
+   },
+   "fill": {
+    "kinds": [
+     "scale",
+     "call",
+     "echo",
+     "ladder"
+    ],
+    "amount": 0.67
+   },
+   "join": {
+    "kind": "swell"
+   },
+   "dyn": {
+    "from": 84.3,
+    "to": 96.3,
+    "shape": "grow"
+   },
+   "why": "it gathers; kept from last time: left hand, octave; new: setting",
+   "occurrence": {
+    "span": [
+     [
+      41,
+      1
+     ],
+     [
+      45,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
+   },
+   "parts": {
+    "schema": "parts-1",
+    "found": [
+     {
+      "window": [
+       [
+        41,
+        1.0
+       ],
+       [
+        45,
+        1.0
+       ]
+      ],
+      "tune": {
+       "parts": [
+        "tpt"
+       ],
+       "notes": 24
+      },
+      "bass": "bass",
+      "parts": {
+       "bass": {
+        "reading": "bass",
+        "attacks": 27,
+        "coincidence": 0.778,
+        "octave": 0.148,
+        "third": 0.481,
+        "poly": 1.0,
+        "repeat": 0.75,
+        "bars": 4,
+        "shape": 0.5,
+        "chord_tones": 1.0,
+        "median_dur": 0.45,
+        "kept": 0.0,
+        "tag": "bass",
+        "source": "file",
+        "lowest": 0.963,
+        "over": "row"
+       },
+       "ac1": {
+        "reading": "chords in a rhythm",
+        "attacks": 27,
+        "coincidence": 0.778,
+        "octave": 0.111,
+        "third": 0.259,
+        "poly": 4.704,
+        "repeat": 0.75,
+        "bars": 4,
+        "shape": 0.75,
+        "chord_tones": 0.992,
+        "median_dur": 0.5,
+        "kept": 0.667,
+        "over": "row"
+       },
+       "riff": {
+        "reading": "comping",
+        "attacks": 6,
+        "coincidence": 1.0,
+        "octave": 0.167,
+        "third": 0.333,
+        "poly": 2.0,
+        "repeat": 0.5,
+        "bars": 2,
+        "shape": 1.0,
+        "chord_tones": 1.0,
+        "median_dur": 1.25,
+        "kept": null,
+        "over": "row"
+       },
+       "arp": {
+        "reading": "second line",
+        "attacks": 18,
+        "coincidence": 0.889,
+        "octave": 0.278,
+        "third": 0.278,
+        "poly": 1.333,
+        "repeat": 0.5,
+        "bars": 4,
+        "shape": 0.5,
+        "chord_tones": 1.0,
+        "median_dur": 1.0,
+        "kept": 0.333,
+        "over": "row"
+       },
+       "grit": {
+        "reading": "chords in a rhythm",
+        "attacks": 27,
+        "coincidence": 0.778,
+        "octave": 0.0,
+        "third": 0.333,
+        "poly": 2.111,
+        "repeat": 0.75,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 1.0,
+        "median_dur": 0.45,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "lead": {
+        "reading": "doubling",
+        "attacks": 20,
+        "coincidence": 1.0,
+        "octave": 1.0,
+        "third": 0.0,
+        "poly": 1.0,
+        "repeat": 0.667,
+        "bars": 3,
+        "shape": 0.333,
+        "chord_tones": 0.85,
+        "median_dur": 0.5,
+        "kept": 0.0,
+        "matched": [
+         [
+          "lead_b041_t000_p62",
+          "tpt/tpt_b041_t000_p62"
+         ],
+         [
+          "lead_b041_t024_p62",
+          "tpt/tpt_b041_t024_p62"
+         ],
+         [
+          "lead_b041_t048_p59",
+          "tpt/tpt_b041_t048_p59"
+         ],
+         [
+          "lead_b041_t072_p62",
+          "tpt/tpt_b041_t072_p62"
+         ],
+         [
+          "lead_b041_t096_p64",
+          "tpt/tpt_b041_t096_p64"
+         ],
+         [
+          "lead_b041_t120_p64",
+          "tpt/tpt_b041_t120_p64"
+         ],
+         [
+          "lead_b041_t144_p61",
+          "tpt/tpt_b041_t144_p61"
+         ],
+         [
+          "lead_b041_t168_p64",
+          "tpt/tpt_b041_t168_p64"
+         ],
+         [
+          "lead_b042_t000_p66",
+          "tpt/tpt_b042_t000_p66"
+         ],
+         [
+          "lead_b042_t024_p66",
+          "tpt/tpt_b042_t024_p66"
+         ],
+         [
+          "lead_b042_t048_p62",
+          "tpt/tpt_b042_t048_p62"
+         ],
+         [
+          "lead_b042_t072_p66",
+          "tpt/tpt_b042_t072_p66"
+         ],
+         [
+          "lead_b042_t096_p69",
+          "tpt/tpt_b042_t096_p69"
+         ],
+         [
+          "lead_b042_t120_p69",
+          "tpt/tpt_b042_t120_p69"
+         ],
+         [
+          "lead_b042_t144_p64",
+          "tpt/tpt_b042_t144_p64"
+         ],
+         [
+          "lead_b042_t168_p73",
+          "tpt/tpt_b042_t168_p73"
+         ],
+         [
+          "lead_b043_t072_p71",
+          "tpt/tpt_b043_t072_p71"
+         ],
+         [
+          "lead_b043_t096_p69",
+          "tpt/tpt_b043_t096_p69"
+         ],
+         [
+          "lead_b043_t120_p66",
+          "tpt/tpt_b043_t120_p66"
+         ],
+         [
+          "lead_b043_t168_p71",
+          "tpt/tpt_b043_t168_p71"
+         ]
+        ],
+        "over": "row"
+       },
+       "hook": {
+        "reading": "comping",
+        "attacks": 4,
+        "coincidence": 1.0,
+        "octave": 1.0,
+        "third": 0.0,
+        "poly": 2.25,
+        "repeat": 1.0,
+        "bars": 1,
+        "shape": 1.0,
+        "chord_tones": 0.444,
+        "median_dur": 0.39,
+        "kept": null,
+        "over": "row"
+       }
+      },
+      "drums": {
+       "strokes": 28,
+       "kick": [
+        [
+         41,
+         1.0
+        ],
+        [
+         41,
+         3.0
+        ],
+        [
+         42,
+         1.0
+        ],
+        [
+         42,
+         3.0
+        ],
+        [
+         43,
+         1.0
+        ],
+        [
+         43,
+         2.0
+        ],
+        [
+         43,
+         3.0
+        ],
+        [
+         43,
+         4.0
+        ],
+        [
+         44,
+         1.0
+        ],
+        [
+         44,
+         2.5
+        ],
+        [
+         44,
+         4.5
+        ]
+       ],
+       "snare": [
+        [
+         41,
+         2.0
+        ],
+        [
+         41,
+         4.0
+        ],
+        [
+         42,
+         2.0
+        ],
+        [
+         42,
+         4.0
+        ],
+        [
+         43,
+         1.0
+        ],
+        [
+         43,
+         1.5
+        ],
+        [
+         43,
+         2.0
+        ],
+        [
+         43,
+         2.5
+        ],
+        [
+         43,
+         3.0
+        ],
+        [
+         43,
+         3.5
+        ],
+        [
+         43,
+         4.0
+        ],
+        [
+         43,
+         4.5
+        ],
+        [
+         43,
+         4.75
+        ],
+        [
+         44,
+         1.0
+        ],
+        [
+         44,
+         2.5
+        ],
+        [
+         44,
+         4.25
+        ],
+        [
+         44,
+         4.5
+        ]
+       ],
+       "fills": [
+        [
+         [
+          41,
+          2.0
+         ],
+         [
+          42,
+          1.0
+         ]
+        ],
+        [
+         [
+          42,
+          2.0
+         ],
+         [
+          43,
+          1.0
+         ]
+        ],
+        [
+         [
+          43,
+          2.0
+         ],
+         [
+          44,
+          1.0
+         ]
+        ]
+       ],
+       "hits": [
+        [
+         44,
+         1.0
+        ],
+        [
+         44,
+         2.5
+        ],
+        [
+         44,
+         4.5
+        ]
+       ]
+      }
+     }
+    ],
+    "take": [
+     {
+      "window": 1,
+      "drum_fill": {
+       "part": "drums"
+      },
+      "hit": {
+       "part": "drums"
+      },
+      "double": {
+       "part": "lead"
+      },
+      "comp": {
+       "part": "ac1"
+      },
+      "second": {
+       "part": "arp"
+      },
+      "left": {
+       "variant": "drums",
+       "part": "drums"
+      }
+     }
+    ],
+    "for": {
+     "left": {
+      "fig": "montuno",
+      "low": 31
+     },
+     "fill": {
+      "kinds": [
+       "scale",
+       "call",
+       "echo",
+       "ladder"
+      ],
+      "amount": 0.67
+     }
+    },
+    "played": [
+     {
+      "window": 1,
+      "drum_fill": {
+       "written": 0,
+       "of": 3
+      },
+      "hit": {
+       "written": 0,
+       "heard": 0,
+       "of": 3
+      },
+      "double": {
+       "written": 20,
+       "heard": 20,
+       "of": 20
+      },
+      "comp": {
+       "written": 2,
+       "heard": 2,
+       "of": 27
+      },
+      "second": {
+       "written": 6,
+       "heard": 6,
+       "of": 18
+      }
+     }
+    ]
+   }
+  },
+  {
+   "section": "chorus2",
+   "from": 45,
+   "to": 48,
+   "energy": 0.78,
+   "does": "return",
+   "tune": {
+    "set": "hammer",
+    "octave": 1,
+    "inner": 2
+   },
+   "left": {
+    "fig": "none",
+    "low": 29
+   },
+   "fill": {
+    "kinds": [
+     "none"
+    ],
+    "amount": 0
+   },
+   "dyn": {
+    "from": 97.24,
+    "to": 101.24,
+    "shape": "arch"
+   },
+   "why": "the theme again; kept from last time: octave; new: left hand, setting",
+   "occurrence": {
+    "span": [
+     [
+      45,
+      1
+     ],
+     [
+      49,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
+   },
+   "parts": {
+    "schema": "parts-1",
+    "found": [
+     {
+      "window": [
+       [
+        45,
+        1.0
+       ],
+       [
+        49,
+        1.0
+       ]
+      ],
+      "tune": {
+       "parts": [
+        "hook"
+       ],
+       "notes": 10
+      },
+      "bass": "bass",
+      "parts": {
+       "bass": {
+        "reading": "bass",
+        "attacks": 31,
+        "coincidence": 0.323,
+        "octave": 0.032,
+        "third": 0.097,
+        "poly": 1.0,
+        "repeat": 0.75,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 0.935,
+        "median_dur": 0.45,
+        "kept": 0.0,
+        "tag": "bass",
+        "source": "file",
+        "lowest": 1.0,
+        "over": "row"
+       },
+       "ac1": {
+        "reading": "chords in a rhythm",
+        "attacks": 30,
+        "coincidence": 0.333,
+        "octave": 0.067,
+        "third": 0.067,
+        "poly": 4.533,
+        "repeat": 0.5,
+        "bars": 4,
+        "shape": 0.5,
+        "chord_tones": 0.985,
+        "median_dur": 0.5,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "ac2": {
+        "reading": "chords in a rhythm",
+        "attacks": 18,
+        "coincidence": 0.222,
+        "octave": 0.056,
+        "third": 0.056,
+        "poly": 3.667,
+        "repeat": 0.5,
+        "bars": 4,
+        "shape": 0.5,
+        "chord_tones": 1.0,
+        "median_dur": 1.0,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "riff": {
+        "reading": "riff",
+        "attacks": 16,
+        "coincidence": 0.25,
+        "octave": 0.0,
+        "third": 0.0,
+        "poly": 1.562,
+        "repeat": 0.5,
+        "bars": 4,
+        "shape": 0.75,
+        "chord_tones": 1.0,
+        "median_dur": 1.5,
+        "kept": 0.667,
+        "over": "row"
+       },
+       "arp": {
+        "reading": "chords in a rhythm",
+        "attacks": 13,
+        "coincidence": 0.462,
+        "octave": 0.231,
+        "third": 0.0,
+        "poly": 3.692,
+        "repeat": 0.75,
+        "bars": 4,
+        "shape": 0.75,
+        "chord_tones": 0.917,
+        "median_dur": 1.5,
+        "kept": 0.667,
+        "over": "row"
+       },
+       "grit": {
+        "reading": "chords in a rhythm",
+        "attacks": 32,
+        "coincidence": 0.312,
+        "octave": 0.094,
+        "third": 0.031,
+        "poly": 2.5,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 0.963,
+        "median_dur": 0.5,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "tpt": {
+        "reading": "doubling",
+        "attacks": 10,
+        "coincidence": 1.0,
+        "octave": 1.0,
+        "third": 0.0,
+        "poly": 1.0,
+        "repeat": 0.667,
+        "bars": 3,
+        "shape": 0.333,
+        "chord_tones": 0.8,
+        "median_dur": 1.0,
+        "kept": 0.0,
+        "matched": [
+         [
+          "tpt_b045_t072_p76",
+          "hook/hook_b045_t072_p76"
+         ],
+         [
+          "tpt_b045_t120_p69",
+          "hook/hook_b045_t120_p69"
+         ],
+         [
+          "tpt_b045_t168_p76",
+          "hook/hook_b045_t168_p76"
+         ],
+         [
+          "tpt_b046_t096_p71",
+          "hook/hook_b046_t096_p71"
+         ],
+         [
+          "tpt_b046_t120_p73",
+          "hook/hook_b046_t120_p73"
+         ],
+         [
+          "tpt_b046_t144_p74",
+          "hook/hook_b046_t144_p74"
+         ],
+         [
+          "tpt_b046_t168_p78",
+          "hook/hook_b046_t168_p78"
+         ],
+         [
+          "tpt_b047_t072_p76",
+          "hook/hook_b047_t072_p76"
+         ],
+         [
+          "tpt_b047_t120_p71",
+          "hook/hook_b047_t120_p71"
+         ],
+         [
+          "tpt_b047_t168_p69",
+          "hook/hook_b047_t168_p69"
+         ]
+        ],
+        "over": "row"
+       }
+      },
+      "drums": {
+       "strokes": 28,
+       "kick": [
+        [
+         45,
+         1.0
+        ],
+        [
+         45,
+         2.5
+        ],
+        [
+         45,
+         3.0
+        ],
+        [
+         45,
+         4.5
+        ],
+        [
+         46,
+         1.0
+        ],
+        [
+         46,
+         2.5
+        ],
+        [
+         46,
+         3.0
+        ],
+        [
+         46,
+         4.5
+        ],
+        [
+         47,
+         1.0
+        ],
+        [
+         47,
+         2.5
+        ],
+        [
+         47,
+         3.0
+        ],
+        [
+         47,
+         4.5
+        ],
+        [
+         48,
+         1.0
+        ],
+        [
+         48,
+         2.5
+        ],
+        [
+         48,
+         3.0
+        ],
+        [
+         48,
+         3.5
+        ]
+       ],
+       "snare": [
+        [
+         45,
+         1.75
+        ],
+        [
+         45,
+         2.0
+        ],
+        [
+         45,
+         4.0
+        ],
+        [
+         46,
+         2.0
+        ],
+        [
+         46,
+         3.25
+        ],
+        [
+         46,
+         4.0
+        ],
+        [
+         47,
+         1.75
+        ],
+        [
+         47,
+         2.0
+        ],
+        [
+         47,
+         3.75
+        ],
+        [
+         47,
+         4.0
+        ],
+        [
+         48,
+         2.0
+        ],
+        [
+         48,
+         4.0
+        ]
+       ],
+       "fills": [],
+       "hits": []
+      }
+     }
+    ],
+    "take": [
+     {
+      "window": 1,
+      "left": {
+       "variant": null,
+       "why": "the tune setting hammer places both hands"
+      }
+     }
+    ],
+    "for": {
+     "left": {
+      "fig": "none",
+      "low": 29
+     },
+     "fill": {
+      "kinds": [
+       "none"
+      ],
+      "amount": 0
+     }
+    },
+    "played": [
+     {
+      "window": 1
+     }
+    ],
+    "refused": [
+     "comp: the tune setting hammer places both hands",
+     "double: the tune setting hammer places both hands",
+     "riff: the tune setting hammer places both hands"
+    ]
+   }
+  },
+  {
+   "section": "chorus2",
+   "from": 49,
+   "to": 52,
+   "energy": 0.9,
+   "does": "answer",
+   "tune": {
+    "set": "hammer",
+    "octave": 1,
+    "inner": 2
+   },
+   "left": {
+    "fig": "none",
+    "low": 27
+   },
+   "fill": {
+    "kinds": [
+     "none"
+    ],
+    "amount": 0
+   },
+   "join": {
+    "kind": "breath"
+   },
+   "dyn": {
+    "from": 104.68,
+    "to": 108.68,
+    "shape": "arch"
+   },
+   "why": "the phrase goes on; kept from last time: octave; new: left hand, setting",
+   "occurrence": {
+    "span": [
+     [
+      49,
+      1
+     ],
+     [
+      53,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
+   },
+   "parts": {
+    "schema": "parts-1",
+    "found": [
+     {
+      "window": [
+       [
+        49,
+        1.0
+       ],
+       [
+        53,
+        1.0
+       ]
+      ],
+      "tune": {
+       "parts": [
+        "hook"
+       ],
+       "notes": 14
+      },
+      "bass": "bass",
+      "parts": {
+       "bass": {
+        "reading": "bass",
+        "attacks": 27,
+        "coincidence": 0.481,
+        "octave": 0.037,
+        "third": 0.074,
+        "poly": 1.0,
+        "repeat": 0.5,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 0.926,
+        "median_dur": 0.45,
+        "kept": 0.0,
+        "tag": "bass",
+        "source": "file",
+        "lowest": 1.0,
+        "over": "row"
+       },
+       "ac1": {
+        "reading": "chords in a rhythm",
+        "attacks": 30,
+        "coincidence": 0.467,
+        "octave": 0.033,
+        "third": 0.133,
+        "poly": 4.533,
+        "repeat": 0.5,
+        "bars": 4,
+        "shape": 0.5,
+        "chord_tones": 0.993,
+        "median_dur": 0.5,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "ac2": {
+        "reading": "chords in a rhythm",
+        "attacks": 18,
+        "coincidence": 0.389,
+        "octave": 0.056,
+        "third": 0.167,
+        "poly": 3.667,
+        "repeat": 0.5,
+        "bars": 4,
+        "shape": 0.5,
+        "chord_tones": 1.0,
+        "median_dur": 1.0,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "riff": {
+        "reading": "comping",
+        "attacks": 9,
+        "coincidence": 0.667,
+        "octave": 0.111,
+        "third": 0.111,
+        "poly": 2.0,
+        "repeat": 0.667,
+        "bars": 3,
+        "shape": 1.0,
+        "chord_tones": 1.0,
+        "median_dur": 1.5,
+        "kept": 1.0,
+        "over": "row"
+       },
+       "arp": {
+        "reading": "chords in a rhythm",
+        "attacks": 12,
+        "coincidence": 0.583,
+        "octave": 0.083,
+        "third": 0.083,
+        "poly": 3.667,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 1.0,
+        "chord_tones": 0.955,
+        "median_dur": 1.5,
+        "kept": 1.0,
+        "over": "row"
+       },
+       "grit": {
+        "reading": "chords in a rhythm",
+        "attacks": 32,
+        "coincidence": 0.438,
+        "octave": 0.0,
+        "third": 0.125,
+        "poly": 2.5,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 0.988,
+        "median_dur": 0.5,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "tpt": {
+        "reading": "doubling",
+        "attacks": 14,
+        "coincidence": 1.0,
+        "octave": 1.0,
+        "third": 0.0,
+        "poly": 1.0,
+        "repeat": 0.333,
+        "bars": 3,
+        "shape": 0.333,
+        "chord_tones": 0.714,
+        "median_dur": 1.0,
+        "kept": 0.0,
+        "matched": [
+         [
+          "tpt_b049_t000_p69",
+          "hook/hook_b049_t000_p69"
+         ],
+         [
+          "tpt_b049_t024_p74",
+          "hook/hook_b049_t024_p74"
+         ],
+         [
+          "tpt_b049_t072_p71",
+          "hook/hook_b049_t072_p71"
+         ],
+         [
+          "tpt_b049_t096_p76",
+          "hook/hook_b049_t096_p76"
+         ],
+         [
+          "tpt_b049_t144_p73",
+          "hook/hook_b049_t144_p73"
+         ],
+         [
+          "tpt_b049_t168_p78",
+          "hook/hook_b049_t168_p78"
+         ],
+         [
+          "tpt_b050_t048_p76",
+          "hook/hook_b050_t048_p76"
+         ],
+         [
+          "tpt_b050_t096_p71",
+          "hook/hook_b050_t096_p71"
+         ],
+         [
+          "tpt_b050_t120_p73",
+          "hook/hook_b050_t120_p73"
+         ],
+         [
+          "tpt_b050_t144_p74",
+          "hook/hook_b050_t144_p74"
+         ],
+         [
+          "tpt_b050_t168_p78",
+          "hook/hook_b050_t168_p78"
+         ],
+         [
+          "tpt_b051_t072_p76",
+          "hook/hook_b051_t072_p76"
+         ],
+         [
+          "tpt_b051_t120_p74",
+          "hook/hook_b051_t120_p74"
+         ],
+         [
+          "tpt_b051_t168_p71",
+          "hook/hook_b051_t168_p71"
+         ]
+        ],
+        "over": "row"
+       }
+      },
+      "drums": {
+       "strokes": 26,
+       "kick": [
+        [
+         49,
+         1.0
+        ],
+        [
+         49,
+         2.5
+        ],
+        [
+         49,
+         3.0
+        ],
+        [
+         49,
+         4.5
+        ],
+        [
+         50,
+         1.0
+        ],
+        [
+         50,
+         2.5
+        ],
+        [
+         50,
+         3.0
+        ],
+        [
+         50,
+         4.5
+        ],
+        [
+         51,
+         1.0
+        ],
+        [
+         51,
+         2.5
+        ],
+        [
+         51,
+         3.0
+        ],
+        [
+         51,
+         4.5
+        ],
+        [
+         52,
+         1.0
+        ],
+        [
+         52,
+         2.0
+        ]
+       ],
+       "snare": [
+        [
+         49,
+         1.75
+        ],
+        [
+         49,
+         2.0
+        ],
+        [
+         49,
+         4.0
+        ],
+        [
+         50,
+         2.0
+        ],
+        [
+         50,
+         3.25
+        ],
+        [
+         50,
+         4.0
+        ],
+        [
+         51,
+         1.75
+        ],
+        [
+         51,
+         2.0
+        ],
+        [
+         51,
+         3.75
+        ],
+        [
+         51,
+         4.0
+        ],
+        [
+         52,
+         2.0
+        ],
+        [
+         52,
+         3.0
+        ]
+       ],
+       "fills": [
+        [
+         [
+          52,
+          2.0
+         ],
+         [
+          53,
+          1.0
+         ]
+        ]
+       ],
+       "hits": []
+      }
+     }
+    ],
+    "take": [
+     {
+      "window": 1,
+      "left": {
+       "variant": null,
+       "why": "the tune setting hammer places both hands"
+      }
+     }
+    ],
+    "for": {
+     "left": {
+      "fig": "none",
+      "low": 27
+     },
+     "fill": {
+      "kinds": [
+       "none"
+      ],
+      "amount": 0
+     }
+    },
+    "played": [
+     {
+      "window": 1
+     }
+    ],
+    "refused": [
+     "comp: the tune setting hammer places both hands",
+     "double: the tune setting hammer places both hands"
+    ]
+   }
+  },
+  {
+   "section": "bridge",
+   "from": 53,
+   "to": 56,
+   "energy": 0.17,
+   "does": "statement",
+   "tune": {
+    "set": "sixths",
+    "octave": 1
+   },
+   "left": {
+    "fig": "hold",
+    "low": 38,
+    "octave": true,
+    "roll": false
+   },
+   "fill": {
+    "kinds": [
+     "none"
+    ],
+    "amount": 0
+   },
+   "dyn": {
+    "from": 59.42,
+    "to": 63.42,
+    "shape": "arch"
+   },
+   "time": {
+    "feel": "free",
+    "tempo": 0.86
+   },
+   "why": "the theme",
+   "occurrence": {
+    "span": [
+     [
+      53,
+      1
+     ],
+     [
+      57,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
+   },
+   "parts": {
+    "schema": "parts-1",
+    "found": [
+     {
+      "window": [
+       [
+        53,
+        1.0
+       ],
+       [
+        57,
+        1.0
+       ]
+      ],
+      "tune": {
+       "parts": [
+        "cello"
+       ],
+       "notes": 7
+      },
+      "bass": "bass",
+      "parts": {
+       "bass": {
+        "reading": "bass",
+        "attacks": 10,
+        "coincidence": 0.3,
+        "octave": 0.3,
+        "third": 0.0,
+        "poly": 1.0,
+        "repeat": 0.5,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 1.0,
+        "median_dur": 1.4,
+        "kept": null,
+        "tag": "bass",
+        "source": "file",
+        "lowest": 1.0,
+        "over": "row"
+       },
+       "riff": {
+        "reading": "riff",
+        "attacks": 32,
+        "coincidence": 0.219,
+        "octave": 0.062,
+        "third": 0.094,
+        "poly": 1.0,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 0.5,
+        "chord_tones": 0.875,
+        "median_dur": 1.5,
+        "kept": null,
+        "over": "row"
+       },
+       "trem": {
+        "reading": "chords in a rhythm",
+        "attacks": 4,
+        "coincidence": 0.25,
+        "octave": 0.0,
+        "third": 0.25,
+        "poly": 3.25,
+        "repeat": 0.5,
+        "bars": 4,
+        "shape": 0.0,
+        "chord_tones": 1.0,
+        "median_dur": 4.0,
+        "kept": null,
+        "over": "row"
+       },
+       "glass": {
+        "reading": "punctuation",
+        "attacks": 1,
+        "coincidence": 0.0,
+        "octave": 0.0,
+        "third": 0.0,
+        "poly": 2.0,
+        "repeat": 1.0,
+        "bars": 1,
+        "shape": 0.0,
+        "chord_tones": 1.0,
+        "median_dur": 16.0,
+        "kept": null,
+        "over": "row"
+       }
+      },
+      "drums": {
+       "strokes": 10,
+       "kick": [
+        [
+         53,
+         1.0
+        ],
+        [
+         54,
+         1.0
+        ],
+        [
+         54,
+         2.5
+        ],
+        [
+         55,
+         1.0
+        ],
+        [
+         56,
+         1.0
+        ],
+        [
+         56,
+         2.5
+        ]
+       ],
+       "snare": [
+        [
+         53,
+         3.0
+        ],
+        [
+         54,
+         3.0
+        ],
+        [
+         55,
+         3.0
+        ],
+        [
+         56,
+         3.0
+        ]
+       ],
+       "fills": [],
+       "hits": []
+      }
+     }
+    ],
+    "take": [
+     {
+      "window": 1,
+      "comp": {
+       "part": "trem"
+      },
+      "riff": {
+       "part": "riff"
+      },
+      "left": {
+       "variant": "under",
+       "part": "bass",
+       "why": "no held chords in the row"
+      }
+     }
+    ],
+    "for": {
+     "left": {
+      "fig": "hold",
+      "low": 38,
+      "octave": true,
+      "roll": false
+     },
+     "fill": {
+      "kinds": [
+       "none"
+      ],
+      "amount": 0
+     }
+    },
+    "played": [
+     {
+      "window": 1,
+      "comp": {
+       "written": 3,
+       "heard": 3,
+       "of": 4
+      },
+      "riff": {
+       "written": 22,
+       "heard": 22,
+       "of": 32
+      }
+     }
+    ]
+   }
+  },
+  {
+   "section": "bridge",
+   "from": 57,
+   "to": 60,
+   "energy": 0.39,
+   "does": "build",
+   "tune": {
+    "set": "restruck",
+    "octave": 1
+   },
+   "left": {
+    "fig": "habanera",
+    "low": 35
+   },
+   "fill": {
+    "kinds": [
+     "scale",
+     "call",
+     "echo",
+     "ladder"
+    ],
+    "amount": 0.51
+   },
+   "join": {
+    "kind": "closing"
+   },
+   "dyn": {
+    "from": 68.06,
+    "to": 80.06,
+    "shape": "grow"
+   },
+   "time": {
+    "feel": "free",
+    "tempo": 0.86
+   },
+   "why": "it gathers",
+   "occurrence": {
+    "span": [
+     [
+      57,
+      1
+     ],
+     [
+      61,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
+   },
+   "parts": {
+    "schema": "parts-1",
+    "found": [
+     {
+      "window": [
+       [
+        57,
+        1.0
+       ],
+       [
+        61,
+        1.0
+       ]
+      ],
+      "tune": {
+       "parts": [
+        "cello"
+       ],
+       "notes": 8
+      },
+      "bass": "bass",
+      "parts": {
+       "bass": {
+        "reading": "bass",
+        "attacks": 10,
+        "coincidence": 0.3,
+        "octave": 0.1,
+        "third": 0.0,
+        "poly": 1.0,
+        "repeat": 0.5,
+        "bars": 4,
+        "shape": 0.5,
+        "chord_tones": 1.0,
+        "median_dur": 1.4,
+        "kept": null,
+        "tag": "bass",
+        "source": "file",
+        "lowest": 1.0,
+        "over": "row"
+       },
+       "riff": {
+        "reading": "figuration",
+        "attacks": 32,
+        "coincidence": 0.25,
+        "octave": 0.0,
+        "third": 0.094,
+        "poly": 1.0,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 1.0,
+        "median_dur": 1.5,
+        "kept": null,
+        "over": "row"
+       },
+       "trem": {
+        "reading": "accents",
+        "attacks": 3,
+        "coincidence": 0.333,
+        "octave": 0.333,
+        "third": 0.0,
+        "poly": 4.0,
+        "repeat": 0.667,
+        "bars": 3,
+        "shape": 0.0,
+        "chord_tones": 1.0,
+        "median_dur": 4.0,
+        "kept": null,
+        "matched": [
+         [
+          "trem_b059_t000_p64",
+          "cello/cello_b059_t000_p64"
+         ]
+        ],
+        "over": "row"
+       },
+       "glass": {
+        "reading": "accents",
+        "attacks": 2,
+        "coincidence": 0.5,
+        "octave": 0.0,
+        "third": 0.0,
+        "poly": 2.0,
+        "repeat": 1.0,
+        "bars": 2,
+        "shape": 0.0,
+        "chord_tones": 1.0,
+        "median_dur": 8.0,
+        "kept": null,
+        "matched": [
+         [
+          "glass_b060_t000_p81",
+          "cello/cello_b060_t000_p71"
+         ]
+        ],
+        "over": "row"
+       }
+      },
+      "drums": {
+       "strokes": 10,
+       "kick": [
+        [
+         57,
+         1.0
+        ],
+        [
+         58,
+         1.0
+        ],
+        [
+         58,
+         2.5
+        ],
+        [
+         59,
+         1.0
+        ],
+        [
+         60,
+         1.0
+        ],
+        [
+         60,
+         2.5
+        ]
+       ],
+       "snare": [
+        [
+         57,
+         3.0
+        ],
+        [
+         58,
+         3.0
+        ],
+        [
+         59,
+         3.0
+        ],
+        [
+         60,
+         3.0
+        ]
+       ],
+       "fills": [
+        [
+         [
+          60,
+          3.0
+         ],
+         [
+          61,
+          1.0
+         ]
+        ]
+       ],
+       "hits": []
+      }
+     }
+    ],
+    "take": [
+     {
+      "window": 1,
+      "drum_fill": {
+       "part": "drums"
+      },
+      "accent": {
+       "part": "trem"
+      },
+      "figure": {
+       "part": "riff"
+      },
+      "left": {
+       "variant": "drums",
+       "part": "drums"
+      }
+     }
+    ],
+    "for": {
+     "left": {
+      "fig": "habanera",
+      "low": 35
+     },
+     "fill": {
+      "kinds": [
+       "scale",
+       "call",
+       "echo",
+       "ladder"
+      ],
+      "amount": 0.51
+     }
+    },
+    "played": [
+     {
+      "window": 1,
+      "drum_fill": {
+       "written": 0,
+       "of": 1
+      },
+      "accent": {
+       "written": 1,
+       "heard": 1,
+       "of": 1
+      },
+      "figure": {
+       "written": 19,
+       "heard": 19,
+       "of": 32
+      }
+     }
+    ]
+   }
+  },
+  {
+   "section": "climb",
+   "from": 61,
+   "to": 64,
+   "energy": 0.6,
+   "does": "build",
+   "tune": {
+    "set": "restruck",
+    "octave": 1
+   },
+   "left": {
+    "fig": "march",
+    "low": 32,
+    "rate": 4.4
+   },
+   "fill": {
+    "kinds": [
+     "scale",
+     "call",
+     "echo",
+     "ladder"
+    ],
+    "amount": 0.64
+   },
+   "dyn": {
+    "from": 81.2,
+    "to": 93.2,
+    "shape": "grow"
+   },
+   "why": "it gathers; kept from last time: octave; new: left hand, setting",
+   "occurrence": {
+    "span": [
+     [
+      61,
+      1
+     ],
+     [
+      65,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
+   },
+   "parts": {
+    "schema": "parts-1",
+    "found": [
+     {
+      "window": [
+       [
+        61,
+        1.0
+       ],
+       [
+        65,
+        1.0
+       ]
+      ],
+      "tune": {
+       "parts": [
+        "riff"
+       ],
+       "notes": 24
+      },
+      "bass": "bass",
+      "parts": {
+       "bass": {
+        "reading": "bass",
+        "attacks": 26,
+        "coincidence": 0.923,
+        "octave": 0.154,
+        "third": 0.115,
+        "poly": 1.0,
+        "repeat": 0.75,
+        "bars": 4,
+        "shape": 0.5,
+        "chord_tones": 0.385,
+        "median_dur": 0.45,
+        "kept": 0.667,
+        "tag": "bass",
+        "source": "file",
+        "lowest": 1.0,
+        "over": "row"
+       },
+       "ac1": {
+        "reading": "chords in a rhythm",
+        "attacks": 22,
+        "coincidence": 0.909,
+        "octave": 0.318,
+        "third": 0.318,
+        "poly": 3.727,
+        "repeat": 0.5,
+        "bars": 4,
+        "shape": 0.5,
+        "chord_tones": 0.89,
+        "median_dur": 0.5,
+        "kept": 0.333,
+        "over": "row"
+       },
+       "arp": {
+        "reading": "second line",
+        "attacks": 25,
+        "coincidence": 0.96,
+        "octave": 0.2,
+        "third": 0.4,
+        "poly": 1.12,
+        "repeat": 0.75,
+        "bars": 4,
+        "shape": 0.333,
+        "chord_tones": 0.929,
+        "median_dur": 1.5,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "grit": {
+        "reading": "second line",
+        "attacks": 10,
+        "coincidence": 0.8,
+        "octave": 0.1,
+        "third": 0.1,
+        "poly": 1.4,
+        "repeat": 0.5,
+        "bars": 2,
+        "shape": 0.5,
+        "chord_tones": 0.429,
+        "median_dur": 0.45,
+        "kept": null,
+        "over": "row"
+       },
+       "grit2": {
+        "reading": "punctuation",
+        "attacks": 1,
+        "coincidence": 0.0,
+        "octave": 0.0,
+        "third": 0.0,
+        "poly": 3.0,
+        "repeat": 1.0,
+        "bars": 1,
+        "shape": 0.0,
+        "chord_tones": 1.0,
+        "median_dur": 0.5,
+        "kept": null,
+        "over": "row"
+       },
+       "hook": {
+        "reading": "comping",
+        "attacks": 4,
+        "coincidence": 0.0,
+        "octave": 0.0,
+        "third": 0.0,
+        "poly": 2.25,
+        "repeat": 1.0,
+        "bars": 1,
+        "shape": 1.0,
+        "chord_tones": 0.444,
+        "median_dur": 0.39,
+        "kept": null,
+        "over": "row"
+       },
+       "tpt": {
+        "reading": "a line of its own",
+        "attacks": 7,
+        "coincidence": 0.143,
+        "octave": 0.0,
+        "third": 0.0,
+        "poly": 1.0,
+        "repeat": 0.5,
+        "bars": 2,
+        "shape": 1.0,
+        "chord_tones": 0.571,
+        "median_dur": 1.0,
+        "kept": null,
+        "over": "row"
+       },
+       "tpt2": {
+        "reading": "punctuation",
+        "attacks": 1,
+        "coincidence": 0.0,
+        "octave": 0.0,
+        "third": 0.0,
+        "poly": 1.0,
+        "repeat": 1.0,
+        "bars": 1,
+        "shape": 0.0,
+        "chord_tones": 1.0,
+        "median_dur": 2.0,
+        "kept": null,
+        "over": "row"
+       },
+       "cello": {
+        "reading": "accents",
+        "attacks": 3,
+        "coincidence": 1.0,
+        "octave": 0.667,
+        "third": 0.333,
+        "poly": 1.0,
+        "repeat": 1.0,
+        "bars": 3,
+        "shape": 0.0,
+        "chord_tones": 1.0,
+        "median_dur": 4.0,
+        "kept": 0.0,
+        "matched": [
+         [
+          "cello_b061_t000_p69",
+          "riff/riff_b061_t000_p73"
+         ],
+         [
+          "cello_b062_t000_p66",
+          "riff/riff_b062_t000_p66"
+         ],
+         [
+          "cello_b063_t000_p62",
+          "riff/riff_b063_t000_p74"
+         ]
+        ],
+        "over": "row"
+       }
+      },
+      "drums": {
+       "strokes": 41,
+       "kick": [
+        [
+         61,
+         1.0
+        ],
+        [
+         61,
+         2.0
+        ],
+        [
+         61,
+         3.0
+        ],
+        [
+         61,
+         4.0
+        ],
+        [
+         62,
+         1.0
+        ],
+        [
+         62,
+         2.0
+        ],
+        [
+         62,
+         3.0
+        ],
+        [
+         62,
+         4.0
+        ],
+        [
+         63,
+         1.0
+        ],
+        [
+         63,
+         2.0
+        ],
+        [
+         63,
+         3.0
+        ],
+        [
+         63,
+         4.0
+        ],
+        [
+         64,
+         1.0
+        ],
+        [
+         64,
+         4.5
+        ]
+       ],
+       "snare": [
+        [
+         62,
+         1.0
+        ],
+        [
+         62,
+         1.5
+        ],
+        [
+         62,
+         2.0
+        ],
+        [
+         62,
+         2.5
+        ],
+        [
+         62,
+         3.0
+        ],
+        [
+         62,
+         3.5
+        ],
+        [
+         62,
+         4.0
+        ],
+        [
+         62,
+         4.5
+        ],
+        [
+         63,
+         1.0
+        ],
+        [
+         63,
+         1.25
+        ],
+        [
+         63,
+         1.5
+        ],
+        [
+         63,
+         1.75
+        ],
+        [
+         63,
+         2.0
+        ],
+        [
+         63,
+         2.25
+        ],
+        [
+         63,
+         2.5
+        ],
+        [
+         63,
+         2.75
+        ],
+        [
+         63,
+         3.0
+        ],
+        [
+         63,
+         3.25
+        ],
+        [
+         63,
+         3.5
+        ],
+        [
+         63,
+         3.75
+        ],
+        [
+         63,
+         4.0
+        ],
+        [
+         63,
+         4.25
+        ],
+        [
+         63,
+         4.5
+        ],
+        [
+         63,
+         4.75
+        ],
+        [
+         64,
+         1.0
+        ],
+        [
+         64,
+         4.25
+        ],
+        [
+         64,
+         4.5
+        ]
+       ],
+       "fills": [
+        [
+         [
+          61,
+          2.0
+         ],
+         [
+          62,
+          1.0
+         ]
+        ],
+        [
+         [
+          63,
+          2.0
+         ],
+         [
+          64,
+          1.0
+         ]
+        ],
+        [
+         [
+          64,
+          4.0
+         ],
+         [
+          65,
+          1.0
+         ]
+        ]
+       ],
+       "hits": [
+        [
+         62,
+         1.0
+        ],
+        [
+         62,
+         2.0
+        ],
+        [
+         62,
+         3.0
+        ],
+        [
+         62,
+         4.0
+        ],
+        [
+         63,
+         1.0
+        ],
+        [
+         63,
+         2.0
+        ],
+        [
+         63,
+         3.0
+        ],
+        [
+         63,
+         4.0
+        ],
+        [
+         64,
+         1.0
+        ],
+        [
+         64,
+         4.5
+        ]
+       ]
+      }
+     }
+    ],
+    "take": [
+     {
+      "window": 1,
+      "drum_fill": {
+       "part": "drums"
+      },
+      "hit": {
+       "part": "drums"
+      },
+      "accent": {
+       "part": "cello"
+      },
+      "comp": {
+       "part": "ac1"
+      },
+      "second": {
+       "part": "arp"
+      },
+      "counter": {
+       "part": "tpt"
+      },
+      "left": {
+       "variant": "bass",
+       "part": "bass"
+      }
+     }
+    ],
+    "for": {
+     "left": {
+      "fig": "march",
+      "low": 32,
+      "rate": 4.4
+     },
+     "fill": {
+      "kinds": [
+       "scale",
+       "call",
+       "echo",
+       "ladder"
+      ],
+      "amount": 0.64
+     }
+    },
+    "played": [
+     {
+      "window": 1,
+      "drum_fill": {
+       "written": 3,
+       "of": 3
+      },
+      "hit": {
+       "written": 2,
+       "heard": 2,
+       "of": 10
+      },
+      "accent": {
+       "written": 3,
+       "heard": 3,
+       "of": 3
+      },
+      "comp": {
+       "written": 0,
+       "heard": 0,
+       "of": 22
+      },
+      "second": {
+       "written": 14,
+       "heard": 14,
+       "of": 25
+      },
+      "counter": {
+       "written": 3,
+       "heard": 3,
+       "of": 7
+      }
+     }
+    ]
+   }
+  },
+  {
+   "section": "chorus3",
+   "insert": 1,
+   "piece": "flourish",
+   "chords": "E7",
+   "energy": 0.9,
+   "dyn": {
+    "from": 90,
+    "to": 110,
+    "shape": "grow"
+   },
+   "time": {
+    "bpm": 100.5,
+    "accel": 0.25
+   },
+   "why": "not in the song: one run up into the high point",
+   "occurrence": {
+    "span": null,
+    "pass": 1,
+    "purpose": "insert",
+    "piece": "flourish"
+   }
+  },
+  {
+   "section": "chorus3",
+   "from": 65,
+   "to": 68,
+   "energy": 0.93,
+   "does": "peak",
+   "tune": {
+    "set": "shake",
+    "octave": 1,
+    "inner": 2
+   },
+   "left": {
+    "fig": "montuno",
+    "low": 27
+   },
+   "fill": {
+    "kinds": [
+     "hand_over_hand",
+     "call",
+     "octave_run",
+     "echo"
+    ],
+    "amount": 0.84
+   },
+   "dyn": {
+    "from": 106.54,
+    "to": 110.54,
+    "shape": "arch"
+   },
+   "why": "the strong place",
+   "occurrence": {
+    "span": [
+     [
+      65,
+      1
+     ],
+     [
+      69,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
+   },
+   "parts": {
+    "schema": "parts-1",
+    "found": [
+     {
+      "window": [
+       [
+        65,
+        1.0
+       ],
+       [
+        69,
+        1.0
+       ]
+      ],
+      "tune": {
+       "parts": [
+        "hook"
+       ],
+       "notes": 10
+      },
+      "bass": "bass",
+      "parts": {
+       "bass": {
+        "reading": "bass",
+        "attacks": 31,
+        "coincidence": 0.323,
+        "octave": 0.032,
+        "third": 0.097,
+        "poly": 1.0,
+        "repeat": 0.75,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 0.935,
+        "median_dur": 0.45,
+        "kept": 0.0,
+        "tag": "bass",
+        "source": "file",
+        "lowest": 1.0,
+        "over": "row"
+       },
+       "ac1": {
+        "reading": "chords in a rhythm",
+        "attacks": 31,
+        "coincidence": 0.323,
+        "octave": 0.065,
+        "third": 0.065,
+        "poly": 4.516,
+        "repeat": 0.75,
+        "bars": 4,
+        "shape": 0.75,
+        "chord_tones": 0.986,
+        "median_dur": 0.5,
+        "kept": 0.333,
+        "over": "row"
+       },
+       "ac2": {
+        "reading": "chords in a rhythm",
+        "attacks": 20,
+        "coincidence": 0.25,
+        "octave": 0.05,
+        "third": 0.05,
+        "poly": 3.8,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 1.0,
+        "chord_tones": 1.0,
+        "median_dur": 1.0,
+        "kept": 1.0,
+        "over": "row"
+       },
+       "riff": {
+        "reading": "figuration",
+        "attacks": 32,
+        "coincidence": 0.312,
+        "octave": 0.062,
+        "third": 0.062,
+        "poly": 1.0,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 0.5,
+        "chord_tones": 0.969,
+        "median_dur": 1.5,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "arp": {
+        "reading": "chords in a rhythm",
+        "attacks": 13,
+        "coincidence": 0.462,
+        "octave": 0.231,
+        "third": 0.0,
+        "poly": 3.692,
+        "repeat": 0.75,
+        "bars": 4,
+        "shape": 0.75,
+        "chord_tones": 0.917,
+        "median_dur": 1.5,
+        "kept": 0.667,
+        "over": "row"
+       },
+       "grit": {
+        "reading": "chords in a rhythm",
+        "attacks": 32,
+        "coincidence": 0.312,
+        "octave": 0.094,
+        "third": 0.031,
+        "poly": 3.0,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 0.969,
+        "median_dur": 0.5,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "grit2": {
+        "reading": "chords in a rhythm",
+        "attacks": 9,
+        "coincidence": 0.556,
+        "octave": 0.222,
+        "third": 0.0,
+        "poly": 3.0,
+        "repeat": 0.75,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 0.889,
+        "median_dur": 2.0,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "tpt": {
+        "reading": "doubling",
+        "attacks": 10,
+        "coincidence": 1.0,
+        "octave": 1.0,
+        "third": 0.0,
+        "poly": 1.0,
+        "repeat": 0.667,
+        "bars": 3,
+        "shape": 0.333,
+        "chord_tones": 0.8,
+        "median_dur": 1.0,
+        "kept": 0.0,
+        "matched": [
+         [
+          "tpt_b065_t072_p76",
+          "hook/hook_b065_t072_p76"
+         ],
+         [
+          "tpt_b065_t120_p69",
+          "hook/hook_b065_t120_p69"
+         ],
+         [
+          "tpt_b065_t168_p76",
+          "hook/hook_b065_t168_p76"
+         ],
+         [
+          "tpt_b066_t096_p71",
+          "hook/hook_b066_t096_p71"
+         ],
+         [
+          "tpt_b066_t120_p73",
+          "hook/hook_b066_t120_p73"
+         ],
+         [
+          "tpt_b066_t144_p74",
+          "hook/hook_b066_t144_p74"
+         ],
+         [
+          "tpt_b066_t168_p78",
+          "hook/hook_b066_t168_p78"
+         ],
+         [
+          "tpt_b067_t072_p76",
+          "hook/hook_b067_t072_p76"
+         ],
+         [
+          "tpt_b067_t120_p71",
+          "hook/hook_b067_t120_p71"
+         ],
+         [
+          "tpt_b067_t168_p69",
+          "hook/hook_b067_t168_p69"
+         ]
+        ],
+        "over": "row"
+       },
+       "tpt2": {
+        "reading": "second line",
+        "attacks": 7,
+        "coincidence": 1.0,
+        "octave": 0.0,
+        "third": 0.429,
+        "poly": 1.0,
+        "repeat": 0.667,
+        "bars": 3,
+        "shape": 0.5,
+        "chord_tones": 0.714,
+        "median_dur": 1.0,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "cello": {
+        "reading": "a line of its own",
+        "attacks": 6,
+        "coincidence": 0.333,
+        "octave": 0.167,
+        "third": 0.0,
+        "poly": 1.0,
+        "repeat": 0.25,
+        "bars": 4,
+        "shape": 1.0,
+        "chord_tones": 1.0,
+        "median_dur": 2.75,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "voices": {
+        "reading": "chords in a rhythm",
+        "attacks": 5,
+        "coincidence": 0.6,
+        "octave": 0.4,
+        "third": 0.0,
+        "poly": 2.4,
+        "repeat": 0.75,
+        "bars": 4,
+        "shape": 1.0,
+        "chord_tones": 0.667,
+        "median_dur": 4.0,
+        "kept": 0.0,
+        "over": "row"
+       }
+      },
+      "drums": {
+       "strokes": 29,
+       "kick": [
+        [
+         65,
+         1.0
+        ],
+        [
+         65,
+         2.5
+        ],
+        [
+         65,
+         3.0
+        ],
+        [
+         65,
+         4.5
+        ],
+        [
+         66,
+         1.0
+        ],
+        [
+         66,
+         1.5
+        ],
+        [
+         66,
+         2.5
+        ],
+        [
+         66,
+         3.0
+        ],
+        [
+         66,
+         4.5
+        ],
+        [
+         67,
+         1.0
+        ],
+        [
+         67,
+         2.5
+        ],
+        [
+         67,
+         3.0
+        ],
+        [
+         67,
+         4.5
+        ],
+        [
+         68,
+         1.0
+        ],
+        [
+         68,
+         2.5
+        ],
+        [
+         68,
+         3.0
+        ],
+        [
+         68,
+         3.5
+        ]
+       ],
+       "snare": [
+        [
+         65,
+         1.75
+        ],
+        [
+         65,
+         2.0
+        ],
+        [
+         65,
+         4.0
+        ],
+        [
+         66,
+         2.0
+        ],
+        [
+         66,
+         3.25
+        ],
+        [
+         66,
+         4.0
+        ],
+        [
+         67,
+         1.75
+        ],
+        [
+         67,
+         2.0
+        ],
+        [
+         67,
+         3.75
+        ],
+        [
+         67,
+         4.0
+        ],
+        [
+         68,
+         2.0
+        ],
+        [
+         68,
+         4.0
+        ]
+       ],
+       "fills": [],
+       "hits": []
+      }
+     }
+    ],
+    "take": [
+     {
+      "window": 1,
+      "double": {
+       "part": "tpt"
+      },
+      "comp": {
+       "part": "ac1"
+      },
+      "figure": {
+       "part": "riff"
+      },
+      "second": {
+       "part": "tpt2"
+      },
+      "counter": {
+       "part": "cello"
+      },
+      "left": {
+       "variant": "drums",
+       "part": "drums"
+      }
+     }
+    ],
+    "for": {
+     "left": {
+      "fig": "montuno",
+      "low": 27
+     },
+     "fill": {
+      "kinds": [
+       "hand_over_hand",
+       "call",
+       "octave_run",
+       "echo"
+      ],
+      "amount": 0.84
+     }
+    },
+    "played": [
+     {
+      "window": 1,
+      "double": {
+       "written": 10,
+       "heard": 10,
+       "of": 10
+      },
+      "comp": {
+       "written": 6,
+       "heard": 6,
+       "of": 31
+      },
+      "figure": {
+       "written": 0,
+       "heard": 0,
+       "of": 32
+      },
+      "second": {
+       "written": 2,
+       "heard": 2,
+       "of": 7
+      },
+      "counter": {
+       "written": 1,
+       "heard": 1,
+       "of": 6
+      }
+     }
+    ]
+   }
+  },
+  {
+   "section": "chorus3",
+   "from": 69,
+   "to": 72,
+   "energy": 0.97,
+   "does": "peak",
+   "tune": {
+    "set": "hammer",
+    "octave": 1,
+    "inner": 2
+   },
+   "left": {
+    "fig": "none",
+    "low": 27
+   },
+   "fill": {
+    "kinds": [
+     "none"
+    ],
+    "amount": 0
+   },
+   "dyn": {
+    "from": 109.02,
+    "to": 113.02,
+    "shape": "arch"
+   },
+   "why": "the strong place",
+   "occurrence": {
+    "span": [
+     [
+      69,
+      1
+     ],
+     [
+      73,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
+   },
+   "parts": {
+    "schema": "parts-1",
+    "found": [
+     {
+      "window": [
+       [
+        69,
+        1.0
+       ],
+       [
+        73,
+        1.0
+       ]
+      ],
+      "tune": {
+       "parts": [
+        "hook"
+       ],
+       "notes": 18
+      },
+      "bass": "bass",
+      "parts": {
+       "bass": {
+        "reading": "bass",
+        "attacks": 28,
+        "coincidence": 0.571,
+        "octave": 0.036,
+        "third": 0.179,
+        "poly": 1.0,
+        "repeat": 0.75,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 0.929,
+        "median_dur": 0.45,
+        "kept": 0.0,
+        "tag": "bass",
+        "source": "file",
+        "lowest": 1.0,
+        "over": "row"
+       },
+       "ac1": {
+        "reading": "chords in a rhythm",
+        "attacks": 31,
+        "coincidence": 0.581,
+        "octave": 0.032,
+        "third": 0.194,
+        "poly": 4.516,
+        "repeat": 0.75,
+        "bars": 4,
+        "shape": 0.75,
+        "chord_tones": 0.986,
+        "median_dur": 0.5,
+        "kept": 0.333,
+        "over": "row"
+       },
+       "ac2": {
+        "reading": "chords in a rhythm",
+        "attacks": 20,
+        "coincidence": 0.6,
+        "octave": 0.05,
+        "third": 0.2,
+        "poly": 3.8,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 1.0,
+        "chord_tones": 1.0,
+        "median_dur": 1.0,
+        "kept": 1.0,
+        "over": "row"
+       },
+       "riff": {
+        "reading": "figuration",
+        "attacks": 32,
+        "coincidence": 0.562,
+        "octave": 0.094,
+        "third": 0.156,
+        "poly": 1.0,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 0.5,
+        "chord_tones": 0.969,
+        "median_dur": 1.5,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "arp": {
+        "reading": "chords in a rhythm",
+        "attacks": 12,
+        "coincidence": 0.75,
+        "octave": 0.083,
+        "third": 0.083,
+        "poly": 3.667,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 1.0,
+        "chord_tones": 0.955,
+        "median_dur": 1.5,
+        "kept": 1.0,
+        "over": "row"
+       },
+       "grit": {
+        "reading": "chords in a rhythm",
+        "attacks": 32,
+        "coincidence": 0.562,
+        "octave": 0.062,
+        "third": 0.156,
+        "poly": 3.0,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 0.99,
+        "median_dur": 0.5,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "grit2": {
+        "reading": "chords in a rhythm",
+        "attacks": 8,
+        "coincidence": 0.75,
+        "octave": 0.0,
+        "third": 0.25,
+        "poly": 3.0,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 0.958,
+        "median_dur": 2.0,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "tpt": {
+        "reading": "doubling",
+        "attacks": 18,
+        "coincidence": 1.0,
+        "octave": 1.0,
+        "third": 0.0,
+        "poly": 1.0,
+        "repeat": 0.25,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 0.667,
+        "median_dur": 0.75,
+        "kept": 0.0,
+        "matched": [
+         [
+          "tpt_b069_t000_p69",
+          "hook/hook_b069_t000_p69"
+         ],
+         [
+          "tpt_b069_t024_p74",
+          "hook/hook_b069_t024_p74"
+         ],
+         [
+          "tpt_b069_t072_p71",
+          "hook/hook_b069_t072_p71"
+         ],
+         [
+          "tpt_b069_t096_p76",
+          "hook/hook_b069_t096_p76"
+         ],
+         [
+          "tpt_b069_t144_p73",
+          "hook/hook_b069_t144_p73"
+         ],
+         [
+          "tpt_b069_t168_p78",
+          "hook/hook_b069_t168_p78"
+         ],
+         [
+          "tpt_b070_t048_p76",
+          "hook/hook_b070_t048_p76"
+         ],
+         [
+          "tpt_b070_t096_p71",
+          "hook/hook_b070_t096_p71"
+         ],
+         [
+          "tpt_b070_t120_p73",
+          "hook/hook_b070_t120_p73"
+         ],
+         [
+          "tpt_b070_t144_p74",
+          "hook/hook_b070_t144_p74"
+         ],
+         [
+          "tpt_b070_t168_p78",
+          "hook/hook_b070_t168_p78"
+         ],
+         [
+          "tpt_b071_t072_p76",
+          "hook/hook_b071_t072_p76"
+         ],
+         [
+          "tpt_b071_t120_p74",
+          "hook/hook_b071_t120_p74"
+         ],
+         [
+          "tpt_b071_t168_p71",
+          "hook/hook_b071_t168_p71"
+         ],
+         [
+          "tpt_b072_t096_p71",
+          "hook/hook_b072_t096_p71"
+         ],
+         [
+          "tpt_b072_t120_p73",
+          "hook/hook_b072_t120_p73"
+         ],
+         [
+          "tpt_b072_t144_p74",
+          "hook/hook_b072_t144_p74"
+         ],
+         [
+          "tpt_b072_t168_p78",
+          "hook/hook_b072_t168_p78"
+         ]
+        ],
+        "over": "row"
+       },
+       "tpt2": {
+        "reading": "second line",
+        "attacks": 6,
+        "coincidence": 1.0,
+        "octave": 0.0,
+        "third": 0.333,
+        "poly": 1.0,
+        "repeat": 0.75,
+        "bars": 4,
+        "shape": 1.0,
+        "chord_tones": 0.667,
+        "median_dur": 2.0,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "cello": {
+        "reading": "figuration",
+        "attacks": 7,
+        "coincidence": 0.429,
+        "octave": 0.0,
+        "third": 0.0,
+        "poly": 1.0,
+        "repeat": 0.75,
+        "bars": 4,
+        "shape": 0.333,
+        "chord_tones": 0.857,
+        "median_dur": 2.0,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "voices": {
+        "reading": "chords in a rhythm",
+        "attacks": 4,
+        "coincidence": 1.0,
+        "octave": 0.25,
+        "third": 0.25,
+        "poly": 2.0,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 0.0,
+        "chord_tones": 0.625,
+        "median_dur": 4.0,
+        "kept": 0.0,
+        "over": "row"
+       }
+      },
+      "drums": {
+       "strokes": 28,
+       "kick": [
+        [
+         69,
+         1.0
+        ],
+        [
+         69,
+         2.5
+        ],
+        [
+         69,
+         3.0
+        ],
+        [
+         69,
+         4.5
+        ],
+        [
+         70,
+         1.0
+        ],
+        [
+         70,
+         1.5
+        ],
+        [
+         70,
+         2.5
+        ],
+        [
+         70,
+         3.0
+        ],
+        [
+         70,
+         4.5
+        ],
+        [
+         71,
+         1.0
+        ],
+        [
+         71,
+         2.5
+        ],
+        [
+         71,
+         3.0
+        ],
+        [
+         71,
+         4.5
+        ],
+        [
+         72,
+         1.0
+        ],
+        [
+         72,
+         2.5
+        ],
+        [
+         72,
+         3.0
+        ]
+       ],
+       "snare": [
+        [
+         69,
+         1.75
+        ],
+        [
+         69,
+         2.0
+        ],
+        [
+         69,
+         4.0
+        ],
+        [
+         70,
+         2.0
+        ],
+        [
+         70,
+         3.25
+        ],
+        [
+         70,
+         4.0
+        ],
+        [
+         71,
+         1.75
+        ],
+        [
+         71,
+         2.0
+        ],
+        [
+         71,
+         3.75
+        ],
+        [
+         71,
+         4.0
+        ],
+        [
+         72,
+         2.0
+        ],
+        [
+         72,
+         4.25
+        ]
+       ],
+       "fills": [
+        [
+         [
+          72,
+          3.0
+         ],
+         [
+          73,
+          1.0
+         ]
+        ]
+       ],
+       "hits": []
+      }
+     }
+    ],
+    "take": [
+     {
+      "window": 1,
+      "left": {
+       "variant": null,
+       "why": "the tune setting hammer places both hands"
+      }
+     }
+    ],
+    "for": {
+     "left": {
+      "fig": "none",
+      "low": 27
+     },
+     "fill": {
+      "kinds": [
+       "none"
+      ],
+      "amount": 0
+     }
+    },
+    "played": [
+     {
+      "window": 1
+     }
+    ],
+    "refused": [
+     "comp: the tune setting hammer places both hands",
+     "double: the tune setting hammer places both hands",
+     "figure: the tune setting hammer places both hands",
+     "second: the tune setting hammer places both hands"
+    ]
+   }
+  },
+  {
+   "section": "chorus3",
+   "from": 73,
+   "to": 76,
+   "energy": 0.98,
+   "does": "peak",
+   "tune": {
+    "set": "shake",
+    "octave": 1,
+    "inner": 2
+   },
+   "left": {
+    "fig": "tremolo",
+    "low": 27,
+    "grow": 7
+   },
+   "fill": {
+    "kinds": [
+     "hand_over_hand",
+     "call",
+     "octave_run",
+     "echo"
+    ],
+    "amount": 0.87
+   },
+   "dyn": {
+    "from": 109.76,
+    "to": 113.76,
+    "shape": "arch"
+   },
+   "why": "the strong place; kept from last time: setting, octave; new: left hand",
+   "occurrence": {
+    "span": [
+     [
+      73,
+      1
+     ],
+     [
+      77,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
+   },
+   "parts": {
+    "schema": "parts-1",
+    "found": [
+     {
+      "window": [
+       [
+        73,
+        1.0
+       ],
+       [
+        77,
+        1.0
+       ]
+      ],
+      "tune": {
+       "parts": [
+        "hook"
+       ],
+       "notes": 10
+      },
+      "bass": "bass",
+      "parts": {
+       "bass": {
+        "reading": "bass",
+        "attacks": 28,
+        "coincidence": 0.357,
+        "octave": 0.036,
+        "third": 0.107,
+        "poly": 1.0,
+        "repeat": 0.75,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 0.929,
+        "median_dur": 0.45,
+        "kept": 0.0,
+        "tag": "bass",
+        "source": "file",
+        "lowest": 0.964,
+        "over": "row"
+       },
+       "ac1": {
+        "reading": "chords in a rhythm",
+        "attacks": 31,
+        "coincidence": 0.323,
+        "octave": 0.065,
+        "third": 0.065,
+        "poly": 4.645,
+        "repeat": 0.75,
+        "bars": 4,
+        "shape": 0.75,
+        "chord_tones": 0.993,
+        "median_dur": 0.5,
+        "kept": 0.333,
+        "over": "row"
+       },
+       "ac2": {
+        "reading": "chords in a rhythm",
+        "attacks": 20,
+        "coincidence": 0.25,
+        "octave": 0.05,
+        "third": 0.05,
+        "poly": 3.8,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 1.0,
+        "chord_tones": 1.0,
+        "median_dur": 1.0,
+        "kept": 1.0,
+        "over": "row"
+       },
+       "riff": {
+        "reading": "figuration",
+        "attacks": 32,
+        "coincidence": 0.312,
+        "octave": 0.062,
+        "third": 0.062,
+        "poly": 1.0,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 0.5,
+        "chord_tones": 0.938,
+        "median_dur": 1.5,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "arp": {
+        "reading": "chords in a rhythm",
+        "attacks": 12,
+        "coincidence": 0.5,
+        "octave": 0.25,
+        "third": 0.0,
+        "poly": 3.667,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 1.0,
+        "chord_tones": 0.909,
+        "median_dur": 1.5,
+        "kept": 1.0,
+        "over": "row"
+       },
+       "grit": {
+        "reading": "chords in a rhythm",
+        "attacks": 32,
+        "coincidence": 0.312,
+        "octave": 0.062,
+        "third": 0.062,
+        "poly": 3.0,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 0.5,
+        "chord_tones": 0.969,
+        "median_dur": 0.5,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "grit2": {
+        "reading": "chords in a rhythm",
+        "attacks": 8,
+        "coincidence": 0.625,
+        "octave": 0.125,
+        "third": 0.125,
+        "poly": 3.0,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 0.5,
+        "chord_tones": 0.875,
+        "median_dur": 2.0,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "tpt": {
+        "reading": "doubling",
+        "attacks": 10,
+        "coincidence": 1.0,
+        "octave": 1.0,
+        "third": 0.0,
+        "poly": 1.0,
+        "repeat": 0.667,
+        "bars": 3,
+        "shape": 0.333,
+        "chord_tones": 0.8,
+        "median_dur": 1.0,
+        "kept": 0.0,
+        "matched": [
+         [
+          "tpt_b073_t072_p76",
+          "hook/hook_b073_t072_p76"
+         ],
+         [
+          "tpt_b073_t120_p69",
+          "hook/hook_b073_t120_p69"
+         ],
+         [
+          "tpt_b073_t168_p76",
+          "hook/hook_b073_t168_p76"
+         ],
+         [
+          "tpt_b074_t096_p71",
+          "hook/hook_b074_t096_p71"
+         ],
+         [
+          "tpt_b074_t120_p73",
+          "hook/hook_b074_t120_p73"
+         ],
+         [
+          "tpt_b074_t144_p74",
+          "hook/hook_b074_t144_p74"
+         ],
+         [
+          "tpt_b074_t168_p78",
+          "hook/hook_b074_t168_p78"
+         ],
+         [
+          "tpt_b075_t072_p76",
+          "hook/hook_b075_t072_p76"
+         ],
+         [
+          "tpt_b075_t120_p71",
+          "hook/hook_b075_t120_p71"
+         ],
+         [
+          "tpt_b075_t168_p69",
+          "hook/hook_b075_t168_p69"
+         ]
+        ],
+        "over": "row"
+       },
+       "tpt2": {
+        "reading": "second line",
+        "attacks": 7,
+        "coincidence": 1.0,
+        "octave": 0.0,
+        "third": 0.429,
+        "poly": 1.0,
+        "repeat": 0.667,
+        "bars": 3,
+        "shape": 0.5,
+        "chord_tones": 0.714,
+        "median_dur": 1.0,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "cello": {
+        "reading": "a line of its own",
+        "attacks": 7,
+        "coincidence": 0.286,
+        "octave": 0.0,
+        "third": 0.143,
+        "poly": 1.0,
+        "repeat": 0.25,
+        "bars": 4,
+        "shape": 0.5,
+        "chord_tones": 0.857,
+        "median_dur": 2.0,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "voices": {
+        "reading": "chords in a rhythm",
+        "attacks": 4,
+        "coincidence": 0.75,
+        "octave": 0.5,
+        "third": 0.25,
+        "poly": 2.0,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 0.0,
+        "chord_tones": 0.625,
+        "median_dur": 4.0,
+        "kept": 0.0,
+        "over": "row"
+       }
+      },
+      "drums": {
+       "strokes": 31,
+       "kick": [
+        [
+         73,
+         1.0
+        ],
+        [
+         73,
+         1.5
+        ],
+        [
+         73,
+         2.5
+        ],
+        [
+         73,
+         3.0
+        ],
+        [
+         73,
+         4.5
+        ],
+        [
+         74,
+         1.0
+        ],
+        [
+         74,
+         2.5
+        ],
+        [
+         74,
+         3.0
+        ],
+        [
+         74,
+         4.5
+        ],
+        [
+         75,
+         1.0
+        ],
+        [
+         75,
+         1.5
+        ],
+        [
+         75,
+         2.5
+        ],
+        [
+         75,
+         3.0
+        ],
+        [
+         75,
+         4.5
+        ],
+        [
+         76,
+         1.0
+        ],
+        [
+         76,
+         2.5
+        ],
+        [
+         76,
+         3.0
+        ],
+        [
+         76,
+         3.5
+        ],
+        [
+         76,
+         4.5
+        ]
+       ],
+       "snare": [
+        [
+         73,
+         1.75
+        ],
+        [
+         73,
+         2.0
+        ],
+        [
+         73,
+         4.0
+        ],
+        [
+         74,
+         2.0
+        ],
+        [
+         74,
+         3.25
+        ],
+        [
+         74,
+         4.0
+        ],
+        [
+         75,
+         1.75
+        ],
+        [
+         75,
+         2.0
+        ],
+        [
+         75,
+         3.75
+        ],
+        [
+         75,
+         4.0
+        ],
+        [
+         76,
+         2.0
+        ],
+        [
+         76,
+         4.0
+        ]
+       ],
+       "fills": [],
+       "hits": []
+      }
+     }
+    ],
+    "thin": true,
+    "take": [
+     {
+      "window": 1,
+      "double": {
+       "part": "tpt"
+      },
+      "comp": {
+       "part": "ac1"
+      },
+      "figure": {
+       "part": "riff"
+      },
+      "second": {
+       "part": "tpt2"
+      },
+      "counter": {
+       "part": "cello"
+      },
+      "left": {
+       "variant": "under",
+       "part": "bass",
+       "why": "thinner than the setting asks"
+      }
+     }
+    ],
+    "for": {
+     "left": {
+      "fig": "tremolo",
+      "low": 27,
+      "grow": 7
+     },
+     "fill": {
+      "kinds": [
+       "hand_over_hand",
+       "call",
+       "octave_run",
+       "echo"
+      ],
+      "amount": 0.87
+     }
+    },
+    "played": [
+     {
+      "window": 1,
+      "double": {
+       "written": 10,
+       "heard": 10,
+       "of": 10
+      },
+      "comp": {
+       "written": 6,
+       "heard": 6,
+       "of": 31
+      },
+      "figure": {
+       "written": 0,
+       "heard": 0,
+       "of": 32
+      },
+      "second": {
+       "written": 2,
+       "heard": 2,
+       "of": 7
+      },
+      "counter": {
+       "written": 1,
+       "heard": 1,
+       "of": 7
+      }
+     }
+    ]
+   }
+  },
+  {
+   "section": "chorus3",
+   "from": 77,
+   "to": 80,
+   "energy": 1.0,
+   "does": "peak",
+   "tune": {
+    "set": "shake",
+    "octave": 1,
+    "inner": 2
+   },
+   "left": {
+    "fig": "tremolo",
+    "low": 23,
+    "grow": 7
+   },
+   "fill": {
+    "kinds": [
+     "hand_over_hand",
+     "call",
+     "octave_run",
+     "chromatic"
+    ],
+    "amount": 0.88
+   },
+   "join": {
+    "kind": "breath"
+   },
+   "dyn": {
+    "from": 111.0,
+    "to": 115.0,
+    "shape": "arch"
+   },
+   "keep": {
+    "from": [
+     78,
+     4.5
+    ],
+    "to": [
+     80,
+     1.9
+    ],
+    "scope": "tune",
+    "why": "the highest note rings"
+   },
+   "why": "the high point, with the gesture kept for it",
+   "occurrence": {
+    "span": [
+     [
+      77,
+      1
+     ],
+     [
+      81,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
+   },
+   "parts": {
+    "schema": "parts-1",
+    "found": [
+     {
+      "window": [
+       [
+        77,
+        1.0
+       ],
+       [
+        81,
+        1.0
+       ]
+      ],
+      "tune": {
+       "parts": [
+        "hook"
+       ],
+       "notes": 9
+      },
+      "bass": "bass",
+      "parts": {
+       "bass": {
+        "reading": "bass",
+        "attacks": 28,
+        "coincidence": 0.321,
+        "octave": 0.107,
+        "third": 0.071,
+        "poly": 1.0,
+        "repeat": 0.5,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 0.893,
+        "median_dur": 0.45,
+        "kept": 0.0,
+        "tag": "bass",
+        "source": "file",
+        "lowest": 1.0,
+        "over": "row"
+       },
+       "ac1": {
+        "reading": "chords in a rhythm",
+        "attacks": 32,
+        "coincidence": 0.281,
+        "octave": 0.094,
+        "third": 0.062,
+        "poly": 4.5,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 0.5,
+        "chord_tones": 0.972,
+        "median_dur": 0.5,
+        "kept": 0.333,
+        "over": "row"
+       },
+       "ac2": {
+        "reading": "chords in a rhythm",
+        "attacks": 26,
+        "coincidence": 0.231,
+        "octave": 0.077,
+        "third": 0.077,
+        "poly": 3.615,
+        "repeat": 0.5,
+        "bars": 4,
+        "shape": 0.5,
+        "chord_tones": 0.957,
+        "median_dur": 0.5,
+        "kept": 0.333,
+        "over": "row"
+       },
+       "riff": {
+        "reading": "figuration",
+        "attacks": 32,
+        "coincidence": 0.281,
+        "octave": 0.031,
+        "third": 0.125,
+        "poly": 1.0,
+        "repeat": 1.0,
+        "bars": 4,
+        "shape": 0.25,
+        "chord_tones": 0.969,
+        "median_dur": 1.5,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "arp": {
+        "reading": "chords in a rhythm",
+        "attacks": 13,
+        "coincidence": 0.385,
+        "octave": 0.0,
+        "third": 0.154,
+        "poly": 3.692,
+        "repeat": 0.5,
+        "bars": 4,
+        "shape": 0.75,
+        "chord_tones": 0.938,
+        "median_dur": 1.0,
+        "kept": 0.333,
+        "over": "row"
+       },
+       "grit": {
+        "reading": "chords in a rhythm",
+        "attacks": 22,
+        "coincidence": 0.409,
+        "octave": 0.136,
+        "third": 0.091,
+        "poly": 3.0,
+        "repeat": 0.5,
+        "bars": 4,
+        "shape": 0.5,
+        "chord_tones": 0.955,
+        "median_dur": 0.5,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "grit2": {
+        "reading": "comping",
+        "attacks": 11,
+        "coincidence": 0.364,
+        "octave": 0.091,
+        "third": 0.182,
+        "poly": 3.0,
+        "repeat": 0.25,
+        "bars": 4,
+        "shape": 0.5,
+        "chord_tones": 0.909,
+        "median_dur": 1.5,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "tpt": {
+        "reading": "doubling",
+        "attacks": 9,
+        "coincidence": 1.0,
+        "octave": 1.0,
+        "third": 0.0,
+        "poly": 1.0,
+        "repeat": 0.5,
+        "bars": 2,
+        "shape": 0.5,
+        "chord_tones": 0.667,
+        "median_dur": 1.0,
+        "kept": null,
+        "matched": [
+         [
+          "tpt_b077_t000_p69",
+          "hook/hook_b077_t000_p69"
+         ],
+         [
+          "tpt_b077_t024_p74",
+          "hook/hook_b077_t024_p74"
+         ],
+         [
+          "tpt_b077_t072_p71",
+          "hook/hook_b077_t072_p71"
+         ],
+         [
+          "tpt_b077_t096_p76",
+          "hook/hook_b077_t096_p76"
+         ],
+         [
+          "tpt_b077_t144_p73",
+          "hook/hook_b077_t144_p73"
+         ],
+         [
+          "tpt_b077_t168_p78",
+          "hook/hook_b077_t168_p78"
+         ],
+         [
+          "tpt_b078_t048_p76",
+          "hook/hook_b078_t048_p76"
+         ],
+         [
+          "tpt_b078_t072_p80",
+          "hook/hook_b078_t072_p80"
+         ],
+         [
+          "tpt_b078_t168_p81",
+          "hook/hook_b078_t168_p81"
+         ]
+        ],
+        "over": "row"
+       },
+       "tpt2": {
+        "reading": "between",
+        "over": "window",
+        "attacks": 5,
+        "coincidence": 0.6,
+        "octave": 0.0,
+        "third": 0.2,
+        "poly": 1.0,
+        "repeat": 0.333,
+        "bars": 3,
+        "shape": 0.5,
+        "chord_tones": 0.6,
+        "median_dur": 2.0,
+        "kept": 0.0
+       },
+       "cello": {
+        "reading": "figuration",
+        "attacks": 6,
+        "coincidence": 0.333,
+        "octave": 0.0,
+        "third": 0.0,
+        "poly": 1.0,
+        "repeat": 0.5,
+        "bars": 4,
+        "shape": 0.5,
+        "chord_tones": 1.0,
+        "median_dur": 2.0,
+        "kept": 0.0,
+        "over": "row"
+       },
+       "voices": {
+        "reading": "accents",
+        "attacks": 3,
+        "coincidence": 0.667,
+        "octave": 0.333,
+        "third": 0.0,
+        "poly": 2.0,
+        "repeat": 1.0,
+        "bars": 3,
+        "shape": 0.0,
+        "chord_tones": 0.333,
+        "median_dur": 4.0,
+        "kept": 0.0,
+        "matched": [
+         [
+          "voices_b077_t168_p56",
+          "hook/hook_b077_t168_p78"
+         ],
+         [
+          "voices_b078_t168_p57",
+          "hook/hook_b078_t168_p81"
+         ]
+        ],
+        "over": "row"
+       }
+      },
+      "drums": {
+       "strokes": 38,
+       "kick": [
+        [
+         77,
+         1.0
+        ],
+        [
+         77,
+         2.0
+        ],
+        [
+         77,
+         3.0
+        ],
+        [
+         77,
+         4.0
+        ],
+        [
+         78,
+         1.0
+        ],
+        [
+         78,
+         2.0
+        ],
+        [
+         78,
+         3.0
+        ],
+        [
+         78,
+         4.0
+        ],
+        [
+         78,
+         4.5
+        ],
+        [
+         79,
+         1.0
+        ],
+        [
+         79,
+         2.5
+        ],
+        [
+         79,
+         3.5
+        ],
+        [
+         80,
+         1.5
+        ],
+        [
+         80,
+         3.0
+        ]
+       ],
+       "snare": [
+        [
+         77,
+         1.0
+        ],
+        [
+         77,
+         2.0
+        ],
+        [
+         77,
+         3.0
+        ],
+        [
+         77,
+         4.0
+        ],
+        [
+         78,
+         1.0
+        ],
+        [
+         78,
+         1.25
+        ],
+        [
+         78,
+         1.5
+        ],
+        [
+         78,
+         1.75
+        ],
+        [
+         78,
+         2.0
+        ],
+        [
+         78,
+         2.25
+        ],
+        [
+         78,
+         2.5
+        ],
+        [
+         78,
+         2.75
+        ],
+        [
+         78,
+         3.0
+        ],
+        [
+         78,
+         3.25
+        ],
+        [
+         78,
+         3.5
+        ],
+        [
+         78,
+         3.75
+        ],
+        [
+         78,
+         4.0
+        ],
+        [
+         78,
+         4.25
+        ],
+        [
+         78,
+         4.5
+        ],
+        [
+         79,
+         2.0
+        ],
+        [
+         79,
+         4.0
+        ],
+        [
+         80,
+         2.0
+        ],
+        [
+         80,
+         4.0
+        ],
+        [
+         80,
+         4.5
+        ]
+       ],
+       "fills": [
+        [
+         [
+          78,
+          2.0
+         ],
+         [
+          79,
+          1.0
+         ]
+        ],
+        [
+         [
+          80,
+          4.0
+         ],
+         [
+          81,
+          1.0
+         ]
+        ]
+       ],
+       "hits": [
+        [
+         77,
+         1.0
+        ],
+        [
+         78,
+         1.0
+        ],
+        [
+         78,
+         2.0
+        ],
+        [
+         78,
+         3.0
+        ],
+        [
+         78,
+         4.0
+        ],
+        [
+         78,
+         4.5
+        ]
+       ]
+      }
+     }
+    ],
+    "thin": true,
+    "take": [
+     {
+      "window": 1,
+      "drum_fill": {
+       "part": "drums"
+      },
+      "hit": {
+       "part": "drums"
+      },
+      "double": {
+       "part": "tpt"
+      },
+      "accent": {
+       "part": "voices"
+      },
+      "comp": {
+       "part": "ac1"
+      },
+      "figure": {
+       "part": "riff"
+      },
+      "left": {
+       "variant": "under",
+       "part": "bass",
+       "why": "thinner than the setting asks"
+      }
+     }
+    ],
+    "for": {
+     "left": {
+      "fig": "tremolo",
+      "low": 23,
+      "grow": 7
+     },
+     "fill": {
+      "kinds": [
+       "hand_over_hand",
+       "call",
+       "octave_run",
+       "chromatic"
+      ],
+      "amount": 0.88
+     }
+    },
+    "played": [
+     {
+      "window": 1,
+      "drum_fill": {
+       "written": 1,
+       "of": 2
+      },
+      "hit": {
+       "written": 1,
+       "heard": 1,
+       "of": 6
+      },
+      "double": {
+       "written": 9,
+       "heard": 9,
+       "of": 9
+      },
+      "accent": {
+       "written": 0,
+       "heard": 0,
+       "of": 2
+      },
+      "comp": {
+       "written": 17,
+       "heard": 17,
+       "of": 32
+      },
+      "figure": {
+       "written": 11,
+       "heard": 11,
+       "of": 32
+      }
+     }
+    ]
+   }
+  },
+  {
+   "section": "outro",
+   "from": 81,
+   "to": 84,
+   "energy": 0.25,
+   "does": "close",
+   "tune": {
+    "set": "tenor",
+    "octave": -1
+   },
+   "left": {
+    "fig": "none",
+    "low": 36
+   },
+   "fill": {
+    "kinds": [
+     "none"
+    ],
+    "amount": 0
+   },
+   "dyn": {
+    "from": 68.5,
+    "to": 56.5,
+    "shape": "fade"
+   },
+   "time": {
+    "feel": "free",
+    "tempo": 0.86,
+    "rit": 0.2
+   },
+   "why": "the way out",
+   "occurrence": {
+    "span": [
+     [
+      81,
+      1
+     ],
+     [
+      85,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
+   },
+   "parts": {
+    "schema": "parts-1",
+    "found": [
+     {
+      "window": [
+       [
+        81,
+        1.0
+       ],
+       [
+        84,
+        5.0
+       ]
+      ],
+      "tune": {
+       "parts": [
+        "riff"
+       ],
+       "notes": 19
+      },
+      "bass": "bass",
+      "parts": {
+       "bass": {
+        "reading": "bass",
+        "attacks": 4,
+        "coincidence": 1.0,
+        "octave": 0.25,
+        "third": 0.5,
+        "poly": 1.0,
+        "repeat": 0.667,
+        "bars": 3,
+        "shape": 1.0,
+        "chord_tones": 1.0,
+        "median_dur": 2.85,
+        "kept": 0.0,
+        "tag": "bass",
+        "source": "file",
+        "lowest": 1.0,
+        "over": "row"
+       },
+       "ac1": {
+        "reading": "accents",
+        "attacks": 2,
+        "coincidence": 1.0,
+        "octave": 0.0,
+        "third": 0.5,
+        "poly": 5.0,
+        "repeat": 1.0,
+        "bars": 2,
+        "shape": 0.0,
+        "chord_tones": 1.0,
+        "median_dur": 6.0,
+        "kept": null,
+        "matched": [
+         [
+          "ac1_b081_t000_p69",
+          "riff/riff_b081_t000_p74"
+         ],
+         [
+          "ac1_b083_t000_p69",
+          "riff/riff_b083_t000_p73"
+         ]
+        ],
+        "over": "row"
+       },
+       "ac2": {
+        "reading": "accents",
+        "attacks": 1,
+        "coincidence": 1.0,
+        "octave": 0.0,
+        "third": 1.0,
+        "poly": 4.0,
+        "repeat": 1.0,
+        "bars": 1,
+        "shape": 0.0,
+        "chord_tones": 1.0,
+        "median_dur": 8.0,
+        "kept": null,
+        "matched": [
+         [
+          "ac2_b083_t000_p69",
+          "riff/riff_b083_t000_p73"
+         ]
+        ],
+        "over": "row"
+       },
+       "arp": {
+        "reading": "accents",
+        "attacks": 1,
+        "coincidence": 1.0,
+        "octave": 0.0,
+        "third": 1.0,
+        "poly": 4.0,
+        "repeat": 1.0,
+        "bars": 1,
+        "shape": 0.0,
+        "chord_tones": 1.0,
+        "median_dur": 8.0,
+        "kept": null,
+        "matched": [
+         [
+          "arp_b083_t000_p64",
+          "riff/riff_b083_t000_p73"
+         ]
+        ],
+        "over": "row"
+       },
+       "grit": {
+        "reading": "accents",
+        "attacks": 1,
+        "coincidence": 1.0,
+        "octave": 1.0,
+        "third": 0.0,
+        "poly": 3.0,
+        "repeat": 1.0,
+        "bars": 1,
+        "shape": 0.0,
+        "chord_tones": 1.0,
+        "median_dur": 3.5,
+        "kept": null,
+        "matched": [
+         [
+          "grit_b081_t000_p62",
+          "riff/riff_b081_t000_p74"
+         ]
+        ],
+        "over": "row"
+       },
+       "grit2": {
+        "reading": "accents",
+        "attacks": 1,
+        "coincidence": 1.0,
+        "octave": 1.0,
+        "third": 0.0,
+        "poly": 3.0,
+        "repeat": 1.0,
+        "bars": 1,
+        "shape": 0.0,
+        "chord_tones": 1.0,
+        "median_dur": 3.5,
+        "kept": null,
+        "matched": [
+         [
+          "grit2_b081_t000_p62",
+          "riff/riff_b081_t000_p74"
+         ]
+        ],
+        "over": "row"
+       }
+      },
+      "drums": {
+       "strokes": 3,
+       "kick": [
+        [
+         81,
+         1.0
+        ],
+        [
+         83,
+         1.0
+        ]
+       ],
+       "snare": [
+        [
+         81,
+         1.0
+        ]
+       ],
+       "fills": [],
+       "hits": [
+        [
+         81,
+         1.0
+        ]
+       ]
+      }
+     }
+    ],
+    "take": [
+     {
+      "window": 1,
+      "left": {
+       "variant": null,
+       "why": "the tune setting tenor places both hands"
+      }
+     }
+    ],
+    "for": {
+     "left": {
+      "fig": "none",
+      "low": 36
+     },
+     "fill": {
+      "kinds": [
+       "none"
+      ],
+      "amount": 0
+     }
+    },
+    "played": [
+     {
+      "window": 1
+     }
+    ],
+    "refused": [
+     "accent: the tune setting tenor places both hands",
+     "hit: the tune setting tenor places both hands"
+    ]
+   }
+  }
+ ],
+ "motifs": {
+  "call": {
+   "from": [
+    65,
+    2.5
+   ],
+   "to": [
+    65,
+    4.75
+   ]
+  }
+ },
+ "parts_sections": {
+  "schema": "parts-1",
+  "sections": [
+   {
+    "section": "intro",
+    "bars": [
+     1,
+     8
+    ],
+    "bass": "bass",
+    "bass_why": "lowest at 100% of its attacks",
+    "parts": {
+     "bass": {
+      "reading": "bass",
+      "attacks": 24,
+      "coincidence": 1.0,
+      "octave": 0.375,
+      "third": 0.208,
+      "poly": 1.0,
+      "repeat": 1.0,
+      "bars": 4,
+      "shape": 0.25,
+      "chord_tones": 0.875,
+      "median_dur": 0.45,
+      "kept": 0.0,
+      "tag": "bass",
+      "source": "file",
+      "lowest": 1.0
+     },
+     "ac1": {
+      "reading": "comping",
+      "attacks": 28,
+      "coincidence": 1.0,
+      "octave": 0.214,
+      "third": 0.179,
+      "poly": 4.571,
+      "repeat": 0.333,
+      "bars": 6,
+      "shape": 0.5,
+      "chord_tones": 1.0,
+      "median_dur": 0.5,
+      "kept": 0.2
+     },
+     "arp": {
+      "reading": "chords in a rhythm",
+      "attacks": 12,
+      "coincidence": 1.0,
+      "octave": 0.583,
+      "third": 0.083,
+      "poly": 3.667,
+      "repeat": 1.0,
+      "bars": 4,
+      "shape": 1.0,
+      "chord_tones": 1.0,
+      "median_dur": 1.0,
+      "kept": 1.0
+     }
+    },
+    "drums": {
+     "strokes": 25,
+     "kick": [
+      [
+       5,
+       1.0
+      ],
+      [
+       5,
+       2.5
+      ],
+      [
+       5,
+       3.5
+      ],
+      [
+       6,
+       1.5
+      ],
+      [
+       6,
+       3.0
+      ],
+      [
+       7,
+       1.0
+      ],
+      [
+       7,
+       2.5
+      ],
+      [
+       7,
+       3.5
+      ],
+      [
+       8,
+       1.5
+      ],
+      [
+       8,
+       3.0
+      ]
+     ],
+     "snare": [
+      [
+       4,
+       4.0
+      ],
+      [
+       4,
+       4.25
+      ],
+      [
+       4,
+       4.5
+      ],
+      [
+       5,
+       1.75
+      ],
+      [
+       5,
+       2.0
+      ],
+      [
+       5,
+       4.0
+      ],
+      [
+       6,
+       2.0
+      ],
+      [
+       6,
+       2.75
+      ],
+      [
+       6,
+       4.0
+      ],
+      [
+       7,
+       1.75
+      ],
+      [
+       7,
+       2.0
+      ],
+      [
+       7,
+       4.0
+      ],
+      [
+       8,
+       2.0
+      ],
+      [
+       8,
+       4.0
+      ],
+      [
+       8,
+       4.25
+      ]
+     ],
+     "fills": [
+      [
+       [
+        4,
+        3.0
+       ],
+       [
+        5,
+        1.0
+       ]
+      ],
+      [
+       [
+        8,
+        4.0
+       ],
+       [
+        9,
+        1.0
+       ]
+      ]
+     ],
+     "hits": []
+    }
+   },
+   {
+    "section": "verse1",
+    "bars": [
+     9,
+     16
+    ],
+    "bass": "bass",
+    "bass_why": "lowest at 100% of its attacks",
+    "parts": {
+     "bass": {
+      "reading": "bass",
+      "attacks": 35,
+      "coincidence": 0.4,
+      "octave": 0.057,
+      "third": 0.057,
+      "poly": 1.0,
+      "repeat": 0.375,
+      "bars": 8,
+      "shape": 0.125,
+      "chord_tones": 0.8,
+      "median_dur": 0.45,
+      "kept": 0.0,
+      "tag": "bass",
+      "source": "file",
+      "lowest": 1.0
+     },
+     "ac1": {
+      "reading": "chords in a rhythm",
+      "attacks": 48,
+      "coincidence": 0.479,
+      "octave": 0.042,
+      "third": 0.167,
+      "poly": 4.5,
+      "repeat": 0.75,
+      "bars": 8,
+      "shape": 1.0,
+      "chord_tones": 1.0,
+      "median_dur": 0.5,
+      "kept": 1.0
+     },
+     "riff": {
+      "reading": "a line of its own",
+      "attacks": 21,
+      "coincidence": 0.0,
+      "octave": 0.0,
+      "third": 0.0,
+      "poly": 1.0,
+      "repeat": 1.0,
+      "bars": 3,
+      "shape": 0.333,
+      "chord_tones": 1.0,
+      "median_dur": 1.0,
+      "kept": null
+     },
+     "arp": {
+      "reading": "figuration",
+      "attacks": 32,
+      "coincidence": 0.531,
+      "octave": 0.094,
+      "third": 0.062,
+      "poly": 1.0,
+      "repeat": 1.0,
+      "bars": 4,
+      "shape": 0.5,
+      "chord_tones": 1.0,
+      "median_dur": 1.5,
+      "kept": 0.0
+     }
+    },
+    "drums": {
+     "strokes": 41,
+     "kick": [
+      [
+       9,
+       1.0
+      ],
+      [
+       9,
+       3.0
+      ],
+      [
+       10,
+       1.0
+      ],
+      [
+       10,
+       2.5
+      ],
+      [
+       10,
+       3.0
+      ],
+      [
+       11,
+       1.0
+      ],
+      [
+       11,
+       3.0
+      ],
+      [
+       12,
+       1.0
+      ],
+      [
+       12,
+       2.5
+      ],
+      [
+       12,
+       3.0
+      ],
+      [
+       13,
+       1.0
+      ],
+      [
+       13,
+       2.5
+      ],
+      [
+       13,
+       3.0
+      ],
+      [
+       14,
+       1.0
+      ],
+      [
+       14,
+       2.5
+      ],
+      [
+       14,
+       3.0
+      ],
+      [
+       14,
+       4.5
+      ],
+      [
+       15,
+       1.0
+      ],
+      [
+       15,
+       2.5
+      ],
+      [
+       15,
+       3.0
+      ],
+      [
+       16,
+       1.0
+      ],
+      [
+       16,
+       2.5
+      ],
+      [
+       16,
+       3.0
+      ],
+      [
+       16,
+       4.5
+      ]
+     ],
+     "snare": [
+      [
+       9,
+       2.0
+      ],
+      [
+       9,
+       4.0
+      ],
+      [
+       10,
+       2.0
+      ],
+      [
+       10,
+       4.0
+      ],
+      [
+       11,
+       2.0
+      ],
+      [
+       11,
+       4.0
+      ],
+      [
+       12,
+       2.0
+      ],
+      [
+       12,
+       4.0
+      ],
+      [
+       13,
+       2.0
+      ],
+      [
+       13,
+       4.0
+      ],
+      [
+       14,
+       2.0
+      ],
+      [
+       14,
+       4.0
+      ],
+      [
+       15,
+       2.0
+      ],
+      [
+       15,
+       4.0
+      ],
+      [
+       16,
+       2.0
+      ],
+      [
+       16,
+       4.0
+      ],
+      [
+       16,
+       4.25
+      ]
+     ],
+     "fills": [
+      [
+       [
+        16,
+        4.0
+       ],
+       [
+        17,
+        1.0
+       ]
+      ]
+     ],
+     "hits": []
+    }
+   },
+   {
+    "section": "lift1",
+    "bars": [
+     17,
+     20
+    ],
+    "bass": "bass",
+    "bass_why": "lowest at 96% of its attacks",
+    "parts": {
+     "bass": {
+      "reading": "bass",
+      "attacks": 27,
+      "coincidence": 0.741,
+      "octave": 0.148,
+      "third": 0.444,
+      "poly": 1.0,
+      "repeat": 0.75,
+      "bars": 4,
+      "shape": 0.5,
+      "chord_tones": 1.0,
+      "median_dur": 0.45,
+      "kept": 0.0,
+      "tag": "bass",
+      "source": "file",
+      "lowest": 0.963
+     },
+     "ac1": {
+      "reading": "chords in a rhythm",
+      "attacks": 27,
+      "coincidence": 0.741,
+      "octave": 0.111,
+      "third": 0.222,
+      "poly": 4.704,
+      "repeat": 0.75,
+      "bars": 4,
+      "shape": 0.75,
+      "chord_tones": 0.992,
+      "median_dur": 0.5,
+      "kept": 0.667
+     },
+     "riff": {
+      "reading": "comping",
+      "attacks": 6,
+      "coincidence": 1.0,
+      "octave": 0.167,
+      "third": 0.333,
+      "poly": 2.0,
+      "repeat": 0.5,
+      "bars": 2,
+      "shape": 1.0,
+      "chord_tones": 1.0,
+      "median_dur": 1.25,
+      "kept": null
+     },
+     "arp": {
+      "reading": "second line",
+      "attacks": 18,
+      "coincidence": 0.889,
+      "octave": 0.278,
+      "third": 0.278,
+      "poly": 1.333,
+      "repeat": 0.5,
+      "bars": 4,
+      "shape": 0.5,
+      "chord_tones": 1.0,
+      "median_dur": 1.0,
+      "kept": 0.333
+     },
+     "grit": {
+      "reading": "chords in a rhythm",
+      "attacks": 27,
+      "coincidence": 0.741,
+      "octave": 0.0,
+      "third": 0.296,
+      "poly": 2.111,
+      "repeat": 0.75,
+      "bars": 4,
+      "shape": 0.25,
+      "chord_tones": 1.0,
+      "median_dur": 0.45,
+      "kept": 0.0
+     },
+     "hook": {
+      "reading": "comping",
+      "attacks": 4,
+      "coincidence": 0.0,
+      "octave": 0.0,
+      "third": 0.0,
+      "poly": 2.25,
+      "repeat": 1.0,
+      "bars": 1,
+      "shape": 1.0,
+      "chord_tones": 0.444,
+      "median_dur": 0.39,
+      "kept": null
+     }
+    },
+    "drums": {
+     "strokes": 28,
+     "kick": [
+      [
+       17,
+       1.0
+      ],
+      [
+       17,
+       3.0
+      ],
+      [
+       18,
+       1.0
+      ],
+      [
+       18,
+       3.0
+      ],
+      [
+       19,
+       1.0
+      ],
+      [
+       19,
+       2.0
+      ],
+      [
+       19,
+       3.0
+      ],
+      [
+       19,
+       4.0
+      ],
+      [
+       20,
+       1.0
+      ],
+      [
+       20,
+       2.5
+      ],
+      [
+       20,
+       4.5
+      ]
+     ],
+     "snare": [
+      [
+       17,
+       2.0
+      ],
+      [
+       17,
+       4.0
+      ],
+      [
+       18,
+       2.0
+      ],
+      [
+       18,
+       4.0
+      ],
+      [
+       19,
+       1.0
+      ],
+      [
+       19,
+       1.5
+      ],
+      [
+       19,
+       2.0
+      ],
+      [
+       19,
+       2.5
+      ],
+      [
+       19,
+       3.0
+      ],
+      [
+       19,
+       3.5
+      ],
+      [
+       19,
+       4.0
+      ],
+      [
+       19,
+       4.5
+      ],
+      [
+       19,
+       4.75
+      ],
+      [
+       20,
+       1.0
+      ],
+      [
+       20,
+       2.5
+      ],
+      [
+       20,
+       4.25
+      ],
+      [
+       20,
+       4.5
+      ]
+     ],
+     "fills": [
+      [
+       [
+        17,
+        2.0
+       ],
+       [
+        18,
+        1.0
+       ]
+      ],
+      [
+       [
+        18,
+        2.0
+       ],
+       [
+        19,
+        1.0
+       ]
+      ],
+      [
+       [
+        19,
+        2.0
+       ],
+       [
+        20,
+        1.0
+       ]
+      ]
+     ],
+     "hits": [
+      [
+       20,
+       1.0
+      ],
+      [
+       20,
+       2.5
+      ],
+      [
+       20,
+       4.5
+      ]
+     ]
+    }
+   },
+   {
+    "section": "chorus1",
+    "bars": [
+     21,
+     28
+    ],
+    "bass": "bass",
+    "bass_why": "lowest at 100% of its attacks",
+    "parts": {
+     "bass": {
+      "reading": "bass",
+      "attacks": 61,
+      "coincidence": 0.393,
+      "octave": 0.033,
+      "third": 0.082,
+      "poly": 1.0,
+      "repeat": 0.625,
+      "bars": 8,
+      "shape": 0.25,
+      "chord_tones": 0.934,
+      "median_dur": 0.45,
+      "kept": 0.0,
+      "tag": "bass",
+      "source": "file",
+      "lowest": 1.0
+     },
+     "ac1": {
+      "reading": "chords in a rhythm",
+      "attacks": 56,
+      "coincidence": 0.411,
+      "octave": 0.054,
+      "third": 0.107,
+      "poly": 4.571,
+      "repeat": 1.0,
+      "bars": 8,
+      "shape": 1.0,
+      "chord_tones": 0.988,
+      "median_dur": 0.5,
+      "kept": 1.0
+     },
+     "ac2": {
+      "reading": "chords in a rhythm",
+      "attacks": 32,
+      "coincidence": 0.438,
+      "octave": 0.062,
+      "third": 0.125,
+      "poly": 3.5,
+      "repeat": 1.0,
+      "bars": 8,
+      "shape": 1.0,
+      "chord_tones": 1.0,
+      "median_dur": 0.75,
+      "kept": 1.0
+     },
+     "riff": {
+      "reading": "riff",
+      "attacks": 25,
+      "coincidence": 0.4,
+      "octave": 0.04,
+      "third": 0.04,
+      "poly": 1.72,
+      "repeat": 0.571,
+      "bars": 7,
+      "shape": 0.857,
+      "chord_tones": 1.0,
+      "median_dur": 1.5,
+      "kept": 0.667
+     },
+     "arp": {
+      "reading": "figuration",
+      "attacks": 64,
+      "coincidence": 0.375,
+      "octave": 0.078,
+      "third": 0.031,
+      "poly": 1.0,
+      "repeat": 1.0,
+      "bars": 8,
+      "shape": 0.25,
+      "chord_tones": 1.0,
+      "median_dur": 1.5,
+      "kept": 0.0
+     },
+     "grit": {
+      "reading": "chords in a rhythm",
+      "attacks": 24,
+      "coincidence": 0.625,
+      "octave": 0.125,
+      "third": 0.167,
+      "poly": 3.0,
+      "repeat": 0.625,
+      "bars": 8,
+      "shape": 0.25,
+      "chord_tones": 0.944,
+      "median_dur": 1.0,
+      "kept": 0.0
+     }
+    },
+    "drums": {
+     "strokes": 54,
+     "kick": [
+      [
+       21,
+       1.0
+      ],
+      [
+       21,
+       2.5
+      ],
+      [
+       21,
+       3.0
+      ],
+      [
+       21,
+       4.5
+      ],
+      [
+       22,
+       1.0
+      ],
+      [
+       22,
+       2.5
+      ],
+      [
+       22,
+       3.0
+      ],
+      [
+       22,
+       4.5
+      ],
+      [
+       23,
+       1.0
+      ],
+      [
+       23,
+       2.5
+      ],
+      [
+       23,
+       3.0
+      ],
+      [
+       23,
+       4.5
+      ],
+      [
+       24,
+       1.0
+      ],
+      [
+       24,
+       2.5
+      ],
+      [
+       24,
+       3.0
+      ],
+      [
+       24,
+       3.5
+      ],
+      [
+       25,
+       1.0
+      ],
+      [
+       25,
+       2.5
+      ],
+      [
+       25,
+       3.0
+      ],
+      [
+       25,
+       4.5
+      ],
+      [
+       26,
+       1.0
+      ],
+      [
+       26,
+       2.5
+      ],
+      [
+       26,
+       3.0
+      ],
+      [
+       26,
+       4.5
+      ],
+      [
+       27,
+       1.0
+      ],
+      [
+       27,
+       2.5
+      ],
+      [
+       27,
+       3.0
+      ],
+      [
+       27,
+       4.5
+      ],
+      [
+       28,
+       1.0
+      ],
+      [
+       28,
+       2.5
+      ]
+     ],
+     "snare": [
+      [
+       21,
+       1.75
+      ],
+      [
+       21,
+       2.0
+      ],
+      [
+       21,
+       4.0
+      ],
+      [
+       22,
+       2.0
+      ],
+      [
+       22,
+       3.25
+      ],
+      [
+       22,
+       4.0
+      ],
+      [
+       23,
+       1.75
+      ],
+      [
+       23,
+       2.0
+      ],
+      [
+       23,
+       3.75
+      ],
+      [
+       23,
+       4.0
+      ],
+      [
+       24,
+       2.0
+      ],
+      [
+       24,
+       4.0
+      ],
+      [
+       25,
+       1.75
+      ],
+      [
+       25,
+       2.0
+      ],
+      [
+       25,
+       4.0
+      ],
+      [
+       26,
+       2.0
+      ],
+      [
+       26,
+       3.25
+      ],
+      [
+       26,
+       4.0
+      ],
+      [
+       27,
+       1.75
+      ],
+      [
+       27,
+       2.0
+      ],
+      [
+       27,
+       3.75
+      ],
+      [
+       27,
+       4.0
+      ],
+      [
+       28,
+       2.0
+      ],
+      [
+       28,
+       4.25
+      ]
+     ],
+     "fills": [
+      [
+       [
+        28,
+        3.0
+       ],
+       [
+        29,
+        1.0
+       ]
+      ]
+     ],
+     "hits": []
+    }
+   },
+   {
+    "section": "turn",
+    "bars": [
+     29,
+     32
+    ],
+    "bass": "bass",
+    "bass_why": "lowest at 100% of its attacks",
+    "parts": {
+     "bass": {
+      "reading": "bass",
+      "attacks": 24,
+      "coincidence": 1.0,
+      "octave": 0.375,
+      "third": 0.208,
+      "poly": 1.0,
+      "repeat": 1.0,
+      "bars": 4,
+      "shape": 0.25,
+      "chord_tones": 0.875,
+      "median_dur": 0.45,
+      "kept": 0.0,
+      "tag": "bass",
+      "source": "file",
+      "lowest": 1.0
+     },
+     "ac1": {
+      "reading": "chords in a rhythm",
+      "attacks": 26,
+      "coincidence": 1.0,
+      "octave": 0.231,
+      "third": 0.154,
+      "poly": 4.538,
+      "repeat": 0.5,
+      "bars": 4,
+      "shape": 0.5,
+      "chord_tones": 1.0,
+      "median_dur": 0.5,
+      "kept": 0.0
+     },
+     "ac2": {
+      "reading": "chords in a rhythm",
+      "attacks": 16,
+      "coincidence": 1.0,
+      "octave": 0.25,
+      "third": 0.125,
+      "poly": 3.5,
+      "repeat": 1.0,
+      "bars": 4,
+      "shape": 1.0,
+      "chord_tones": 1.0,
+      "median_dur": 0.75,
+      "kept": 1.0
+     },
+     "arp": {
+      "reading": "chords in a rhythm",
+      "attacks": 12,
+      "coincidence": 1.0,
+      "octave": 0.583,
+      "third": 0.083,
+      "poly": 3.667,
+      "repeat": 1.0,
+      "bars": 4,
+      "shape": 1.0,
+      "chord_tones": 1.0,
+      "median_dur": 1.0,
+      "kept": 1.0
+     },
+     "grit": {
+      "reading": "chords in a rhythm",
+      "attacks": 12,
+      "coincidence": 1.0,
+      "octave": 0.083,
+      "third": 0.167,
+      "poly": 3.0,
+      "repeat": 0.5,
+      "bars": 4,
+      "shape": 1.0,
+      "chord_tones": 1.0,
+      "median_dur": 1.25,
+      "kept": 0.0
+     }
+    },
+    "drums": {
+     "strokes": 22,
+     "kick": [
+      [
+       29,
+       1.0
+      ],
+      [
+       29,
+       2.5
+      ],
+      [
+       29,
+       3.5
+      ],
+      [
+       30,
+       1.5
+      ],
+      [
+       30,
+       3.0
+      ],
+      [
+       31,
+       1.0
+      ],
+      [
+       31,
+       2.5
+      ],
+      [
+       31,
+       3.5
+      ],
+      [
+       32,
+       1.5
+      ],
+      [
+       32,
+       3.0
+      ]
+     ],
+     "snare": [
+      [
+       29,
+       1.75
+      ],
+      [
+       29,
+       2.0
+      ],
+      [
+       29,
+       4.0
+      ],
+      [
+       30,
+       2.0
+      ],
+      [
+       30,
+       2.75
+      ],
+      [
+       30,
+       4.0
+      ],
+      [
+       31,
+       1.75
+      ],
+      [
+       31,
+       2.0
+      ],
+      [
+       31,
+       4.0
+      ],
+      [
+       32,
+       2.0
+      ],
+      [
+       32,
+       4.0
+      ],
+      [
+       32,
+       4.5
+      ]
+     ],
+     "fills": [
+      [
+       [
+        32,
+        4.0
+       ],
+       [
+        33,
+        1.0
+       ]
+      ]
+     ],
+     "hits": []
+    }
+   },
+   {
+    "section": "verse2",
+    "bars": [
+     33,
+     40
+    ],
+    "bass": "bass",
+    "bass_why": "lowest at 100% of its attacks",
+    "parts": {
+     "bass": {
+      "reading": "bass",
+      "attacks": 44,
+      "coincidence": 0.477,
+      "octave": 0.114,
+      "third": 0.114,
+      "poly": 1.0,
+      "repeat": 0.375,
+      "bars": 8,
+      "shape": 0.125,
+      "chord_tones": 0.886,
+      "median_dur": 0.45,
+      "kept": 0.0,
+      "tag": "bass",
+      "source": "file",
+      "lowest": 1.0
+     },
+     "ac1": {
+      "reading": "chords in a rhythm",
+      "attacks": 48,
+      "coincidence": 0.479,
+      "octave": 0.104,
+      "third": 0.125,
+      "poly": 4.5,
+      "repeat": 0.5,
+      "bars": 8,
+      "shape": 1.0,
+      "chord_tones": 1.0,
+      "median_dur": 0.5,
+      "kept": 1.0
+     },
+     "riff": {
+      "reading": "a line of its own",
+      "attacks": 7,
+      "coincidence": 0.0,
+      "octave": 0.0,
+      "third": 0.0,
+      "poly": 1.0,
+      "repeat": 1.0,
+      "bars": 1,
+      "shape": 1.0,
+      "chord_tones": 1.0,
+      "median_dur": 1.0,
+      "kept": null
+     },
+     "arp": {
+      "reading": "figuration",
+      "attacks": 64,
+      "coincidence": 0.484,
+      "octave": 0.062,
+      "third": 0.047,
+      "poly": 1.0,
+      "repeat": 1.0,
+      "bars": 8,
+      "shape": 0.375,
+      "chord_tones": 1.0,
+      "median_dur": 1.5,
+      "kept": 0.0
+     },
+     "lead": {
+      "reading": "a line of its own",
+      "attacks": 8,
+      "coincidence": 0.0,
+      "octave": 0.0,
+      "third": 0.0,
+      "poly": 1.0,
+      "repeat": 0.5,
+      "bars": 2,
+      "shape": 0.5,
+      "chord_tones": 1.0,
+      "median_dur": 0.5,
+      "kept": null
+     }
+    },
+    "drums": {
+     "strokes": 53,
+     "kick": [
+      [
+       33,
+       1.0
+      ],
+      [
+       33,
+       2.5
+      ],
+      [
+       33,
+       3.5
+      ],
+      [
+       34,
+       1.0
+      ],
+      [
+       34,
+       2.5
+      ],
+      [
+       34,
+       4.5
+      ],
+      [
+       35,
+       1.0
+      ],
+      [
+       35,
+       2.5
+      ],
+      [
+       35,
+       3.5
+      ],
+      [
+       36,
+       1.0
+      ],
+      [
+       36,
+       2.5
+      ],
+      [
+       36,
+       4.5
+      ],
+      [
+       37,
+       1.0
+      ],
+      [
+       37,
+       2.5
+      ],
+      [
+       37,
+       3.5
+      ],
+      [
+       38,
+       1.0
+      ],
+      [
+       38,
+       2.5
+      ],
+      [
+       38,
+       4.5
+      ],
+      [
+       39,
+       1.0
+      ],
+      [
+       39,
+       2.5
+      ],
+      [
+       39,
+       3.5
+      ],
+      [
+       40,
+       1.0
+      ],
+      [
+       40,
+       2.5
+      ],
+      [
+       40,
+       4.5
+      ]
+     ],
+     "snare": [
+      [
+       33,
+       2.0
+      ],
+      [
+       33,
+       2.75
+      ],
+      [
+       33,
+       4.0
+      ],
+      [
+       34,
+       1.75
+      ],
+      [
+       34,
+       2.0
+      ],
+      [
+       34,
+       3.75
+      ],
+      [
+       34,
+       4.0
+      ],
+      [
+       35,
+       2.0
+      ],
+      [
+       35,
+       2.75
+      ],
+      [
+       35,
+       4.0
+      ],
+      [
+       36,
+       1.75
+      ],
+      [
+       36,
+       2.0
+      ],
+      [
+       36,
+       3.75
+      ],
+      [
+       36,
+       4.0
+      ],
+      [
+       37,
+       2.0
+      ],
+      [
+       37,
+       2.75
+      ],
+      [
+       37,
+       4.0
+      ],
+      [
+       38,
+       1.75
+      ],
+      [
+       38,
+       2.0
+      ],
+      [
+       38,
+       3.75
+      ],
+      [
+       38,
+       4.0
+      ],
+      [
+       39,
+       2.0
+      ],
+      [
+       39,
+       2.75
+      ],
+      [
+       39,
+       4.0
+      ],
+      [
+       40,
+       1.75
+      ],
+      [
+       40,
+       2.0
+      ],
+      [
+       40,
+       3.75
+      ],
+      [
+       40,
+       4.0
+      ],
+      [
+       40,
+       4.25
+      ]
+     ],
+     "fills": [
+      [
+       [
+        40,
+        3.75
+       ],
+       [
+        41,
+        1.0
+       ]
+      ]
+     ],
+     "hits": []
+    }
+   },
+   {
+    "section": "lift2",
+    "bars": [
+     41,
+     44
+    ],
+    "bass": "bass",
+    "bass_why": "lowest at 96% of its attacks",
+    "parts": {
+     "bass": {
+      "reading": "bass",
+      "attacks": 27,
+      "coincidence": 0.778,
+      "octave": 0.148,
+      "third": 0.481,
+      "poly": 1.0,
+      "repeat": 0.75,
+      "bars": 4,
+      "shape": 0.5,
+      "chord_tones": 1.0,
+      "median_dur": 0.45,
+      "kept": 0.0,
+      "tag": "bass",
+      "source": "file",
+      "lowest": 0.963
+     },
+     "ac1": {
+      "reading": "chords in a rhythm",
+      "attacks": 27,
+      "coincidence": 0.778,
+      "octave": 0.111,
+      "third": 0.259,
+      "poly": 4.704,
+      "repeat": 0.75,
+      "bars": 4,
+      "shape": 0.75,
+      "chord_tones": 0.992,
+      "median_dur": 0.5,
+      "kept": 0.667
+     },
+     "riff": {
+      "reading": "comping",
+      "attacks": 6,
+      "coincidence": 1.0,
+      "octave": 0.167,
+      "third": 0.333,
+      "poly": 2.0,
+      "repeat": 0.5,
+      "bars": 2,
+      "shape": 1.0,
+      "chord_tones": 1.0,
+      "median_dur": 1.25,
+      "kept": null
+     },
+     "arp": {
+      "reading": "second line",
+      "attacks": 18,
+      "coincidence": 0.889,
+      "octave": 0.278,
+      "third": 0.278,
+      "poly": 1.333,
+      "repeat": 0.5,
+      "bars": 4,
+      "shape": 0.5,
+      "chord_tones": 1.0,
+      "median_dur": 1.0,
+      "kept": 0.333
+     },
+     "grit": {
+      "reading": "chords in a rhythm",
+      "attacks": 27,
+      "coincidence": 0.778,
+      "octave": 0.0,
+      "third": 0.333,
+      "poly": 2.111,
+      "repeat": 0.75,
+      "bars": 4,
+      "shape": 0.25,
+      "chord_tones": 1.0,
+      "median_dur": 0.45,
+      "kept": 0.0
+     },
+     "lead": {
+      "reading": "doubling",
+      "attacks": 20,
+      "coincidence": 1.0,
+      "octave": 1.0,
+      "third": 0.0,
+      "poly": 1.0,
+      "repeat": 0.667,
+      "bars": 3,
+      "shape": 0.333,
+      "chord_tones": 0.85,
+      "median_dur": 0.5,
+      "kept": 0.0,
+      "matched": [
+       [
+        "lead_b041_t000_p62",
+        "tpt/tpt_b041_t000_p62"
+       ],
+       [
+        "lead_b041_t024_p62",
+        "tpt/tpt_b041_t024_p62"
+       ],
+       [
+        "lead_b041_t048_p59",
+        "tpt/tpt_b041_t048_p59"
+       ],
+       [
+        "lead_b041_t072_p62",
+        "tpt/tpt_b041_t072_p62"
+       ],
+       [
+        "lead_b041_t096_p64",
+        "tpt/tpt_b041_t096_p64"
+       ],
+       [
+        "lead_b041_t120_p64",
+        "tpt/tpt_b041_t120_p64"
+       ],
+       [
+        "lead_b041_t144_p61",
+        "tpt/tpt_b041_t144_p61"
+       ],
+       [
+        "lead_b041_t168_p64",
+        "tpt/tpt_b041_t168_p64"
+       ],
+       [
+        "lead_b042_t000_p66",
+        "tpt/tpt_b042_t000_p66"
+       ],
+       [
+        "lead_b042_t024_p66",
+        "tpt/tpt_b042_t024_p66"
+       ],
+       [
+        "lead_b042_t048_p62",
+        "tpt/tpt_b042_t048_p62"
+       ],
+       [
+        "lead_b042_t072_p66",
+        "tpt/tpt_b042_t072_p66"
+       ],
+       [
+        "lead_b042_t096_p69",
+        "tpt/tpt_b042_t096_p69"
+       ],
+       [
+        "lead_b042_t120_p69",
+        "tpt/tpt_b042_t120_p69"
+       ],
+       [
+        "lead_b042_t144_p64",
+        "tpt/tpt_b042_t144_p64"
+       ],
+       [
+        "lead_b042_t168_p73",
+        "tpt/tpt_b042_t168_p73"
+       ],
+       [
+        "lead_b043_t072_p71",
+        "tpt/tpt_b043_t072_p71"
+       ],
+       [
+        "lead_b043_t096_p69",
+        "tpt/tpt_b043_t096_p69"
+       ],
+       [
+        "lead_b043_t120_p66",
+        "tpt/tpt_b043_t120_p66"
+       ],
+       [
+        "lead_b043_t168_p71",
+        "tpt/tpt_b043_t168_p71"
+       ]
+      ]
+     },
+     "hook": {
+      "reading": "comping",
+      "attacks": 4,
+      "coincidence": 1.0,
+      "octave": 1.0,
+      "third": 0.0,
+      "poly": 2.25,
+      "repeat": 1.0,
+      "bars": 1,
+      "shape": 1.0,
+      "chord_tones": 0.444,
+      "median_dur": 0.39,
+      "kept": null
+     }
+    },
+    "drums": {
+     "strokes": 28,
+     "kick": [
+      [
+       41,
+       1.0
+      ],
+      [
+       41,
+       3.0
+      ],
+      [
+       42,
+       1.0
+      ],
+      [
+       42,
+       3.0
+      ],
+      [
+       43,
+       1.0
+      ],
+      [
+       43,
+       2.0
+      ],
+      [
+       43,
+       3.0
+      ],
+      [
+       43,
+       4.0
+      ],
+      [
+       44,
+       1.0
+      ],
+      [
+       44,
+       2.5
+      ],
+      [
+       44,
+       4.5
+      ]
+     ],
+     "snare": [
+      [
+       41,
+       2.0
+      ],
+      [
+       41,
+       4.0
+      ],
+      [
+       42,
+       2.0
+      ],
+      [
+       42,
+       4.0
+      ],
+      [
+       43,
+       1.0
+      ],
+      [
+       43,
+       1.5
+      ],
+      [
+       43,
+       2.0
+      ],
+      [
+       43,
+       2.5
+      ],
+      [
+       43,
+       3.0
+      ],
+      [
+       43,
+       3.5
+      ],
+      [
+       43,
+       4.0
+      ],
+      [
+       43,
+       4.5
+      ],
+      [
+       43,
+       4.75
+      ],
+      [
+       44,
+       1.0
+      ],
+      [
+       44,
+       2.5
+      ],
+      [
+       44,
+       4.25
+      ],
+      [
+       44,
+       4.5
+      ]
+     ],
+     "fills": [
+      [
+       [
+        41,
+        2.0
+       ],
+       [
+        42,
+        1.0
+       ]
+      ],
+      [
+       [
+        42,
+        2.0
+       ],
+       [
+        43,
+        1.0
+       ]
+      ],
+      [
+       [
+        43,
+        2.0
+       ],
+       [
+        44,
+        1.0
+       ]
+      ]
+     ],
+     "hits": [
+      [
+       44,
+       1.0
+      ],
+      [
+       44,
+       2.5
+      ],
+      [
+       44,
+       4.5
+      ]
+     ]
+    }
+   },
+   {
+    "section": "chorus2",
+    "bars": [
+     45,
+     52
+    ],
+    "bass": "bass",
+    "bass_why": "lowest at 100% of its attacks",
+    "parts": {
+     "bass": {
+      "reading": "bass",
+      "attacks": 58,
+      "coincidence": 0.397,
+      "octave": 0.034,
+      "third": 0.086,
+      "poly": 1.0,
+      "repeat": 0.375,
+      "bars": 8,
+      "shape": 0.125,
+      "chord_tones": 0.931,
+      "median_dur": 0.45,
+      "kept": 0.0,
+      "tag": "bass",
+      "source": "file",
+      "lowest": 1.0
+     },
+     "ac1": {
+      "reading": "chords in a rhythm",
+      "attacks": 60,
+      "coincidence": 0.4,
+      "octave": 0.05,
+      "third": 0.1,
+      "poly": 4.533,
+      "repeat": 0.5,
+      "bars": 8,
+      "shape": 0.5,
+      "chord_tones": 0.989,
+      "median_dur": 0.5,
+      "kept": 0.0
+     },
+     "ac2": {
+      "reading": "chords in a rhythm",
+      "attacks": 36,
+      "coincidence": 0.306,
+      "octave": 0.056,
+      "third": 0.111,
+      "poly": 3.667,
+      "repeat": 0.5,
+      "bars": 8,
+      "shape": 0.5,
+      "chord_tones": 1.0,
+      "median_dur": 1.0,
+      "kept": 0.0
+     },
+     "riff": {
+      "reading": "riff",
+      "attacks": 25,
+      "coincidence": 0.4,
+      "octave": 0.04,
+      "third": 0.04,
+      "poly": 1.72,
+      "repeat": 0.571,
+      "bars": 7,
+      "shape": 0.857,
+      "chord_tones": 1.0,
+      "median_dur": 1.5,
+      "kept": 0.667
+     },
+     "arp": {
+      "reading": "chords in a rhythm",
+      "attacks": 25,
+      "coincidence": 0.52,
+      "octave": 0.16,
+      "third": 0.04,
+      "poly": 3.68,
+      "repeat": 0.875,
+      "bars": 8,
+      "shape": 0.875,
+      "chord_tones": 0.935,
+      "median_dur": 1.5,
+      "kept": 0.857
+     },
+     "grit": {
+      "reading": "chords in a rhythm",
+      "attacks": 64,
+      "coincidence": 0.375,
+      "octave": 0.047,
+      "third": 0.078,
+      "poly": 2.5,
+      "repeat": 1.0,
+      "bars": 8,
+      "shape": 0.25,
+      "chord_tones": 0.975,
+      "median_dur": 0.5,
+      "kept": 0.0
+     },
+     "tpt": {
+      "reading": "doubling",
+      "attacks": 24,
+      "coincidence": 1.0,
+      "octave": 1.0,
+      "third": 0.0,
+      "poly": 1.0,
+      "repeat": 0.5,
+      "bars": 6,
+      "shape": 0.167,
+      "chord_tones": 0.75,
+      "median_dur": 1.0,
+      "kept": 0.0,
+      "matched": [
+       [
+        "tpt_b045_t072_p76",
+        "hook/hook_b045_t072_p76"
+       ],
+       [
+        "tpt_b045_t120_p69",
+        "hook/hook_b045_t120_p69"
+       ],
+       [
+        "tpt_b045_t168_p76",
+        "hook/hook_b045_t168_p76"
+       ],
+       [
+        "tpt_b046_t096_p71",
+        "hook/hook_b046_t096_p71"
+       ],
+       [
+        "tpt_b046_t120_p73",
+        "hook/hook_b046_t120_p73"
+       ],
+       [
+        "tpt_b046_t144_p74",
+        "hook/hook_b046_t144_p74"
+       ],
+       [
+        "tpt_b046_t168_p78",
+        "hook/hook_b046_t168_p78"
+       ],
+       [
+        "tpt_b047_t072_p76",
+        "hook/hook_b047_t072_p76"
+       ],
+       [
+        "tpt_b047_t120_p71",
+        "hook/hook_b047_t120_p71"
+       ],
+       [
+        "tpt_b047_t168_p69",
+        "hook/hook_b047_t168_p69"
+       ],
+       [
+        "tpt_b049_t000_p69",
+        "hook/hook_b049_t000_p69"
+       ],
+       [
+        "tpt_b049_t024_p74",
+        "hook/hook_b049_t024_p74"
+       ],
+       [
+        "tpt_b049_t072_p71",
+        "hook/hook_b049_t072_p71"
+       ],
+       [
+        "tpt_b049_t096_p76",
+        "hook/hook_b049_t096_p76"
+       ],
+       [
+        "tpt_b049_t144_p73",
+        "hook/hook_b049_t144_p73"
+       ],
+       [
+        "tpt_b049_t168_p78",
+        "hook/hook_b049_t168_p78"
+       ],
+       [
+        "tpt_b050_t048_p76",
+        "hook/hook_b050_t048_p76"
+       ],
+       [
+        "tpt_b050_t096_p71",
+        "hook/hook_b050_t096_p71"
+       ],
+       [
+        "tpt_b050_t120_p73",
+        "hook/hook_b050_t120_p73"
+       ],
+       [
+        "tpt_b050_t144_p74",
+        "hook/hook_b050_t144_p74"
+       ],
+       [
+        "tpt_b050_t168_p78",
+        "hook/hook_b050_t168_p78"
+       ],
+       [
+        "tpt_b051_t072_p76",
+        "hook/hook_b051_t072_p76"
+       ],
+       [
+        "tpt_b051_t120_p74",
+        "hook/hook_b051_t120_p74"
+       ],
+       [
+        "tpt_b051_t168_p71",
+        "hook/hook_b051_t168_p71"
+       ]
+      ]
+     }
+    },
+    "drums": {
+     "strokes": 54,
+     "kick": [
+      [
+       45,
+       1.0
+      ],
+      [
+       45,
+       2.5
+      ],
+      [
+       45,
+       3.0
+      ],
+      [
+       45,
+       4.5
+      ],
+      [
+       46,
+       1.0
+      ],
+      [
+       46,
+       2.5
+      ],
+      [
+       46,
+       3.0
+      ],
+      [
+       46,
+       4.5
+      ],
+      [
+       47,
+       1.0
+      ],
+      [
+       47,
+       2.5
+      ],
+      [
+       47,
+       3.0
+      ],
+      [
+       47,
+       4.5
+      ],
+      [
+       48,
+       1.0
+      ],
+      [
+       48,
+       2.5
+      ],
+      [
+       48,
+       3.0
+      ],
+      [
+       48,
+       3.5
+      ],
+      [
+       49,
+       1.0
+      ],
+      [
+       49,
+       2.5
+      ],
+      [
+       49,
+       3.0
+      ],
+      [
+       49,
+       4.5
+      ],
+      [
+       50,
+       1.0
+      ],
+      [
+       50,
+       2.5
+      ],
+      [
+       50,
+       3.0
+      ],
+      [
+       50,
+       4.5
+      ],
+      [
+       51,
+       1.0
+      ],
+      [
+       51,
+       2.5
+      ],
+      [
+       51,
+       3.0
+      ],
+      [
+       51,
+       4.5
+      ],
+      [
+       52,
+       1.0
+      ],
+      [
+       52,
+       2.0
+      ]
+     ],
+     "snare": [
+      [
+       45,
+       1.75
+      ],
+      [
+       45,
+       2.0
+      ],
+      [
+       45,
+       4.0
+      ],
+      [
+       46,
+       2.0
+      ],
+      [
+       46,
+       3.25
+      ],
+      [
+       46,
+       4.0
+      ],
+      [
+       47,
+       1.75
+      ],
+      [
+       47,
+       2.0
+      ],
+      [
+       47,
+       3.75
+      ],
+      [
+       47,
+       4.0
+      ],
+      [
+       48,
+       2.0
+      ],
+      [
+       48,
+       4.0
+      ],
+      [
+       49,
+       1.75
+      ],
+      [
+       49,
+       2.0
+      ],
+      [
+       49,
+       4.0
+      ],
+      [
+       50,
+       2.0
+      ],
+      [
+       50,
+       3.25
+      ],
+      [
+       50,
+       4.0
+      ],
+      [
+       51,
+       1.75
+      ],
+      [
+       51,
+       2.0
+      ],
+      [
+       51,
+       3.75
+      ],
+      [
+       51,
+       4.0
+      ],
+      [
+       52,
+       2.0
+      ],
+      [
+       52,
+       3.0
+      ]
+     ],
+     "fills": [
+      [
+       [
+        52,
+        2.0
+       ],
+       [
+        53,
+        1.0
+       ]
+      ]
+     ],
+     "hits": []
+    }
+   },
+   {
+    "section": "bridge",
+    "bars": [
+     53,
+     60
+    ],
+    "bass": "bass",
+    "bass_why": "lowest at 100% of its attacks",
+    "parts": {
+     "bass": {
+      "reading": "bass",
+      "attacks": 20,
+      "coincidence": 0.3,
+      "octave": 0.2,
+      "third": 0.0,
+      "poly": 1.0,
+      "repeat": 0.5,
+      "bars": 8,
+      "shape": 0.375,
+      "chord_tones": 1.0,
+      "median_dur": 1.4,
+      "kept": 0.0,
+      "tag": "bass",
+      "source": "file",
+      "lowest": 1.0
+     },
+     "riff": {
+      "reading": "figuration",
+      "attacks": 64,
+      "coincidence": 0.234,
+      "octave": 0.031,
+      "third": 0.094,
+      "poly": 1.0,
+      "repeat": 1.0,
+      "bars": 8,
+      "shape": 0.25,
+      "chord_tones": 0.938,
+      "median_dur": 1.5,
+      "kept": 0.0
+     },
+     "trem": {
+      "reading": "chords in a rhythm",
+      "attacks": 7,
+      "coincidence": 0.286,
+      "octave": 0.143,
+      "third": 0.143,
+      "poly": 3.571,
+      "repeat": 0.571,
+      "bars": 7,
+      "shape": 0.0,
+      "chord_tones": 1.0,
+      "median_dur": 4.0,
+      "kept": 0.0
+     },
+     "glass": {
+      "reading": "accents",
+      "attacks": 3,
+      "coincidence": 0.333,
+      "octave": 0.0,
+      "third": 0.0,
+      "poly": 2.0,
+      "repeat": 1.0,
+      "bars": 3,
+      "shape": 0.0,
+      "chord_tones": 1.0,
+      "median_dur": 12.0,
+      "kept": null,
+      "matched": [
+       [
+        "glass_b060_t000_p81",
+        "cello/cello_b060_t000_p71"
+       ]
+      ]
+     }
+    },
+    "drums": {
+     "strokes": 20,
+     "kick": [
+      [
+       53,
+       1.0
+      ],
+      [
+       54,
+       1.0
+      ],
+      [
+       54,
+       2.5
+      ],
+      [
+       55,
+       1.0
+      ],
+      [
+       56,
+       1.0
+      ],
+      [
+       56,
+       2.5
+      ],
+      [
+       57,
+       1.0
+      ],
+      [
+       58,
+       1.0
+      ],
+      [
+       58,
+       2.5
+      ],
+      [
+       59,
+       1.0
+      ],
+      [
+       60,
+       1.0
+      ],
+      [
+       60,
+       2.5
+      ]
+     ],
+     "snare": [
+      [
+       53,
+       3.0
+      ],
+      [
+       54,
+       3.0
+      ],
+      [
+       55,
+       3.0
+      ],
+      [
+       56,
+       3.0
+      ],
+      [
+       57,
+       3.0
+      ],
+      [
+       58,
+       3.0
+      ],
+      [
+       59,
+       3.0
+      ],
+      [
+       60,
+       3.0
+      ]
+     ],
+     "fills": [
+      [
+       [
+        60,
+        3.0
+       ],
+       [
+        61,
+        1.0
+       ]
+      ]
+     ],
+     "hits": []
+    }
+   },
+   {
+    "section": "climb",
+    "bars": [
+     61,
+     64
+    ],
+    "bass": "bass",
+    "bass_why": "lowest at 100% of its attacks",
+    "parts": {
+     "bass": {
+      "reading": "bass",
+      "attacks": 26,
+      "coincidence": 0.923,
+      "octave": 0.154,
+      "third": 0.115,
+      "poly": 1.0,
+      "repeat": 0.75,
+      "bars": 4,
+      "shape": 0.5,
+      "chord_tones": 0.385,
+      "median_dur": 0.45,
+      "kept": 0.667,
+      "tag": "bass",
+      "source": "file",
+      "lowest": 1.0
+     },
+     "ac1": {
+      "reading": "chords in a rhythm",
+      "attacks": 22,
+      "coincidence": 0.909,
+      "octave": 0.318,
+      "third": 0.318,
+      "poly": 3.727,
+      "repeat": 0.5,
+      "bars": 4,
+      "shape": 0.5,
+      "chord_tones": 0.89,
+      "median_dur": 0.5,
+      "kept": 0.333
+     },
+     "arp": {
+      "reading": "second line",
+      "attacks": 25,
+      "coincidence": 0.96,
+      "octave": 0.2,
+      "third": 0.4,
+      "poly": 1.12,
+      "repeat": 0.75,
+      "bars": 4,
+      "shape": 0.333,
+      "chord_tones": 0.929,
+      "median_dur": 1.5,
+      "kept": 0.0
+     },
+     "grit": {
+      "reading": "second line",
+      "attacks": 10,
+      "coincidence": 0.8,
+      "octave": 0.1,
+      "third": 0.1,
+      "poly": 1.4,
+      "repeat": 0.5,
+      "bars": 2,
+      "shape": 0.5,
+      "chord_tones": 0.429,
+      "median_dur": 0.45,
+      "kept": null
+     },
+     "grit2": {
+      "reading": "punctuation",
+      "attacks": 1,
+      "coincidence": 0.0,
+      "octave": 0.0,
+      "third": 0.0,
+      "poly": 3.0,
+      "repeat": 1.0,
+      "bars": 1,
+      "shape": 0.0,
+      "chord_tones": 1.0,
+      "median_dur": 0.5,
+      "kept": null
+     },
+     "hook": {
+      "reading": "comping",
+      "attacks": 4,
+      "coincidence": 0.0,
+      "octave": 0.0,
+      "third": 0.0,
+      "poly": 2.25,
+      "repeat": 1.0,
+      "bars": 1,
+      "shape": 1.0,
+      "chord_tones": 0.444,
+      "median_dur": 0.39,
+      "kept": null
+     },
+     "tpt": {
+      "reading": "a line of its own",
+      "attacks": 7,
+      "coincidence": 0.143,
+      "octave": 0.0,
+      "third": 0.0,
+      "poly": 1.0,
+      "repeat": 0.5,
+      "bars": 2,
+      "shape": 1.0,
+      "chord_tones": 0.571,
+      "median_dur": 1.0,
+      "kept": null
+     },
+     "tpt2": {
+      "reading": "punctuation",
+      "attacks": 1,
+      "coincidence": 0.0,
+      "octave": 0.0,
+      "third": 0.0,
+      "poly": 1.0,
+      "repeat": 1.0,
+      "bars": 1,
+      "shape": 0.0,
+      "chord_tones": 1.0,
+      "median_dur": 2.0,
+      "kept": null
+     },
+     "cello": {
+      "reading": "accents",
+      "attacks": 3,
+      "coincidence": 1.0,
+      "octave": 0.667,
+      "third": 0.333,
+      "poly": 1.0,
+      "repeat": 1.0,
+      "bars": 3,
+      "shape": 0.0,
+      "chord_tones": 1.0,
+      "median_dur": 4.0,
+      "kept": 0.0,
+      "matched": [
+       [
+        "cello_b061_t000_p69",
+        "riff/riff_b061_t000_p73"
+       ],
+       [
+        "cello_b062_t000_p66",
+        "riff/riff_b062_t000_p66"
+       ],
+       [
+        "cello_b063_t000_p62",
+        "riff/riff_b063_t000_p74"
+       ]
+      ]
+     }
+    },
+    "drums": {
+     "strokes": 41,
+     "kick": [
+      [
+       61,
+       1.0
+      ],
+      [
+       61,
+       2.0
+      ],
+      [
+       61,
+       3.0
+      ],
+      [
+       61,
+       4.0
+      ],
+      [
+       62,
+       1.0
+      ],
+      [
+       62,
+       2.0
+      ],
+      [
+       62,
+       3.0
+      ],
+      [
+       62,
+       4.0
+      ],
+      [
+       63,
+       1.0
+      ],
+      [
+       63,
+       2.0
+      ],
+      [
+       63,
+       3.0
+      ],
+      [
+       63,
+       4.0
+      ],
+      [
+       64,
+       1.0
+      ],
+      [
+       64,
+       4.5
+      ]
+     ],
+     "snare": [
+      [
+       62,
+       1.0
+      ],
+      [
+       62,
+       1.5
+      ],
+      [
+       62,
+       2.0
+      ],
+      [
+       62,
+       2.5
+      ],
+      [
+       62,
+       3.0
+      ],
+      [
+       62,
+       3.5
+      ],
+      [
+       62,
+       4.0
+      ],
+      [
+       62,
+       4.5
+      ],
+      [
+       63,
+       1.0
+      ],
+      [
+       63,
+       1.25
+      ],
+      [
+       63,
+       1.5
+      ],
+      [
+       63,
+       1.75
+      ],
+      [
+       63,
+       2.0
+      ],
+      [
+       63,
+       2.25
+      ],
+      [
+       63,
+       2.5
+      ],
+      [
+       63,
+       2.75
+      ],
+      [
+       63,
+       3.0
+      ],
+      [
+       63,
+       3.25
+      ],
+      [
+       63,
+       3.5
+      ],
+      [
+       63,
+       3.75
+      ],
+      [
+       63,
+       4.0
+      ],
+      [
+       63,
+       4.25
+      ],
+      [
+       63,
+       4.5
+      ],
+      [
+       63,
+       4.75
+      ],
+      [
+       64,
+       1.0
+      ],
+      [
+       64,
+       4.25
+      ],
+      [
+       64,
+       4.5
+      ]
+     ],
+     "fills": [
+      [
+       [
+        61,
+        2.0
+       ],
+       [
+        62,
+        1.0
+       ]
+      ],
+      [
+       [
+        63,
+        2.0
+       ],
+       [
+        64,
+        1.0
+       ]
+      ],
+      [
+       [
+        64,
+        4.0
+       ],
+       [
+        65,
+        1.0
+       ]
+      ]
+     ],
+     "hits": [
+      [
+       62,
+       1.0
+      ],
+      [
+       62,
+       2.0
+      ],
+      [
+       62,
+       3.0
+      ],
+      [
+       62,
+       4.0
+      ],
+      [
+       63,
+       1.0
+      ],
+      [
+       63,
+       2.0
+      ],
+      [
+       63,
+       3.0
+      ],
+      [
+       63,
+       4.0
+      ],
+      [
+       64,
+       1.0
+      ],
+      [
+       64,
+       4.5
+      ]
+     ]
+    }
+   },
+   {
+    "section": "chorus3",
+    "bars": [
+     65,
+     80
+    ],
+    "bass": "bass",
+    "bass_why": "lowest at 99% of its attacks",
+    "parts": {
+     "bass": {
+      "reading": "bass",
+      "attacks": 115,
+      "coincidence": 0.391,
+      "octave": 0.052,
+      "third": 0.113,
+      "poly": 1.0,
+      "repeat": 0.438,
+      "bars": 16,
+      "shape": 0.062,
+      "chord_tones": 0.922,
+      "median_dur": 0.45,
+      "kept": 0.0,
+      "tag": "bass",
+      "source": "file",
+      "lowest": 0.991
+     },
+     "ac1": {
+      "reading": "chords in a rhythm",
+      "attacks": 125,
+      "coincidence": 0.376,
+      "octave": 0.064,
+      "third": 0.096,
+      "poly": 4.544,
+      "repeat": 0.812,
+      "bars": 16,
+      "shape": 0.688,
+      "chord_tones": 0.984,
+      "median_dur": 0.5,
+      "kept": 0.4
+     },
+     "ac2": {
+      "reading": "chords in a rhythm",
+      "attacks": 86,
+      "coincidence": 0.326,
+      "octave": 0.058,
+      "third": 0.093,
+      "poly": 3.744,
+      "repeat": 0.875,
+      "bars": 16,
+      "shape": 0.75,
+      "chord_tones": 0.988,
+      "median_dur": 1.0,
+      "kept": 0.8
+     },
+     "riff": {
+      "reading": "figuration",
+      "attacks": 128,
+      "coincidence": 0.367,
+      "octave": 0.062,
+      "third": 0.102,
+      "poly": 1.0,
+      "repeat": 1.0,
+      "bars": 16,
+      "shape": 0.438,
+      "chord_tones": 0.961,
+      "median_dur": 1.5,
+      "kept": 0.0
+     },
+     "arp": {
+      "reading": "chords in a rhythm",
+      "attacks": 50,
+      "coincidence": 0.52,
+      "octave": 0.14,
+      "third": 0.06,
+      "poly": 3.68,
+      "repeat": 0.75,
+      "bars": 16,
+      "shape": 0.875,
+      "chord_tones": 0.929,
+      "median_dur": 1.5,
+      "kept": 0.8
+     },
+     "grit": {
+      "reading": "chords in a rhythm",
+      "attacks": 118,
+      "coincidence": 0.398,
+      "octave": 0.085,
+      "third": 0.085,
+      "poly": 3.0,
+      "repeat": 0.875,
+      "bars": 16,
+      "shape": 0.25,
+      "chord_tones": 0.972,
+      "median_dur": 0.5,
+      "kept": 0.0
+     },
+     "grit2": {
+      "reading": "chords in a rhythm",
+      "attacks": 36,
+      "coincidence": 0.556,
+      "octave": 0.111,
+      "third": 0.139,
+      "poly": 3.0,
+      "repeat": 0.75,
+      "bars": 16,
+      "shape": 0.25,
+      "chord_tones": 0.907,
+      "median_dur": 2.0,
+      "kept": 0.0
+     },
+     "tpt": {
+      "reading": "doubling",
+      "attacks": 47,
+      "coincidence": 1.0,
+      "octave": 1.0,
+      "third": 0.0,
+      "poly": 1.0,
+      "repeat": 0.417,
+      "bars": 12,
+      "shape": 0.25,
+      "chord_tones": 0.723,
+      "median_dur": 1.0,
+      "kept": 0.0,
+      "matched": [
+       [
+        "tpt_b065_t072_p76",
+        "hook/hook_b065_t072_p76"
+       ],
+       [
+        "tpt_b065_t120_p69",
+        "hook/hook_b065_t120_p69"
+       ],
+       [
+        "tpt_b065_t168_p76",
+        "hook/hook_b065_t168_p76"
+       ],
+       [
+        "tpt_b066_t096_p71",
+        "hook/hook_b066_t096_p71"
+       ],
+       [
+        "tpt_b066_t120_p73",
+        "hook/hook_b066_t120_p73"
+       ],
+       [
+        "tpt_b066_t144_p74",
+        "hook/hook_b066_t144_p74"
+       ],
+       [
+        "tpt_b066_t168_p78",
+        "hook/hook_b066_t168_p78"
+       ],
+       [
+        "tpt_b067_t072_p76",
+        "hook/hook_b067_t072_p76"
+       ],
+       [
+        "tpt_b067_t120_p71",
+        "hook/hook_b067_t120_p71"
+       ],
+       [
+        "tpt_b067_t168_p69",
+        "hook/hook_b067_t168_p69"
+       ],
+       [
+        "tpt_b069_t000_p69",
+        "hook/hook_b069_t000_p69"
+       ],
+       [
+        "tpt_b069_t024_p74",
+        "hook/hook_b069_t024_p74"
+       ],
+       [
+        "tpt_b069_t072_p71",
+        "hook/hook_b069_t072_p71"
+       ],
+       [
+        "tpt_b069_t096_p76",
+        "hook/hook_b069_t096_p76"
+       ],
+       [
+        "tpt_b069_t144_p73",
+        "hook/hook_b069_t144_p73"
+       ],
+       [
+        "tpt_b069_t168_p78",
+        "hook/hook_b069_t168_p78"
+       ],
+       [
+        "tpt_b070_t048_p76",
+        "hook/hook_b070_t048_p76"
+       ],
+       [
+        "tpt_b070_t096_p71",
+        "hook/hook_b070_t096_p71"
+       ],
+       [
+        "tpt_b070_t120_p73",
+        "hook/hook_b070_t120_p73"
+       ],
+       [
+        "tpt_b070_t144_p74",
+        "hook/hook_b070_t144_p74"
+       ],
+       [
+        "tpt_b070_t168_p78",
+        "hook/hook_b070_t168_p78"
+       ],
+       [
+        "tpt_b071_t072_p76",
+        "hook/hook_b071_t072_p76"
+       ],
+       [
+        "tpt_b071_t120_p74",
+        "hook/hook_b071_t120_p74"
+       ],
+       [
+        "tpt_b071_t168_p71",
+        "hook/hook_b071_t168_p71"
+       ],
+       [
+        "tpt_b072_t096_p71",
+        "hook/hook_b072_t096_p71"
+       ],
+       [
+        "tpt_b072_t120_p73",
+        "hook/hook_b072_t120_p73"
+       ],
+       [
+        "tpt_b072_t144_p74",
+        "hook/hook_b072_t144_p74"
+       ],
+       [
+        "tpt_b072_t168_p78",
+        "hook/hook_b072_t168_p78"
+       ],
+       [
+        "tpt_b073_t072_p76",
+        "hook/hook_b073_t072_p76"
+       ],
+       [
+        "tpt_b073_t120_p69",
+        "hook/hook_b073_t120_p69"
+       ],
+       [
+        "tpt_b073_t168_p76",
+        "hook/hook_b073_t168_p76"
+       ],
+       [
+        "tpt_b074_t096_p71",
+        "hook/hook_b074_t096_p71"
+       ],
+       [
+        "tpt_b074_t120_p73",
+        "hook/hook_b074_t120_p73"
+       ],
+       [
+        "tpt_b074_t144_p74",
+        "hook/hook_b074_t144_p74"
+       ],
+       [
+        "tpt_b074_t168_p78",
+        "hook/hook_b074_t168_p78"
+       ],
+       [
+        "tpt_b075_t072_p76",
+        "hook/hook_b075_t072_p76"
+       ],
+       [
+        "tpt_b075_t120_p71",
+        "hook/hook_b075_t120_p71"
+       ],
+       [
+        "tpt_b075_t168_p69",
+        "hook/hook_b075_t168_p69"
+       ],
+       [
+        "tpt_b077_t000_p69",
+        "hook/hook_b077_t000_p69"
+       ],
+       [
+        "tpt_b077_t024_p74",
+        "hook/hook_b077_t024_p74"
+       ],
+       [
+        "tpt_b077_t072_p71",
+        "hook/hook_b077_t072_p71"
+       ],
+       [
+        "tpt_b077_t096_p76",
+        "hook/hook_b077_t096_p76"
+       ],
+       [
+        "tpt_b077_t144_p73",
+        "hook/hook_b077_t144_p73"
+       ],
+       [
+        "tpt_b077_t168_p78",
+        "hook/hook_b077_t168_p78"
+       ],
+       [
+        "tpt_b078_t048_p76",
+        "hook/hook_b078_t048_p76"
+       ],
+       [
+        "tpt_b078_t072_p80",
+        "hook/hook_b078_t072_p80"
+       ],
+       [
+        "tpt_b078_t168_p81",
+        "hook/hook_b078_t168_p81"
+       ]
+      ]
+     },
+     "tpt2": {
+      "reading": "second line",
+      "attacks": 25,
+      "coincidence": 0.92,
+      "octave": 0.0,
+      "third": 0.36,
+      "poly": 1.0,
+      "repeat": 0.462,
+      "bars": 13,
+      "shape": 0.286,
+      "chord_tones": 0.68,
+      "median_dur": 1.5,
+      "kept": 0.0
+     },
+     "cello": {
+      "reading": "a line of its own",
+      "attacks": 26,
+      "coincidence": 0.346,
+      "octave": 0.038,
+      "third": 0.038,
+      "poly": 1.0,
+      "repeat": 0.312,
+      "bars": 16,
+      "shape": 0.333,
+      "chord_tones": 0.923,
+      "median_dur": 2.0,
+      "kept": 0.0
+     },
+     "voices": {
+      "reading": "chords in a rhythm",
+      "attacks": 16,
+      "coincidence": 0.75,
+      "octave": 0.375,
+      "third": 0.125,
+      "poly": 2.125,
+      "repeat": 0.933,
+      "bars": 15,
+      "shape": 1.0,
+      "chord_tones": 0.588,
+      "median_dur": 4.0,
+      "kept": 0.0
+     }
+    },
+    "drums": {
+     "strokes": 126,
+     "kick": [
+      [
+       65,
+       1.0
+      ],
+      [
+       65,
+       2.5
+      ],
+      [
+       65,
+       3.0
+      ],
+      [
+       65,
+       4.5
+      ],
+      [
+       66,
+       1.0
+      ],
+      [
+       66,
+       1.5
+      ],
+      [
+       66,
+       2.5
+      ],
+      [
+       66,
+       3.0
+      ],
+      [
+       66,
+       4.5
+      ],
+      [
+       67,
+       1.0
+      ],
+      [
+       67,
+       2.5
+      ],
+      [
+       67,
+       3.0
+      ],
+      [
+       67,
+       4.5
+      ],
+      [
+       68,
+       1.0
+      ],
+      [
+       68,
+       2.5
+      ],
+      [
+       68,
+       3.0
+      ],
+      [
+       68,
+       3.5
+      ],
+      [
+       69,
+       1.0
+      ],
+      [
+       69,
+       2.5
+      ],
+      [
+       69,
+       3.0
+      ],
+      [
+       69,
+       4.5
+      ],
+      [
+       70,
+       1.0
+      ],
+      [
+       70,
+       1.5
+      ],
+      [
+       70,
+       2.5
+      ],
+      [
+       70,
+       3.0
+      ],
+      [
+       70,
+       4.5
+      ],
+      [
+       71,
+       1.0
+      ],
+      [
+       71,
+       2.5
+      ],
+      [
+       71,
+       3.0
+      ],
+      [
+       71,
+       4.5
+      ],
+      [
+       72,
+       1.0
+      ],
+      [
+       72,
+       2.5
+      ],
+      [
+       72,
+       3.0
+      ],
+      [
+       73,
+       1.0
+      ],
+      [
+       73,
+       1.5
+      ],
+      [
+       73,
+       2.5
+      ],
+      [
+       73,
+       3.0
+      ],
+      [
+       73,
+       4.5
+      ],
+      [
+       74,
+       1.0
+      ],
+      [
+       74,
+       2.5
+      ],
+      [
+       74,
+       3.0
+      ],
+      [
+       74,
+       4.5
+      ],
+      [
+       75,
+       1.0
+      ],
+      [
+       75,
+       1.5
+      ],
+      [
+       75,
+       2.5
+      ],
+      [
+       75,
+       3.0
+      ],
+      [
+       75,
+       4.5
+      ],
+      [
+       76,
+       1.0
+      ],
+      [
+       76,
+       2.5
+      ],
+      [
+       76,
+       3.0
+      ],
+      [
+       76,
+       3.5
+      ],
+      [
+       76,
+       4.5
+      ],
+      [
+       77,
+       1.0
+      ],
+      [
+       77,
+       2.0
+      ],
+      [
+       77,
+       3.0
+      ],
+      [
+       77,
+       4.0
+      ],
+      [
+       78,
+       1.0
+      ],
+      [
+       78,
+       2.0
+      ],
+      [
+       78,
+       3.0
+      ],
+      [
+       78,
+       4.0
+      ],
+      [
+       78,
+       4.5
+      ],
+      [
+       79,
+       1.0
+      ],
+      [
+       79,
+       2.5
+      ],
+      [
+       79,
+       3.5
+      ],
+      [
+       80,
+       1.5
+      ],
+      [
+       80,
+       3.0
+      ]
+     ],
+     "snare": [
+      [
+       65,
+       1.75
+      ],
+      [
+       65,
+       2.0
+      ],
+      [
+       65,
+       4.0
+      ],
+      [
+       66,
+       2.0
+      ],
+      [
+       66,
+       3.25
+      ],
+      [
+       66,
+       4.0
+      ],
+      [
+       67,
+       1.75
+      ],
+      [
+       67,
+       2.0
+      ],
+      [
+       67,
+       3.75
+      ],
+      [
+       67,
+       4.0
+      ],
+      [
+       68,
+       2.0
+      ],
+      [
+       68,
+       4.0
+      ],
+      [
+       69,
+       1.75
+      ],
+      [
+       69,
+       2.0
+      ],
+      [
+       69,
+       4.0
+      ],
+      [
+       70,
+       2.0
+      ],
+      [
+       70,
+       3.25
+      ],
+      [
+       70,
+       4.0
+      ],
+      [
+       71,
+       1.75
+      ],
+      [
+       71,
+       2.0
+      ],
+      [
+       71,
+       3.75
+      ],
+      [
+       71,
+       4.0
+      ],
+      [
+       72,
+       2.0
+      ],
+      [
+       72,
+       4.25
+      ],
+      [
+       73,
+       1.75
+      ],
+      [
+       73,
+       2.0
+      ],
+      [
+       73,
+       4.0
+      ],
+      [
+       74,
+       2.0
+      ],
+      [
+       74,
+       3.25
+      ],
+      [
+       74,
+       4.0
+      ],
+      [
+       75,
+       1.75
+      ],
+      [
+       75,
+       2.0
+      ],
+      [
+       75,
+       3.75
+      ],
+      [
+       75,
+       4.0
+      ],
+      [
+       76,
+       2.0
+      ],
+      [
+       76,
+       4.0
+      ],
+      [
+       77,
+       1.0
+      ],
+      [
+       77,
+       2.0
+      ],
+      [
+       77,
+       3.0
+      ],
+      [
+       77,
+       4.0
+      ],
+      [
+       78,
+       1.0
+      ],
+      [
+       78,
+       1.25
+      ],
+      [
+       78,
+       1.5
+      ],
+      [
+       78,
+       1.75
+      ],
+      [
+       78,
+       2.0
+      ],
+      [
+       78,
+       2.25
+      ],
+      [
+       78,
+       2.5
+      ],
+      [
+       78,
+       2.75
+      ],
+      [
+       78,
+       3.0
+      ],
+      [
+       78,
+       3.25
+      ],
+      [
+       78,
+       3.5
+      ],
+      [
+       78,
+       3.75
+      ],
+      [
+       78,
+       4.0
+      ],
+      [
+       78,
+       4.25
+      ],
+      [
+       78,
+       4.5
+      ],
+      [
+       79,
+       2.0
+      ],
+      [
+       79,
+       4.0
+      ],
+      [
+       80,
+       2.0
+      ],
+      [
+       80,
+       4.0
+      ],
+      [
+       80,
+       4.5
+      ]
+     ],
+     "fills": [
+      [
+       [
+        72,
+        3.0
+       ],
+       [
+        73,
+        1.0
+       ]
+      ],
+      [
+       [
+        78,
+        2.0
+       ],
+       [
+        79,
+        1.0
+       ]
+      ],
+      [
+       [
+        80,
+        4.0
+       ],
+       [
+        81,
+        1.0
+       ]
+      ]
+     ],
+     "hits": [
+      [
+       77,
+       1.0
+      ],
+      [
+       78,
+       1.0
+      ],
+      [
+       78,
+       2.0
+      ],
+      [
+       78,
+       3.0
+      ],
+      [
+       78,
+       4.0
+      ],
+      [
+       78,
+       4.5
+      ]
+     ]
+    }
+   },
+   {
+    "section": "outro",
+    "bars": [
+     81,
+     84
+    ],
+    "bass": "bass",
+    "bass_why": "lowest at 100% of its attacks",
+    "parts": {
+     "bass": {
+      "reading": "bass",
+      "attacks": 4,
+      "coincidence": 1.0,
+      "octave": 0.25,
+      "third": 0.5,
+      "poly": 1.0,
+      "repeat": 0.667,
+      "bars": 3,
+      "shape": 1.0,
+      "chord_tones": 1.0,
+      "median_dur": 2.85,
+      "kept": 0.0,
+      "tag": "bass",
+      "source": "file",
+      "lowest": 1.0
+     },
+     "ac1": {
+      "reading": "accents",
+      "attacks": 2,
+      "coincidence": 1.0,
+      "octave": 0.0,
+      "third": 0.5,
+      "poly": 5.0,
+      "repeat": 1.0,
+      "bars": 2,
+      "shape": 0.0,
+      "chord_tones": 1.0,
+      "median_dur": 6.0,
+      "kept": null,
+      "matched": [
+       [
+        "ac1_b081_t000_p69",
+        "riff/riff_b081_t000_p74"
+       ],
+       [
+        "ac1_b083_t000_p69",
+        "riff/riff_b083_t000_p73"
+       ]
+      ]
+     },
+     "ac2": {
+      "reading": "accents",
+      "attacks": 1,
+      "coincidence": 1.0,
+      "octave": 0.0,
+      "third": 1.0,
+      "poly": 4.0,
+      "repeat": 1.0,
+      "bars": 1,
+      "shape": 0.0,
+      "chord_tones": 1.0,
+      "median_dur": 8.0,
+      "kept": null,
+      "matched": [
+       [
+        "ac2_b083_t000_p69",
+        "riff/riff_b083_t000_p73"
+       ]
+      ]
+     },
+     "arp": {
+      "reading": "accents",
+      "attacks": 1,
+      "coincidence": 1.0,
+      "octave": 0.0,
+      "third": 1.0,
+      "poly": 4.0,
+      "repeat": 1.0,
+      "bars": 1,
+      "shape": 0.0,
+      "chord_tones": 1.0,
+      "median_dur": 8.0,
+      "kept": null,
+      "matched": [
+       [
+        "arp_b083_t000_p64",
+        "riff/riff_b083_t000_p73"
+       ]
+      ]
+     },
+     "grit": {
+      "reading": "accents",
+      "attacks": 1,
+      "coincidence": 1.0,
+      "octave": 1.0,
+      "third": 0.0,
+      "poly": 3.0,
+      "repeat": 1.0,
+      "bars": 1,
+      "shape": 0.0,
+      "chord_tones": 1.0,
+      "median_dur": 3.5,
+      "kept": null,
+      "matched": [
+       [
+        "grit_b081_t000_p62",
+        "riff/riff_b081_t000_p74"
+       ]
+      ]
+     },
+     "grit2": {
+      "reading": "accents",
+      "attacks": 1,
+      "coincidence": 1.0,
+      "octave": 1.0,
+      "third": 0.0,
+      "poly": 3.0,
+      "repeat": 1.0,
+      "bars": 1,
+      "shape": 0.0,
+      "chord_tones": 1.0,
+      "median_dur": 3.5,
+      "kept": null,
+      "matched": [
+       [
+        "grit2_b081_t000_p62",
+        "riff/riff_b081_t000_p74"
+       ]
+      ]
+     }
+    },
+    "drums": {
+     "strokes": 3,
+     "kick": [
+      [
+       81,
+       1.0
+      ],
+      [
+       83,
+       1.0
+      ]
+     ],
+     "snare": [
+      [
+       81,
+       1.0
+      ]
+     ],
+     "fills": [],
+     "hits": [
+      [
+       81,
+       1.0
+      ]
+     ]
+    }
+   }
+  ]
+ }
+}

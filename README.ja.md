@@ -1,0 +1,241 @@
+<p align="center">
+  <img src="assets/brand/icon-512.png" alt="" width="104">
+</p>
+
+<h1 align="center">piano-paraphrase</h1>
+
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="README.zh-TW.md">繁體中文</a> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <strong>日本語</strong> ·
+  <a href="README.ko.md">한국어</a> ·
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.es.md">Español</a> ·
+  <a href="README.fr.md">Français</a> ·
+  <a href="README.pt-BR.md">Português (Brasil)</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/owoevan-dev/piano-paraphrase/actions/workflows/tests.yml"><img src="https://github.com/owoevan-dev/piano-paraphrase/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-111111" alt="Licence: MIT"></a>
+  <img src="https://img.shields.io/badge/python-3.10%2B-111111" alt="Python 3.10 or newer">
+</p>
+
+<p align="center"><strong>あなたの歌をピアノ独奏に。素朴なものから華やかなものまで。</strong></p>
+
+旋律とコードを渡し、段階を選んでください。1 は初心者向け、5 はコンサートピアニスト向けです。曲全体を両手のために編曲し、楽譜（強弱、ペダル、スラー、コード記号、指使いつき）、MIDI ファイル、わかりやすい言葉のレポート、そして音のもとになったプランを書き出します。プランは一つのフレーズに一行で、あなたやエージェントが書き換えて弾き直せます。
+
+読めるのはリードシート、MusicXML、MIDI、[music-skill](https://github.com/owoevan-dev/music-skill) のプロジェクト、つまり音符であって録音ではありません。書き出す音はすべて、読める規則から生まれます。音声モデルもニューラルネットワークも入っていません。同じ曲、同じ設定、同じシードなら、同じ音になります。
+
+これは [Agent Skill](https://agentskills.io) なので、ふつうの言葉でエージェントに頼めます。自分でコマンドを実行することも、music-skill のプラグインとして使うこともできます。
+
+**1.0 までは実験的な段階です。** オプション、プランの形式、各段階で書かれる音は、今後変わることがあります。気に入った版のファイルは残しておいてください。検査の基準は測定にもとづく手の限界で、ピアニストの代わりにはなりません。レッスンや演奏、印刷に使う前に、ピアノで弾いて確かめてください。
+
+<p align="center">
+  <img src="docs/images/plain-to-florid.png" alt="「グリーンスリーブス」の 4 小節のピアノ譜が三つ：段階 1、3、5" width="900">
+</p>
+<p align="center"><sub>「グリーンスリーブス」の同じ 4 小節を段階 1、3、5 で。書き出された楽譜から。</sub></p>
+
+## 試聴
+
+どの版も、`auto` コマンド一つが書いたままです。プランの行も音も、人の手では一つも直していません。楽譜、MIDI、プラン、レポートは [examples](examples) にあります。
+
+| 曲 | 原曲 | ピアノ独奏 |
+|---|---|---|
+| **Greensleeves**（グリーンスリーブス）、伝承曲の旋律とコード | [lead sheet](skills/piano-paraphrase/examples/greensleeves.lead.txt) | 段階 1：[MP3](https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/greensleeves-1.mp3) · [楽譜](examples/greensleeves/setting-1/arrangement.pdf)<br>段階 3：[MP3](https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/greensleeves-3.mp3) · [楽譜](examples/greensleeves/setting-3/arrangement.pdf)<br>段階 5：[MP3](https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/greensleeves-5.mp3) · [楽譜](examples/greensleeves/setting-5/arrangement.pdf) |
+| **Noon Comes Down the Canyon**、バンドのインディーロックとフォークポップ | [MP3](https://github.com/owoevan-dev/music-skill/releases/download/examples-6/noon-comes-down-the-canyon.mp3) | 段階 3：[MP3](https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/noon-comes-down-the-canyon-3.mp3) · [楽譜](examples/noon-comes-down-the-canyon/setting-3/arrangement.pdf)<br>段階 5：[MP3](https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/noon-comes-down-the-canyon-5.mp3) · [楽譜](examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf) |
+| **Neon Cloverleaf**、シンセウェイヴ | [MP3](https://github.com/owoevan-dev/music-skill/releases/download/examples-6/neon-cloverleaf.mp3) | 段階 3：[MP3](https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/neon-cloverleaf-3.mp3) · [楽譜](examples/neon-cloverleaf/setting-3/arrangement.pdf) |
+| **A Braid of Three Roads**、ケルト風のファンタジーのテーマ | [MP3](https://github.com/owoevan-dev/music-skill/releases/download/examples-6/a-braid-of-three-roads.mp3) | 段階 4：[MP3](https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/a-braid-of-three-roads-4.mp3) · [楽譜](examples/a-braid-of-three-roads/setting-4/arrangement.pdf) |
+| **The Haystack Beacons**、フルオーケストラの予告編音楽 | [MP3](https://github.com/owoevan-dev/music-skill/releases/download/examples-6/the-haystack-beacons.mp3) | 段階 5：[MP3](https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/the-haystack-beacons-5.mp3) · [楽譜](examples/the-haystack-beacons/setting-5/arrangement.pdf) |
+
+「グリーンスリーブス」は伝承曲です。ほかの 4 曲は [music-skill の作例](https://github.com/owoevan-dev/music-skill/tree/main/examples)で、ここのピアノも music-skill が演奏しています。その 4 曲、すべてのピアノ版、録音は [CC0](https://creativecommons.org/publicdomain/zero/1.0/) です。
+
+## クイックスタート
+
+1. **インストールします。** Claude Code では：
+
+   ```
+   /plugin marketplace add owoevan-dev/piano-paraphrase
+   /plugin install piano-paraphrase@piano-paraphrase
+   ```
+
+   Codex CLI では `codex plugin marketplace add owoevan-dev/piano-paraphrase`、続けて `codex plugin add piano-paraphrase@piano-paraphrase`。ほかのエージェントでは `npx skills add owoevan-dev/piano-paraphrase`。必要なのは Python 3.10 以上だけです。[ほかの方法](#インストール)。
+2. **曲のファイルを添えて、ふつうの言葉で頼みます**：
+
+   > song.mid をピアノ独奏に編曲して。中級者向けに。
+
+   > 二番のヴァースは静かに。最後のサビは今のまま残して。
+3. **楽譜** `arrangement.musicxml` を MuseScore などの楽譜ソフトで開きます。MIDI ファイルは DAW で開けます。
+
+## できること
+
+- **まずプラン。** 一つのフレーズに一行：旋律の扱い（単音、六度、オクターブ、和音、ロックト・ハンズ奏法…）、左手の動き（保持する和音、アルベルティ・バス、ウォーキング・ベース、ストライド…）、音と音のあいだの走句、次の行へのつなぎ、音量、テンポ、ペダル、そして選んだ理由を言葉で。
+- **ピアニストが弾ける音。** 手のモデル（手の届く範囲、動く速さ、鍵盤を押さえておく時間）が、選んだ段階で何が収まるかを決めます。収まらないものは、重要でない音から順に省きます。旋律とコードのバスは決して省きません。その段階の手には速すぎる旋律自体の跳躍も残し、レポートに数を示します。
+- **検査。** 旋律がそのまま聞こえる、手が届く、一つの鍵に一つの音、意図しない無音がない、低音域が濁らない、旋律とぶつからない、各コードの特徴音（ジャズのコードでは書かれたテンションもすべて）、旋律が前に出る、ペダルが濁らない。誤りは小節と直し方とともに示されます。
+- **70 の技法**、それぞれに一枚のカード：向いている拍子・段階・テンポ、出典、そして最終的な音の中にそのパターンがなければ数えないという条件。
+
+## インストール
+
+エージェントが Python 3.10 以上を実行できる場所なら動きます。ほかに必要なものはありません。
+
+**Claude Code**（推奨）：
+
+```
+/plugin marketplace add owoevan-dev/piano-paraphrase
+/plugin install piano-paraphrase@piano-paraphrase
+```
+
+**Codex CLI**：
+
+```
+codex plugin marketplace add owoevan-dev/piano-paraphrase
+codex plugin add piano-paraphrase@piano-paraphrase
+```
+
+**ほかのエージェント**：`npx skills add owoevan-dev/piano-paraphrase`、または `skills/piano-paraphrase` フォルダをエージェントのスキルフォルダにコピーします（Claude Code は `~/.claude/skills/`、Codex は `~/.codex/skills/`）。
+
+**music-skill のプラグインとして**（0.14 以上）、music-skill のプロジェクトにそのまま使えます。この種のプラグインはあなたの権限で動くため、music-skill は `--code` を付けたときだけ有効にします：
+
+```
+python <music-skill>/scripts/studio.py plugin add https://github.com/owoevan-dev/piano-paraphrase@<commit id> --config config.json --output config2.json --yes
+python <music-skill>/scripts/studio.py plugin enable piano-paraphrase --code --config config2.json --output config3.json
+python <music-skill>/scripts/studio.py run piano-paraphrase arrange --project song.json --setting=3 --config config3.json --output out1
+```
+
+版は `out1/version` に書き出されます。`arrange` は下の `auto` のオプションを受け取ります。プロジェクトがないときは `--song=` を使います。`build` には `--plan=` で、書き換えたプランを渡します。プラグインは自分のフォルダで動くので、ファイルはすべてフルパスで指定してください。
+
+**手作業で**：コマンドは `python <スキルのフォルダ>/scripts/piano.py` です（macOS と Linux の多くでは `python3`）。曲と出力フォルダのある自分のフォルダで実行します。`python <スキルのフォルダ>/scripts/piano.py doctor` でインストールを確認できます。Python のバージョンを表示し、すべてのファイルを `MANIFEST.sha256` と照合し、付属の例を一曲編曲します。
+
+指定されたファイルを読み、書くのは指定されたフォルダの中だけで（`doctor` は一時フォルダを使い、終わると消します）、そこにあるファイルを上書きすることはなく、ネットワークに接続するコードもありません：[PRIVACY.md](PRIVACY.md)。
+
+## 使い方
+
+ふつうは**まず自動、それから調整**です。パッケージに付いている例で：
+
+```text
+python <スキルのフォルダ>/scripts/piano.py auto  <スキルのフォルダ>/examples/greensleeves.lead.txt 3 out1
+        プラン、音、ファイル、レポート（out1/report.txt を読み、次に out1/plan.json）
+python <スキルのフォルダ>/scripts/piano.py build <曲> out1/plan.json out2
+        書き換えたプランを、どの行も書いたとおりに弾き直す（その箇所で手が弾ききれない技法は別のものに替わり、レポートに記されます）
+python <スキルのフォルダ>/scripts/piano.py auto  <曲> 3 out3 --plan=out1/plan.json --seed=2
+        "lock": true を付けた行を残して、新しく自動でプランを作る
+```
+
+各行が求められるのは、その技法のカードが、プランの段階（plan.json の先頭にある `floridness`、1 から 5）と、その行の拍子とテンポで認めているものだけです。それ以外は一音も弾く前に拒否され、その行で代わりに使えるものが示されます。上の段階の技法を使うには `floridness` を上げます。プランに `settings` があるとき（ほかのパートがある曲や、下の四つの設定を使った版）は `settings.floridness` も一緒に上げます。手の速さと届く幅を決めるのは `settings.difficulty`、小節を加える部分（前奏、カデンツァ、エンディング）を決めるのは `settings.freedom` です。
+
+自動のプランは曲の形も決めます。パートが旋律だけで 75 秒未満の曲は、二回か三回弾かれます（最初は素朴に、最後がいちばん強く）。プランは始まり、クライマックスへ向かう走句やカデンツァ、終わりを加えることがあります。レポートの `form:` の行は、曲の小節を弾く順に示します。plan.json では行を削ること（その場所ではその小節を弾かず、どの行も弾かなくなった小節はレポートに示されます）も、加えることもできます。
+
+どの版も新しいフォルダに入ります。すでに版の入っているフォルダが上書きされることはありません。`lock` は `auto --plan` のためのものです。ロックした行は、その小節と、その小節が何回目に来るかで見つけ直されます（二度弾く曲には、同じ小節の行が二つあります）。新しいプランに置き場所のないロック行は、どの行かを示して拒否されます。ほかのパートがある曲では、ロックした行は使ったパートをそのまま保ちます。`build` で弾くときも同じです。
+
+自動のプランの前に、望みを小さなファイルで伝えることもできます（`--wishes=wishes.json`）：
+
+```json
+{"wishes": [{"where": "peak", "tune": "octaves"}, {"where": "section:verse", "quiet": true}, {"where": "bars:6-9", "left": "rock"}]}
+```
+
+- `where`：`all`、`peak`（クライマックスのすべての行）、`section:<名前>`（その名前のすべてのセクションが、弾かれるたび。後ろの番号の有無は問わず、`section:chorus` は chorus1 も chorus2 も指します。曲の中で同じ名前の二つ目のセクションは `<名前> 2`、三つ目は `<名前> 3` で、番号まで書くとその一つだけを指します）、または `bars:<最初>-<最後>`（曲の小節。弾く順に数えます。アウフタクトは 1 小節目で、MusicXML の楽譜の反復は弾くたびに数えます。レポートの各行の横に示され、印刷された小節番号と違うときはその対応も書かれます）。
+- 望めるもの：`tune`（旋律の扱い）、`left`（左手の型）、`quiet`（true）、`strong`（true：予定より強く。行どうしの強さの順は保つ）、`energy`（0 から 1）。同じ行に二つの望みがあるときは、後のほうが採用されます。
+- 当てはまる行のない望み、未知のキーや名前、0 から 1 の範囲外の `energy` は、選べるものを示して拒否されます。ある行で叶えられない望みは、レポートで行ごとに理由とともに伝えます。
+
+出力フォルダの中身：
+- `report.txt`：平易な英語のレポート（読み取ったもの、各検査と直し方、望みとロックの結果、途中の修正、曲の形、各行）。`report.json` には同じ内容とさらに詳しい情報があります。
+- `plan.json`：プラン、一つのフレーズに一行。
+- `arrangement.mid`：両手の MIDI。
+- `arrangement.musicxml`：楽譜。MuseScore などの楽譜作成ソフトで開けます。大譜表に調号と休符、片手につき声部は二つまで。強弱、ペダル、スラー、コードネーム、原曲のセクション名を記し、必要なところに指番号を付けます（`--fingering=all` で装飾音を除く全部の音に、`--fingering=none` で付けない。`auto` と `build` の両方で使えます）。版のすべての音が、読む人の予想する位置に書かれ、実際に弾かれる時刻との差は最大で八分の一拍です（アルペジオの和音は記号を付けてまとめて、装飾音は飾る音の直前に、スウィングする八分音符は均等に、0.58 以上なら Swing の指示を付けて書きます）。
+- `arrangement.json`：すべての音のデータ（中の `row` は 0 から数えます。plan.json とレポートは 1 から）。
+- `song.json`：ピアノ版の music-production プロジェクト。
+
+聴くには、[music-skill](https://github.com/owoevan-dev/music-skill) を入れておきます（そのスキルもプロジェクトの形式も music-production という名前です）：
+
+```text
+python <スキルのフォルダ>/scripts/piano.py render out1 --studio=<music-production>/scripts/studio.py --config=<その config.json> [--draft]
+```
+
+音は `out1/render/preview.mp3` に入り、隣に `master.wav` と `master.flac` があります（`--draft` のときは FLAC はありません）。music スキルが `out1` に `cache` フォルダを残すこともあります。
+
+## リードシートの書き方
+
+テキストファイルです。数行の見出しのあと、一小節に一行、コードと音を書きます。`examples/greensleeves.lead.txt` のように：
+
+```text
+title: Greensleeves (traditional, 16th century)
+meter: 6/8
+tempo: 88
+section: pickup 1
+Am     | r/2.5 A4/.5
+section: verse 2
+Am     | C5/1 D5/.5 E5/.75 F#5/.25 E5/.5
+G      | D5/1 B4/.5 G4/.75 A4/.25 B4/.5
+```
+
+- `meter:` は `4/4`、`6/8`、`7/8 = 2+2+3`（拍のまとまり方）など。`tempo:` は一分間の四分音符の数。どちらも小節の間に書くことができ、次の小節から効きます。
+- `swing: 0.67` は八分音符を長短に弾かせます。二つ一組の最初の音がその 0.67 を占めます（0.5 で均等、最大 0.8）。音符は均等に書きます。`swing: 0.6 16ths` は十六分音符をスウィングさせます（6/8 と 12/8 でスウィングできるのは十六分音符だけです）。小節の間にも書けます。`swing: 0.5` の後は均等に戻り、最初の行をもう一度書くと再びスウィングします（一曲のスウィングは一種類です）。
+- `section: <名前> <小節数>` は、続く小節に名前を付けます。
+- 一小節：コード、`|`、音の順に書きます。小節の途中のコードは、四分音符単位で 1 から数えた拍を付けます：`C G7@3`（6/8 では `@2.5` が四つ目の八分音符）。音は音高と四分音符単位の長さ（`C5/1.5`、三分の一なら `C5/1/3`）、`r/1` は休符です。小節の拍が拍子より少ないのはかまいません（終わりが休みになります）。最後の音は小節線を越えて鳴らしてよく、その間、次の小節は休符にします。ただし小節の終わりより後に始まる音や休符は、その行を示して拒否されます。
+
+## MusicXML と MIDI
+
+- 旋律：`--tune=<パート>` で指定したパート（MusicXML では `--tune=P1:2` のように、その中の一声部だけも指定できます）。指定がなければ、MusicXML では歌詞のある声部。それもなければ、音がいちばん旋律らしいパートを一小節ずつ探します（Melody、Vocal、Lead、メロディなどの名前も手がかりにします）。旋律がパートからパートへ移り、また戻ってもかまいません。たいていの曲では当たりますが、すべてではありません。どこからどこまでがどのパートかはレポートに書かれます。一つのトラックに入ったピアノのように和音も弾くパートからは、伴奏ではないいちばん上の音を取ります。歌詞がなく、パートが一つか二つの楽譜では、最初のパートの最上声を取ります。和音だけのファイルは、ふつうはパート名を示して拒否されます。ただし、和音の最上音や、和音が鳴り続けるあいだに動くパート（ベースなど）が旋律として取られることもあり、そのときはどのパートを取ったかがレポートに書かれます。
+- コード：MusicXML のコード記号（`<harmony>`）。MIDI では `--chords=<トラック:種類>` で指定したテキストイベント（種類：`markers`、`lyrics`、`text`、`cues`（キューポイント））、なければ `chords` か `harmony` という名前のトラック、なければコードを含むただ一つのテキストイベントの列。どれもなければ音からコードを認識します。コードが二つの列のどちらからも取れるファイルは、その二つを示して拒否されます。コードともセクション名とも読める列（C F G7 C のような短い名前）は自動では取りません。ほかにコードを含む列がなければ、その列を示してファイルを拒否するので、`--chords=0:cues` のように指定して確かめてください。
+- music-production のプロジェクト（`song.json`）は、その旋律とコードを渡します。`--tune` で別のパートを指定できます。
+- スウィング：楽譜では Swing や Shuffle の語（そこから Straight の語まで）、プロジェクトではパートの `performance.swing`、MIDI ファイルでは裏拍（十二以上）が全体を通して遅れていることで分かります。編曲した版も両手でスウィングします。
+
+## 華やかさの段階
+
+| 段階 | 手 | 聞こえるもの |
+| --- | --- | --- |
+| 1 | 初心者：一度に一、二音、ゆっくりした移動 | 旋律だけ、または三度・六度・オクターブを添えて、下に保持する和音かやさしい分散和音 |
+| 2 | 中級の入り口 | 三度と六度、簡単な分散和音、短い走句が少し |
+| 3 | 上手なアマチュア | 旋律にオクターブと和音、アルベルティ・バス、ノクターン風の分散和音、ウォーキング・ベース、走句とつなぎ |
+| 4 | 上級者 | ロックト・ハンズ奏法、オクターブのパッセージ、両手が交互に鍵盤を渡る、カデンツァ |
+| 5 | コンサートピアニスト | 層を重ねたテクスチャと連打の和音、中声部の旋律、挿入される華やかな見せ場 |
+
+各技法のカードには、どの段階から使うかが書いてあります。上の表の位置より早く出てくるものもあります（連打の和音は 4 から、中声部の旋律は 2 から、ロックト・ハンズ奏法は 3 から）。
+
+## 原曲のほかのパート、そして一つではなく四つの設定
+
+旋律以外のパートがある曲（music-production のプロジェクト、バンド編成の MusicXML や MIDI）は、既定でそれらも使って編曲します。セクションごと、行ごとに各パートが何をしているかを読み取り（旋律の重ね、第二声部、リズムのある和音、伸ばした和音、分散音型、リフ、独立した旋律、ベース、ドラムのキック・スネア・フィル・キメ）、ピアノはそれぞれの段階に応じて取り込みます。左手はプランが選んだ音型を保ったまま、原曲のドラム、ベース、分散音型、伸ばした和音で埋めます。右手は、パートが旋律を重ねている所でオクターブを足し、旋律の下でギターのリズムで和音を刻み、第二声部や対旋律、ドラムのキメとフィルを弾きます。パートから来た音はすべて、arrangement.json にパート名を記録し（ドラム全体は `drums`）、そのパートの特定の音に当たるものはその音も記録します。`--parts=none` ではこれらのパートを取り込まず、原曲のベースとドラムは左手の手がかりになるだけです（和音のバスと、音型 `line`、`kit`）。`--parts=double,comp,drums,bass,counter`（いずれでも）で指定したものだけを使います。演奏して録った MIDI や人間らしい揺れを加えた MIDI は、意図された拍の位置で編曲します。各音は近くの十六分音符か八分三連符の位置に置き、大きく外れた音は元の時刻のままにします。
+
+```text
+python <スキルのフォルダ>/scripts/piano.py auto  <曲> out4                        すべての設定を曲から推定、それぞれ理由つき
+python <スキルのフォルダ>/scripts/piano.py auto  <曲> 3 out5 --difficulty=2       すべて 3、ただし難度だけ 2 にして手を楽に
+python <スキルのフォルダ>/scripts/piano.py auto  <曲> out6 --preset=5 --form=own  いちばん豊かに、原曲の形式どおり（何も足さない）
+```
+
+| 設定 | 1.0〜5.0 | 何を決めるか |
+| --- | --- | --- |
+| `--difficulty`（難しさ） | 手の負担 | 手のモデルの速さと届く幅、速いパッセージの速さ |
+| `--floridness`（華やかさ） | テクスチャ | どのカードとテクスチャか、どれだけ華やかか |
+| `--freedom`（自由度） | 何を足すか | 前奏、クライマックスへの走句やカデンツァ、最後のフレーズの反復、エンディング、旋律の動機の再現 |
+| `--arc`（起伏） | 強弱 | 音量の幅、静かな箇所 |
+
+`--preset=3` で四つすべてが 3 になります。ほかのパートがある曲なら、`3` と書くだけでも同じです。旋律だけの曲（または `--parts=none`）では、`3` だけなら一つの段階として編曲し、この節のほかのオプションを付けたときに四つの設定になります（旋律だけの曲では、`settings` のある以前のプランを付けたときも同じです）。個別に指定した設定が優先されます。段階も `--preset` も指定しないとき、指定のないものは曲から推定します。ほかに `--hand=octave|ninth|tenth`（片手でつかむ最も広い和音）、`--form=own`（原曲の形式どおり一度：何も足さず、短い曲も繰り返さない）、`--colour=on`（行数の最も多いセクションが再び現れるとき、その終止を最大二つ、旋律が合う所だけ裏コードかサブドミナントマイナー（iv）に；既定はオフ）。レポートには各設定とその理由、セクションごと・行ごとに各パートがそこで何をしているか、片手ではまだ弾ききれない箇所が書かれます。同じ手の二つの和音の間には、選んだ難しさで腕の移動に要る時間を取ります。`--floridness` がその `--difficulty` の手ではこの曲で弾ききれない値のとき、またはもっと低い値のほうがその手で弾く音が多くなるときは、0.5 ずつ、最大で難しさの値まで下がります（もともと難しさより低い値なら、下がるのは 0.5 までです）。どの値で弾いたかとその理由はレポートに書かれます。
+
+## 制限
+
+- 旋律は一音ずつそのまま残します。新しい旋律は作りません。（意図して弾いたとは思えない 60 ミリ秒未満の短い音は、旋律の百音につき一音までなら省かれることがあり、レポートがその数を示します。）
+- 版が美しいかどうかは判断できません。検査が見つけるのは、ピアニストが弾けないところや、聞き手が誤りと聞くところです。残りは聴いて決めます。
+- ファイルには旋律と、コードを取れるもの（コード記号、コードのトラック、コードを認識できる音）が必要です。なければ理由を添えて拒否します。
+- 音符から旋律を探すとき、ところどころで違うパートを取ることがあり、レポートに書かれないこともあります。レポートが旋律として挙げるパートを確かめ、違っていれば `--tune` で正しいパートを指定してください。分かっているのは次の場合で、今後の版で直します。
+  - 旋律と伴奏が一つのトラックにあり、伴奏が旋律とほぼ同じ強さか長さのとき：伴奏の一部が旋律に入ることがあります。
+  - 一小節の中で旋律が二回以上楽器を替えるとき：そこで一音落ちることがあります。
+  - 曲のいちばん初めか終わりの数拍を別の人が歌うとき、または別の声部が歌詞を歌い始める前に一つの声部だけで歌うとき：その部分が抜けることがあります。
+  - 一拍ほどしか続かないテンポの変化や、短い変化とその戻りは、楽譜に書かれないことがあります。フレーズ全体がだんだん遅く（速く）なるときは、一つのテンポで書かれることがあります。MIDI ファイルは原曲どおりのテンポで再生します。
+- 手で弾けない望みやロック行は、拒否されるか、理由とともにレポートされます。頼まれたことが黙って捨てられることはありません。
+- MusicXML の楽譜では、反復記号とその括弧（1 番括弧、2 番括弧など）はそのとおりに弾きます。D.C.、D.S.、コーダへの移動には従いません。楽譜を書かれた順に最後まで読み、レポートにそう書きます。
+- MusicXML の楽譜で、プランを作ったときの `--tune` がパートの一つの声部（`P1:2` など）を指していたか、今の `--tune` が一つの声部を指していて、新しい `--tune` で古いプランを使い続けると（`build` または `auto --plan`）、ロック行や `tune` でパートを指定した行が、もとの音ではなく、そのパートを読み直した音を弾くことがあります。また、そのように変えたあとに保存したプランは、もう一度 `--tune` を変えるときに拒否されることがあります。後の版で直します。それまでは、古いプランを使わずに、新しい `--tune` を付けた `auto` でその版を作り直してください。
+- 楽譜は片手につき声部が二つまでで、和音の音は一つの音価を共有します。MIDI ファイルが鍵をもっと長く押さえているところ（押さえたままの分散和音、同じ手の音型の下で
+  保たれる低音、ペダルがもう一度とらえる音）では、楽譜はその音を短く書きます。小節の中で和音の一音だけを早く離すところでは、楽譜はそれをほかの音と同じ長さに書くことがあります。
+  また、どの音も、実際に鳴るより最大で半拍長く書くことがあります。
+- これ自体は音を出しません。版のレンダリングは music-skill が行います。
+- 旋律だけなら数秒です。バンドの入った 3 分ほどの曲は、高い段階で長くて 1〜2 分かかります。
+- 拍子：技法は 58 の拍子で検証済みです（8 分音符 5〜12 個を 2 と 3 で分けるすべての分け方、すべての分け方の 5/4 と 7/4、そして 2/4、3/4、4/4、
+  6/4、2/2、3/8）。それ以外の拍子（13/8 など）では、旋律だけを持続する和音の上で弾きます。
+- エラーは `ERROR: ...` と表示され、終了コードは 2 です。必須の検査に通らなかった版も書き出してレポートし、終了コードは 1 です。`doctor` は、パッケージがビルドしたときのままでなければ終了コード 1 を返します。フォルダをもう一度コピーしてください。どのコマンドの後でも `--help` で使い方が表示されます。
+
+## クレジット
+
+コードは [MIT](LICENSE) ライセンスです。技法は私たち自身のピアノ曲と文献（各カードに出典）から来ています。検査に使うしきい値のいくつか（つなぎで旋律がどれだけ待ってよいか、ぶつかりがどれだけ鳴ってよいか、二つの編曲がどれだけ似てよいか）と、ピアノのパートの中で旋律と伴奏を見分ける基準は、パブリックドメインの楽譜（CC BY 4.0 の版、[CREDITS.md](skills/piano-paraphrase/CREDITS.md) に記載）で測ったものです。編曲にそれらの楽譜の音や型は一つも使っていません。これで作った音楽には、クレジットやライセンスの条件は付きません。
+
+不具合の報告や、聴いて気づいたことは [issue](https://github.com/owoevan-dev/piano-paraphrase/issues) へどうぞ。どの言語でもかまいません。書き方は [CONTRIBUTING.md](CONTRIBUTING.md) にあります。

@@ -1,0 +1,27 @@
+name: Something went wrong
+description: A command failed, a file was not read, or the result is not what the docs describe.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran (or what you asked your agent), and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: The error message, or the lines of report.txt that are not "ok".
+      render: text
+  - type: input
+    id: setup
+    attributes:
+      label: System
+      description: Operating system, and what `piano.py doctor` prints.
+  - type: textarea
+    id: files
+    attributes:
+      label: The song
+      description: Attach it if you can share it. Please only attach files you have the right to share.

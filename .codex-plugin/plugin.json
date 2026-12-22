@@ -1,0 +1,50 @@
+{
+  "name": "piano-paraphrase",
+  "version": "0.1.0",
+  "description": "Turn a song you have into a version for solo piano, from plain to florid: a tune with its chords in (a lead sheet, MusicXML, MIDI or a music-skill project), a playable score with fingering, a MIDI file and a plan you can change out. Every note comes from rules you can read. No audio model and no neural network is involved.",
+  "author": {
+    "name": "owoevan-dev",
+    "url": "https://github.com/owoevan-dev"
+  },
+  "homepage": "https://github.com/owoevan-dev/piano-paraphrase",
+  "repository": "https://github.com/owoevan-dev/piano-paraphrase",
+  "license": "MIT",
+  "keywords": [
+    "piano",
+    "arrangement",
+    "solo-piano",
+    "music",
+    "sheet-music",
+    "musicxml",
+    "midi",
+    "lead-sheet",
+    "fingering",
+    "music-skill"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Piano Paraphrase",
+    "shortDescription": "Arrange a song for solo piano",
+    "longDescription": "piano-paraphrase arranges a song you have for two hands, from plain to florid. Give it a tune with its chords, as a lead sheet, MusicXML, MIDI or a music-skill project, and a setting from 1, for a beginner's hands, to 5, for a concert pianist's. It writes a plan of the whole piece, one row a phrase, plays the plan into notes the hands can reach at that setting, and checks the result.\n\nYou get a MusicXML score with dynamics, pedal, slurs, chord symbols and fingering, a two-hand MIDI file, a report in plain words and the plan. Change a row, lock the rows you like, and have it played again. A song with a band keeps its band: the drums' hits, the bass, the comping and the counter-lines are taken into the piano.\n\nEvery note comes from rules you can read: no audio model and no neural network is involved. It runs locally in Python with nothing to install, and sends nothing.\n\nLimitations: it reads notes, not recordings; it does not write a new tune; it makes no sound by itself (music-skill can render its versions). Its checks find what a pianist could not play or a listener would hear as a mistake; whether a version is beautiful is for people to hear.",
+    "developerName": "owoevan-dev",
+    "category": "Creativity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/owoevan-dev/piano-paraphrase",
+    "supportURL": "https://github.com/owoevan-dev/piano-paraphrase/issues",
+    "privacyPolicyURL": "https://github.com/owoevan-dev/piano-paraphrase/blob/main/PRIVACY.md",
+    "defaultPrompt": [
+      "Arrange song.mid for solo piano, for an intermediate player, and give me the score.",
+      "Make this band song into a florid concert version for solo piano, in the song's own form.",
+      "Make the second verse quieter and keep the last chorus as it is."
+    ],
+    "brandColor": "#111111",
+    "composerIcon": "./assets/brand/icon.svg",
+    "logo": "./assets/brand/icon-512.png",
+    "screenshots": [
+      "./docs/images/plain-to-florid.png"
+    ]
+  }
+}

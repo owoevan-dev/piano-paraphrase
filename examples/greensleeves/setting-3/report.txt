@@ -1,0 +1,43 @@
+read: the tune: tune (melody)
+read: the chords: 18 chords, the song's chord symbols
+ok     H1 tune kept: 140 of 140 notes of the tune as read
+ok     H1 tune right: 0 tune notes with another pitch, or doubled at another interval than the octave
+ok     H1 nothing added to the tune: 0 notes in the tune's voice that are none of its notes
+ok     H1 one octave a row: one shift a row
+ok     H1 the tune sings: 0 of 60 long tune notes stop before three quarters of their length
+ok     H2 right hand: 0 of 171 attacks break a limit
+ok     H2 right hand, grips: 0 chords no hand can take
+ok     H2 left hand: 0 of 67 attacks break a limit
+ok     H2 left hand, grips: 0 chords no hand can take
+ok     H2 right hand, keys held: 0 of 292 strokes while the hand holds what it cannot
+ok     H2 left hand, keys held: 0 of 151 strokes while the hand holds what it cannot
+ok     H3 one key, one note: 0 keys struck while they are down
+ok     H4 no hole: 0 silences over 0.35 s that nothing asks for
+ok     H4 protected silences: 0 of 0 kept
+ok     H5 clear low down: 0 of 104 left-hand attacks under their low interval limit, 0 closer than a fifth below E2
+ok     H6 no semitone against the tune: 0 of 140 tune notes
+ok     H6 no heap of semitones: 0 strokes into five neighbouring semitones that ring together
+ok     H6 no clash held against the tune: 0 of 8 rows over the old scores' 99 in 100 (at most 1)
+ok     H7 set pieces on their chords: 0 chords of set pieces with notes of another chord
+ok     H7 bass on the chord: 36 of 36 chords
+ok     H7 defining tones: 39 of 39 chords
+ok     H8 the tune in front: 0 of 59 tune notes less than 6 steps in front, 0 behind
+ok     H9 pedal clean: 0 chord changes under one pedal
+ok     H9 nothing of the old chord: 0 notes of one chord caught by the pedal of the next
+443 notes, 72.0 s, 6.15 a second; 0 hand jumps of eight semitones or more quicker than measured pianists make them (this setting allows them: a measure of difficulty, not a fault)
+form: 35 bars: the song's bars 1-17, the song's bars 1-17 again, the last_chords (added)
+rows: number in plan.json | bars of this version (the song's own bars in brackets) | section | strength 0-1 | tune setting | left hand | notes a second | share of right-hand octaves | keys a stroke | mean velocity | lowest-highest note (MIDI). asked>played (why): what the plan asked gave way: hand, the hand model cannot keep it at this setting and tempo; steps, its shape cannot form here; pulses, no pattern for these bars' pulses; hands, the setting of the tune takes both hands, so no figure or run beside it; room, the tune leaves it no room, so the tune goes alone; bass, the song has no bass line there for it to follow; drums, the song has too few drum strokes there for it. Marks: (incomplete) cleanup or a join left too little of its pattern, or nothing of it; (no tune here) no tune note sounds in the row (the tune rests there, or the row takes none); (added) a row the song does not have; (added a-b) the song's bars a-b again, as an added ending; set piece <name> the row plays that piece, no setting of the tune and no left-hand figure
+  row   1 bars   1-  1 (1-1)     pickup         E0.30 single   hold       7.8/s octaves 0.00 keys 2.67 vel  55 45-76
+  row   2 bars   2-  5 (2-5)     verse          E0.30 sixths   bells      5.5/s octaves 0.00 keys 1.80 vel  60 40-83
+  row   3 bars   6-  9 (6-9)     verse          E0.42 sixths   hold       6.1/s octaves 0.00 keys 2.00 vel  65 40-78
+  row   4 bars  10- 13 (10-13)   refrain        E0.31 single   drone      4.3/s octaves 0.00 keys 1.40 vel  63 40-79
+  row   5 bars  14- 17 (14-17)   refrain        E0.53 single   hold       6.2/s octaves 0.00 keys 1.76 vel  70 36-79
+  row   6 bars  18- 18 (1-1)     pickup         E0.70 single   pedal_line>hold (steps)   7.8/s octaves 0.00 keys 2.67 vel  75 45-76
+  row   7 bars  19- 22 (2-5)     verse          E0.75 chorale (incomplete) none       4.3/s octaves 0.00 keys 1.46 vel  87 40-78
+  row   8 bars  23- 26 (6-9)     verse          E0.87 chorale  none       4.5/s octaves 0.00 keys 1.61 vel  93 33-78
+  row   9 bars  27- 30 (10-13)   refrain        E0.87 moving_inner pedal_line>hold (steps)   6.6/s octaves 0.52 keys 1.64 vel  89 33-79
+  row  10 bars  31- 34 (14-17)   refrain        E0.99 drive    pedal_line>hold (steps)  10.3/s octaves 0.43 keys 2.36 vel  88 28-79
+  row  11 bars  35- 35 (added)   refrain        E0.90 set piece last_chords   8.7/s octaves 1.00 keys 3.17 vel 106 33-93
+the tune settings named here: chorale, the tune on top of four-part chords, both hands struck together; drive, chords struck again under held tune notes; moving_inner, the tune in octaves with an inner voice moving between them; single, the tune alone, an inner tone under its long notes; sixths, a sixth, else a third, under the tune
+the left hands named here: bells, a deep fifth held; the hand crosses over for one soft chord high up; drone, an open fifth held and struck again; hold, a bass and its chord rolled through it, or placed after it; pedal_line, a bass held through the chord, one voice moving over it
+runs, joins and set pieces that gave way: row 1 fill echo>none (room); row 1 fill turn>none (room); row 1 fill arpeggio>none (room); row 2 fill echo>none (room); row 2 fill turn>none (room); row 2 fill arpeggio>none (room); row 3 fill echo>none (room); row 3 fill arpeggio>none (room); row 3 fill cascade>none (room); row 4 fill echo>none (room); row 4 fill turn>none (room); row 4 fill arpeggio>none (room); row 5 fill echo>none (room); row 5 fill arpeggio>none (room); row 5 fill cascade>none (room); row 5 fill ladder>none (room); row 6 fill echo>none (room); row 6 fill arpeggio>none (room); row 6 fill cascade>none (room); row 9 fill hand_over_hand>none (room); row 9 fill echo>none (room); row 9 fill arpeggio>none (room); row 9 fill cascade>none (room); row 10 fill hand_over_hand>none (room); row 10 fill echo>none (room); row 10 fill arpeggio>none (room); row 10 fill cascade>none (room); row 11 fill scale>none (room); row 11 fill arpeggio>none (room). Beyond the rows' reasons: end, the song ends there, so nothing to join into; slows, the row slows by its own time already; left tune, the left hand has the tune there; kept, the song keeps that silence already; silence, the song keeps a silence there, or the band's stop ends the row; tune, the tune goes on there and holds the hand; pedal, semitones want no pedal where a held note wants one; altered, over an altered chord the steps lie too close for the pedal; second, the song has no second line there to echo; motif, the plan names no motif there, or the call has no room for its head

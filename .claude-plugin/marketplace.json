@@ -1,0 +1,27 @@
+{
+  "name": "piano-paraphrase",
+  "owner": {
+    "name": "piano-paraphrase contributors"
+  },
+  "description": "Turn a song you have into a version for solo piano, from plain to florid. No audio model and no neural network.",
+  "plugins": [
+    {
+      "name": "piano-paraphrase",
+      "source": "./",
+      "description": "Turn a song you have into a version for solo piano, from plain to florid: a tune with its chords in (a lead sheet, MusicXML, MIDI or a music-skill project), a playable score with fingering, a MIDI file and a plan you can change out. Every note comes from rules you can read. No audio model and no neural network is involved.",
+      "category": "creative",
+      "keywords": [
+        "piano",
+        "arrangement",
+        "solo-piano",
+        "music",
+        "sheet-music",
+        "musicxml",
+        "midi",
+        "lead-sheet",
+        "fingering",
+        "music-skill"
+      ]
+    }
+  ]
+}

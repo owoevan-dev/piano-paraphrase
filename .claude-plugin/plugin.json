@@ -1,0 +1,30 @@
+{
+  "name": "piano-paraphrase",
+  "displayName": "Piano Paraphrase",
+  "version": "0.1.0",
+  "description": "Turn a song you have into a version for solo piano, from plain to florid: a tune with its chords in (a lead sheet, MusicXML, MIDI or a music-skill project), a playable score with fingering, a MIDI file and a plan you can change out. Every note comes from rules you can read. No audio model and no neural network is involved.",
+  "author": {
+    "name": "owoevan-dev",
+    "url": "https://github.com/owoevan-dev"
+  },
+  "homepage": "https://github.com/owoevan-dev/piano-paraphrase",
+  "repository": "https://github.com/owoevan-dev/piano-paraphrase",
+  "privacyPolicyUrl": "https://github.com/owoevan-dev/piano-paraphrase/blob/main/PRIVACY.md",
+  "license": "MIT",
+  "icon": "./assets/brand/icon-512.png",
+  "keywords": [
+    "piano",
+    "arrangement",
+    "solo-piano",
+    "music",
+    "sheet-music",
+    "musicxml",
+    "midi",
+    "lead-sheet",
+    "fingering",
+    "music-skill"
+  ],
+  "skills": [
+    "./skills/piano-paraphrase"
+  ]
+}

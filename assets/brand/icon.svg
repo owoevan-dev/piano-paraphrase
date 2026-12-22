@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="piano-paraphrase">
+  <rect width="512" height="512" rx="104" fill="#111111"/>
+  <path d="M108 188 Q256 52 404 188 Q256 88 108 188 Z" fill="#ffffff"/>
+  <rect x="104" y="228" width="96" height="196" rx="14" fill="#ffffff"/>
+  <rect x="208" y="228" width="96" height="196" rx="14" fill="#ffffff"/>
+  <rect x="312" y="228" width="96" height="196" rx="14" fill="#ffffff"/>
+  <rect x="170" y="228" width="68" height="116" fill="#111111"/>
+  <rect x="274" y="228" width="68" height="116" fill="#111111"/>
+</svg>

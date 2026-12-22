@@ -1,0 +1,9 @@
+interface:
+  display_name: "Piano Paraphrase"
+  short_description: "Arrange a song for solo piano, plain to florid"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon-512.png"
+  brand_color: "#111111"
+  default_prompt: "Use $piano-paraphrase to arrange the song I give you for solo piano at setting 3, and give me the score, the MIDI file and what the report says."
+policy:
+  allow_implicit_invocation: true

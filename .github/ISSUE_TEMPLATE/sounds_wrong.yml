@@ -1,0 +1,21 @@
+name: It sounds wrong, or cannot be played
+description: A clash, a stiff place, a jump no hand makes, a finger no pianist would use, a score that is hard to read.
+labels: [listening]
+body:
+  - type: textarea
+    id: where
+    attributes:
+      label: Where and what
+      description: The bar, as the report or the score numbers it, and what you hear there or what your hand meets.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: How it should sound, look or lie under the hand instead.
+  - type: textarea
+    id: files
+    attributes:
+      label: Files
+      description: The plan.json and report.txt, and the song if you can share it. Please only attach files you have the right to share.

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# Versions and renders stay on each machine; the examples ship
+/out*/
+/version*/
+*.wav
+*.flac
+*.mp3
+
+# Local secrets
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db

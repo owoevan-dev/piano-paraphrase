@@ -1,0 +1,99 @@
+settings: difficulty 4.0 (preset 4); floridness 4.0 (preset 4); freedom 4.0 (preset 4); arc 4.0 (preset 4); parts double, comp, drums, bass, counter; hand octave; harmony colour off
+read: the tune: whistle in bars 2-12, 21-22, 25, 27-28, 37-45, 47, 49-52, 62-64, 66, 69-99; fiddle in bars 12-20, 23-24, 26, 29-36, 46, 48, 61-62, 65, 67-68; flute in bars 53-56, 60; fiddle_song in bars 57-59
+read: the chords: 103 chords, the song's chord symbols
+ok     H1 tune kept: 352 of 352 notes of the tune as read
+ok     H1 tune right: 0 tune notes with another pitch, or doubled at another interval than the octave
+ok     H1 nothing added to the tune: 0 notes in the tune's voice that are none of its notes
+ok     H1 one octave a row: one shift a row
+ok     H1 the tune sings: 0 of 128 long tune notes stop before three quarters of their length
+ok     H2 right hand: 0 of 723 attacks break a limit; the tune itself strikes faster than this setting's hand at 42 places, the first in bar 7 (the song's own, not counted)
+ok     H2 right hand, grips: 0 chords no hand can take
+ok     H2 left hand: 0 of 328 attacks break a limit
+ok     H2 left hand, grips: 0 chords no hand can take
+ok     H2a right hand, arm: 0 chord strokes less than 160 ms after the chord before in this hand
+ok     H2a left hand, arm: 0 chord strokes less than 160 ms after the chord before in this hand
+ok     H2 right hand, keys held: 0 of 1408 strokes while the hand holds what it cannot
+ok     H2 left hand, keys held: 0 of 593 strokes while the hand holds what it cannot
+ok     H3 one key, one note: 0 keys struck while they are down
+ok     H4 no hole: 0 silences over 0.35 s that nothing asks for
+ok     H4 protected silences: 1 of 1 kept
+ok     H5 clear low down: 0 of 361 left-hand attacks under their low interval limit, 0 closer than a fifth below E2
+ok     H6 no semitone against the tune: 0 of 352 tune notes
+ok     H6 no heap of semitones: 0 strokes into five neighbouring semitones that ring together
+ok     H6 no clash held against the tune: 1 of 24 rows over the old scores' 99 in 100 (at most 1)
+ok     H7 set pieces on their chords: 0 chords of set pieces with notes of another chord
+ok     H7 tensions: 2 of 2 chords with tensions sound every tone they name
+ok     H7 bass on the chord: 105 of 105 chords
+ok     H7 defining tones: 107 of 107 chords
+ok     H8 the tune in front: 0 of 223 tune notes less than 6 steps in front, 0 behind
+ok     H9 pedal clean: 0 chord changes under one pedal
+ok     H9 nothing of the old chord: 0 notes of one chord caught by the pedal of the next
+repairs on the way: 2, for what was wrong in earlier tries (the song's own left hand was thinner than the setting asks: 2), in rows 18, 19; each is listed in report.json under "repairs" (nothing to do: the checks above are the result)
+parts, section setoff (bars 1-4): cello punctuation; harp figuration; drums 11 kick and snare strokes, 0 fills, 0 hits
+parts, section road (bars 5-20): bass bass (lowest at 100%); cello second line; harp figuration; strum chords in a rhythm; drums 86 kick and snare strokes, 1 fill, 0 hits
+parts, section crossing (bars 21-28): bass bass (lowest at 100%); cello doubling; harp figuration; pizz chords in a rhythm; strum chords in a rhythm; drums 50 kick and snare strokes, 1 fill, 0 hits
+parts, section fair (bars 29-44): bass bass (lowest at 100%); cello second line; harp chords in a rhythm; pizz chords in a rhythm; strum chords in a rhythm; drums 129 kick and snare strokes, 3 fills, 7 hits
+parts, section volley (bars 45-52): bass bass (lowest at 100%); cello second line; harp chords in a rhythm; pizz chords in a rhythm; strum chords in a rhythm; drums 73 kick and snare strokes, 3 fills, 12 hits
+parts, section moor (bars 53-60): bow bass (lowest at 100%); cello second line; glass doubling; harp figuration; violas second line; drums 10 kick and snare strokes, 0 fills, 0 hits
+parts, section descent (bars 61-68): bow bass (lowest at 100%); cello second line; flute doubling; harp figuration; strum comping; trem chords in a rhythm; drums 48 kick and snare strokes, 0 fills, 0 hits
+parts, section arrival (bars 69-84): bow bass (lowest at 100%); celli second line; cello a line of its own; fiddle figuration; fiddle_song doubling; flute doubling; harp figuration; horn a line of its own; strum chords in a rhythm; timp second line; violas chords in a rhythm; violins doubling; drums 90 kick and snare strokes, 2 fills, 0 hits
+parts, section harbour (bars 85-99): bow bass (lowest at 100%); celli second line; cello by window a line of its own, a line of its own, doubling, accents; fiddle figuration; fiddle_song doubling; flute doubling; harp figuration; horn by window a line of its own, a line of its own, second line, accents; strum comping; timp figuration; violas chords in a rhythm; violins doubling; drums 67 kick and snare strokes, 2 fills, 1 hit
+parts, row 1 (bars 1-4): window 1: cello punctuation; harp figuration; drums 11 kick and snare strokes, 0 fills, 0 hits
+parts, row 2 (bars 5-8): window 1: bass bass (lowest at 100%); harp figuration; drums 18 kick and snare strokes, 0 fills, 0 hits
+parts, row 3 (bars 9-12): window 1: bass bass (lowest at 100%); cello second line; harp figuration; drums 18 kick and snare strokes, 0 fills, 0 hits
+parts, row 4 (bars 13-16): window 1: bass bass (lowest at 100%); cello second line; harp second line; strum chords in a rhythm; drums 24 kick and snare strokes, 0 fills, 0 hits
+parts, row 5 (bars 17-20): window 1: bass bass (lowest at 100%); cello second line; harp second line; strum chords in a rhythm; whistle punctuation; drums 26 kick and snare strokes, 1 fill, 0 hits
+parts, row 6 (bars 21-24): window 1: bass bass (lowest at 100%); cello doubling; harp figuration; pizz chords in a rhythm; strum chords in a rhythm; drums 24 kick and snare strokes, 0 fills, 0 hits
+parts, row 7 (bars 25-28): window 1: bass bass (lowest at 100%); cello second line; harp second line; pizz comping; strum chords in a rhythm; drums 26 kick and snare strokes, 1 fill, 0 hits
+parts, row 8 (bars 29-32): window 1: bass bass (lowest at 100%); cello second line; pizz chords in a rhythm; strum chords in a rhythm; whistle second line; drums 30 kick and snare strokes, 0 fills, 0 hits
+parts, row 9 (bars 33-36): window 1: bass bass (lowest at 100%); cello second line; pizz chords in a rhythm; strum chords in a rhythm; whistle a line of its own; drums 31 kick and snare strokes, 1 fill, 0 hits
+parts, row 10 (bars 37-40): window 1: bass bass (lowest at 100%); cello second line; fiddle second line; harp chords in a rhythm; pizz chords in a rhythm; strum chords in a rhythm; drums 30 kick and snare strokes, 0 fills, 0 hits
+parts, row 11 (bars 41-44): window 1: bass bass (lowest at 100%); cello second line; fiddle second line; harp chords in a rhythm; pizz chords in a rhythm; strum chords in a rhythm; drums 38 kick and snare strokes, 2 fills, 7 hits
+parts, row 12 (bars 45-48): window 1: bass bass (lowest at 100%); cello second line; harp chords in a rhythm; pizz chords in a rhythm; strum chords in a rhythm; drums 38 kick and snare strokes, 2 fills, 7 hits
+parts, row 13 (bars 49-52): window 1: bass bass (lowest at 100%); cello riff; fiddle between; harp accents; pizz comping; strum chords in a rhythm; drums 35 kick and snare strokes, 1 fill, 5 hits
+parts, row 14 (bars 53-56): window 1: bow bass (lowest at 100%); cello second line; glass doubling; harp figuration; violas second line; drums 0 kick and snare strokes, 0 fills, 0 hits
+parts, row 15 (bars 57-60): window 1: bow bass (lowest at 100%); cello second line; glass second line; harp figuration; violas second line; drums 10 kick and snare strokes, 0 fills, 0 hits
+parts, row 16 (bars 61-64): window 1: bow bass (lowest at 100%); cello second line; harp figuration; trem accents; drums 20 kick and snare strokes, 0 fills, 0 hits
+parts, row 17 (bars 65-68): window 1: bow bass (lowest at 100%); cello second line; flute doubling; harp figuration; strum comping; trem chords in a rhythm; drums 28 kick and snare strokes, 0 fills, 0 hits
+parts, row 18 (bars 69-72): window 1: bow bass (lowest at 100%); celli second line; cello a line of its own; fiddle_song doubling; harp figuration; horn a line of its own; strum chords in a rhythm; timp second line; violas chords in a rhythm; violins doubling; drums 21 kick and snare strokes, 0 fills, 0 hits
+parts, row 19 (bars 73-76): window 1: bow bass (lowest at 100%); celli second line; cello a line of its own; fiddle_song doubling; harp figuration; horn a line of its own; strum chords in a rhythm; timp figuration; violas chords in a rhythm; violins doubling; drums 24 kick and snare strokes, 1 fill, 0 hits
+parts, row 20 (bars 77-80): window 1: bow bass (lowest at 100%); celli second line; cello a line of its own; fiddle a line of its own; flute doubling; harp figuration; horn a line of its own; strum chords in a rhythm; timp second line; violas chords in a rhythm; violins doubling; drums 21 kick and snare strokes, 0 fills, 0 hits
+parts, row 21 (bars 81-84): window 1: bow bass (lowest at 100%); celli figuration; cello between; fiddle figuration; flute doubling; harp figuration; horn a line of its own; strum chords in a rhythm; timp figuration; violas chords in a rhythm; violins doubling; drums 24 kick and snare strokes, 1 fill, 0 hits
+parts, row 22 (bars 85-88): window 1: bow bass (lowest at 100%); celli second line; cello a line of its own; fiddle figuration; flute doubling; harp figuration; horn a line of its own; strum chords in a rhythm; timp second line; violas chords in a rhythm; violins doubling; drums 21 kick and snare strokes, 0 fills, 0 hits
+parts, row 23 (bars 89-92): window 1: bow bass (lowest at 100%); celli second line; cello a line of its own; fiddle figuration; flute doubling; harp figuration; horn a line of its own; strum chords in a rhythm; timp figuration; violas chords in a rhythm; violins doubling; drums 24 kick and snare strokes, 1 fill, 0 hits
+parts, row 24 (bars 93-96): window 1: bow bass (lowest at 100%); celli figuration; cello doubling; fiddle_song doubling; flute doubling; harp a line of its own; horn second line; strum chords in a rhythm; timp figuration; violas chords in a rhythm; violins doubling; drums 20 kick and snare strokes, 1 fill, 0 hits
+parts, row 25 (bars 97-99): window 1: bow accents; celli accents; cello accents; fiddle_song accents; flute accents; harp a line of its own; horn accents; strum accents; timp accents; violas accents; violins accents; drums 2 kick and snare strokes, 0 fills, 1 hit
+from the song's parts: accents 3 notes (3 of 14 places); the bass in the left hand 218 notes (125 of 181 places); chords in the accompaniment's rhythm 162 notes (99 of 296 places); the counter-line 4 notes (4 of 123 places); the doubling 33 notes (33 of 101 places); the kicks and snares in the left hand 0 notes (0 of 544 places); a figuration 91 notes (91 of 426 places); the drums' hits 16 notes (7 of 20 places); the riff 0 notes (0 of 8 places); the second line 24 notes (24 of 193 places); the drums' fills 3 of 9
+2001 notes, 162.3 s, 12.33 a second; 9 hand jumps of eight semitones or more quicker than measured pianists make them (this setting allows them: a measure of difficulty, not a fault)
+form: 101 bars: the song's bars 1-99, the plunge (added), the last_chords (added)
+rows: number in plan.json | bars of this version (the song's own bars in brackets) | section | strength 0-1 | tune setting | left hand | notes a second | share of right-hand octaves | keys a stroke | mean velocity | lowest-highest note (MIDI). asked>played (why): what the plan asked gave way: hand, the hand model cannot keep it at this setting and tempo; steps, its shape cannot form here; pulses, no pattern for these bars' pulses; hands, the setting of the tune takes both hands, so no figure or run beside it; room, the tune leaves it no room, so the tune goes alone; bass, the song has no bass line there for it to follow; drums, the song has too few drum strokes there for it. Marks: (incomplete) cleanup or a join left too little of its pattern, or nothing of it; (no tune here) no tune note sounds in the row (the tune rests there, or the row takes none); (added) a row the song does not have; (added a-b) the song's bars a-b again, as an added ending; set piece <name> the row plays that piece, no setting of the tune and no left-hand figure
+  row   1 bars   1-  4 (1-4)     setoff         E0.20 single   hold       7.5/s octaves 0.00 keys 2.06 vel  55 33-67
+  row   2 bars   5-  8 (5-8)     road           E0.33 ornament (incomplete) hold       9.9/s octaves 0.04 keys 1.58 vel  61 37-76
+  row   3 bars   9- 12 (9-12)    road           E0.37 ornament (incomplete) hold      12.2/s octaves 0.11 keys 1.62 vel  63 36-74
+  row   4 bars  13- 16 (13-16)   road           E0.41 ornament (incomplete) pedal_line>bass  12.0/s octaves 0.09 keys 1.74 vel  67 33-76
+  row   5 bars  17- 20 (17-20)   road           E0.45 ornament (incomplete) pedal_line>bass  11.0/s octaves 0.00 keys 1.64 vel  69 33-74
+  row   6 bars  21- 24 (21-24)   crossing       E0.43 moving_inner line>bass  13.8/s octaves 0.50 keys 1.89 vel  67 33-88
+  row   7 bars  25- 28 (25-28)   crossing       E0.55 moving_inner line>bass  17.2/s octaves 0.44 keys 2.18 vel  74 33-88
+  row   8 bars  29- 32 (29-32)   fair           E0.47 moving_inner pedal_line>bass  14.9/s octaves 0.41 keys 1.87 vel  70 33-86
+  row   9 bars  33- 36 (33-36)   fair           E0.54 restruck pedal_line>bass  15.1/s octaves 0.03 keys 2.02 vel  71 31-86
+  row  10 bars  37- 40 (37-40)   fair           E0.61 restruck pedal_line>bass  16.0/s octaves 0.00 keys 2.00 vel  77 33-86
+  row  11 bars  41- 44 (41-44)   fair           E0.69 restruck line>bass  16.3/s octaves 0.00 keys 2.09 vel  80 31-86
+  row  12 bars  45- 48 (45-48)   volley         E0.68 moving_inner shell (incomplete)  14.3/s octaves 0.41 keys 1.71 vel  84 33-90
+  row  13 bars  49- 52 (49-52)   volley         E0.80 moving_inner line>bass  15.0/s octaves 0.36 keys 2.09 vel  87 31-88
+  row  14 bars  53- 56 (53-56)   moor           E0.12 single   hold (incomplete)   4.0/s octaves 0.15 keys 1.60 vel  51 43-72
+  row  15 bars  57- 60 (57-60)   moor           E0.34 ripple   pedal_line   8.3/s octaves 0.01 keys 1.02 vel  53 36-87
+  row  16 bars  61- 64 (61-64)   descent        E0.37 moving_inner hold      11.9/s octaves 0.44 keys 2.00 vel  62 36-88
+  row  17 bars  65- 68 (65-68)   descent        E0.59 moving_inner pedal_line>hold (steps)  20.5/s octaves 0.71 keys 2.24 vel  71 34-88
+  row  18 bars  69- 72 (69-72)   arrival        E0.72 restruck line      12.1/s octaves 0.24 keys 2.08 vel  78 33-85
+  row  19 bars  73- 76 (73-76)   arrival        E0.79 restruck line      11.9/s octaves 0.24 keys 2.45 vel  80 33-88
+  row  20 bars  77- 80 (77-80)   arrival        E0.86 hammer   none      17.0/s octaves 0.20 keys 2.40 vel  89 31-86
+  row  21 bars  81- 84 (81-84)   arrival        E0.94 hammer   none      16.2/s octaves 0.29 keys 2.34 vel  93 31-85
+  row  22 bars  85- 88 (85-88)   harbour        E0.93 moving_inner line>bass  11.3/s octaves 0.26 keys 2.15 vel  93 30-91
+  row  23 bars  89- 92 (89-92)   harbour        E0.97 hammer   none      17.1/s octaves 0.21 keys 2.52 vel  94 30-90
+  row  24 bars  93- 96 (93-96)   harbour        E1.00 layers   none      10.3/s octaves 0.09 keys 1.45 vel  96 24-100
+  row  25 bars  97- 99 (97-99)   harbour        E0.98 hammer   none      13.2/s octaves 0.06 keys 2.49 vel  94 38-74
+  row  26 bars 100-100 (added)   harbour        E0.85 set piece plunge     6.4/s octaves 0.00 keys 1.00 vel 101 30-98
+  row  27 bars 101-101 (added)   harbour        E0.90 set piece last_chords   4.1/s octaves 1.00 keys 3.00 vel 113 26-78
+the tune settings named here: hammer, tune notes hammered again by the hands in turn; layers, the tune doubled an octave under it with tones between, in both hands; moving_inner, the tune in octaves with an inner voice moving between them; ornament, grace notes and turns on the tune's long notes; restruck, the tune on top of close chords struck again between its notes; ripple, the tune on top of a running broken chord in the same hand; single, the tune alone, an inner tone under its long notes
+the left hands named here: bass, the song's own bass line; hold, a bass and its chord rolled through it, or placed after it; line, the song's own bass line, a middle chord where it leaves a pulse free; pedal_line, a bass held through the chord, one voice moving over it; shell, the bass, then the third and seventh over it
+runs, joins and set pieces that gave way: row 1 fill echo>none (room); row 1 fill turn>none (room); row 1 fill arpeggio>none (room); row 2 fill echo>none (room); row 2 fill turn>none (room); row 2 fill arpeggio>none (room); row 3 fill echo>none (room); row 3 fill arpeggio>none (room); row 3 fill cascade>none (room); row 4 fill echo>none (room); row 4 fill arpeggio>none (room); row 4 fill cascade>none (room); row 6 fill echo>none (room); row 6 fill arpeggio>none (room); row 6 fill cascade>none (room); row 7 fill hand_over_hand>none (room); row 8 fill echo>none (room); row 8 fill arpeggio>none (room); row 8 fill cascade>none (room); row 9 fill hand_over_hand>none (room); row 10 fill echo>none (room); row 10 fill arpeggio>none (room); row 10 fill cascade>none (room); row 11 fill hand_over_hand>none (room); row 11 fill hand_over_hand>none (room); row 12 fill hand_over_hand>none (room); row 16 fill echo>none (room); row 16 fill arpeggio>none (room); row 16 fill cascade>none (room); row 17 fill echo>none (room); row 17 fill arpeggio>none (room); row 17 fill cascade>none (room); row 17 fill ladder>none (room); row 19 fill hand_over_hand>none (hand); row 22 fill hand_over_hand>none (hand); row 26 fill scale>none (room); row 26 fill arpeggio>none (room); row 27 fill scale>none (room); row 27 fill arpeggio>none (room). Beyond the rows' reasons: end, the song ends there, so nothing to join into; slows, the row slows by its own time already; left tune, the left hand has the tune there; kept, the song keeps that silence already; silence, the song keeps a silence there, or the band's stop ends the row; tune, the tune goes on there and holds the hand; pedal, semitones want no pedal where a held note wants one; altered, over an altered chord the steps lie too close for the pedal; second, the song has no second line there to echo; motif, the plan names no motif there, or the call has no room for its head

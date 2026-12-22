@@ -1,0 +1,20 @@
+{
+  "name": "piano-paraphrase",
+  "interface": {
+    "displayName": "Piano Paraphrase"
+  },
+  "plugins": [
+    {
+      "name": "piano-paraphrase",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    }
+  ]
+}

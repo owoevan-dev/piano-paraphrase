@@ -1,0 +1,241 @@
+<p align="center">
+  <img src="assets/brand/icon-512.png" alt="" width="104">
+</p>
+
+<h1 align="center">piano-paraphrase</h1>
+
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="README.zh-TW.md">繁體中文</a> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="README.ja.md">日本語</a> ·
+  <strong>한국어</strong> ·
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.es.md">Español</a> ·
+  <a href="README.fr.md">Français</a> ·
+  <a href="README.pt-BR.md">Português (Brasil)</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/owoevan-dev/piano-paraphrase/actions/workflows/tests.yml"><img src="https://github.com/owoevan-dev/piano-paraphrase/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-111111" alt="Licence: MIT"></a>
+  <img src="https://img.shields.io/badge/python-3.10%2B-111111" alt="Python 3.10 or newer">
+</p>
+
+<p align="center"><strong>당신의 노래를 피아노 독주로, 소박한 것부터 화려한 것까지.</strong></p>
+
+선율과 코드를 주고 단계를 고르세요. 1은 초보자용, 5는 콘서트 피아니스트용입니다. 곡 전체를 두 손으로 칠 수 있게 편곡하고, 악보(셈여림, 페달, 이음줄, 코드 기호, 손가락 번호 포함), MIDI 파일, 쉬운 말로 쓴 보고서, 그리고 음의 바탕이 된 계획을 씁니다. 계획은 한 프레이즈에 한 줄이며, 당신이나 에이전트가 고쳐서 다시 연주하게 할 수 있습니다.
+
+읽는 것은 리드 시트, MusicXML, MIDI, [music-skill](https://github.com/owoevan-dev/music-skill) 프로젝트, 즉 음표이지 녹음이 아닙니다. 쓰는 음은 모두 읽을 수 있는 규칙에서 나옵니다. 오디오 모델도 신경망도 들어 있지 않으며, 같은 곡, 같은 설정, 같은 시드는 같은 음을 냅니다.
+
+이것은 [Agent Skill](https://agentskills.io)이므로 평범한 말로 에이전트에게 부탁하면 됩니다. 직접 명령을 실행할 수도 있고, music-skill의 플러그인으로 쓸 수도 있습니다.
+
+**1.0 전까지는 실험 단계입니다.** 옵션, 계획의 형식, 각 단계에서 쓰는 음은 앞으로 바뀔 수 있으니, 마음에 드는 버전의 파일은 보관해 두세요. 검사는 측정된 손의 한계를 기준으로 할 뿐 피아니스트를 대신하지 못합니다. 레슨이나 연주, 인쇄에 쓰기 전에 피아노로 직접 쳐 보세요.
+
+<p align="center">
+  <img src="docs/images/plain-to-florid.png" alt="〈그린슬리브스〉 네 마디의 피아노 악보 세 개: 1단계, 3단계, 5단계" width="900">
+</p>
+<p align="center"><sub>〈그린슬리브스〉의 같은 네 마디, 1단계와 3단계와 5단계. 실제로 쓴 악보에서.</sub></p>
+
+## 들어 보기
+
+모든 버전은 `auto` 명령 하나가 쓴 그대로입니다. 계획의 줄도, 음도 사람이 손대지 않았습니다. 악보, MIDI, 계획, 보고서는 [examples](examples)에 있습니다.
+
+| 곡 | 원곡 | 피아노 독주 |
+|---|---|---|
+| **Greensleeves**(그린슬리브스), 전통 선율과 코드 | [lead sheet](skills/piano-paraphrase/examples/greensleeves.lead.txt) | 1단계: [MP3](https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/greensleeves-1.mp3) · [악보](examples/greensleeves/setting-1/arrangement.pdf)<br>3단계: [MP3](https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/greensleeves-3.mp3) · [악보](examples/greensleeves/setting-3/arrangement.pdf)<br>5단계: [MP3](https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/greensleeves-5.mp3) · [악보](examples/greensleeves/setting-5/arrangement.pdf) |
+| **Noon Comes Down the Canyon**, 밴드 편성의 인디 록과 포크 팝 | [MP3](https://github.com/owoevan-dev/music-skill/releases/download/examples-6/noon-comes-down-the-canyon.mp3) | 3단계: [MP3](https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/noon-comes-down-the-canyon-3.mp3) · [악보](examples/noon-comes-down-the-canyon/setting-3/arrangement.pdf)<br>5단계: [MP3](https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/noon-comes-down-the-canyon-5.mp3) · [악보](examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf) |
+| **Neon Cloverleaf**, 신스웨이브 | [MP3](https://github.com/owoevan-dev/music-skill/releases/download/examples-6/neon-cloverleaf.mp3) | 3단계: [MP3](https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/neon-cloverleaf-3.mp3) · [악보](examples/neon-cloverleaf/setting-3/arrangement.pdf) |
+| **A Braid of Three Roads**, 켈트풍의 판타지 테마 | [MP3](https://github.com/owoevan-dev/music-skill/releases/download/examples-6/a-braid-of-three-roads.mp3) | 4단계: [MP3](https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/a-braid-of-three-roads-4.mp3) · [악보](examples/a-braid-of-three-roads/setting-4/arrangement.pdf) |
+| **The Haystack Beacons**, 풀 오케스트라의 예고편 음악 | [MP3](https://github.com/owoevan-dev/music-skill/releases/download/examples-6/the-haystack-beacons.mp3) | 5단계: [MP3](https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/the-haystack-beacons-5.mp3) · [악보](examples/the-haystack-beacons/setting-5/arrangement.pdf) |
+
+〈그린슬리브스〉는 전통 곡입니다. 나머지 네 곡은 [music-skill의 예제](https://github.com/owoevan-dev/music-skill/tree/main/examples)이며, 여기의 피아노도 music-skill이 연주했습니다. 그 네 곡과 모든 피아노 버전, 녹음은 [CC0](https://creativecommons.org/publicdomain/zero/1.0/)입니다.
+
+## 빠른 시작
+
+1. **설치합니다.** Claude Code에서는:
+
+   ```
+   /plugin marketplace add owoevan-dev/piano-paraphrase
+   /plugin install piano-paraphrase@piano-paraphrase
+   ```
+
+   Codex CLI에서는 `codex plugin marketplace add owoevan-dev/piano-paraphrase`, 이어서 `codex plugin add piano-paraphrase@piano-paraphrase`. 다른 에이전트에서는 `npx skills add owoevan-dev/piano-paraphrase`. Python 3.10 이상만 있으면 됩니다. [다른 방법](#설치).
+2. **곡 파일과 함께 평범한 말로 부탁합니다**:
+
+   > song.mid를 피아노 독주로 편곡해 줘. 중급자가 칠 수 있게.
+
+   > 2절은 더 조용하게 하고, 마지막 후렴은 지금 그대로 둬.
+3. **악보** `arrangement.musicxml`을 MuseScore 같은 악보 프로그램에서 엽니다. MIDI 파일은 DAW에서 열 수 있습니다.
+
+## 하는 일
+
+- **먼저 계획.** 한 프레이즈에 한 줄: 선율을 어떻게 놓을지(단음, 6도, 옥타브, 화음, 양손 블록 코드 주법(locked hands)…), 왼손이 무엇을 할지(지속 화음, 알베르티 베이스, 워킹 베이스, 스트라이드…), 음과 음 사이의 경과구, 다음 줄로 넘어가는 방식, 음량, 템포와 페달, 그리고 각 선택의 이유를 말로.
+- **피아니스트가 칠 수 있는 음.** 손의 모델(손이 닿는 범위, 움직이는 속도, 건반을 누르고 있어야 하는 시간)이 고른 단계에서 칠 수 있는 음을 정합니다. 들어가지 않는 것은 가장 덜 중요한 음부터 뺍니다. 선율과 코드의 베이스는 절대 빼지 않습니다. 그 단계의 손에는 너무 빠른 선율 자체의 도약도 남기고, 그 수를 보고서에 적습니다.
+- **검사.** 선율이 그대로 들리는지, 손이 닿는지, 한 건반에 한 음, 원치 않는 공백이 없는지, 저음역이 맑은지, 선율과 부딪치지 않는지, 각 코드의 특징음(재즈 코드는 적힌 텐션까지 모두), 선율이 앞에 나오는지, 페달이 깨끗한지. 잘못은 마디와 고칠 방법과 함께 보여 줍니다.
+- **70가지 기법**, 기법마다 카드 한 장: 어울리는 박자, 단계, 템포, 출처, 그리고 최종 음 안에 반드시 있어야 인정되는 패턴.
+
+## 설치
+
+에이전트가 Python 3.10 이상을 실행할 수 있는 곳이면 어디서나 동작하며, 다른 것은 필요 없습니다.
+
+**Claude Code**(추천):
+
+```
+/plugin marketplace add owoevan-dev/piano-paraphrase
+/plugin install piano-paraphrase@piano-paraphrase
+```
+
+**Codex CLI**:
+
+```
+codex plugin marketplace add owoevan-dev/piano-paraphrase
+codex plugin add piano-paraphrase@piano-paraphrase
+```
+
+**다른 에이전트**: `npx skills add owoevan-dev/piano-paraphrase`, 또는 `skills/piano-paraphrase` 폴더를 에이전트의 스킬 폴더에 복사합니다(Claude Code는 `~/.claude/skills/`, Codex는 `~/.codex/skills/`).
+
+**music-skill의 플러그인으로**(0.14 이상), music-skill 프로젝트에 바로 씁니다. 이런 플러그인은 당신의 권한으로 실행되므로, music-skill은 `--code`를 붙였을 때만 켭니다:
+
+```
+python <music-skill>/scripts/studio.py plugin add https://github.com/owoevan-dev/piano-paraphrase@<commit id> --config config.json --output config2.json --yes
+python <music-skill>/scripts/studio.py plugin enable piano-paraphrase --code --config config2.json --output config3.json
+python <music-skill>/scripts/studio.py run piano-paraphrase arrange --project song.json --setting=3 --config config3.json --output out1
+```
+
+버전은 `out1/version`에 쓰입니다. `arrange`는 아래 `auto`의 옵션을 받으며, 프로젝트가 없을 때는 `--song=`을 씁니다. `build`에는 `--plan=`으로 고친 계획을 줍니다. 플러그인은 자기 폴더에서 실행되므로 파일은 모두 전체 경로로 지정하세요.
+
+**직접 실행**: 명령은 `python <스킬 폴더>/scripts/piano.py`입니다(macOS와 Linux에서는 대개 `python3`). 곡과 출력 폴더가 있는 자기 폴더에서 실행합니다. `python <스킬 폴더>/scripts/piano.py doctor`로 설치를 확인합니다. Python 버전을 보여 주고, 모든 파일을 `MANIFEST.sha256`과 대조하고, 예제를 한 곡 편곡합니다.
+
+지정한 파일을 읽고, 지정한 폴더에만 쓰되(`doctor`는 임시 폴더를 쓰고 끝나면 지웁니다) 거기 있는 파일을 덮어쓰지 않으며, 네트워크에 접속하는 코드가 없습니다: [PRIVACY.md](PRIVACY.md).
+
+## 사용법
+
+보통은 **먼저 자동, 그다음 조정**입니다. 패키지에 들어 있는 예제로:
+
+```text
+python <스킬 폴더>/scripts/piano.py auto  <스킬 폴더>/examples/greensleeves.lead.txt 3 out1
+        계획, 음, 파일, 보고서(out1/report.txt를 읽고, 그다음 out1/plan.json)
+python <스킬 폴더>/scripts/piano.py build <곡> out1/plan.json out2
+        고친 계획대로, 모든 줄을 쓰인 그대로 다시 연주(그 자리에서 손이 감당하지 못하는 기법은 다른 것으로 바뀌고, 보고서에 적힘)
+python <스킬 폴더>/scripts/piano.py auto  <곡> 3 out3 --plan=out1/plan.json --seed=2
+        "lock": true를 단 줄은 남기고 새 자동 계획을 만듦
+```
+
+각 줄은 그 기법의 카드가 계획의 단계(plan.json 맨 위의 `floridness`, 1부터 5), 그 줄의 박자와 템포에서 허락하는 것만 요청할 수 있습니다. 그 밖의 것은 음 하나 연주하기 전에 거부되고, 그 줄에서 대신 쓸 수 있는 것이 표시됩니다. 더 높은 단계의 기법을 쓰려면 `floridness`를 올리세요. 계획에 `settings`가 있으면(다른 파트가 있는 곡이나 아래 네 가지 설정을 쓴 버전) `settings.floridness`도 함께 올립니다. 손의 능력은 `settings.difficulty`가, 마디를 더하는 부분(전주, 카덴차, 엔딩)은 `settings.freedom`이 정합니다.
+
+자동 계획은 곡의 형식도 정합니다. 한 파트로만 온 75초 미만의 선율은 두세 번 연주됩니다(처음은 소박하게, 마지막이 가장 강하게). 계획은 시작, 클라이맥스로 가는 경과구나 카덴차, 끝을 더할 수 있습니다. 보고서의 `form:` 줄은 곡의 마디를 연주하는 순서대로 보여 줍니다. plan.json에서 줄을 지우거나(그 자리에서는 그 마디를 연주하지 않으며, 어느 줄도 연주하지 않게 된 마디는 보고서에 표시됩니다) 더할 수 있습니다.
+
+모든 버전은 새 폴더에 들어갑니다. 이미 버전이 들어 있는 폴더는 덮어쓰지 않습니다. `lock`은 `auto --plan`을 위한 것입니다. 잠근 줄은 그 마디와, 그 마디가 몇 번째로 오는지로 다시 찾습니다(두 번 연주하는 곡에는 같은 마디의 줄이 두 개 있습니다). 새 계획에 자리가 없는 잠근 줄은 어느 줄인지 밝히며 거부됩니다. 다른 파트가 있는 곡에서는 잠근 줄이 썼던 파트를 그대로 유지하며, `build`로 연주할 때도 같습니다.
+
+자동 계획 전에 원하는 것을 작은 파일로 말할 수도 있습니다(`--wishes=wishes.json`):
+
+```json
+{"wishes": [{"where": "peak", "tune": "octaves"}, {"where": "section:verse", "quiet": true}, {"where": "bars:6-9", "left": "rock"}]}
+```
+
+- `where`: `all`, `peak`(클라이맥스의 모든 줄), `section:<이름>`(그 이름의 모든 구간이 연주될 때마다. 이름 뒤에 번호가 있든 없든 마찬가지여서, `section:chorus`는 chorus1과 chorus2를 모두 가리킵니다. 곡 안에서 같은 이름의 두 번째 구간은 `<이름> 2`, 세 번째는 `<이름> 3`이며, 번호까지 쓰면 그 구간만 가리킵니다), 또는 `bars:<처음>-<끝>`(곡의 마디. 치는 순서대로 셉니다. 못갖춘마디가 1번 마디이고, MusicXML 악보의 반복은 칠 때마다 셉니다. 보고서의 각 줄 옆에 표시되며, 인쇄된 마디 번호와 다르면 그 대응도 적힘).
+- 바랄 수 있는 것: `tune`(선율 처리), `left`(왼손 형태), `quiet`(true), `strong`(true: 계획보다 강하게, 줄끼리의 세기 순서는 그대로), `energy`(0부터 1). 한 줄에 바람이 둘이면 뒤의 것을 따릅니다.
+- 어느 줄도 가리키지 않는 바람, 모르는 키나 이름, 0부터 1 밖의 `energy`는 고를 수 있는 것을 보여 주며 거부됩니다. 반영하지 못한 바람은 보고서에 줄마다 이유와 함께 적힙니다.
+
+출력 폴더에 들어 있는 것:
+- `report.txt`: 쉬운 영어로 쓴 보고서(읽어 들인 것, 각 검사와 고칠 방법, 바람과 잠금의 결과, 중간의 수정, 곡의 형식, 각 줄). `report.json`에는 같은 내용과 더 자세한 정보가 있습니다.
+- `plan.json`: 계획, 한 프레이즈에 한 줄.
+- `arrangement.mid`: 두 손의 MIDI.
+- `arrangement.musicxml`: 악보. MuseScore 같은 악보 프로그램으로 엽니다. 큰보표에 조표와 쉼표, 한 손에 성부는 둘까지. 셈여림, 페달, 이음줄, 코드 기호, 원곡의 구간 이름을 적고, 필요한 곳에 손가락 번호를 붙입니다(`--fingering=all`은 꾸밈음을 뺀 모든 음에, `--fingering=none`은 붙이지 않음. `auto`와 `build` 모두에서 쓸 수 있음). 버전의 모든 음이 읽는 사람이 예상하는 자리에 적히며, 실제로 치는 때와의 차이는 많아야 8분의 1박입니다(아르페지오 화음은 기호를 붙여 세로로 모아 적고, 꾸밈음은 꾸미는 음 바로 앞에 적으며, 스윙하는 8분음표는 고르게 적고 0.58 이상이면 Swing 지시를 붙입니다).
+- `arrangement.json`: 모든 음의 데이터(그 안의 `row`는 0부터 셉니다. plan.json과 보고서는 1부터).
+- `song.json`: 피아노 버전의 music-production 프로젝트.
+
+들어 보려면 [music-skill](https://github.com/owoevan-dev/music-skill)을 설치해 둡니다(그 스킬도 프로젝트 형식도 이름이 music-production입니다):
+
+```text
+python <스킬 폴더>/scripts/piano.py render out1 --studio=<music-production>/scripts/studio.py --config=<그 config.json> [--draft]
+```
+
+소리는 `out1/render/preview.mp3`에 생기고, 옆에 `master.wav`와 `master.flac`이 있습니다(`--draft`를 쓰면 FLAC은 없습니다). music 스킬이 `out1`에 `cache` 폴더를 남길 수도 있습니다.
+
+## 리드 시트 쓰는 법
+
+텍스트 파일입니다. 머리글 몇 줄 다음에 한 마디에 한 줄씩 코드와 음을 씁니다. `examples/greensleeves.lead.txt`처럼:
+
+```text
+title: Greensleeves (traditional, 16th century)
+meter: 6/8
+tempo: 88
+section: pickup 1
+Am     | r/2.5 A4/.5
+section: verse 2
+Am     | C5/1 D5/.5 E5/.75 F#5/.25 E5/.5
+G      | D5/1 B4/.5 G4/.75 A4/.25 B4/.5
+```
+
+- `meter:`는 `4/4`, `6/8`, `7/8 = 2+2+3`(박의 묶음) 등. `tempo:`는 1분에 4분음표 몇 개인지. 둘 다 마디 사이에 쓸 수도 있으며, 다음 마디부터 적용됩니다.
+- `swing: 0.67`은 8분음표를 길고 짧게 연주합니다. 두 음씩 한 쌍에서 첫 음이 전체 길이의 0.67을 차지합니다(0.5는 고르게, 최대 0.8). 음표는 고르게 적습니다. `swing: 0.6 16ths`는 16분음표를 스윙합니다(6/8과 12/8에서는 16분음표만 스윙할 수 있습니다). 마디 사이에도 쓸 수 있으며, `swing: 0.5` 뒤로는 다시 고르게 되고, 첫 줄을 다시 쓰면 다시 스윙합니다(한 곡의 스윙은 한 가지입니다).
+- `section: <이름> <마디 수>`는 뒤따르는 마디에 이름을 붙입니다.
+- 한 마디: 코드, `|`, 음 순서로 씁니다. 마디 중간의 코드에는 4분음표 단위로 1부터 센 박을 붙입니다: `C G7@3`(6/8에서 `@2.5`는 네 번째 8분음표). 음은 음높이와 4분음표 단위의 길이(`C5/1.5`, 3분의 1이면 `C5/1/3`), `r/1`은 쉼표입니다. 한 마디를 다 채우지 않아도 됩니다(남은 부분은 쉼이 됩니다). 마지막 음은 마디선을 넘어 울려도 되며, 그동안 다음 마디는 쉽니다. 하지만 마디가 끝난 뒤에 시작하는 음이나 쉼표는 그 줄을 밝히며 거부됩니다.
+
+## MusicXML과 MIDI
+
+- 선율: `--tune=<파트>`로 지정한 파트(MusicXML에서는 `--tune=P1:2`처럼 그중 한 성부만 지정할 수도 있습니다). 지정이 없으면 MusicXML에서는 가사가 있는 성부. 그것도 없으면 음이 가장 선율다운 파트를 한 마디씩 찾습니다(Melody, Vocal, Lead, 멜로디 같은 이름도 참고합니다). 선율이 한 파트에서 다른 파트로 넘어갔다가 돌아와도 됩니다. 대부분의 곡에서 맞지만 전부는 아닙니다. 어디부터 어디까지 어느 파트인지 보고서에 적힙니다. 한 트랙에 담긴 피아노처럼 화음도 치는 파트에서는 반주가 아닌 맨 윗음을 씁니다. 가사가 없는 한두 파트짜리 악보에서는 첫 파트의 맨 윗성부를 씁니다. 화음만 있는 파일은 보통 파트 이름을 밝히며 거부됩니다. 다만 화음의 맨 윗음이나, 화음이 이어지는 동안 움직이는 파트(베이스 등)가 선율로 쓰일 수도 있으며, 그때는 어느 파트를 썼는지 보고서에 적힙니다.
+- 코드: MusicXML의 코드 기호(`<harmony>`). MIDI에서는 `--chords=<트랙:종류>`로 지정한 텍스트 이벤트(종류: `markers`, `lyrics`, `text`, `cues`(큐 포인트)), 없으면 `chords`나 `harmony`라는 이름의 트랙, 없으면 코드를 담은 단 하나의 텍스트 이벤트 흐름. 아무것도 없으면 음에서 코드를 알아냅니다. 코드가 두 흐름 어느 쪽에서도 나올 수 있는 파일은 그 둘을 밝히며 거부됩니다. 코드로도 구간 이름으로도 읽힐 수 있는 흐름(C F G7 C 같은 짧은 이름)은 저절로 쓰지 않습니다. 코드를 담은 다른 흐름이 없으면 그 흐름을 밝히며 파일을 거부하니 `--chords=0:cues`처럼 지정해 확인하세요.
+- music-production 프로젝트(`song.json`)는 그 선율과 코드를 줍니다. `--tune`으로 다른 파트를 지정할 수 있습니다.
+- 스윙: 악보는 Swing이나 Shuffle이라는 말로(거기서부터 Straight라는 말까지), 프로젝트는 파트의 `performance.swing`으로, MIDI 파일은 뒤쪽 8분음표(열두 개 이상)가 처음부터 끝까지 늦는 것으로 나타냅니다. 편곡한 버전도 두 손 모두 스윙합니다.
+
+## 화려함 단계
+
+| 단계 | 손 | 들리는 것 |
+| --- | --- | --- |
+| 1 | 초보자: 한 번에 한두 음, 느린 이동 | 선율만, 또는 3도·6도·옥타브를 더해, 아래에 지속하거나 부드럽게 펼친 화음 |
+| 2 | 중급 초입 | 3도와 6도, 간단한 분산 화음, 짧은 경과구 몇 개 |
+| 3 | 실력 있는 아마추어 | 선율에 옥타브와 화음, 알베르티·녹턴풍·워킹 베이스, 경과구와 연결 |
+| 4 | 상급자 | 양손 블록 코드 주법, 옥타브 패시지, 두 손이 번갈아 건반을 건너감, 카덴차 |
+| 5 | 콘서트 피아니스트 | 겹겹이 쌓은 짜임새와 화음 연타, 안쪽 성부에 놓인 선율, 삽입되는 화려한 대목 |
+
+각 기법의 카드에는 몇 단계부터 쓰는지가 적혀 있습니다. 위 표의 자리보다 일찍 나오는 것도 있습니다(두드리는 화음은 4부터, 가운데 성부의 선율은 2부터, 양손 블록 코드 주법은 3부터).
+
+## 원곡의 다른 파트, 그리고 하나 대신 네 가지 설정
+
+선율 외에 다른 파트가 있는 곡(music-production 프로젝트, 밴드 편성의 MusicXML이나 MIDI)은 기본으로 그 파트들도 함께 써서 편곡합니다. 구간마다, 줄마다 각 파트가 무엇을 하는지 읽고(선율 겹치기, 제2성부, 리듬 있는 화음, 지속 화음, 분산 음형, 리프, 독립 선율, 베이스, 드럼의 킥·스네어·필·히트) 피아노는 각자의 단계에 맞춰 받아들입니다. 왼손은 계획이 고른 음형을 유지하면서 원곡의 드럼, 베이스, 분산 음형이나 지속 화음으로 채웁니다. 오른손은 파트가 선율을 겹치는 곳에서 옥타브를 더하고, 선율 아래에서 기타의 리듬으로 화음을 치며, 제2성부나 대선율, 드럼의 히트와 필을 연주합니다. 파트에서 온 모든 음은 arrangement.json에 그 파트가 적히고(드럼 전체는 `drums`), 그 파트의 특정한 음에 해당하면 그 음도 적힙니다. `--parts=none`은 이 파트들을 가져오지 않으며, 원곡의 베이스와 드럼은 왼손의 길잡이로만 쓰입니다(화음의 베이스, 그리고 음형 `line`과 `kit`). `--parts=double,comp,drums,bass,counter`(아무거나)는 지정한 것만 씁니다. 연주해서 녹음했거나 사람이 친 듯한 흔들림을 더한 MIDI는 의도한 박자 위치로 편곡합니다. 각 음은 가까운 16분음표나 8분 셋잇단음표 자리에 놓고, 크게 벗어난 음은 원래 시각을 그대로 둡니다.
+
+```text
+python <스킬 폴더>/scripts/piano.py auto  <곡> out4                        모든 설정을 곡에서 추정, 각각 이유와 함께
+python <스킬 폴더>/scripts/piano.py auto  <곡> 3 out5 --difficulty=2       모두 3, 난이도만 2로 낮춰 손을 편하게
+python <스킬 폴더>/scripts/piano.py auto  <곡> out6 --preset=5 --form=own  가장 풍성하게, 원곡의 형식대로(아무것도 더하지 않음)
+```
+
+| 설정 | 1.0~5.0 | 무엇을 정하는가 |
+| --- | --- | --- |
+| `--difficulty`(난이도) | 손의 부담 | 손 모델의 속도와 뻗음, 빠른 패시지의 속도 |
+| `--floridness`(화려함) | 짜임새 | 어떤 카드와 짜임새인지, 얼마나 화려한지 |
+| `--freedom`(자유도) | 무엇을 더하는가 | 전주, 클라이맥스로 가는 패시지나 카덴차, 마지막 프레이즈의 반복, 엔딩, 선율 동기의 재현 |
+| `--arc`(기복) | 셈여림 | 음량의 폭과 조용한 곳 |
+
+`--preset=3`은 네 가지를 모두 3으로 합니다. 다른 파트가 있는 곡에서는 `3`만 써도 같습니다. 선율만 있는 곡(또는 `--parts=none`)에서는 `3`만 쓰면 하나의 단계로 편곡하고, 이 절의 다른 옵션을 함께 쓰면 네 가지 설정이 됩니다(선율만 있는 곡에서는 `settings`가 있는 이전 계획을 함께 써도 같습니다). 따로 지정한 설정이 우선합니다. 단계도 `--preset`도 주지 않으면, 지정하지 않은 것은 곡에서 추정합니다. 그 밖에 `--hand=octave|ninth|tenth`(한 손으로 잡는 가장 넓은 화음), `--form=own`(원곡의 형식대로 한 번: 아무것도 더하지 않고 짧은 곡도 반복하지 않음), `--colour=on`(줄 수가 가장 많은 구간이 다시 나올 때 그 종지를 최대 두 곳, 선율이 맞는 곳에서만 트라이톤 대리화음이나 서브도미넌트 마이너(iv)로; 기본값은 꺼짐). 보고서에는 각 설정과 그 이유, 구간마다·줄마다 각 파트가 거기서 하는 일, 한 손으로는 아직 다 칠 수 없는 곳이 적힙니다. 같은 손의 두 화음 사이에는 고른 난이도에서 팔이 옮겨 가는 데 필요한 시간을 둡니다. `--floridness`가 그 `--difficulty`의 손으로 이 곡에서 감당할 수 없는 값이거나 더 낮은 값에서 그 손이 치는 음이 더 많아지면 0.5씩, 많아도 난이도 값까지 낮아집니다(처음부터 난이도보다 낮은 값이면 많아도 0.5만 낮아집니다). 어느 값으로 연주했는지와 그 이유는 보고서에 적힙니다.
+
+## 한계
+
+- 선율을 한 음 한 음 그대로 지킵니다. 새 선율을 쓰지 않습니다. (일부러 친 음이라기에는 너무 짧은 60ms 미만의 음은 선율 100음에 한 음까지 빠질 수 있으며, 보고서가 그 수를 알려 줍니다.)
+- 버전이 아름다운지는 판단하지 못합니다. 검사가 찾는 것은 피아니스트가 칠 수 없는 곳과 듣는 사람에게 실수로 들릴 곳입니다. 나머지는 들어 보고 정합니다.
+- 파일에는 선율과 코드를 얻을 수 있는 것(코드 기호, 코드 트랙, 코드를 알아낼 수 있는 음)이 있어야 합니다. 없으면 이유와 함께 거부합니다.
+- 음표에서 선율을 찾을 때 군데군데 다른 파트를 가져올 수 있으며, 보고서에 나오지 않을 때도 있습니다. 보고서가 선율로 적은 파트를 확인하고, 틀렸다면 `--tune`으로 올바른 파트를 지정하세요. 알려진 경우는 다음과 같으며, 이후 버전에서 고칠 예정입니다.
+  - 선율과 반주가 한 트랙에 있고, 반주가 선율과 거의 같은 세기나 길이일 때: 반주의 일부가 선율에 들어갈 수 있습니다.
+  - 한 마디 안에서 선율이 악기를 두 번 이상 바꿀 때: 거기서 한 음이 빠질 수 있습니다.
+  - 곡의 맨 처음이나 끝의 몇 박을 다른 사람이 부를 때, 또는 다른 성부가 가사를 부르기 전에 한 성부만 먼저 부를 때: 그 부분이 빠질 수 있습니다.
+  - 한 박 정도만 이어지는 템포 변화나, 짧은 변화와 그 복귀는 악보에 표시되지 않을 수 있습니다. 프레이즈 전체가 점점 느려지거나 빨라질 때는 한 템포로 적힐 수 있습니다. MIDI 파일은 원곡의 템포대로 재생합니다.
+- 손으로 칠 수 없는 바람이나 잠근 줄은 거부되거나 이유와 함께 보고됩니다. 요청한 것이 조용히 버려지지 않습니다.
+- MusicXML 악보의 도돌이표와 그 괄호(1번 괄호, 2번 괄호 등)는 그대로 칩니다. D.C., D.S., 코다로 건너뛰는 지시는 따르지 않습니다. 악보를 적힌 순서대로 끝까지 읽고, 보고서에 그렇게 적습니다.
+- MusicXML 악보에서, 계획을 만들 때의 `--tune`이 한 파트의 한 성부(`P1:2` 등)를 가리켰거나 지금의 `--tune`이 한 성부를 가리키는데, 새 `--tune`으로 이전 계획을 그대로 쓰면(`build` 또는 `auto --plan`), 잠근 줄이나 `tune`에 파트를 지정한 줄이 원래 음 대신 그 파트를 새로 읽은 음을 칠 수 있습니다. 또 그렇게 바꾼 뒤 저장한 계획은 `--tune`을 다시 바꿀 때 거부될 수 있습니다. 이후 버전에서 고칠 예정입니다. 그때까지는 이전 계획 없이 새 `--tune`을 붙인 `auto`로 그 버전을 다시 만드세요.
+- 악보는 한 손에 성부가 둘까지이고, 화음의 음들은 하나의 음가를 함께 씁니다. MIDI 파일이 건반을 더 오래 누르고 있는 곳(누른 채로 두는 분산화음, 같은 손의 음형 아래에서
+  유지되는 베이스, 페달이 다시 잡는 음)에서는 악보가 그 음을 더 짧게 적습니다. 마디 안에서 화음의 한 음만 먼저 떼는 곳에서는 악보가 그 음을 다른 음과 같은 길이로 적을 수 있습니다.
+  또 어떤 음이든 실제로 울리는 것보다 최대 반 박 길게 적을 수 있습니다.
+- 이것 자체는 소리를 내지 않습니다. 버전은 music-skill이 렌더링합니다.
+- 선율만 있으면 몇 초면 됩니다. 밴드가 있는 3분짜리 곡은 높은 단계에서 길면 1~2분이 걸립니다.
+- 박자: 기법은 58가지 박자에서 검증되었습니다(8분음표 5~12개를 2와 3으로 나누는 모든 분할, 모든 분할의 5/4와 7/4, 그리고 2/4, 3/4, 4/4, 6/4,
+  2/2, 3/8). 그 밖의 박자(13/8 등)에서는 선율만 지속되는 화음 위에서 연주합니다.
+- 오류는 `ERROR: ...`로 표시되고 종료 코드는 2입니다. 필수 검사를 통과하지 못한 버전도 쓰고 보고서에 적으며, 종료 코드는 1입니다. `doctor`는 패키지가 빌드했을 때와 다르면 종료 코드 1을 돌려줍니다. 폴더를 다시 복사하세요. 어느 명령 뒤에든 `--help`를 붙이면 사용법이 나옵니다.
+
+## 크레디트
+
+코드는 [MIT](LICENSE) 라이선스입니다. 기법은 우리 자신의 피아노 작품과 문헌(카드마다 출처)에서 왔습니다. 검사에 쓰는 기준값 중 일부(연결에서 선율이 얼마나 기다려도 되는지, 충돌이 얼마나 울려도 되는지, 두 편곡이 얼마나 비슷해도 되는지)와 피아노 파트에서 선율과 반주를 가려내는 기준은 퍼블릭 도메인 악보(CC BY 4.0 판, [CREDITS.md](skills/piano-paraphrase/CREDITS.md)에 기재)에서 측정했습니다. 편곡에는 그 악보의 음이나 형태를 하나도 쓰지 않습니다. 이것으로 만든 음악에는 크레디트나 라이선스 조건이 붙지 않습니다.
+
+버그 제보와 들어 본 소감은 [issue](https://github.com/owoevan-dev/piano-paraphrase/issues)로 환영합니다. 어떤 언어로 써도 됩니다. 방법은 [CONTRIBUTING.md](CONTRIBUTING.md)에 있습니다.

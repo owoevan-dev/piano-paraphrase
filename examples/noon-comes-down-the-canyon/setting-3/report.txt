@@ -1,0 +1,91 @@
+settings: difficulty 3.0 (preset 3); floridness 3.0 (preset 3); freedom 3.0 (preset 3); arc 3.0 (preset 3); parts double, comp, drums, bass, counter; hand octave; harmony colour off
+read: the tune: riff in bars 1-8, 29-32, 61-63, 81-84; lead in bars 9-20; hook in bars 21-28, 45-52, 65-80; tpt in bars 33-45; cello in bars 53-60
+read: the chords: 83 chords, the song's chord symbols
+ok     H1 tune kept: 355 of 355 notes of the tune as read
+ok     H1 tune right: 0 tune notes with another pitch, or doubled at another interval than the octave
+ok     H1 nothing added to the tune: 0 notes in the tune's voice that are none of its notes
+ok     H1 one octave a row: one shift a row
+ok     H1 the tune sings: 1 of 93 long tune notes stop before three quarters of their length
+ok     H2 right hand: 0 of 686 attacks break a limit
+ok     H2 right hand, grips: 0 chords no hand can take
+ok     H2 left hand: 0 of 511 attacks break a limit
+ok     H2 left hand, grips: 0 chords no hand can take
+ok     H2a right hand, arm: 0 chord strokes less than 200 ms after the chord before in this hand
+ok     H2a left hand, arm: 0 chord strokes less than 200 ms after the chord before in this hand
+ok     H2 right hand, keys held: 0 of 1404 strokes while the hand holds what it cannot
+ok     H2 left hand, keys held: 0 of 861 strokes while the hand holds what it cannot
+ok     H3 one key, one note: 0 keys struck while they are down
+ok     H4 no hole: 0 silences over 0.35 s that nothing asks for
+ok     H4 protected silences: 2 of 2 kept
+ok     H5 clear low down: 0 of 511 left-hand attacks under their low interval limit, 0 closer than a fifth below E2
+ok     H6 no semitone against the tune: 0 of 355 tune notes
+ok     H6 no heap of semitones: 0 strokes into five neighbouring semitones that ring together
+ok     H6 no clash held against the tune: 0 of 21 rows over the old scores' 99 in 100 (at most 1)
+ok     H7 tensions: 57 of 57 chords with tensions sound every tone they name (1 excused and named: a tension a semitone under the tune, no room under it, or the chord inside a stop the song keeps)
+ok     H7 bass on the chord: 83 of 83 chords
+ok     H7 defining tones: 81 of 83 chords
+ok     H8 the tune in front: 0 of 283 tune notes less than 6 steps in front, 0 behind
+ok     H9 pedal clean: 0 chord changes under one pedal
+ok     H9 nothing of the old chord: 0 notes of one chord caught by the pedal of the next
+parts, section intro (bars 1-8): ac1 comping; arp chords in a rhythm; bass bass (lowest at 100%); drums 25 kick and snare strokes, 2 fills, 0 hits
+parts, section verse1 (bars 9-16): ac1 chords in a rhythm; arp figuration; bass bass (lowest at 100%); riff a line of its own; drums 41 kick and snare strokes, 1 fill, 0 hits
+parts, section lift1 (bars 17-20): ac1 chords in a rhythm; arp second line; bass bass (lowest at 96%); grit chords in a rhythm; hook comping; riff comping; drums 28 kick and snare strokes, 3 fills, 3 hits
+parts, section chorus1 (bars 21-28): ac1 chords in a rhythm; ac2 chords in a rhythm; arp figuration; bass bass (lowest at 100%); grit chords in a rhythm; riff riff; drums 54 kick and snare strokes, 1 fill, 0 hits
+parts, section turn (bars 29-32): ac1 chords in a rhythm; ac2 chords in a rhythm; arp chords in a rhythm; bass bass (lowest at 100%); grit chords in a rhythm; drums 22 kick and snare strokes, 1 fill, 0 hits
+parts, section verse2 (bars 33-40): ac1 chords in a rhythm; arp figuration; bass bass (lowest at 100%); lead a line of its own; riff a line of its own; drums 53 kick and snare strokes, 1 fill, 0 hits
+parts, section lift2 (bars 41-44): ac1 chords in a rhythm; arp second line; bass bass (lowest at 96%); grit chords in a rhythm; hook comping; lead doubling; riff comping; drums 28 kick and snare strokes, 3 fills, 3 hits
+parts, section chorus2 (bars 45-52): ac1 chords in a rhythm; ac2 chords in a rhythm; arp chords in a rhythm; bass bass (lowest at 100%); grit chords in a rhythm; riff riff; tpt doubling; drums 54 kick and snare strokes, 1 fill, 0 hits
+parts, section bridge (bars 53-60): bass bass (lowest at 100%); glass accents; riff figuration; trem chords in a rhythm; drums 20 kick and snare strokes, 1 fill, 0 hits
+parts, section climb (bars 61-64): ac1 chords in a rhythm; arp second line; bass bass (lowest at 100%); cello accents; grit second line; grit2 punctuation; hook comping; tpt a line of its own; tpt2 punctuation; drums 41 kick and snare strokes, 3 fills, 10 hits
+parts, section chorus3 (bars 65-80): ac1 chords in a rhythm; ac2 chords in a rhythm; arp chords in a rhythm; bass bass (lowest at 99%); cello a line of its own; grit chords in a rhythm; grit2 chords in a rhythm; riff figuration; tpt doubling; tpt2 second line; voices chords in a rhythm; drums 126 kick and snare strokes, 3 fills, 6 hits
+parts, section outro (bars 81-84): ac1 accents; ac2 accents; arp accents; bass bass (lowest at 100%); grit accents; grit2 accents; drums 3 kick and snare strokes, 0 fills, 1 hit
+parts, row 1 (bars 1-4): window 1: ac1 accents; drums 3 kick and snare strokes, 1 fill, 0 hits
+parts, row 2 (bars 5-8): window 1: ac1 chords in a rhythm; arp chords in a rhythm; bass bass (lowest at 100%); drums 22 kick and snare strokes, 1 fill, 0 hits
+parts, row 3 (bars 9-12): window 1: ac1 chords in a rhythm; bass bass (lowest at 100%); riff a line of its own; drums 18 kick and snare strokes, 0 fills, 0 hits
+parts, row 4 (bars 13-16): window 1: ac1 chords in a rhythm; arp figuration; bass bass (lowest at 100%); riff a line of its own; drums 23 kick and snare strokes, 1 fill, 0 hits
+parts, row 5 (bars 17-20): window 1: ac1 chords in a rhythm; arp second line; bass bass (lowest at 96%); grit chords in a rhythm; hook comping; riff comping; drums 28 kick and snare strokes, 3 fills, 3 hits
+parts, row 6 (bars 21-24): window 1: ac1 chords in a rhythm; ac2 chords in a rhythm; arp figuration; bass bass (lowest at 100%); grit chords in a rhythm; riff riff; drums 28 kick and snare strokes, 0 fills, 0 hits
+parts, row 7 (bars 25-28): window 1: ac1 chords in a rhythm; ac2 chords in a rhythm; arp figuration; bass bass (lowest at 100%); grit chords in a rhythm; riff comping; drums 26 kick and snare strokes, 1 fill, 0 hits
+parts, row 8 (bars 29-32): window 1: ac1 chords in a rhythm; ac2 chords in a rhythm; arp chords in a rhythm; bass bass (lowest at 100%); grit chords in a rhythm; drums 22 kick and snare strokes, 1 fill, 0 hits
+parts, row 9 (bars 33-36): window 1: ac1 chords in a rhythm; arp figuration; bass bass (lowest at 100%); lead a line of its own; riff a line of its own; drums 26 kick and snare strokes, 0 fills, 0 hits
+parts, row 10 (bars 37-40): window 1: ac1 chords in a rhythm; arp figuration; bass bass (lowest at 100%); lead a line of its own; drums 27 kick and snare strokes, 1 fill, 0 hits
+parts, row 11 (bars 41-44): window 1: ac1 chords in a rhythm; arp second line; bass bass (lowest at 96%); grit chords in a rhythm; hook comping; lead doubling; riff comping; drums 28 kick and snare strokes, 3 fills, 3 hits
+parts, row 12 (bars 45-48): window 1: ac1 chords in a rhythm; ac2 chords in a rhythm; arp chords in a rhythm; bass bass (lowest at 100%); grit chords in a rhythm; riff riff; tpt doubling; drums 28 kick and snare strokes, 0 fills, 0 hits
+parts, row 13 (bars 49-52): window 1: ac1 chords in a rhythm; ac2 chords in a rhythm; arp chords in a rhythm; bass bass (lowest at 100%); grit chords in a rhythm; riff comping; tpt doubling; drums 26 kick and snare strokes, 1 fill, 0 hits
+parts, row 14 (bars 53-56): window 1: bass bass (lowest at 100%); glass punctuation; riff riff; trem chords in a rhythm; drums 10 kick and snare strokes, 0 fills, 0 hits
+parts, row 15 (bars 57-60): window 1: bass bass (lowest at 100%); glass accents; riff figuration; trem accents; drums 10 kick and snare strokes, 1 fill, 0 hits
+parts, row 16 (bars 61-64): window 1: ac1 chords in a rhythm; arp second line; bass bass (lowest at 100%); cello accents; grit second line; grit2 punctuation; hook comping; tpt a line of its own; tpt2 punctuation; drums 41 kick and snare strokes, 3 fills, 10 hits
+parts, row 17 (bars 65-68): window 1: ac1 chords in a rhythm; ac2 chords in a rhythm; arp chords in a rhythm; bass bass (lowest at 100%); cello a line of its own; grit chords in a rhythm; grit2 chords in a rhythm; riff figuration; tpt doubling; tpt2 second line; voices chords in a rhythm; drums 29 kick and snare strokes, 0 fills, 0 hits
+parts, row 18 (bars 69-72): window 1: ac1 chords in a rhythm; ac2 chords in a rhythm; arp chords in a rhythm; bass bass (lowest at 100%); cello figuration; grit chords in a rhythm; grit2 chords in a rhythm; riff figuration; tpt doubling; tpt2 second line; voices chords in a rhythm; drums 28 kick and snare strokes, 1 fill, 0 hits
+parts, row 19 (bars 73-76): window 1: ac1 chords in a rhythm; ac2 chords in a rhythm; arp chords in a rhythm; bass bass (lowest at 96%); cello a line of its own; grit chords in a rhythm; grit2 chords in a rhythm; riff figuration; tpt doubling; tpt2 second line; voices chords in a rhythm; drums 31 kick and snare strokes, 0 fills, 0 hits
+parts, row 20 (bars 77-80): window 1: ac1 chords in a rhythm; ac2 chords in a rhythm; arp chords in a rhythm; bass bass (lowest at 100%); cello figuration; grit chords in a rhythm; grit2 comping; riff figuration; tpt doubling; tpt2 between; voices accents; drums 38 kick and snare strokes, 2 fills, 6 hits
+parts, row 21 (bars 81-84): window 1: ac1 accents; ac2 accents; arp accents; bass bass (lowest at 100%); grit accents; grit2 accents; drums 3 kick and snare strokes, 0 fills, 1 hit
+from the song's parts: accents 6 notes (6 of 14 places); the bass in the left hand 399 notes (239 of 465 places); chords in the accompaniment's rhythm 175 notes (122 of 469 places); the counter-line 1 note (1 of 52 places); the doubling 91 notes (91 of 91 places); the kicks and snares in the left hand 284 notes (125 of 460 places); a figuration 111 notes (111 of 320 places); the drums' hits 17 notes (9 of 23 places); the riff 26 notes (26 of 64 places); the second line 34 notes (34 of 81 places); the drums' fills 5 of 20
+2265 notes, 156.8 s, 14.44 a second; 17 hand jumps of eight semitones or more quicker than measured pianists make them (this setting allows them: a measure of difficulty, not a fault)
+form: 84 bars: the song's bars 1-84
+rows: number in plan.json | bars of this version (the song's own bars in brackets) | section | strength 0-1 | tune setting | left hand | notes a second | share of right-hand octaves | keys a stroke | mean velocity | lowest-highest note (MIDI). asked>played (why): what the plan asked gave way: hand, the hand model cannot keep it at this setting and tempo; steps, its shape cannot form here; pulses, no pattern for these bars' pulses; hands, the setting of the tune takes both hands, so no figure or run beside it; room, the tune leaves it no room, so the tune goes alone; bass, the song has no bass line there for it to follow; drums, the song has too few drum strokes there for it. Marks: (incomplete) cleanup or a join left too little of its pattern, or nothing of it; (no tune here) no tune note sounds in the row (the tune rests there, or the row takes none); (added) a row the song does not have; (added a-b) the song's bars a-b again, as an added ending; set piece <name> the row plays that piece, no setting of the tune and no left-hand figure
+  row   1 bars   1-  4 (1-4)     intro          E0.38 single   habanera>bounce (hand)   9.4/s octaves 0.06 keys 1.31 vel  64 33-76
+  row   2 bars   5-  8 (5-8)     intro          E0.50 single   kit>drums  13.1/s octaves 0.00 keys 1.83 vel  70 35-76
+  row   3 bars   9- 12 (9-12)    verse1         E0.22 tenor    none       9.2/s octaves 0.00 keys 1.00 vel  50 38-93
+  row   4 bars  13- 16 (13-16)   verse1         E0.44 sixths   habanera>drums  13.0/s octaves 0.04 keys 2.22 vel  65 37-83
+  row   5 bars  17- 20 (17-20)   lift1          E0.55 sixths   kit>drums  15.5/s octaves 0.20 keys 2.27 vel  67 35-85
+  row   6 bars  21- 24 (21-24)   chorus1        E0.68 restruck march>bass  15.8/s octaves 0.11 keys 1.71 vel  73 33-79
+  row   7 bars  25- 28 (25-28)   chorus1        E0.80 restruck march>bass  19.7/s octaves 0.07 keys 2.39 vel  81 35-90
+  row   8 bars  29- 32 (29-32)   turn           E0.65 sixths   habanera>drums  15.6/s octaves 0.00 keys 2.22 vel  78 35-88
+  row   9 bars  33- 36 (33-36)   verse2         E0.32 single   kit>drums  13.7/s octaves 0.00 keys 1.75 vel  58 37-71
+  row  10 bars  37- 40 (37-40)   verse2         E0.54 sixths   kit>drums  14.8/s octaves 0.04 keys 2.12 vel  69 37-83
+  row  11 bars  41- 44 (41-44)   lift2          E0.65 restruck walking>bass  20.0/s octaves 0.62 keys 2.23 vel  73 35-90
+  row  12 bars  45- 48 (45-48)   chorus2        E0.78 restruck march>bass  20.1/s octaves 0.29 keys 2.18 vel  80 33-90
+  row  13 bars  49- 52 (49-52)   chorus2        E0.90 moving_inner march>bass  17.0/s octaves 0.42 keys 2.03 vel  90 28-90
+  row  14 bars  53- 56 (53-56)   bridge         E0.17 sixths   hold       6.1/s octaves 0.08 keys 1.55 vel  49 40-77
+  row  15 bars  57- 60 (57-60)   bridge         E0.39 sixths   habanera>drums   6.9/s octaves 0.19 keys 1.61 vel  59 38-84
+  row  16 bars  61- 64 (61-64)   climb          E0.60 moving_inner>octaves (hand) walking>bass  17.2/s octaves 0.92 keys 2.08 vel  74 31-88
+  row  17 bars  65- 68 (65-68)   chorus3        E0.93 restruck march>bass  18.8/s octaves 0.31 keys 2.14 vel  89 33-90
+  row  18 bars  69- 72 (69-72)   chorus3        E0.97 restruck march>bass  21.4/s octaves 0.56 keys 2.35 vel  91 35-90
+  row  19 bars  73- 76 (73-76)   chorus3        E0.98 moving_inner kit>drums  14.5/s octaves 0.32 keys 1.93 vel  93 35-90
+  row  20 bars  77- 80 (77-80)   chorus3        E1.00 drive    march>bass  17.6/s octaves 0.30 keys 2.07 vel  93 30-93
+  row  21 bars  81- 84 (81-84)   outro          E0.25 tenor    none       8.9/s octaves 0.00 keys 1.00 vel  49 38-90
+the tune settings named here: drive, chords struck again under held tune notes; moving_inner, the tune in octaves with an inner voice moving between them; octaves, the tune in octaves; restruck, the tune on top of close chords struck again between its notes; single, the tune alone, an inner tone under its long notes; sixths, a sixth, else a third, under the tune; tenor, the tune in the middle, taken by both thumbs, a lace of chord tones over it
+the left hands named here: bass, the song's own bass line; bounce, bass and chord in turn by token patterns; drums, the drummer's kick as the bass and snare as a chord; habanera, the habanera bass: dotted eighth, sixteenth, two eighths; hold, a bass and its chord rolled through it, or placed after it; kit, the left hand as the drummer: bass on the song's kick, chords on its snare; march, octaves stepping from this bass to the next; walking, a walking bass, a note a pulse, into the next chord
+runs, joins and set pieces that gave way: row 2 fill scale>none (room); row 4 fill scale>none (hand); row 4 join walk (incomplete); row 5 fill scale>none (room); row 5 fill scale>none (room); row 5 fill scale>none (room); row 5 join walk (incomplete); row 7 fill scale>none (hand); row 7 join walk (incomplete); row 8 fill scale>none (room); row 10 fill scale>none (room); row 10 join rush_up (incomplete); row 11 fill scale>none (room); row 11 fill scale>none (room); row 11 fill scale>none (room); row 11 join swell>walk (hand); row 15 fill scale>none (hand); row 15 join pickup_run (incomplete); row 16 fill scale>none (room); row 16 fill scale>none (hand); row 16 join swell>walk (incomplete) (hand); row 20 fill scale>none (room). Beyond the rows' reasons: end, the song ends there, so nothing to join into; slows, the row slows by its own time already; left tune, the left hand has the tune there; kept, the song keeps that silence already; silence, the song keeps a silence there, or the band's stop ends the row; tune, the tune goes on there and holds the hand; pedal, semitones want no pedal where a held note wants one; altered, over an altered chord the steps lie too close for the pedal; second, the song has no second line there to echo; motif, the plan names no motif there, or the call has no room for its head
+asked for, not given: bars 61-64: the hand keeps too little of the moving_inner, so octaves
