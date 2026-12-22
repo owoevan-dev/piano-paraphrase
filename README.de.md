@@ -205,9 +205,7 @@ G      | D5/1 B4/.5 G4/.75 A4/.25 B4/.5
 ## MusicXML und MIDI
 
 - Die Melodie: die Partie, die Sie mit `--tune=<Stimme>` nennen (in MusicXML nennt `--tune=P1:2` eine einzelne Stimme davon); sonst in MusicXML die Stimme mit Gesangstext; sonst die Partie, deren Noten Takt für Takt am ehesten
-  wie eine Melodie aussehen (Namen wie Melody, Vocal oder Lead zählen mit), sodass sie von einer Partie zur anderen und zurück wandern kann. Das stimmt bei den meisten Liedern, nicht bei allen: Der Bericht sagt, welche Partie
-  sie von wo bis wo hat. Spielt eine Partie auch Akkorde, etwa ein Klavier auf einer einzigen Spur, werden die obersten Töne genommen, die nicht zur Begleitung gehören. Von einer Partitur mit einer oder zwei Partien ohne
-  Gesangstext ist es die Oberstimme der ersten. Eine Datei, die nur Akkorde enthält, wird meist abgelehnt, mit den Namen ihrer Partien; doch können die obersten Töne der Akkorde oder eine Partie, die sich bewegt, während sie klingen (etwa ein Bass), als Melodie genommen werden, und der Bericht nennt die Partie.
+  wie eine Melodie aussehen (Namen wie Melody, Vocal oder Lead zählen mit), sodass sie von einer Partie zur anderen und zurück wandern kann. Bei einem Lied mit wenigen Partien stimmt das meist; in einem großen Arrangement, dessen Melodie durch viele Instrumente wandert, kommen einige Stellen aus einer falschen Partie. Der Bericht sagt, welche Partie sie von wo bis wo hat. Spielt eine Partie auch Akkorde, etwa ein Klavier auf einer einzigen Spur, werden die obersten Töne genommen, die nicht zur Begleitung gehören. Von einer Partitur mit einer oder zwei Partien ohne Gesangstext ist es die Stimme der ersten, die in den meisten Takten oben liegt, und eine andere, wo diese pausiert. Eine Datei, die nur Akkorde enthält, wird meist abgelehnt, mit den Namen ihrer Partien; doch können die obersten Töne der Akkorde oder eine Partie, die sich bewegt, während sie klingen (etwa ein Bass), als Melodie genommen werden, und der Bericht nennt die Partie.
 - Die Akkorde: die Akkordsymbole von MusicXML (`<harmony>`); in MIDI die Textereignisse des Datenstroms, den Sie mit `--chords=<Spur:Art>` nennen (Art:
   `markers`, `lyrics`, `text` oder `cues`, die Cue-Points), sonst die einer Spur namens `chords` oder `harmony`, sonst die des einzigen Stroms mit Akkorden. Ohne einen
   werden sie aus den Noten erkannt. Eine Datei, deren Akkorde aus zwei Strömen kommen könnten, wird abgelehnt, und die Ströme werden genannt. Ein Strom, der ebenso Akkorde wie Abschnittsnamen enthalten könnte (kurze Namen wie C F G7 C), wird nicht von selbst genommen: Enthält kein anderer Strom Akkorde, wird die Datei abgelehnt und dieser Strom genannt, und Sie bestätigen ihn, etwa mit `--chords=0:cues`.
@@ -254,7 +252,7 @@ python <Skill-Ordner>/scripts/piano.py auto  <Lied> out6 --preset=5 --form=own  
   den Rest entscheidet das Hören.
 - Eine Datei braucht eine Melodie und etwas, woraus sich Akkorde nehmen lassen (Akkordsymbole, eine Akkordspur oder Noten, in denen sie sich erkennen
   lassen); sonst wird sie abgelehnt, und der Grund wird genannt.
-- Wo es die Melodie aus den Noten sucht, kann es stellenweise eine falsche Stimme nehmen, manchmal ohne dass der Bericht es sagt: Sehen Sie sich die Stimme an,
+- Wo es die Melodie aus den Noten sucht, kann es stellenweise eine falsche Stimme nehmen, vor allem in einem großen Arrangement, manchmal ohne dass der Bericht es sagt: Sehen Sie sich die Stimme an,
   die der Bericht für die Melodie nennt, und nennen Sie, wo sie falsch ist, die richtige mit `--tune`. Bekannt sind diese Fälle, die eine spätere Version beheben soll:
   - Melodie und Begleitung auf einer Spur, die Begleitung fast so laut oder so lang wie die Melodie: Ein Teil der Begleitung kann in die Melodie geraten.
   - Wandert die Melodie innerhalb eines Takts mehr als einmal von einem Instrument zum anderen, kann dort ein Ton fehlen.
@@ -271,7 +269,7 @@ python <Skill-Ordner>/scripts/piano.py auto  <Lied> out6 --preset=5 --form=own  
   kürzer; wo sie einen Ton eines Akkords innerhalb eines Takts früher loslässt, kann die Partitur ihn so lang schreiben wie die anderen; und jeden
   Ton kann sie bis zu einem halben Schlag länger schreiben, als er klingt.
 - Es macht selbst keinen Ton: music-skill rendert seine Fassungen.
-- Eine Melodie allein braucht ein paar Sekunden. Ein Lied von drei Minuten mit Band braucht auf den höheren Stufen bis zu ein, zwei Minuten.
+- Eine Melodie allein braucht ein paar Sekunden. Ein Lied von vier oder fünf Minuten mit Band braucht eine halbe Minute bis mehrere Minuten, gelegentlich zehn oder mehr.
 - Taktarten: Die Techniken sind in 58 Taktarten geprüft (jede Gruppierung von fünf bis zwölf Achteln in Zweiern und Dreiern, 5/4 und 7/4 in jeder
   Gruppierung sowie 2/4, 3/4, 4/4, 6/4, 2/2 und 3/8); in einer anderen Taktart, etwa 13/8, wird die Melodie allein über gehaltenen Akkorden gespielt.
 - Fehler erscheinen als `ERROR: ...` mit dem Exit-Code 2; eine Fassung, die eine Pflichtprüfung nicht besteht, wird trotzdem geschrieben und berichtet, mit Code 1.

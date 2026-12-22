@@ -206,8 +206,8 @@ G      | D5/1 B4/.5 G4/.75 A4/.25 B4/.5
 ## MusicXML e MIDI
 
 - A melodia: a parte que você nomear com `--tune=<parte>` (em MusicXML, `--tune=P1:2` nomeia uma só das suas vozes); senão, em MusicXML, a voz com letra; senão, a parte cujas notas mais parecem uma melodia, compasso a compasso
-  (nomes como Melody, Vocal ou Lead contam), de modo que ela pode passar de uma parte a outra e voltar. Acerta na maioria das músicas, não em todas: o relatório diz qual parte a tem e de onde até onde. De uma parte que também
-  toca acordes, como um piano numa única faixa, valem as notas mais altas que não são do acompanhamento. De uma partitura de uma ou duas partes sem letra, vale a voz superior da primeira. Um arquivo só com acordes costuma ser recusado,
+  (nomes como Melody, Vocal ou Lead contam), de modo que ela pode passar de uma parte a outra e voltar. Numa música de poucas partes costuma acertar; num arranjo grande cuja melodia passa por muitos instrumentos, alguns trechos sairão de uma parte errada. O relatório diz qual parte a tem e de onde até onde. De uma parte que também
+  toca acordes, como um piano numa única faixa, valem as notas mais altas que não são do acompanhamento. De uma partitura de uma ou duas partes sem letra, vale a voz da primeira que fica por cima na maioria dos compassos, e outra onde essa pausa. Um arquivo só com acordes costuma ser recusado,
   com o nome das suas partes; mas as notas mais altas dos acordes, ou uma parte que se move enquanto eles soam (um baixo, por exemplo), podem ser tomadas como melodia, e o relatório diz qual parte tomou.
 - Os acordes: as cifras do MusicXML (`<harmony>`); em MIDI, os eventos de texto do fluxo que você nomear com `--chords=<faixa:tipo>` (tipo:
   `markers`, `lyrics`, `text` ou `cues`, os cue points), senão os de uma faixa chamada `chords` ou `harmony`, senão os do único fluxo que tenha acordes. Sem nenhum, eles
@@ -255,7 +255,7 @@ python <pasta da skill>/scripts/piano.py auto  <canção> out6 --preset=5 --form
   o resto, a escuta decide.
 - Um arquivo precisa de uma melodia e de algo de onde tirar os acordes (cifras, uma faixa de acordes ou notas em que reconhecê-los); senão é recusado,
   e o motivo é dado.
-- Quando procura a melodia nas notas, pode tomar em alguns lugares uma parte errada, às vezes sem que o relatório diga: veja a parte que o relatório dá
+- Quando procura a melodia nas notas, pode tomar em alguns lugares uma parte errada, sobretudo num arranjo grande, às vezes sem que o relatório diga: veja a parte que o relatório dá
   como melodia e, onde estiver errada, indique a certa com `--tune`. Estes casos são conhecidos e serão corrigidos numa versão posterior:
   - melodia e acompanhamento numa só faixa, com o acompanhamento quase tão forte ou tão longo quanto a melodia: parte do acompanhamento pode entrar na melodia;
   - uma melodia que passa de um instrumento a outro mais de uma vez dentro de um compasso pode perder uma nota ali;
@@ -271,7 +271,7 @@ python <pasta da skill>/scripts/piano.py auto  <canção> out6 --preset=5 --form
   onde ele solta antes uma nota de um acorde dentro de um compasso, a partitura pode escrevê-la tão longa quanto as outras; e qualquer
   nota pode estar escrita até meio tempo mais longa do que soa.
 - Ele não faz som por si só: o music-skill renderiza as versões.
-- Uma melodia sozinha leva alguns segundos. Uma música de três minutos com banda leva até um ou dois minutos nos níveis mais altos.
+- Uma melodia sozinha leva alguns segundos. Uma música de quatro ou cinco minutos com banda leva de meio minuto a vários minutos, e às vezes dez ou mais.
 - Compassos: as técnicas são verificadas em 58 tipos de compasso (todo agrupamento de cinco a doze colcheias em dois e três, 5/4 e 7/4 em todo agrupamento,
   e 2/4, 3/4, 4/4, 6/4, 2/2 e 3/8); em outro compasso, como 13/8, a melodia é tocada sozinha sobre acordes sustentados.
 - Os erros aparecem como `ERROR: ...` com código de saída 2; uma versão que não passa numa verificação obrigatória ainda é escrita e relatada, com código 1. `doctor` sai

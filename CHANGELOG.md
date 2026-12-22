@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [0.1.0] - 2026-12-20
+## [0.1.0] - 2026-12-23
 
 The first public version. It is experimental until 1.0: the options, the plan's format and the notes a setting gives may still change, and this file says where they do.
 

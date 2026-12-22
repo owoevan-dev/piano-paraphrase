@@ -201,9 +201,7 @@ G      | D5/1 B4/.5 G4/.75 A4/.25 B4/.5
 ## MusicXML and MIDI
 
 - The tune: the part you name with `--tune=<part>` (in MusicXML `--tune=P1:2` names one voice of it); else, in MusicXML, the voice with lyrics; else the part whose notes read most like a tune, bar
-  by bar (names such as Melody, Vocal or Lead count), so that it may pass from one part to another and back. This is right for most songs, not for all: the report says which part has it from
-  where to where. Of a part that plays chords too, as a piano on one track, the top notes that are not the accompaniment's are taken. Of a score of one or two parts without lyrics it is the
-  first part's top voice. A file of chords alone is usually refused, with its parts named; but the chords' top notes, or a part that moves while they hold (a bass, say), may be taken for the tune instead, and the report names the part it took.
+  by bar (names such as Melody, Vocal or Lead count), so that it may pass from one part to another and back. In a song of few parts this is mostly right; in a large arrangement whose lead passes between many instruments, expect some passages from a wrong part. The report says which part has it from where to where. Of a part that plays chords too, as a piano on one track, the top notes that are not the accompaniment's are taken. Of a score of one or two parts without lyrics it is the voice of the first part that is on top in the most bars, and another where that one rests. A file of chords alone is usually refused, with its parts named; but the chords' top notes, or a part that moves while they hold (a bass, say), may be taken for the tune instead, and the report names the part it took.
 - The chords: MusicXML's chord symbols (`<harmony>`); in MIDI, the text events of the stream you name with `--chords=<track:kind>` (kind: `markers`,
   `lyrics`, `text` or `cues`, the cue points), else of a track named `chords` or `harmony`, else of the one stream that holds chords. With none, they are recognised from the
   notes. A file whose chords could come from two streams is refused with the streams named. A stream that could hold chords or section names alike (short names such as C F G7 C) is not taken on its own: where no other stream holds chords, the file is refused with that stream named, and you confirm it, as `--chords=0:cues`.
@@ -264,7 +262,7 @@ was played and why.
   decides the rest.
 - A file needs a tune and something to take chords from (chord symbols, a chord track, or notes to recognise chords in); otherwise it is refused, and
   the reason is given.
-- Where it finds the tune from the notes, it can take a wrong part in places, at times without the report saying so: look at the part the report names
+- Where it finds the tune from the notes, it can take a wrong part in places, above all in a large arrangement, at times without the report saying so: look at the part the report names
   for the tune, and where it is wrong, name the right one with `--tune`. The known cases, to be mended in a later version:
   - a tune and its accompaniment on one track, the accompaniment nearly as loud or as long as the tune: some of the accompaniment may be taken into the tune;
   - a tune passed between instruments more than once inside a bar may lose a note there;
@@ -280,7 +278,7 @@ was played and why.
   chord go earlier inside a bar, the score may write it as long as the others; and any note may be
   written up to half a beat longer than it sounds.
 - It makes no sound by itself: music-skill renders its versions.
-- A tune alone takes a few seconds. A song of three minutes with a band takes up to a minute or two at the higher settings.
+- A tune alone takes a few seconds. A song of four or five minutes with a band takes from half a minute to several minutes, and now and then ten or more.
 - Meters: its techniques are verified in 58 meters (every grouping of five to twelve eighths in twos and threes, 5/4 and 7/4 in every grouping,
   and 2/4, 3/4, 4/4, 6/4, 2/2 and 3/8); in another meter, such as 13/8, the tune is played alone over held chords.
 - Errors go to the screen as `ERROR: ...` with exit code 2; a version with a hard fault is still written and reported, with exit code 1. `doctor`

@@ -206,9 +206,7 @@ G      | D5/1 B4/.5 G4/.75 A4/.25 B4/.5
 ## MusicXML et MIDI
 
 - La mélodie : la partie que vous nommez avec `--tune=<partie>` (en MusicXML, `--tune=P1:2` nomme une seule de ses voix) ; sinon, en MusicXML, la voix avec des paroles ; sinon la partie dont les notes ressemblent le plus à une
-  mélodie, mesure par mesure (des noms comme Melody, Vocal ou Lead comptent), si bien qu'elle peut passer d'une partie à l'autre et revenir. C'est juste pour la plupart des morceaux, pas pour tous : le rapport dit quelle partie
-  l'a, et de quelle mesure à quelle mesure. D'une partie qui joue aussi des accords, comme un piano sur une seule piste, on prend les notes les plus hautes qui ne sont pas de l'accompagnement. D'une partition d'une ou deux
-  parties sans paroles, c'est la voix supérieure de la première. Un fichier qui n'a que des accords est le plus souvent refusé, avec le nom de ses parties ; mais les notes les plus hautes des accords, ou une partie qui bouge pendant qu'ils tiennent (une basse, par exemple), peuvent être prises pour la mélodie, et le rapport dit quelle partie a été prise.
+  mélodie, mesure par mesure (des noms comme Melody, Vocal ou Lead comptent), si bien qu'elle peut passer d'une partie à l'autre et revenir. Dans un morceau de peu de parties, c'est le plus souvent juste ; dans un grand arrangement dont la mélodie passe par de nombreux instruments, quelques passages viendront d'une mauvaise partie. Le rapport dit quelle partie l'a, et de quelle mesure à quelle mesure. D'une partie qui joue aussi des accords, comme un piano sur une seule piste, on prend les notes les plus hautes qui ne sont pas de l'accompagnement. D'une partition d'une ou deux parties sans paroles, c'est la voix de la première qui est la plus haute dans le plus grand nombre de mesures, et une autre là où celle-ci se tait. Un fichier qui n'a que des accords est le plus souvent refusé, avec le nom de ses parties ; mais les notes les plus hautes des accords, ou une partie qui bouge pendant qu'ils tiennent (une basse, par exemple), peuvent être prises pour la mélodie, et le rapport dit quelle partie a été prise.
 - Les accords : les chiffrages de MusicXML (`<harmony>`) ; en MIDI, les événements texte du flux que vous nommez avec `--chords=<piste:sorte>`
   (sorte : `markers`, `lyrics`, `text` ou `cues`, les points de repère), sinon ceux d'une piste nommée `chords` ou `harmony`, sinon ceux du seul flux qui porte des accords.
   Sans aucun, ils sont reconnus à partir des notes. Un fichier dont les accords pourraient venir de deux flux est refusé, les flux étant nommés. Un flux qui pourrait porter aussi bien des accords que des noms de section (des noms courts comme C F G7 C) n'est pas pris de lui-même : si aucun autre flux ne porte d'accords, le fichier est refusé et ce flux est nommé, et vous le confirmez, par exemple avec `--chords=0:cues`.
@@ -255,7 +253,7 @@ python <dossier de la skill>/scripts/piano.py auto  <chanson> out6 --preset=5 --
   comme une erreur ; l'écoute décide du reste.
 - Un fichier a besoin d'une mélodie et de quelque chose d'où tirer les accords (des chiffrages, une piste d'accords, ou des notes où les reconnaître) ;
   sinon il est refusé, et la raison est donnée.
-- Quand il cherche la mélodie dans les notes, il peut prendre par endroits une mauvaise partie, parfois sans que le rapport le dise : regardez la partie que le
+- Quand il cherche la mélodie dans les notes, il peut prendre par endroits une mauvaise partie, surtout dans un grand arrangement, parfois sans que le rapport le dise : regardez la partie que le
   rapport donne pour la mélodie et, là où elle est fausse, nommez la bonne avec `--tune`. Ces cas sont connus, et une version suivante les corrigera :
   - mélodie et accompagnement sur une seule piste, l'accompagnement presque aussi fort ou aussi long que la mélodie : une partie de l'accompagnement peut entrer dans la mélodie ;
   - une mélodie qui passe d'un instrument à l'autre plus d'une fois dans une mesure peut y perdre une note ;
@@ -272,7 +270,7 @@ python <dossier de la skill>/scripts/piano.py auto  <chanson> out6 --preset=5 --
   où il lâche plus tôt une note d'un accord à l'intérieur d'une mesure, la partition peut l'écrire aussi longue que les autres ; et toute
   note peut y être écrite jusqu'à un demi-temps plus longue qu'elle ne sonne.
 - Il ne produit aucun son lui-même : music-skill fait le rendu de ses versions.
-- Une mélodie seule prend quelques secondes. Une chanson de trois minutes avec un groupe prend jusqu'à une ou deux minutes aux niveaux élevés.
+- Une mélodie seule prend quelques secondes. Une chanson de quatre ou cinq minutes avec un groupe prend d'une demi-minute à plusieurs minutes, et parfois dix ou plus.
 - Mesures : ses techniques sont vérifiées dans 58 types de mesure (chaque groupement de cinq à douze croches en deux et en trois, 5/4 et 7/4 dans chaque
   groupement, ainsi que 2/4, 3/4, 4/4, 6/4, 2/2 et 3/8) ; dans une autre mesure, comme 13/8, la mélodie est jouée seule sur des accords tenus.
 - Les erreurs s'affichent comme `ERROR: ...` avec le code de sortie 2 ; une version qui échoue à une vérification obligatoire est tout de même écrite et signalée, avec le

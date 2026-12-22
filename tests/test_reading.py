@@ -415,23 +415,24 @@ class Words(Reading):
             with self.subTest(first=sorted(first)):
                 self.assertEqual([n.pitch for n in load(self.parts([a, b, low])).tune], list(self.LINE))
 
-    def by_turns(self, second):
+    def by_turns(self, second, word=True):
         """The tune's beats as two voices: the first sings all but `second`, which the other sings, each resting meanwhile."""
         one, two = [], []
         for k in range(7):
             beats = range(4 * k, 4 * k + 4)
-            one.append([(self.LINE[b], True) if b not in second else (None, False) for b in beats])
-            two.append([(self.LINE[b], True) if b in second else (None, False) for b in beats])
+            one.append([(self.LINE[b], word) if b not in second else (None, False) for b in beats])
+            two.append([(self.LINE[b], word) if b in second else (None, False) for b in beats])
         return one, two
 
     def test_two_voices_of_one_staff_sing_by_turns(self):
-        """Each where the other rests, inside a bar as from a bar line: the tune is both."""
+        """Each where the other rests, inside a bar as from a bar line: the tune is both, with words or without."""
         low = ('Piano', [[[(48, False)]] for _ in range(7)])
         for second in ({6, 7, 8, 9, 10}, {8, 9, 10, 12, 13, 14, 15, 16, 17}, {3, 4, 5, 6, 7, 8, 9, 10, 11}):
-            one, two = self.by_turns(second)
-            with self.subTest(second=sorted(second)):
-                path = self.parts([('Duet', [[a, b] for a, b in zip(one, two)]), low])
-                self.assertEqual([n.pitch for n in load(path).tune], list(self.LINE))
+            for word in (True, False):
+                one, two = self.by_turns(second, word)
+                with self.subTest(second=sorted(second), word=word):
+                    path = self.parts([('Duet', [[a, b] for a, b in zip(one, two)]), low])
+                    self.assertEqual([n.pitch for n in load(path).tune], list(self.LINE))
 
     def test_singers_take_turns_inside_a_bar(self):
         low = ('Piano', [[[(48, False)]] for _ in range(7)])
@@ -488,6 +489,54 @@ class Words(Reading):
         self.assertEqual(sorted(set(voices)), ['P1:1', 'P1:3', 'P2:1', 'P2:2'])
         for part in voices:
             self.assertTrue(load(path, tune=part).tune, part)
+
+    def test_the_top_voice_of_the_first_part_keeps_the_tune_in_every_bar(self):
+        """Without words: a second voice that comes for a few bars, under the tune or over it, takes no bar from it."""
+
+        def under_a_high_chorus(k):
+            return [self.bar(k, False, 12 * (k > 3)), self.bar(k, False, 7) if k > 3 else None]
+
+        def over_the_last_bar(k):
+            return [self.bar(k, False), self.bar(k, False, 12) if k == 6 else None]
+
+        def going_on_alone(k):
+            return [self.bar(k, False) if k != 3 else None, self.bar(k, False, -4)]
+
+        def after_its_accompaniment(k):
+            return [self.bar(k, False) if k > 1 else None, [(p, False) for p in (48, 55, 60, 55)]]
+
+        def in_one_voice_then_in_the_other(k):
+            return [self.bar(k, False, -24 * (k > 2)), self.bar(k, False, -24 * (k < 3))]
+
+        line = self.LINE
+        for voices, wanted, told in (
+            (under_a_high_chorus, [p + 12 * (b > 15) for b, p in enumerate(line)], 'voice 1'),
+            (over_the_last_bar, line, 'voice 1'),
+            (going_on_alone, [p - 4 * (12 <= b < 16) for b, p in enumerate(line)], 'voice 1, voice 2 in bar 4'),
+            (
+                after_its_accompaniment,
+                line[8:],
+                'voice 1, none in bars 1-2, where only a lower voice plays',
+            ),
+            (in_one_voice_then_in_the_other, line, 'voice 2, voice 1 in bars 1-3'),
+        ):
+            with self.subTest(voices.__name__):
+                low = ('Bass', [[[(36, False)]] for _ in range(7)])
+                song = load(self.parts([('Piano', [voices(k) for k in range(7)]), low]))
+                self.assertEqual([n.pitch for n in song.tune], list(wanted))
+                self.assertIn(f"the tune: Piano, the first part's top voice: {told} (name", song.reading['notes'][0])
+
+    def test_a_voice_over_the_tune_for_four_bars_is_told(self):
+        bars = [[self.bar(k % 7, False), self.bar(k % 7, False, 7) if 2 < k < 7 else None] for k in range(9)]
+        song = load(self.parts([('Piano', bars), ('Bass', [[[(36, False)]] for _ in range(9)])]))
+        self.assertEqual([n.pitch for n in song.tune], [p for k in range(9) for p, _ in self.bar(k % 7)])
+        self.assertIn('voice 1, but under voice 2 in bars 4-7 (name', song.reading['notes'][0])
+
+    def test_a_note_held_into_a_bar_is_on_top_there(self):
+        """Its voice has the tune on through that bar, over the one that begins there."""
+        bars = [(4.0 * k, 4.0 * k + 4) for k in range(3)]
+        held = {'1': [(0.0, 8.0, 76), (8.0, 4.0, 74)], '2': [(4.0, 4.0, 60), (8.0, 4.0, 59)]}
+        self.assertEqual(melody.leading(held, bars), (['1', '1', '1'], ['1', '1', '1']))
 
     def test_a_score_of_one_or_two_parts_of_chords_alone_is_refused(self):
         """As a MIDI file is: the top of chords struck again is no tune, with a bass under them or not; named, it is."""

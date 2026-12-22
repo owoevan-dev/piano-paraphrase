@@ -205,8 +205,8 @@ G      | D5/1 B4/.5 G4/.75 A4/.25 B4/.5
 ## MusicXML y MIDI
 
 - La melodía: la parte que nombres con `--tune=<parte>` (en MusicXML, `--tune=P1:2` nombra una sola de sus voces); si no, en MusicXML la voz con letra; si no, la parte cuyas notas más se parecen a una melodía, compás a compás
-  (cuentan nombres como Melody, Vocal o Lead), de modo que puede pasar de una parte a otra y volver. Acierta en la mayoría de las canciones, no en todas: el informe dice qué parte la lleva y de dónde a dónde. De una parte que
-  también toca acordes, como un piano en una sola pista, se toman las notas más altas que no son del acompañamiento. De una partitura de una o dos partes sin letra se toma la voz superior de la primera. Un archivo que solo
+  (cuentan nombres como Melody, Vocal o Lead), de modo que puede pasar de una parte a otra y volver. En una canción de pocas partes suele acertar; en un arreglo grande cuya melodía pasa por muchos instrumentos, algunos pasajes saldrán de una parte equivocada. El informe dice qué parte la lleva y de dónde a dónde. De una parte que
+  también toca acordes, como un piano en una sola pista, se toman las notas más altas que no son del acompañamiento. De una partitura de una o dos partes sin letra se toma la voz de la primera que queda arriba en la mayoría de los compases, y otra donde esa calla. Un archivo que solo
   tiene acordes suele rechazarse, nombrando sus partes; pero las notas más altas de los acordes, o una parte que se mueve mientras suenan (un bajo, por ejemplo), pueden tomarse como melodía, y el informe dice qué parte tomó.
 - Los acordes: el cifrado de MusicXML (`<harmony>`); en MIDI, los eventos de texto del flujo que nombres con `--chords=<pista:tipo>` (tipo:
   `markers`, `lyrics`, `text` o `cues`, los cue points), si no los de una pista llamada `chords` o `harmony`, y si no los del único flujo que tenga acordes. Sin ninguno,
@@ -254,7 +254,7 @@ python <carpeta de la skill>/scripts/piano.py auto  <canción> out6 --preset=5 -
   lo decide la escucha.
 - Un archivo necesita una melodía y algo de donde tomar los acordes (cifrado, una pista de acordes o notas en las que reconocerlos); si no, se
   rechaza y se da el motivo.
-- Cuando busca la melodía en las notas, puede tomar en algunos lugares una parte equivocada, a veces sin que el informe lo diga: mira la parte que el informe
+- Cuando busca la melodía en las notas, puede tomar en algunos lugares una parte equivocada, sobre todo en un arreglo grande, a veces sin que el informe lo diga: mira la parte que el informe
   da para la melodía y, donde esté mal, nombra la correcta con `--tune`. Estos casos son conocidos y se corregirán en una versión posterior:
   - melodía y acompañamiento en una sola pista, con el acompañamiento casi tan fuerte o tan largo como la melodía: parte del acompañamiento puede entrar en la melodía;
   - si la melodía pasa de un instrumento a otro más de una vez dentro de un compás, puede perderse una nota allí;
@@ -270,7 +270,7 @@ python <carpeta de la skill>/scripts/piano.py auto  <canción> out6 --preset=5 -
   la nota más corta; donde suelta antes una nota de un acorde dentro de un compás, la partitura puede escribirla tan larga como las demás; y cualquier
   nota puede estar escrita hasta medio tiempo más larga de lo que suena.
 - No suena por sí mismo: music-skill renderiza sus versiones.
-- Una melodía sola tarda unos segundos. Una canción de tres minutos con banda tarda hasta uno o dos minutos en los niveles altos.
+- Una melodía sola tarda unos segundos. Una canción de cuatro o cinco minutos con banda tarda de medio minuto a varios minutos, y alguna vez diez o más.
 - Compases: sus técnicas están verificadas en 58 tipos de compás (cada agrupación de cinco a doce corcheas en grupos de dos y tres, 5/4 y 7/4 en cada
   agrupación, y 2/4, 3/4, 4/4, 6/4, 2/2 y 3/8); en otro compás, como 13/8, la melodía se toca sola sobre acordes sostenidos.
 - Los errores aparecen como `ERROR: ...` con código de salida 2; una versión que no pasa una comprobación obligatoria se escribe e informa igualmente, con código 1.

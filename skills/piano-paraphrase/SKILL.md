@@ -91,8 +91,8 @@ the one setting there is, and the report has no `settings` line. `--parts=double
 (any of them) takes only those families. A lead sheet has no other parts. A MIDI file that was played in or humanised (most of its notes, or
 most of its pitched parts', off the grid but near it) is arranged as it was meant: every note at the sixteenth or eighth triplet near it, else at the thirty-second or
 sixteenth triplet, a freer one at its own time, its chords recognised there (the report says so; the piano version has its own player's timing). Check in the report which part carries
-the tune, and tell the user: in a MIDI file, or a score of three parts or more without words, it is found from the notes bar by bar (names such as Melody or Vocal count), which is right for most songs and wrong in
-places for some. The report lists the parts; `--tune=<part>` names one for the whole song. To change the part of a version, run `auto` with
+the tune, and tell the user: in a MIDI file, or a score of three parts or more without words, it is found from the notes bar by bar (names such as Melody or Vocal count), which is mostly right in a song of few parts, while in a large arrangement whose lead
+passes between many instruments some passages come from a wrong part; in a score of one or two parts without words it is the voice of the first part that is on top in the most bars, and another where that one rests. The report lists the parts; `--tune=<part>` names one for the whole song. To change the part of a version, run `auto` with
 `--tune` again (and `--plan=<its plan.json>` to keep its locked rows): its rows were planned for the tune it had. `build` with a new `--tune` takes
 the new part in every row that has a tune, but a locked row and one that names its tune's part, phrases or notes by hand, which keep the part
 they took (in MusicXML its voice: a voice that `--tune` names no longer is the part `<part>_other`; a known limit: where the plan was made with `--tune` naming one voice of a part or `--tune` now names one, such a row may take the notes that part has as read now, and a plan saved after such a change may be refused when `--tune` changes again: make that version anew with `auto` and the new `--tune`, without the old plan); a row whose tune came from two parts is read anew,
@@ -154,8 +154,8 @@ piano.py render <out> --studio=<music-production/scripts/studio.py> --config=<it
   the hand's notes by published rules, a proposal: two pianists give three notes in ten another finger. Where a page fails its own checks it is
   written without marks and fingers (or, should that fail too, left out), and the report's `score:` line says so; the version itself is whole.
 - `render` writes `<out>/render/preview.mp3`, `master.wav` and, without `--draft`, `master.flac`; the music skill may keep a `cache` folder in `<out>`.
-- `auto` and `build` take a few seconds for a tune alone, and up to a minute or two for a three-minute song with a band at the higher settings (longer on a slow computer): run
-  them with a timeout of ten minutes. `auto` says on stderr each version it tries that needs a repair (`version 3 (of at most 14): 1 hard fault (...); trying a repair`); where no version passes every check, the one with the fewest faults is written and the report says so.
+- `auto` and `build` take a few seconds for a tune alone, from half a minute to several minutes for a song of four or five minutes with a band, and now and then ten or more (longer on a slow computer): run
+  such a song in the background, or with the longest timeout you have, and tell the user. `auto` says on stderr each version it tries that needs a repair (`version 3 (of at most 14): 1 hard fault (...); trying a repair`); where no version passes every check, the one with the fewest faults is written and the report says so.
 - Errors: `ERROR: ...` on stderr, exit code 2 (an unknown option, a missing or broken file, a refused wish). A version with a hard fault is written and
   reported, exit code 1. `doctor` exits with 1 when the package is not as built (copy the folder again); `render` gives the music skill's own exit code. `--help` after any command prints the usage.
 

@@ -11,6 +11,8 @@ Dannenberg 2019 (SMC). The weights were fitted on 45 songs whose tune's part is 
 files without names: there it finds .91 of the tune (F1 over its notes), and as much of a tune handed at random to a
 second player for one to eight bars at a time, at a bar line or inside a bar; fitted without a song, .90 of that song."""
 
+import bisect
+import collections
 import math
 import re
 
@@ -230,6 +232,33 @@ JOIN = 1.0  # beats: whose notes begin and end at most this far from where the t
 CLOSE = 9  # semitones: the first and the last of them at most this far from the tune's notes beside the rest (a sixth)
 NEAR = 4.0  # beats: and which is silent wherever the tune's part sounds, this far either side of the rest
 TOUCH = 0.25  # beats: of sounding together there, what a legato overlaps at most
+UNDER = 3  # an accompaniment lies far under another voice in one of so many of its bars, or more
+
+
+def leading(voices, bars):
+    """The voice of a part that has the tune in each bar, by where the voices lie, and the one on top there: `voices`
+    {name: [(onset, length, pitch, ...)]}, the first of two that are alike counting first; None in a bar where none has it.
+    The voice that is on top, or alone, in most bars has the tune wherever it sounds (a second voice over it in some bars
+    takes nothing from it), and where it rests another. A voice that lies more than a sixth under the top (`CLOSE`) in a
+    third of its bars or more is an accompaniment, and nobody has the tune where it goes on alone. A voice lies as high as
+    the top notes of its strokes in the bar on average, a note held into it counted. Of 90 old piano scores whose tune is
+    marked (CREDITS.md), as MuseScore writes them down from MIDI, this takes .92 of the tune (F1 over its notes)."""
+    starts, tops = [a for a, _ in bars], [{} for _ in bars]
+    for v, notes in voices.items():
+        for on, length, pitch, *_ in notes:
+            k = max(0, bisect.bisect_right(starts, on + 1e-6) - 1)
+            while k < len(bars) and starts[k] < on + length - 1e-6:
+                strokes = tops[k].setdefault(v, {})
+                strokes[round(on, 6)] = max(strokes.get(round(on, 6), 0), pitch)
+                k += 1
+    high = [{v: _mean(strokes.values()) for v, strokes in here.items()} for here in tops]
+    top = [max(h, key=h.get, default=None) for h in high]
+    leads, sounds = collections.Counter(top), collections.Counter(v for h in high for v in h)
+    under = {v: [h[t] - h[v] for t, h in zip(top, high) if v in h and h[t] > h[v]] for v in voices}
+    low = {v for v, gaps in under.items() if UNDER * len(gaps) >= sounds[v] and sum(gaps) > CLOSE * len(gaps)}
+    if len(low) == len(voices):  # they cross, each far under another in its turn: the top one of each bar
+        return top, top
+    return [max((v for v in h if v not in low), key=lambda v: leads[v], default=None) for h in high], top
 
 
 def fills(line, others):

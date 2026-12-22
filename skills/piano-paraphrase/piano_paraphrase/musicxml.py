@@ -17,6 +17,7 @@ the plan's inputs and the tune's own notes. Standard library only.
 import bisect
 import collections
 import io
+import itertools
 import json
 import re
 import zipfile
@@ -930,7 +931,6 @@ def sung(project, report):
     """The parts with words, each cut down to the voice that sings them, bar by bar: a choir's staff may hold the tune with
     its words under a descant without any. Before the first words it is the voice that sings them first; where it rests,
     another voice that sings there by turns with it (`melody.fills`). The other voices stay, as a part of their own."""
-    from .melody import fills
     from .song import bars_of
 
     out = []
@@ -949,72 +949,97 @@ def sung(project, report):
         voice = next((v for v in chosen if v is not None), None)
         for k, v in enumerate(chosen):  # a bar without words: the voice that sang last, or that sings first
             voice = chosen[k] = v if v is not None else voice
-        sings = {n['id'] for here, v in zip(inside, chosen) for n in here if n['_voice'] == v}
-        worded = {n['_voice'] for n in t['notes'] if n['_sung']}
-        line = [(n['on'], n['duration'], n['pitch'], n['id']) for n in t['notes'] if n['id'] in sings]
-        others = {
-            v: [
-                (n['on'], n['duration'], n['pitch'], n['id'])
-                for n in t['notes']
-                if n['_voice'] == v and n['id'] not in sings
-            ]
-            for v in worded
-        }
-        turns = fills(line, others)
-        sings |= {n[3] for *_, run in turns for n in run}
-        rest = [n for n in t['notes'] if n['id'] not in sings]
-        if sings and rest:
-            project['tracks'].append(
-                {
-                    **t,
-                    'id': t['id'] + '_other',
-                    'notes': rest,
-                    '_name': t['_name'] + ' (other voices)',
-                    '_lyrics': 0,
-                    '_voices_of': t['_pid'],
-                }
-            )
-            t['notes'] = [n for n in t['notes'] if n['id'] in sings]
+        told = cut_down(t, chosen, {n['_voice'] for n in t['notes'] if n['_sung']}, project)
+        if told:
             report.setdefault('notes', []).append(
-                f'of {t["_name"]} the voice with the words ({_voices_told(chosen, turns, project)}; '
-                f'{offered(t["_pid"], voices)} names one throughout)'
+                f'of {t["_name"]} the voice with the words ({told}; {offered(t["_pid"], voices)} names one throughout)'
             )
     return out
 
 
-def _voices_told(chosen, turns, project):
-    """'voice 1', 'voice 1, voice 2 in bar 3', and where another sings by turns with it, 'voice 2 where it rests in bars 3-4'."""
+def cut_down(t, chosen, among, project):
+    """The part `t` cut down to the voice `chosen` names in each bar, and where that one rests to one of `among` that
+    plays there by turns with it (`melody.fills`). Its other voices stay, as a part of their own. Which voice it is, in
+    words for the report; nothing where the part has no other notes, or none of those voices."""
+    from .melody import fills
     from .song import bars_of
 
     starts = [b.start for b in bars_of(project['clock'])]
+    bar = {n['id']: max(0, bisect.bisect_right(starts, n['on'] + EPS) - 1) for n in t['notes']}
+    sings = {n['id'] for n in t['notes'] if n['_voice'] == chosen[bar[n['id']]]}
+    line = [(n['on'], n['duration'], n['pitch'], n['id']) for n in t['notes'] if n['id'] in sings]
+    others = {
+        v: [
+            (n['on'], n['duration'], n['pitch'], n['id'])
+            for n in t['notes']
+            if n['_voice'] == v and n['id'] not in sings
+        ]
+        for v in among
+    }
+    turns = fills(line, others)
+    sings |= {n[3] for *_, run in turns for n in run}
+    rest = [n for n in t['notes'] if n['id'] not in sings]
+    if not sings or not rest:
+        return ''
+    project['tracks'].append(
+        {
+            **t,
+            'id': t['id'] + '_other',
+            'notes': rest,
+            '_name': t['_name'] + ' (other voices)',
+            '_lyrics': 0,
+            '_voices_of': t['_pid'],
+        }
+    )
+    t['notes'] = [n for n in t['notes'] if n['id'] in sings]
+    alone = {bar[n['id']] + 1 for n in rest} - {bar[n['id']] + 1 for n in t['notes']}
+    alone = {k for k in alone if chosen[k - 1] is None}
+    return _voices_told(chosen, turns, alone, starts)
 
-    def numbers(ks):
-        spans = []
-        for k in sorted(ks):
-            if spans and k <= spans[-1][1] + 1:
-                spans[-1][1] = k
-            else:
-                spans.append([k, k])
-        return ('bar ' if len(spans) == 1 and spans[0][0] == spans[0][1] else 'bars ') + ', '.join(
-            f'{a}-{b}' if a != b else str(a) for a, b in spans
-        )
 
+def _voices_told(chosen, turns, alone, starts):
+    """'voice 1', 'voice 1, voice 2 in bar 3', where another sings by turns with it 'voice 2 where it rests in bars 3-4',
+    and of the bars `alone`, in which the part plays on without it, 'none in bars 7-8, where only a lower voice plays'."""
     counts = collections.Counter(v for v in chosen if v is not None)
     main = max(counts, key=lambda v: (counts[v], -chosen.index(v)))
     said = [f'voice {main}'] + [
-        f'voice {v} in {numbers(k + 1 for k, x in enumerate(chosen) if x == v)}' for v in counts if v != main
+        f'voice {v} in {_bars(k + 1 for k, x in enumerate(chosen) if x == v)}' for v in counts if v != main
     ]
     rests = collections.defaultdict(set)
     for _, _, v, run in turns:
         rests[v] |= {bisect.bisect_right(starts, n[0] + EPS) for n in run}
-    said += [f'voice {v} where it rests in {numbers(ks)}' for v, ks in rests.items()]
+    said += [f'voice {v} where it rests in {_bars(ks)}' for v, ks in rests.items()]
+    if alone:
+        said.append(f'none in {_bars(alone)}, where only a lower voice plays')
     return ', '.join(said)
+
+
+def _under_told(chosen, top):
+    """', but under voice 2 in bars 17-24': the passages, of four bars or more, in which the voice taken is not on top."""
+    over = collections.defaultdict(set)
+    for (v, t), run in itertools.groupby(range(len(top)), key=lambda k: (chosen[k], top[k])):
+        ks = {k + 1 for k in run}
+        if v is not None and t != v and len(ks) >= 4:
+            over[t] |= ks
+    return ''.join(f', but under voice {t} in {_bars(ks)}' for t, ks in over.items())
+
+
+def _bars(ks):
+    """'bar 3', 'bars 1-4, 9'."""
+    spans = []
+    for k in sorted(ks):
+        if spans and k <= spans[-1][1] + 1:
+            spans[-1][1] = k
+        else:
+            spans.append([k, k])
+    one = len(spans) == 1 and spans[0][0] == spans[0][1]
+    return ('bar ' if one else 'bars ') + ', '.join(f'{a}-{b}' if a != b else str(a) for a, b in spans)
 
 
 def roles(project, tune, report):
     """Without metadata: the tune is the part (and voice) the user names, else the voice with words, bar by bar where
     several parts have them, else, of three parts or more, the ones whose notes read as a tune (a full score begins with
-    the flutes), else the first part's top voice; the drums are the percussion parts; the bass the lowest part that is
+    the flutes), else the first part's top voice (`melody.leading`); the drums are the percussion parts; the bass the lowest part that is
     mostly single notes; the rest harmony."""
     tracks = [t for t in project['tracks'] if t['notes']]
     named = tune_part(project, tune) if tune else None
@@ -1031,41 +1056,29 @@ def roles(project, tune, report):
         elif named is None and len(pitched) > 2:  # none: refused, with the parts to name, as a MIDI file is
             named = found(project, report)
         elif named is None and pitched:
-            named = pitched[0]
-            voices = sorted({n['_voice'] for n in named['notes']})
-            top = None
-            if len(voices) > 1:
-                # the voice that sounds highest, by its middle note; its number only where two sound alike (voice 1 was
-                # taken under a higher voice 2)
-                def middle(v):
-                    ps = sorted(n['pitch'] for n in named['notes'] if n['_voice'] == v)
-                    return ps[len(ps) // 2]
-
-                top = max(voices, key=lambda v: (middle(v), -(int(v) if v.isdigit() else 99)))
-            from .melody import chords_alone
+            from .melody import chords_alone, leading
             from .song import bars_of
 
-            line = [n for n in named['notes'] if top is None or n['_voice'] == top]
+            named = pitched[0]
             bars = [(b.start, b.start + b.length) for b in bars_of(project['clock'])]
-            if chords_alone([(n['on'], n['duration'], n['pitch'], n['_velocity']) for n in line], bars):
+            voices = {
+                v: [(n['on'], n['duration'], n['pitch'], n['_velocity']) for n in named['notes'] if n['_voice'] == v]
+                for v in in_order({n['_voice'] for n in named['notes']})
+            }
+            chosen, top = leading(voices, bars)
+            line = [
+                n for (a, b), v in zip(bars, chosen) if v is not None for n in voices[v] if a - EPS <= n[0] < b - EPS
+            ]
+            if chords_alone(line, bars):
                 named = None  # chords alone, held or struck again, are no tune here either, as in a MIDI file: refused
             else:
-                if top is not None:
-                    rest = [n for n in named['notes'] if n['_voice'] != top]
-                    project['tracks'].append(
-                        {
-                            **named,
-                            'id': named['id'] + '_other',
-                            'notes': rest,
-                            '_name': named['_name'] + ' (other voices)',
-                            '_voices_of': named['_pid'],
-                        }
-                    )
-                    named['notes'] = line
                 first = named is project['tracks'][0]
                 whose = "the first part's top voice" if first else 'the top voice of the first part that has pitches'
+                told = cut_down(named, chosen, voices, project)
+                told += told and _under_told(chosen, top)
+                each = f'; {offered(named["_pid"], voices)} names one voice throughout' if told else ''
                 report.setdefault('notes', []).append(
-                    f'the tune: {named["_name"]}, {whose} (name another with --tune=)'
+                    f'the tune: {named["_name"]}, {whose}{told and ": " + told} (name another with --tune={each})'
                 )
     for t in project['tracks']:
         t['role'] = 'drums' if t['drums'] else 'melody' if t is named else None
