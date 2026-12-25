@@ -17,7 +17,7 @@ Small pull requests to the text are welcome, and so are new translations. For ev
 
 **Open for now:**
 
-- The README and its translations. A new translation is a `README.<language>.md`. Add its link to the line of languages at the top of every README.
+- The README and its translations. A new translation is a `README.<language>.md`. Add its link to the line of languages at the top of every README. The picture under How it works is text as well: copy `docs/images/pipeline.svg` and `pipeline-dark.svg` under the new language's name and translate their words.
 - Corrections to `SKILL.md` below its frontmatter.
 
 **An issue first:** every change in the code, the cards or the tests, however small. One changed number can change every arrangement, so a change is tried on many songs and at every setting before it is taken.
@@ -53,7 +53,7 @@ The skill is in `skills/piano-paraphrase/`: `scripts/piano.py` holds the command
 | The files of a version | `write.py` | `test_files.py`, `test_commands.py` |
 | The commands | `scripts/piano.py`; `plugin_entry.py` for music-skill | `test_commands.py`, `test_plugin.py` |
 
-`tests/test_examples.py` arranges Greensleeves and Neon Cloverleaf again (four of the eight examples, whose songs are here), compares every note, and holds the score of every example to its MIDI file. `tests/test_repository.py` holds the documents, the manifests and the links to the code.
+`tests/test_examples.py` arranges the last chorus of While the Ink Is Still Wet and Neon Cloverleaf again (four of the nine examples, whose songs are here), compares every note, and holds the score of every example to its MIDI file. `tests/test_repository.py` holds the documents, the manifests and the links to the code.
 
 ## Running the tests
 

@@ -10,7 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / 'skills' / 'piano-paraphrase'
 PIANO = SKILL / 'scripts' / 'piano.py'
-GREENSLEEVES = SKILL / 'examples' / 'greensleeves.lead.txt'
+INK = SKILL / 'examples' / 'ink.lead.txt'
+GREENSLEEVES = ROOT / 'tests' / 'greensleeves.lead.txt'
 BAND = ROOT / 'examples' / 'neon-cloverleaf' / 'song.json'
 OUTPUTS = (
     'arrangement.json',

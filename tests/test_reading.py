@@ -601,7 +601,7 @@ class TheReadmesSheet(Reading):
         for page in pages:
             sheet = re.search(r'(?ms)^```text\n(title: .*?)^```', page.read_text(encoding='utf-8')).group(1)
             song = load(self.put('sheet.txt', sheet))
-            self.assertEqual((len(song.bars), len(song.tune), len(song.chords)), (3, 11, 2), page.name)
+            self.assertEqual((len(song.bars), len(song.tune), len(song.chords)), (4, 15, 5), page.name)
 
 
 class Recognised(Reading):

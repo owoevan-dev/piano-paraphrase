@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from helpers import BAND, GREENSLEEVES, ROOT, run
+from helpers import BAND, INK, ROOT, run
 
 EXAMPLES = ROOT / 'examples'
 
@@ -144,6 +144,9 @@ def timeline(text):
     return out, lines, sorted(pedal)
 
 
+HALF = 0.5 + 1e-6  # of a beat, with what adding up a page of values leaves over
+
+
 def unlike(midi, score):
     """Where a score says otherwise than its MIDI file: a note in a silence (no key down, the pedal up, a quarter of a
     beat or more), a note tied over a bar line further than it sounds, a note written more than half a beat past where
@@ -203,13 +206,13 @@ def unlike(midi, score):
             default=float('inf'),
         )
         heard, real = min(page_sounds_to(n[1]), again_at), min(sounds_to(x), again_at)
-        if heard - real > 0.5:
+        if heard - real > HALF:
             found.append(f"{n[2]} at {n[0]:g} sounds to {heard:g} with the page's pedal, it sounds to {real:g}")
         # a key struck again before the written end: an ornament, or a note repeated, in one value on the page
         again = any(y[2] == n[2] and x[0] + 0.01 < y[0] < n[1] - 0.01 for y in notes.get(n[3], []))
         if any(n[0] + 0.01 < line < n[1] - 0.01 for line in lines) and n[1] - sounds_to(x) > 0.25:
             found.append(f'{n[2]} at {n[0]:g} is tied to {n[1]:g}, it sounds to {sounds_to(x):g}')
-        elif not again and n[1] - sounds_to(x) > 0.5:
+        elif not again and n[1] - sounds_to(x) > HALF:
             found.append(f'{n[2]} at {n[0]:g} is written to {n[1]:g}, it sounds to {sounds_to(x):g}')
     at = collections.defaultdict(dict)
     for n in page:
@@ -233,17 +236,17 @@ class Again(unittest.TestCase):
                 self.assertEqual((out / file).read_bytes(), (shown / file).read_bytes(), (name, setting, file))
             self.assertEqual(choices(out / 'plan.json'), choices(shown / 'plan.json'))
 
-    def test_greensleeves_at_three_settings(self):
+    def test_the_song_in_the_package_at_three_settings(self):
         for setting in (1, 3, 5):
             with self.subTest(setting=setting):
-                self.same(GREENSLEEVES, 'greensleeves', setting)
+                self.same(INK, 'while-the-ink-is-still-wet', setting)
 
     def test_a_song_with_a_band(self):
         self.same(BAND, 'neon-cloverleaf', 3)
 
     def test_every_example_is_whole(self):
         found = sorted(p.parent for p in EXAMPLES.rglob('plan.json'))
-        self.assertEqual(len(found), 8)
+        self.assertEqual(len(found), 9)
         for folder in found:
             names = sorted(p.name for p in folder.iterdir())
             want = ['arrangement.mid', 'arrangement.musicxml', 'arrangement.pdf', 'plan.json', 'report.txt']

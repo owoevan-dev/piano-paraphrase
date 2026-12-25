@@ -2,7 +2,7 @@
 name: piano-paraphrase
 description: "Use when the user wants a solo-piano version of a song they have: a tune with chord symbols (a lead sheet), a MusicXML or MIDI file, or a music-production project, arranged for two hands, plain to florid (setting 1 to 5, or four sliders: difficulty, floridness, freedom, arc), from a simple tune over held chords to running octaves, jazz voicings and set pieces, taking in the song's own drums, bass, comping, doublings and counter-lines where it has them. Also when they want such a version changed: a phrase quieter, another left hand, an easier or fuller setting. It writes a plan of the whole piece (one row a phrase, each with its reason), plays it into notes a pianist's hands can reach at that setting, checks them, and writes a MusicXML score with dynamics, pedal, slurs and fingering, a two-hand MIDI file and a project for rendering. It reads notes, not recordings. Every note comes from rules that can be read: no audio model, no neural network."
 license: "MIT"
-compatibility: "Python 3.10 or later, standard library only. Rendering to audio is optional and goes through the music-production skill (its own setup). Tested: Claude Code, Codex."
+compatibility: "Python 3.10 or later, standard library only. Rendering to audio is optional and goes through the music-production skill 0.18 or later (its own setup). Tested: Claude Code, Codex."
 metadata:
   author: "owoevan-dev"
   version: "0.1.0"
@@ -35,8 +35,8 @@ Where the song's sections have no names, say the bars: the rows of a first run s
 
 1. **Automatic.** `piano.py auto <song> [<setting>] <out>` writes `report.txt` (the report, in plain English), `report.json`, `plan.json`,
    `arrangement.mid` (two hands), `arrangement.musicxml` (the score), `arrangement.json` and `song.json` (a music-production project of the piano
-   version). Settings: 1 a beginner's hands (the tune alone or with thirds, sixths or octaves, over a held or gently broken chord), 3 a good amateur's
-   (octaves, broken chords, runs), 5 a concert pianist's (layers, hammered chords, cadenzas). Without a setting the program estimates each of the
+   version). Settings: 1 the easiest (the tune alone or with thirds, sixths or octaves, over a held or gently broken chord; in places three
+   notes against two, so do not promise it to a beginner), 3 a good amateur's hands (octaves, broken chords, runs), 5 a concert pianist's (layers, hammered chords, cadenzas). Without a setting the program estimates each of the
    four settings from the song (below) and says why. The automatic plan chooses the form too: a
    tune that comes alone (one part) under 75 seconds is played two or three times, and a plan may add an opening, a run or a cadenza into the high
    point, and an ending.
@@ -137,7 +137,7 @@ piano.py doctor                             the package as built, Python, one ex
 piano.py render <out> --studio=<music-production/scripts/studio.py> --config=<its config.json> [--draft]
 ```
 
-- A song is a music-production project (`song.json`), a lead sheet (`.txt`, as `examples/greensleeves.lead.txt`), MusicXML (`.musicxml`, `.xml`,
+- A song is a music-production project (`song.json`), a lead sheet (`.txt`, as `examples/ink.lead.txt`), MusicXML (`.musicxml`, `.xml`,
   `.mxl`) or a MIDI file (`.mid`, `.midi`). `--tune` names the part that carries the tune (in a project, MusicXML or MIDI); in MusicXML `--tune=P1:2` one voice of a part; of a part that plays chords too, as a piano on one track, the top notes that are not the accompaniment's are taken; a file in which no part reads as a tune (chords alone, held or struck) is refused, with its parts listed, though at times the chords' top notes or a part that moves under them (a bass) are taken for the tune instead: where the report's tune is such a part, tell the user; the plan keeps the `--tune` and `--chords` it was made with, and `build` and `auto --plan` read the song so unless they are given again; `--chords` names the MIDI
   text stream that holds the chords (`track:kind`, the kind `markers`, `lyrics`, `text` or `cues`, the cue points), when two could, or when a stream of short chord names (C F G7 C) could be section names as well and no other stream holds chords: such a file is refused with the stream named, and you confirm it, as `--chords=0:cues`. A file without a tune or without anything to
   take chords from is refused, with the reason.
@@ -153,7 +153,7 @@ piano.py render <out> --studio=<music-production/scripts/studio.py> --config=<it
   every note's but an ornament's, `--fingering=none` nobody's: a matter of printing, no note changes, and `build` takes it again. The fingers are the cheapest way through
   the hand's notes by published rules, a proposal: two pianists give three notes in ten another finger. Where a page fails its own checks it is
   written without marks and fingers (or, should that fail too, left out), and the report's `score:` line says so; the version itself is whole.
-- `render` writes `<out>/render/preview.mp3`, `master.wav` and, without `--draft`, `master.flac`; the music skill may keep a `cache` folder in `<out>`.
+- `render` needs the music-production skill 0.18 or later with its bank `piano_salamander`, the piano it plays the version on; it writes `<out>/render/preview.mp3`, `master.wav` and, without `--draft`, `master.flac`; the music skill may keep a `cache` folder in `<out>`.
 - `auto` and `build` take a few seconds for a tune alone, from half a minute to several minutes for a song of four or five minutes with a band, and now and then ten or more (longer on a slow computer): run
   such a song in the background, or with the longest timeout you have, and tell the user. `auto` says on stderr each version it tries that needs a repair (`version 3 (of at most 14): 1 hard fault (...); trying a repair`); where no version passes every check, the one with the fewest faults is written and the report says so.
 - Errors: `ERROR: ...` on stderr, exit code 2 (an unknown option, a missing or broken file, a refused wish). A version with a hard fault is written and
@@ -215,4 +215,5 @@ tune is played alone over held chords, and the report says so (`read: the meters
 
 The code is MIT. The techniques come from our own piano pieces and from the literature (teaching books and papers, cited on the cards). Some of the
 checks' limits were measured in old public-domain scores (CC BY 4.0 editions, credited in `CREDITS.md`); no note or figure of them is used in an
-arrangement. The music a user makes with it carries no credit or licence condition of anyone.
+arrangement. The plug-in adds no credit or licence condition to the music a user makes with it. A song by someone else keeps its own terms, in the
+arrangement too.

@@ -158,7 +158,7 @@ class Documents(unittest.TestCase):
         for path, text in texts():
             if path.suffix != '.md':
                 continue
-            targets = re.findall(r'\]\(([^)\s]+)\)', text) + re.findall(r'(?:src|href)="([^"]+)"', text)
+            targets = re.findall(r'\]\(([^)\s]+)\)', text) + re.findall(r'(?:src|srcset|href)="([^"]+)"', text)
             for target in targets:
                 if re.match(r'[a-z]+:', target):
                     continue
@@ -167,8 +167,9 @@ class Documents(unittest.TestCase):
                 if not to.exists():
                     bad.append(f'{path.relative_to(ROOT)} -> {target}')
                 elif section:
-                    found = re.findall(r'(?m)^#{1,6} (.*)$', to.read_text(encoding='utf-8'))
-                    if section not in {anchor(h) for h in found}:
+                    page = to.read_text(encoding='utf-8')
+                    named = re.findall(r'<a id="([^"]+)"></a>', page)  # above a folded part, which has no heading
+                    if section not in {*named, *(anchor(h) for h in re.findall(r'(?m)^#{1,6} (.*)$', page))}:
                         bad.append(f'{path.relative_to(ROOT)} -> {target}')
         self.assertEqual(bad, [])
 
@@ -192,7 +193,8 @@ class Documents(unittest.TestCase):
                 line.split('piano.py')[1].split()[0] for b in blocks for line in b.split('\n') if 'piano.py ' in line
             ]
             installs = re.findall(r'(?:/plugin|codex plugin|npx skills|studio\.py (?:plugin|run)) [^`\n]*', text)
-            links = sorted(set(re.findall(r'\]\((https?://[^)\s]+)\)', text)))
+            # an address in a tag or alone on its line counts too
+            links = sorted(re.findall(r'(?m)(?:\]\(|"|^)(https?://[^)"\s]+)', text))
             options = sorted(re.findall(r'--[a-z]+(?:=[a-z0-9][\w:.,|-]*\w)?', text))  # each with its value
             code = {x for x in re.findall(r'`([^`\n]+)`', text) if x.isascii() and '<' not in x}
             return (

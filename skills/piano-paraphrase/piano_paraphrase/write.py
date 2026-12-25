@@ -1,4 +1,4 @@
-"""An arrangement as files: a project of the music skill (three parts on one Steinway), a two-hand MIDI, the arrangement
+"""An arrangement as files: a project of the music skill (three parts on one piano), a two-hand MIDI, the arrangement
 itself."""
 
 import heapq
@@ -139,7 +139,7 @@ def project(arr, source=None, levels=None, c80=6):
             'name': {'tune': 'Piano, the tune', 'right': 'Piano, right hand', 'left': 'Piano, left hand'}[p],
             'role': 'melody' if p == 'tune' else 'harmony',
             'engine': 'soundfont',
-            'soundfont': 'vcsl',
+            'soundfont': 'piano_salamander',  # the music skill's piano from 0.18
             'patch': {'bank': 0, 'program': 0},
             'program': 0,
             'range': [21, 108],

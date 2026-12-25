@@ -24,32 +24,59 @@
 
 <p align="center"><strong>Tu canción para piano solo, de sencilla a florida.</strong></p>
 
-Dale a piano-paraphrase una melodía con sus acordes y un nivel, del 1 para las manos de un principiante al 5 para las de un concertista. Arregla la canción entera para dos manos y escribe una partitura con dinámicas, pedal, ligaduras, cifrado de acordes y digitación, un archivo MIDI, un informe en palabras sencillas y el plan que hay detrás de las notas: una fila por frase, que puedes cambiar y volver a tocar por tu cuenta o con tu agente.
+En pocas palabras: piano-paraphrase es una [Agent Skill](https://agentskills.io) que arregla tu canción para piano solo. Dale una melodía con sus acordes y un nivel, del 1, el más fácil, al 5, para las manos de un concertista. Arregla la canción entera para dos manos y escribe una partitura, un archivo MIDI y un informe en palabras sencillas.
 
-Lee lead sheets, MusicXML, MIDI y proyectos de [music-skill](https://github.com/owoevan-dev/music-skill): notas, no grabaciones. Cada nota que escribe sale de reglas que se pueden leer. No lleva ningún modelo de audio ni red neuronal, y la misma canción con los mismos ajustes y la misma semilla da las mismas notas.
+Cada nota sale de reglas que se pueden leer: ningún modelo de audio, ninguna red neuronal, y la misma canción con los mismos ajustes y la misma semilla da las mismas notas. Detrás de las notas hay un plan, una fila por frase. ¿No te gusta un pasaje? Cambia su fila y vuelve a tocarlo.
 
-Es una [Agent Skill](https://agentskills.io), así que puedes pedirlo todo con palabras sencillas. También funciona a mano y como plugin de music-skill.
+Funciona por sí sola o como plugin de [music-skill](https://github.com/owoevan-dev/music-skill), que solo hace falta para convertir una versión en sonido. No arregla tan bien como Claude Opus cuando escribe él mismo las notas, pero es rápida: cada canción de esta página tardó menos de un minuto.
 
-**Experimental hasta la 1.0.** Las opciones, el formato del plan y las notas que da un nivel aún pueden cambiar, así que guarda los archivos de una versión que te guste. Las comprobaciones se basan en límites medidos de la mano, pero no sustituyen a un pianista: prueba la partitura al piano antes de enseñarla, tocarla en público o imprimirla.
+> **Experimental hasta la 1.0.** Las opciones, el formato del plan y las notas que da un nivel aún pueden cambiar, así que guarda los archivos de una versión que te guste. Las comprobaciones se basan en límites medidos de la mano, pero no sustituyen a un pianista: prueba la partitura al piano antes de enseñarla, tocarla en público o imprimirla.
 
-<p align="center">
-  <img src="docs/images/plain-to-florid.png" alt="Cuatro compases de Greensleeves en partitura de piano, tres veces: en los niveles 1, 3 y 5" width="900">
-</p>
-<p align="center"><sub>Los mismos cuatro compases de Greensleeves en los niveles 1, 3 y 5, tomados de las partituras que escribió.</sub></p>
+https://github.com/user-attachments/assets/5cadb875-a290-4b72-96e5-8a15ac5b5638
+
+<p align="center">Noon Comes Down the Canyon entera, indie rock y folk-pop para banda, en el nivel 5<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/noon-comes-down-the-canyon-5.mp3">MP3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">partitura</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/noon-comes-down-the-canyon.mp3">el original</a></sub></p>
+
+## Un nivel o cuatro ajustes
+
+Un nivel del 1 al 5 es el camino rápido. Los mismos cuatro compases de esa canción en los niveles 1, 3 y 5:
+
+https://github.com/user-attachments/assets/0655cb86-ad98-4aaf-8183-e696b66f4a27
+
+<p align="center"><sub>Versiones completas (MP3): <a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/noon-comes-down-the-canyon-1.mp3">1</a> · <a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/noon-comes-down-the-canyon-3.mp3">3</a> · <a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/noon-comes-down-the-canyon-5.mp3">5</a> &nbsp;|&nbsp; Partituras: <a href="examples/noon-comes-down-the-canyon/setting-1/arrangement.pdf">1</a> · <a href="examples/noon-comes-down-the-canyon/setting-3/arrangement.pdf">3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">5</a></sub></p>
+
+Detrás del nivel hay cuatro ajustes, y cada uno se puede fijar por separado, del 1 al 5:
+
+- **Dificultad**: cuánto trabajo tienen las manos, hasta dónde llegan y a qué velocidad corren.
+- **Ornamentación**: lo llena y adornada que es la textura.
+- **Libertad**: qué se añade a la canción: una introducción, un pasaje o una cadencia hacia el clímax, un final.
+- **Dinámica**: cuánta distancia hay entre lo suave y lo fuerte.
 
 ## Escuchar
 
-Cada versión es lo que escribió una sola orden `auto`: no se cambió a mano ninguna fila del plan ni ninguna nota. Sus partituras, archivos MIDI, planes e informes están en [examples](examples).
+Cada imagen lleva a un vídeo de la versión completa, con la partitura avanzando al compás de la música.
 
-| Canción | El original | Para piano solo |
-|---|---|---|
-| **Greensleeves**, una melodía tradicional con sus acordes | [lead sheet](skills/piano-paraphrase/examples/greensleeves.lead.txt) | nivel 1: [MP3](https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/greensleeves-1.mp3) · [partitura](examples/greensleeves/setting-1/arrangement.pdf)<br>nivel 3: [MP3](https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/greensleeves-3.mp3) · [partitura](examples/greensleeves/setting-3/arrangement.pdf)<br>nivel 5: [MP3](https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/greensleeves-5.mp3) · [partitura](examples/greensleeves/setting-5/arrangement.pdf) |
-| **Noon Comes Down the Canyon**, indie rock y folk-pop para banda | [MP3](https://github.com/owoevan-dev/music-skill/releases/download/examples-6/noon-comes-down-the-canyon.mp3) | nivel 3: [MP3](https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/noon-comes-down-the-canyon-3.mp3) · [partitura](examples/noon-comes-down-the-canyon/setting-3/arrangement.pdf)<br>nivel 5: [MP3](https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/noon-comes-down-the-canyon-5.mp3) · [partitura](examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf) |
-| **Neon Cloverleaf**, synthwave | [MP3](https://github.com/owoevan-dev/music-skill/releases/download/examples-6/neon-cloverleaf.mp3) | nivel 3: [MP3](https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/neon-cloverleaf-3.mp3) · [partitura](examples/neon-cloverleaf/setting-3/arrangement.pdf) |
-| **A Braid of Three Roads**, un tema de fantasía de color celta | [MP3](https://github.com/owoevan-dev/music-skill/releases/download/examples-6/a-braid-of-three-roads.mp3) | nivel 4: [MP3](https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/a-braid-of-three-roads-4.mp3) · [partitura](examples/a-braid-of-three-roads/setting-4/arrangement.pdf) |
-| **The Haystack Beacons**, música de tráiler para gran orquesta | [MP3](https://github.com/owoevan-dev/music-skill/releases/download/examples-6/the-haystack-beacons.mp3) | nivel 5: [MP3](https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/the-haystack-beacons-5.mp3) · [partitura](examples/the-haystack-beacons/setting-5/arrangement.pdf) |
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/user-attachments/assets/db0d086f-8393-4c84-a139-24ae590b57ad"><img src="docs/images/while-the-ink-is-still-wet.jpg" alt="While the Ink Is Still Wet: un compás de su partitura, marcado mientras suena"></a><br><b><a href="https://github.com/user-attachments/assets/db0d086f-8393-4c84-a139-24ae590b57ad">While the Ink Is Still Wet</a></b><br>el último estribillo de una canción de estilo chino, a partir de su melodía y sus acordes, en el nivel 3<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/while-the-ink-is-still-wet-3.mp3">MP3</a> · <a href="examples/while-the-ink-is-still-wet/setting-3/arrangement.pdf">partitura</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-7/while-the-ink-is-still-wet.mp3">el original</a></sub></td>
+<td width="50%" valign="top"><a href="https://github.com/user-attachments/assets/82c4d1d9-7b34-42c8-8780-0f5d18b38373"><img src="docs/images/neon-cloverleaf.jpg" alt="Neon Cloverleaf: un compás de su partitura, marcado mientras suena"></a><br><b><a href="https://github.com/user-attachments/assets/82c4d1d9-7b34-42c8-8780-0f5d18b38373">Neon Cloverleaf</a></b><br>synthwave, en el nivel 3<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/neon-cloverleaf-3.mp3">MP3</a> · <a href="examples/neon-cloverleaf/setting-3/arrangement.pdf">partitura</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/neon-cloverleaf.mp3">el original</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/user-attachments/assets/6b540c83-4a01-4bd3-8038-69837fc79e97"><img src="docs/images/a-braid-of-three-roads.jpg" alt="A Braid of Three Roads: un compás de su partitura, marcado mientras suena"></a><br><b><a href="https://github.com/user-attachments/assets/6b540c83-4a01-4bd3-8038-69837fc79e97">A Braid of Three Roads</a></b><br>un tema de fantasía de color celta, en el nivel 4<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/a-braid-of-three-roads-4.mp3">MP3</a> · <a href="examples/a-braid-of-three-roads/setting-4/arrangement.pdf">partitura</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/a-braid-of-three-roads.mp3">el original</a></sub></td>
+<td width="50%" valign="top"><a href="https://github.com/user-attachments/assets/caabe207-1e23-4c37-abf7-d0d0dc9a369a"><img src="docs/images/the-haystack-beacons.jpg" alt="The Haystack Beacons: un compás de su partitura, marcado mientras suena"></a><br><b><a href="https://github.com/user-attachments/assets/caabe207-1e23-4c37-abf7-d0d0dc9a369a">The Haystack Beacons</a></b><br>música de tráiler para gran orquesta, en el nivel 5<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/the-haystack-beacons-5.mp3">MP3</a> · <a href="examples/the-haystack-beacons/setting-5/arrangement.pdf">partitura</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/the-haystack-beacons.mp3">el original</a></sub></td>
+</tr>
+</table>
 
-Greensleeves es tradicional. Las otras cuatro canciones son [ejemplos de music-skill](https://github.com/owoevan-dev/music-skill/tree/main/examples), que también tocó aquí el piano. Esas canciones, todas las versiones para piano y las grabaciones son [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+Cada versión es lo que escribió una sola orden: no se cambió a mano ninguna fila del plan ni ninguna nota. music-skill las toca en el [Salamander Grand Piano](https://rytmenpinne.wordpress.com/sounds-and-such/salamander-grandpiano/) de Alexander Holm. Las cinco canciones son ejemplos de [music-skill](https://github.com/owoevan-dev/music-skill). Las canciones, todas las versiones para piano y las grabaciones son [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Las partituras, los archivos MIDI, los planes y los informes están en [examples](examples).
+
+## Qué puede hacer
+
+- **Lee** lead sheets, MusicXML, MIDI y proyectos de [music-skill](https://github.com/owoevan-dev/music-skill): notas, no grabaciones.
+- **Escribe** una partitura con dinámicas, pedal, ligaduras, cifrado de acordes y digitación, para MuseScore u otro programa de notación, y un archivo MIDI de las dos manos.
+- **Se adapta a quien toca**: lo que no cabe en las manos del nivel elegido se quita, primero la nota menos importante; la melodía y el bajo de un acorde se quedan.
+- **Incluye a la banda**: la batería, el bajo, los acordes rítmicos y las segundas voces de la canción también pasan al piano, más cuanto más alto es el nivel.
+- **Sigue tus deseos**: la segunda estrofa más suave, octavas en el clímax, una mano izquierda de rock en el estribillo. Una frase que te guste se puede bloquear.
+- **Comprueba su trabajo**: la melodía completa y delante, el alcance, un registro grave claro, nada que choque con la melodía, un pedal limpio. Un fallo se muestra con sus compases y lo que hay que cambiar.
+- **Funciona** como skill de un agente, a mano o como plugin de music-skill.
 
 ## Inicio rápido
 
@@ -60,7 +87,7 @@ Greensleeves es tradicional. Las otras cuatro canciones son [ejemplos de music-s
    /plugin install piano-paraphrase@piano-paraphrase
    ```
 
-   En Codex CLI: `codex plugin marketplace add owoevan-dev/piano-paraphrase` y luego `codex plugin add piano-paraphrase@piano-paraphrase`. Otros agentes: `npx skills add owoevan-dev/piano-paraphrase`. Solo necesita Python 3.10 o posterior. [Otras formas](#instalación).
+   En Codex CLI: `codex plugin marketplace add owoevan-dev/piano-paraphrase` y luego `codex plugin add piano-paraphrase@piano-paraphrase`. Otros agentes: `npx skills add owoevan-dev/piano-paraphrase`. Solo necesita Python 3.10 o posterior. [Otras formas](#install).
 2. **Pide una versión** con palabras sencillas y el archivo de tu canción:
 
    > Arregla song.mid para piano solo, para alguien de nivel intermedio.
@@ -68,7 +95,17 @@ Greensleeves es tradicional. Las otras cuatro canciones son [ejemplos de music-s
    > Haz más suave la segunda estrofa y deja el último estribillo como está.
 3. **Abre la partitura**, `arrangement.musicxml`, en MuseScore u otro programa de notación, o el archivo MIDI en un DAW.
 
-## Qué hace
+## Cómo funciona
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/pipeline.es-dark.svg">
+    <img src="docs/images/pipeline.es.svg" alt="Leer, Planificar, Tocar, Comprobar, Escribir" width="900">
+  </picture>
+</p>
+
+<details>
+<summary><b>Los pasos en detalle</b></summary>
 
 - **Primero un plan.** Una fila por frase: cómo se trata la melodía (notas sueltas, sextas, octavas, acordes, locked hands...), qué hace la mano
   izquierda (un acorde tenido, un bajo de Alberti, un walking bass, stride...), los pasajes rápidos que enlazan las notas, cómo la fila lleva a la siguiente, volumen,
@@ -82,7 +119,14 @@ Greensleeves es tradicional. Las otras cuatro canciones son [ejemplos de music-s
 - **70 técnicas**, cada una con su ficha: los compases, niveles y tempos para los que está hecha, de dónde viene y el patrón que debe estar en las
   notas finales para que cuente.
 
-## Instalación
+</details>
+
+## Más
+
+<a id="install"></a>
+
+<details>
+<summary><b>Instalación</b></summary>
 
 Funciona donde tu agente pueda ejecutar Python 3.10 o posterior, y no necesita nada más.
 
@@ -102,7 +146,7 @@ codex plugin add piano-paraphrase@piano-paraphrase
 
 **Otros agentes**: `npx skills add owoevan-dev/piano-paraphrase`, o copia la carpeta `skills/piano-paraphrase` en la carpeta de skills de tu agente (la de Claude Code es `~/.claude/skills/`, la de Codex `~/.codex/skills/`).
 
-**Como plugin de music-skill** (0.14 o posterior), para usarlo sobre un proyecto de music-skill. Un plugin de este tipo se ejecuta con tus propios permisos, por eso music-skill solo lo activa con `--code`:
+**Como plugin de music-skill** (0.18 o posterior), para usarlo sobre un proyecto de music-skill. Un plugin de este tipo se ejecuta con tus propios permisos, por eso music-skill solo lo activa con `--code`:
 
 ```
 python <music-skill>/scripts/studio.py plugin add https://github.com/owoevan-dev/piano-paraphrase@<commit id> --config config.json --output config2.json --yes
@@ -116,12 +160,15 @@ La versión queda en `out1/version`. `arrange` acepta las opciones de `auto` (ab
 
 Lee los archivos que nombras, escribe solo en la carpeta que nombras (`doctor`, en una temporal que luego borra), nunca encima de un archivo que ya esté, y no tiene código de red: [PRIVACY.md](PRIVACY.md).
 
-## Uso
+</details>
+
+<details>
+<summary><b>Uso</b></summary>
 
 Lo habitual es **primero automático, luego ajustar**. Con el ejemplo que trae el paquete:
 
 ```text
-python <carpeta de la skill>/scripts/piano.py auto  <carpeta de la skill>/examples/greensleeves.lead.txt 3 out1
+python <carpeta de la skill>/scripts/piano.py auto  <carpeta de la skill>/examples/ink.lead.txt 3 out1
         un plan, sus notas, los archivos y el informe (lee out1/report.txt y luego out1/plan.json)
 python <carpeta de la skill>/scripts/piano.py build <canción> out1/plan.json out2
         el plan tal como lo cambiaste, tocado de nuevo, cada fila como está escrita (una técnica que las manos no pueden sostener ahí cede su lugar, y el informe lo dice)
@@ -168,7 +215,7 @@ La carpeta de salida contiene:
 - `arrangement.json`: cada nota, como datos (sus campos `row` cuentan desde 0; plan.json y el informe, desde 1).
 - `song.json`: un proyecto de music-production de la versión para piano.
 
-Para oírla, con [music-skill](https://github.com/owoevan-dev/music-skill) instalado (su skill y su formato de proyecto se llaman music-production):
+Para oírla, con [music-skill](https://github.com/owoevan-dev/music-skill) 0.18 o posterior instalado (su skill y su formato de proyecto se llaman music-production):
 
 ```text
 python <carpeta de la skill>/scripts/piano.py render out1 --studio=<music-production>/scripts/studio.py --config=<su config.json> [--draft]
@@ -177,19 +224,22 @@ python <carpeta de la skill>/scripts/piano.py render out1 --studio=<music-produc
 El audio queda en `out1/render/preview.mp3`, con `master.wav` y `master.flac` al lado (con `--draft`, sin FLAC); la skill de música puede dejar también una carpeta `cache` en
 `out1`.
 
-## Un lead sheet
+</details>
 
-Un archivo de texto: unas líneas de cabecera y luego una línea por compás, con sus acordes y sus notas. Como en `examples/greensleeves.lead.txt`:
+<details>
+<summary><b>Lead sheets</b></summary>
+
+Un archivo de texto: unas líneas de cabecera y luego una línea por compás, con sus acordes y sus notas. Como en `examples/ink.lead.txt`:
 
 ```text
-title: Greensleeves (traditional, 16th century)
-meter: 6/8
-tempo: 88
-section: pickup 1
-Am     | r/2.5 A4/.5
-section: verse 2
-Am     | C5/1 D5/.5 E5/.75 F#5/.25 E5/.5
-G      | D5/1 B4/.5 G4/.75 A4/.25 B4/.5
+title: While the Ink Is Still Wet (the last chorus)
+meter: 4/4
+tempo: 85
+section: chorus 4
+Dmaj13          | B4/1.5 F#5/1.5 A5/2
+A/C#            | r/1 F#5/.5 E5/.5 C#5/1.5
+Bm11            | A4/1 B4/.5 E5/1.5 F#5/1.5
+E9sus4 E7@3     | r/.5 A5/.5 F#5/.5 E5/.5 C#5/.5 B4/1
 ```
 
 - `meter:` como `4/4`, `6/8` o `7/8 = 2+2+3` (la agrupación de los pulsos); `tempo:` negras por minuto. Ambas pueden ir también entre compases:
@@ -202,7 +252,10 @@ G      | D5/1 B4/.5 G4/.75 A4/.25 B4/.5
   Su última nota puede seguir sonando tras la barra de compás, mientras el compás siguiente calla; una nota o un silencio que empezaría después del
   final del compás se rechaza, nombrando su línea.
 
-## MusicXML y MIDI
+</details>
+
+<details>
+<summary><b>MusicXML y MIDI</b></summary>
 
 - La melodía: la parte que nombres con `--tune=<parte>` (en MusicXML, `--tune=P1:2` nombra una sola de sus voces); si no, en MusicXML la voz con letra; si no, la parte cuyas notas más se parecen a una melodía, compás a compás
   (cuentan nombres como Melody, Vocal o Lead), de modo que puede pasar de una parte a otra y volver. En una canción de pocas partes suele acertar; en un arreglo grande cuya melodía pasa por muchos instrumentos, algunos pasajes saldrán de una parte equivocada. El informe dice qué parte la lleva y de dónde a dónde. De una parte que
@@ -215,20 +268,21 @@ G      | D5/1 B4/.5 G4/.75 A4/.25 B4/.5
 - Swing: una partitura lo dice con la palabra Swing o Shuffle (desde ahí hasta la palabra Straight), un proyecto con el `performance.swing` de sus partes, y un archivo MIDI con
   contratiempos (doce como mínimo) que llegan tarde de principio a fin. La versión lleva swing en las dos manos.
 
-## Los niveles
+</details>
 
-| nivel | las manos | lo que se oye |
-| --- | --- | --- |
-| 1 | de principiante: una o dos notas a la vez, movimientos lentos | la melodía sola o con terceras, sextas u octavas, un acorde tenido o suavemente arpegiado debajo |
-| 2 | de nivel intermedio inicial | terceras y sextas, acordes arpegiados sencillos, algunos pasajes cortos |
-| 3 | de buen aficionado | octavas y acordes en la melodía, bajos de Alberti, de nocturno y walking bass, pasajes y enlaces |
-| 4 | de intérprete avanzado | locked hands, pasajes en octavas, manos alternándose por el teclado, una cadencia |
-| 5 | de concertista | texturas en capas y acordes martilleados, la melodía en una voz interior, grandes pasajes de lucimiento |
+<details>
+<summary><b>Ajustes</b></summary>
 
-La ficha de cada técnica dice desde qué nivel se toca; algunas empiezan más abajo que la fila donde se nombran aquí (acordes martilleados en 4, la
+- **1, el más fácil**: una o dos notas a la vez, movimientos lentos, en algunos lugares tres notas contra dos. La melodía sola o con terceras, sextas u octavas, un acorde tenido o suavemente arpegiado debajo.
+- **2, intermedio inicial**: terceras y sextas, acordes arpegiados sencillos, algunos pasajes cortos.
+- **3, buen aficionado**: octavas y acordes en la melodía, bajos de Alberti, de nocturno y walking bass, pasajes y enlaces.
+- **4, avanzado**: locked hands, pasajes en octavas, manos alternándose por el teclado, una cadencia.
+- **5, concertista**: texturas en capas y acordes martilleados, la melodía en una voz interior, grandes pasajes de lucimiento.
+
+La ficha de cada técnica dice desde qué nivel se toca; algunas empiezan más abajo que la línea donde se nombran aquí (acordes martilleados en 4, la
 melodía en el medio desde 2, locked hands desde 3).
 
-## Las otras partes de la canción, y cuatro ajustes en vez de uno
+**Las otras partes de la canción, y cuatro ajustes en vez de uno**
 
 Una canción con otras partes además de la melodía (un proyecto de music-production, un MusicXML o un MIDI con banda) se arregla con ellas por defecto. Lee cada parte en cada sección y en cada fila (una duplicación de la melodía, una segunda voz, acordes en un ritmo, acordes tenidos, una figuración, un riff, una línea propia, el bajo, los golpes de bombo y caja, los redobles y los acentos de la batería) y el piano los incorpora, cada uno desde su propio nivel: la mano izquierda conserva la figura que eligió el plan y la llena con la batería, el bajo, la figuración o los acordes tenidos de la canción; la mano derecha dobla la melodía en octavas donde una parte la dobla, rasguea al ritmo de la guitarra bajo la melodía, toca la segunda voz o la contramelodía, y los acentos y redobles de la batería. Cada nota tomada de una parte la nombra en arrangement.json (la batería entera como `drums`) y, cuando equivale a una de sus notas, también esa nota. `--parts=none` no incorpora ninguna de estas partes: el bajo y la batería de la canción solo guían entonces a la mano izquierda (los bajos de los acordes y las figuras `line` y `kit`); `--parts=double,comp,drums,bass,counter` (cualquiera de ellas) toma solo esas. Un archivo MIDI tocado en vivo o humanizado se arregla como se pensó: cada nota en la semicorchea o el tresillo de corcheas cercano, y una más libre en su propio momento.
 
@@ -238,16 +292,19 @@ python <carpeta de la skill>/scripts/piano.py auto  <canción> 3 out5 --difficul
 python <carpeta de la skill>/scripts/piano.py auto  <canción> out6 --preset=5 --form=own  lo más lleno, en la forma propia de la canción (nada añadido)
 ```
 
-| ajuste | de 1.0 a 5.0 | qué decide |
-| --- | --- | --- |
-| `--difficulty` | el trabajo de las manos | la velocidad y el alcance del modelo de la mano, la velocidad de los pasajes |
-| `--floridness` | la textura | qué fichas y texturas, cuán brillante |
-| `--freedom` | qué se añade | una introducción, un pasaje o una cadencia hacia el clímax, una repetición de la última frase, un final, el motivo de la melodía de nuevo |
-| `--arc` | la dinámica | la amplitud de la dinámica, y el pasaje tranquilo |
+Cada uno de los cuatro va de 1.0 a 5.0:
+
+- `--difficulty`: el trabajo de las manos: la velocidad y el alcance del modelo de la mano, la velocidad de los pasajes.
+- `--floridness`: la textura: qué fichas y texturas, cuán brillante.
+- `--freedom`: qué se añade: una introducción, un pasaje o una cadencia hacia el clímax, una repetición de la última frase, un final, el motivo de la melodía de nuevo.
+- `--arc`: la dinámica: la amplitud de la dinámica, y el pasaje tranquilo.
 
 `--preset=3` fija los cuatro, y también un simple `3` en una canción con otras partes. Una melodía sola (o una canción con `--parts=none`) se arregla con un simple `3` como un único nivel, salvo que lo acompañe una opción de esta sección; con una melodía sola, también un plan anterior con `settings`. Un control nombrado por sí solo tiene prioridad; sin nivel y sin `--preset`, uno no nombrado se estima a partir de la canción. Además, `--hand=octave|ninth|tenth` (el acorde más amplio que toca una mano), `--form=own` (la forma propia de la canción una vez: nada añadido, una melodía corta no se repite) y `--colour=on` (cuando vuelve la sección con más filas, como mucho dos de sus cadencias con una sustitución tritonal o la subdominante menor (iv), donde la melodía encaja; desactivado por defecto). El informe dice cada ajuste y su razón, una línea por sección y una por fila de lo que hace cada parte allí, y cualquier lugar que siga siendo demasiado para una mano. Entre dos acordes de una misma mano queda el tiempo que el brazo necesita en la dificultad elegida. Si `--floridness` pide más de lo que unas manos con esa `--difficulty` pueden sostener en esta canción, o si un valor más bajo da más notas a esas manos, cede de medio en medio punto, como mucho hasta el valor de la dificultad (si está por debajo de la dificultad, medio punto como mucho). El informe dice con qué valor se tocó y por qué.
 
-## Límites
+</details>
+
+<details>
+<summary><b>Límites</b></summary>
 
 - Conserva la melodía nota por nota; no compone una nueva. (Las notas de menos de 60 ms, demasiado cortas para ser intencionadas, pueden omitirse, como mucho una por cada cien notas de la melodía; el informe las cuenta.)
 - No puede saber si una versión es bonita. Las comprobaciones encuentran lo que un pianista no podría tocar o un oyente oiría como un error; el resto
@@ -277,8 +334,12 @@ python <carpeta de la skill>/scripts/piano.py auto  <canción> out6 --preset=5 -
   `doctor` sale con 1 cuando el paquete no está como se construyó: vuelve a copiar la carpeta. `--help` después de cualquier orden muestra cómo
   usarla.
 
-## Créditos
+</details>
 
-El código es [MIT](LICENSE). Las técnicas vienen de nuestras propias piezas para piano y de la bibliografía (citada en cada ficha). Algunos de los límites de las comprobaciones (cuánto puede esperar la melodía en un enlace, cuánto puede sonar un choque, cuánto pueden parecerse dos arreglos) y lo que distingue la melodía de su acompañamiento en una parte de piano se midieron en partituras de dominio público (ediciones CC BY 4.0, acreditadas en [CREDITS.md](skills/piano-paraphrase/CREDITS.md)); en un arreglo no se usa ninguna nota ni figura de ellas. La música que hagas con él no lleva ninguna condición de crédito ni de licencia.
+## Contribuir
 
 Los informes de errores y las impresiones de escucha son bienvenidos como [issues](https://github.com/owoevan-dev/piano-paraphrase/issues), en cualquier idioma; [CONTRIBUTING.md](CONTRIBUTING.md) explica cómo.
+
+## Licencia
+
+El código es [MIT](LICENSE). Las técnicas vienen de nuestras propias piezas para piano y de la bibliografía (citada en cada ficha). Algunos de los límites de las comprobaciones (cuánto puede esperar la melodía en un enlace, cuánto puede sonar un choque, cuánto pueden parecerse dos arreglos) y lo que distingue la melodía de su acompañamiento en una parte de piano se midieron en partituras de dominio público (ediciones CC BY 4.0, acreditadas en [CREDITS.md](skills/piano-paraphrase/CREDITS.md)); en un arreglo no se usa ninguna nota ni figura de ellas. piano-paraphrase no añade ninguna condición de crédito ni de licencia a la música que hagas con él. Una canción de otra persona conserva sus propias condiciones, también en el arreglo.

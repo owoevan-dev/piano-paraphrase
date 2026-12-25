@@ -1,7 +1,7 @@
 """A tune and its chords as plain text, turned into a small project in the music skill's format (one melody part,
 harmony, sections).
 
-    title: Greensleeves
+    title: A song
     meter: 6/8
     tempo: 88                      quarter notes a minute
     section: verse 8               a name and its bars

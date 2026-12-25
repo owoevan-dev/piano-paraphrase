@@ -1,6 +1,6 @@
 # Credits
 
-The music you make with piano-paraphrase carries no credit or licence condition: nothing below is in an arrangement.
+Nothing below is in an arrangement: piano-paraphrase adds no credit or licence condition to the music you make with it.
 
 ## The fingering
 

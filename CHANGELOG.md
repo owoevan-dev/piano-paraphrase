@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [0.1.0] - 2026-12-23
+## [0.1.0] - 2026-12-24
 
 The first public version. It is experimental until 1.0: the options, the plan's format and the notes a setting gives may still change, and this file says where they do.
 
@@ -16,5 +16,5 @@ The first public version. It is experimental until 1.0: the options, the plan's 
 - **70 techniques**: 26 left-hand figures, 18 settings of the tune, 10 runs, 8 joins and 8 set pieces, verified in 58 meters.
 - **Swing**, stated by a lead sheet, a score or a music-skill project, or found in a MIDI file: both hands swing with the tune, from bar to bar as it says, and the score is written even, under the word Swing from 0.58 up.
 - **A score** in MusicXML with dynamics, hairpins, pedal, slurs, chord symbols, section names and fingering (`--fingering=key|all|none`), checked against the notes before it is delivered.
-- **`check`**, **`bars`**, **`doctor`** and **`render`** (the last through music-skill), and a plugin of music-skill with the commands `arrange` and `build`.
-- Documents in nine languages, and eight example versions of five songs.
+- **`check`**, **`bars`**, **`doctor`** and **`render`** (the last through music-skill), and a plugin of music-skill with the commands `arrange` and `build`; both need music-skill 0.18 or newer.
+- Documents in nine languages, and nine example versions of five songs.

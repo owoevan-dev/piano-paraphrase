@@ -1,0 +1,385 @@
+{
+ "schema": "piano-paraphrase/plan-1",
+ "title": "While the Ink Is Still Wet (the last chorus)",
+ "written_by": "rules",
+ "floridness": 1,
+ "seed": 1,
+ "character": {
+  "leading": [
+   "flowing",
+   "singing"
+  ],
+  "weights": {
+   "flowing": 1.0,
+   "leaping": 0.559,
+   "driving": 0.064,
+   "singing": 0.955
+  },
+  "kept": "sixths"
+ },
+ "rows": [
+  {
+   "section": "chorus",
+   "from": 1,
+   "to": 4,
+   "energy": 0.23,
+   "does": "statement",
+   "tune": {
+    "set": "single",
+    "octave": 0
+   },
+   "left": {
+    "fig": "rock",
+    "low": 38,
+    "rate": 2.8
+   },
+   "fill": {
+    "kinds": [
+     "arpeggio",
+     "echo",
+     "turn"
+    ],
+    "amount": 0.1
+   },
+   "dyn": {
+    "from": 59,
+    "to": 63,
+    "shape": "arch"
+   },
+   "time": {
+    "feel": "free"
+   },
+   "why": "the theme"
+  },
+  {
+   "section": "chorus",
+   "from": 5,
+   "to": 8,
+   "energy": 0.35,
+   "does": "answer",
+   "tune": {
+    "set": "single",
+    "octave": 0
+   },
+   "left": {
+    "fig": "wave",
+    "low": 38,
+    "rate": 4.8
+   },
+   "fill": {
+    "kinds": [
+     "arpeggio",
+     "echo",
+     "turn"
+    ],
+    "amount": 0.12
+   },
+   "dyn": {
+    "from": 64,
+    "to": 68,
+    "shape": "arch"
+   },
+   "time": {
+    "feel": "free"
+   },
+   "why": "the phrase goes on"
+  },
+  {
+   "section": "bridge",
+   "from": 9,
+   "to": 10,
+   "energy": 0.37,
+   "does": "statement",
+   "tune": {
+    "set": "single",
+    "octave": 0,
+    "inner": 1
+   },
+   "left": {
+    "fig": "rock",
+    "low": 38,
+    "rate": 3.0
+   },
+   "fill": {
+    "kinds": [
+     "arpeggio",
+     "echo",
+     "turn"
+    ],
+    "amount": 0.13
+   },
+   "dyn": {
+    "from": 65,
+    "to": 69,
+    "shape": "arch"
+   },
+   "time": {
+    "feel": "free"
+   },
+   "why": "the theme"
+  },
+  {
+   "section": "chorus 2",
+   "from": 11,
+   "to": 14,
+   "energy": 0.31,
+   "does": "statement",
+   "tune": {
+    "set": "thirds",
+    "octave": 0
+   },
+   "left": {
+    "fig": "alberti",
+    "low": 38
+   },
+   "fill": {
+    "kinds": [
+     "none"
+    ],
+    "amount": 0
+   },
+   "dyn": {
+    "from": 63,
+    "to": 67,
+    "shape": "arch"
+   },
+   "time": {
+    "feel": "free"
+   },
+   "why": "the theme"
+  },
+  {
+   "section": "chorus 2",
+   "from": 15,
+   "to": 19,
+   "energy": 0.53,
+   "does": "answer",
+   "tune": {
+    "set": "single",
+    "octave": 0,
+    "inner": 1
+   },
+   "left": {
+    "fig": "wave",
+    "low": 38,
+    "rate": 5.0
+   },
+   "fill": {
+    "kinds": [
+     "arpeggio",
+     "echo",
+     "turn"
+    ],
+    "amount": 0.15
+   },
+   "dyn": {
+    "from": 72,
+    "to": 76,
+    "shape": "arch"
+   },
+   "time": {
+    "feel": "free"
+   },
+   "why": "the phrase goes on"
+  },
+  {
+   "section": "chorus",
+   "from": 1,
+   "to": 4,
+   "energy": 0.63,
+   "does": "return",
+   "tune": {
+    "set": "thirds",
+    "octave": 1
+   },
+   "left": {
+    "fig": "rock",
+    "low": 38,
+    "rate": 3.2
+   },
+   "fill": {
+    "kinds": [
+     "arpeggio",
+     "echo",
+     "turn"
+    ],
+    "amount": 0.16
+   },
+   "dyn": {
+    "from": 77,
+    "to": 81,
+    "shape": "arch"
+   },
+   "time": {
+    "feel": "free"
+   },
+   "why": "the theme again; kept from last time: left hand; new: setting, octave"
+  },
+  {
+   "section": "chorus",
+   "from": 5,
+   "to": 8,
+   "energy": 0.75,
+   "does": "answer",
+   "tune": {
+    "set": "octaves",
+    "octave": 1
+   },
+   "left": {
+    "fig": "wave",
+    "low": 38,
+    "rate": 5.3
+   },
+   "fill": {
+    "kinds": [
+     "arpeggio",
+     "echo",
+     "turn"
+    ],
+    "amount": 0.18
+   },
+   "dyn": {
+    "from": 82,
+    "to": 86,
+    "shape": "arch"
+   },
+   "time": {
+    "feel": "free"
+   },
+   "why": "the phrase goes on; kept from last time: left hand; new: setting, octave"
+  },
+  {
+   "section": "bridge",
+   "from": 9,
+   "to": 10,
+   "energy": 0.82,
+   "does": "build",
+   "tune": {
+    "set": "octaves",
+    "octave": 1
+   },
+   "left": {
+    "fig": "rock",
+    "low": 38,
+    "rate": 3.4
+   },
+   "fill": {
+    "kinds": [
+     "arpeggio",
+     "echo",
+     "turn"
+    ],
+    "amount": 0.19
+   },
+   "dyn": {
+    "from": 80,
+    "to": 92,
+    "shape": "grow"
+   },
+   "time": {
+    "feel": "free"
+   },
+   "why": "it gathers; kept from last time: left hand; new: setting, octave"
+  },
+  {
+   "section": "chorus 2",
+   "from": 11,
+   "to": 14,
+   "energy": 0.99,
+   "does": "peak",
+   "tune": {
+    "set": "sixths",
+    "octave": 1
+   },
+   "left": {
+    "fig": "alberti",
+    "low": 36
+   },
+   "fill": {
+    "kinds": [
+     "none"
+    ],
+    "amount": 0
+   },
+   "dyn": {
+    "from": 92,
+    "to": 96,
+    "shape": "arch"
+   },
+   "time": {
+    "feel": "free"
+   },
+   "keep": {
+    "from": [
+     11,
+     4.0
+    ],
+    "to": [
+     12,
+     1.9
+    ],
+    "scope": "tune",
+    "why": "the highest note rings"
+   },
+   "why": "the high point, with the gesture kept for it; kept from last time: left hand; new: setting, octave"
+  },
+  {
+   "section": "chorus 2",
+   "from": 15,
+   "to": 19,
+   "energy": 0.97,
+   "does": "peak",
+   "tune": {
+    "set": "octaves",
+    "octave": 1
+   },
+   "left": {
+    "fig": "wave",
+    "low": 37,
+    "rate": 5.6
+   },
+   "fill": {
+    "kinds": [
+     "arpeggio",
+     "echo",
+     "turn"
+    ],
+    "amount": 0.22
+   },
+   "dyn": {
+    "from": 92,
+    "to": 96,
+    "shape": "arch"
+   },
+   "time": {
+    "feel": "free"
+   },
+   "why": "the strong place; kept from last time: left hand; new: setting, octave"
+  },
+  {
+   "section": "chorus 2",
+   "insert": 1,
+   "piece": "last_chords",
+   "chords": "A",
+   "energy": 0.4,
+   "dyn": 61,
+   "time": {
+    "rit": 0.2,
+    "feel": "free"
+   },
+   "why": "not in the song: one soft chord to end on"
+  }
+ ],
+ "motifs": {
+  "call": {
+   "from": [
+    15,
+    1.0
+   ],
+   "to": [
+    15,
+    4.25
+   ]
+  }
+ }
+}

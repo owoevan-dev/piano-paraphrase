@@ -395,7 +395,7 @@ KEPT = (
     'CREDITS.md',
     'scripts/piano.py',
     'piano_paraphrase/cards.json',
-    'examples/greensleeves.lead.txt',
+    'examples/ink.lead.txt',
 )  # what no list of the package's files may leave out
 
 
@@ -437,7 +437,7 @@ def doctor(argv):
             from piano_paraphrase import rules
             from piano_paraphrase.song import load
 
-            song = load(HERE / 'examples' / 'greensleeves.lead.txt')
+            song = load(HERE / 'examples' / 'ink.lead.txt')
             plan, arr, report, log = rules.make_plan(song, 3, 1)
             if not report['ok']:
                 problems.append(
@@ -461,7 +461,7 @@ def doctor(argv):
                     problems.append(f"the example's score: {report['score']}")
                 else:
                     said.append(
-                        f'the example (examples/greensleeves.lead.txt) at setting 3: {len(arr["events"])} notes, every hard check ok, its seven files '
+                        f'the example (examples/ink.lead.txt) at setting 3: {len(arr["events"])} notes, every hard check ok, its seven files '
                         'written'
                     )
         except Exception as e:  # a doctor reports, it does not crash

@@ -204,6 +204,17 @@ class Voices(unittest.TestCase):
         got = on_page(arrangement(right, [(0, 4, 48), (4, 4, 50)], n=2), 1)
         self.assertEqual((got[90][:2], got[81][:2]), ((3.5, 5.5), (3.5, 4.0)))
 
+    def test_a_note_let_go_inside_the_bar_is_not_written_as_long_as_the_rest_of_its_stroke(self):
+        """Struck together, one key held and the other up early, the pedal changed on the next beat: the MIDI file sounds
+        the other one beat, and so long it is written, under a tune note as in a chord without the tune."""
+        pedal = [(0.0, 127), (1.0, 0), (1.1, 127), (4.0, 0)]
+        under = [(0, 3, 84), (0, 3, 72, {'hold': 0.3, 'kind': 'inner'}), (3, 1, 83)]
+        got = on_page(arrangement(under, [(0, 1, 48), (1, 3, 52)], n=1, pedal=pedal), 1)
+        self.assertEqual((got[84][:2], got[72][:2]), ((0.0, 3.0), (0.0, 1.0)))
+        low = [(0, 4, 44, {'hold': 2.3}), (0, 4, 32, {'hold': 0.3})]
+        got = on_page(arrangement(line(4, 1, lambda k: 72 + k), low, n=1, pedal=pedal), 2)
+        self.assertEqual((got[44][:2], got[32][:2]), ((0.0, 4.0), (0.0, 1.0)))
+
     def test_a_tied_note_ends_where_it_stops_sounding(self):
         """A tune note of six beats before a rest of two, a bass going on: tied over the bar line as far as it
         sounds, not to the tune's next note."""

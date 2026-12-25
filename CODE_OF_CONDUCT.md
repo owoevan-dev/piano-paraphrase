@@ -120,6 +120,9 @@ the community.
 This Code of Conduct is adapted from the [Contributor Covenant][homepage],
 version 2.0, available at
 https://www.contributor-covenant.org/version/2/0/code_of_conduct.html.
+The original is licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); we changed how to report
+a problem.
 
 Community Impact Guidelines were inspired by [Mozilla's code of conduct
 enforcement ladder](https://github.com/mozilla/diversity).

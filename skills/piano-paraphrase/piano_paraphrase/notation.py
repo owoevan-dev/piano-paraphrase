@@ -601,9 +601,9 @@ def written_end(bars, on, sounds, nxt, ties):
 def voices(bars, out, hand, tune_rows, silent=(), pedal=(), ends=None):
     """A hand's strokes as one or two voices of items in absolute time: (first, second). No item sounds into a span
     `silent` names (the arrangement's silences for both hands); a note of the first line much shorter than its longest
-    one (an octave let go under a held tune note), and a note that would be tied over a bar line though it sounds no
-    longer there (its key up, and the `pedal` [(beat, value)] up, before the line), are values of their own in the
-    second voice."""
+    one (an octave let go under a held tune note), a note that would be tied over a bar line though it sounds no longer
+    there (its key up, and the `pedal` [(beat, value)] up, before the line), and one the page would hold more than half a
+    beat past its sound while others of its stroke go on, are values of their own in the second voice."""
     ups = sorted((exact(x), v) for x, v in pedal)
     lines = []  # where the page's pedal line holds the pedal down, in beats
     if ends is not None and pedal:
@@ -636,17 +636,36 @@ def voices(bars, out, hand, tune_rows, silent=(), pedal=(), ends=None):
             end = max(snap(bars, top), s.on + F(1, 16))
         go = [n for n in notes if n[2] != 'tune' and heard[n[0]] < top and heard[n[0]] <= max(line, end - F(1, 4))]
         if end > line and go and len(go) < len(notes):
-            # two voices a staff: where the stroke's other notes stand in the second voice already, these join them
-            # if they stop where those stop, else stay with the first
-            there = next((x for x in two if x[0] is s), None)
-            if there is None:
-                two.append([s, go, None, None])
-            elif all(abs(heard[n[0]] - max(sounding(s.on, m) for m in there[1])) <= F(1, 4) for n in go):
-                there[1].extend(go)
-            else:
-                return notes, end
-            notes = [n for n in notes if n not in go]
+            notes = without(s, notes, go)
         return notes, end
+
+    def without(s, notes, go):
+        """The notes left in the first voice where `go` get a value of their own in the second. Two voices a staff: where
+        the stroke's other notes stand in the second already, these join them if they stop where those stop, else all
+        stay with the first."""
+        there = next((x for x in two if x[0] is s), None)
+        if there is None:
+            two.append([s, go, None, None])
+        elif all(abs(sounding(s.on, n) - max(sounding(s.on, m) for m in there[1])) <= F(1, 4) for n in go):
+            there[1].extend(go)
+        else:
+            return notes
+        return [n for n in notes if n not in go]
+
+    def let_go(s, notes, end):
+        """The notes of a value that ends at `end`, without those that stop sounding (the chord changes, and the pedal
+        with it) more than half a beat before the page would let them go, by their value or by its own pedal line, up to
+        where their key is struck again. The tune stays, and so does a value whose notes all stop."""
+        if ends is None or len(notes) < 2:
+            return notes
+        to = next((b for a, b in lines if a < end < b), end)
+
+        def late(n):
+            again = next((on for on in keys[n[0]] if on > s.on), to)
+            return min(to, again) - sounding(s.on, n) > F(1, 2)
+
+        go = [n for n in notes if n[2] != 'tune' and late(n)]
+        return without(s, notes, go) if 0 < len(go) < len(notes) else notes
 
     def as_heard(s, notes, end):
         """A value no more than half a beat past where its notes stop sounding (the tune's, where it has one), as the MIDI
@@ -673,6 +692,10 @@ def voices(bars, out, hand, tune_rows, silent=(), pedal=(), ends=None):
         i = bar_index(bars, s.on)
         s.first = first_line(s, hand, tune_rows[i])
     ons = [s.on for s in out]
+    keys = collections.defaultdict(list)  # where each key is struck
+    for s in out:
+        for n in s.notes:
+            keys[n[0]].append(s.on)
     firsts = [s for s in out if s.first]
     one, two, busy = [], [], None  # busy: until when a held note of the first line sounds
     for k, s in enumerate(out):
@@ -768,7 +791,8 @@ def voices(bars, out, hand, tune_rows, silent=(), pedal=(), ends=None):
         for k, (s, notes, nxt, how) in enumerate(mine):
             if how == 'held':
                 notes, nxt = over_line(s, notes, nxt)
-                items.append(Item(s.on, as_heard(s, notes, nxt), s, notes))
+                end = as_heard(s, notes, nxt)
+                items.append(Item(s.on, end, s, let_go(s, notes, end)))
                 continue
             stop, bare = mine[k + 1][0].on if k + 1 < len(mine) else None, second and len(notes) < len(s.notes)
             if nxt is not None and (stop is None or nxt < stop) and not second:
@@ -787,7 +811,8 @@ def voices(bars, out, hand, tune_rows, silent=(), pedal=(), ends=None):
                 end = s.handed
             if not second:
                 notes, end = over_line(s, notes, end)
-            items.append(Item(s.on, as_heard(s, notes, end), s, notes, bare))
+            end = as_heard(s, notes, end)
+            items.append(Item(s.on, end, s, notes if second else let_go(s, notes, end), bare))
         for it in items:  # the arrangement's silences: nothing written into them
             it.end = min([it.end] + [a for a, _ in silent if it.on + F(1, 64) < a < it.end])
         made.append(items)

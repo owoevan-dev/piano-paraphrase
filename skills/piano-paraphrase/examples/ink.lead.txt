@@ -1,0 +1,25 @@
+title: While the Ink Is Still Wet (the last chorus)
+meter: 4/4
+tempo: 85
+section: chorus 8
+Dmaj13          | B4/1.5 F#5/1.5 A5/2
+A/C#            | r/1 F#5/.5 E5/.5 C#5/1.5
+Bm11            | A4/1 B4/.5 E5/1.5 F#5/1.5
+E9sus4 E7@3     | r/.5 A5/.5 F#5/.5 E5/.5 C#5/.5 B4/1
+Em9 A13@3       | E5/1 F#5/.5 G5/1 F#5/.5 E5/.5 C#5/.5
+Dmaj9 Dm6@3     | F#5/1.5 E5/.5 F5/1 E5/1.5
+A/C# Cmaj9@3    | r/.5 C#5/.5 E5/1.5 D5/.5 B4/1
+Bm11 E13sus4@3  | E5/1.5 B4/1.5 C#5/1
+section: bridge 2
+Fmaj7#11        | B4/1.5 A4/2
+Fmaj7#11 G6/9@3 | r/3 A4/.5 B4/.5
+section: chorus 9
+Dmaj13          | C#5/1.5 A5/1.5 B5/2
+A6/C# F#m7@3    | r/1 A5/.5 F#5/.5 E5/1 C#5/.5
+Bm9 C#m7@3      | F#5/1.5 C#5/1.5 E5/1.5
+Dmaj9 D#m7b5@3  | r/.5 F#5/1.5 A5/1.5
+Aadd9/E         | E5/1.5 B4/1.5 C#5/1.5
+E13sus4         | r/.5 B4/2
+E9 E7@3         | B4/.5 C#5/.5 E5/.5 F#5/.5 G#5/2
+Aadd9           | A5/3
+Dm6/A Aadd9@3   | r/4
