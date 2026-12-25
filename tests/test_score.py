@@ -215,6 +215,13 @@ class Voices(unittest.TestCase):
         got = on_page(arrangement(line(4, 1, lambda k: 72 + k), low, n=1, pedal=pedal), 2)
         self.assertEqual((got[44][:2], got[32][:2]), ((0.0, 4.0), (0.0, 1.0)))
 
+    def test_notes_let_go_at_different_times_do_not_share_a_value(self):
+        """Two voices a staff: the octave let go at once has the second, and a note let go a beat after it stays with the
+        tune note, or the octave would be written as long as that one sounds."""
+        right = [(0, 3, 84), (0, 3, 76, {'hold': 0.9, 'kind': 'inner'}), (0, 0.5, 72, {'kind': 'octave'}), (3, 1, 83)]
+        got = on_page(arrangement(right, line(4, 1, lambda k: 48 + k), n=1), 1)
+        self.assertEqual((got[84], got[76], got[72]), ((0.0, 3.0, 1), (0.0, 3.0, 1), (0.0, 0.5, 2)))
+
     def test_a_tied_note_ends_where_it_stops_sounding(self):
         """A tune note of six beats before a rest of two, a bass going on: tied over the bar line as far as it
         sounds, not to the tune's next note."""

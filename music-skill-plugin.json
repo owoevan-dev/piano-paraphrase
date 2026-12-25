@@ -142,7 +142,7 @@
     "plugin_entry.py": "3141af60034ce04b2678bdd27c20a6046be7ee21c009b23a12069b5a350f9880",
     "skills/piano-paraphrase/CREDITS.md": "16db28540eb2667a5172f9fea69d113b0cf8dd6b901b246fea9643085c9f2db1",
     "skills/piano-paraphrase/LICENSE": "f131ec4b54657981743dd7f5f9f5daaba85c6e57feea577a7445d8debdd6553a",
-    "skills/piano-paraphrase/MANIFEST.sha256": "c5a067409c0c8b7d8c68436e8b7c883a12c289fa13d2285af7ebaab9fb712f8b",
+    "skills/piano-paraphrase/MANIFEST.sha256": "4fd26b4111ad6719283e5b8b8183b7b6580a151c03fcb91a8fc8e05860a6b950",
     "skills/piano-paraphrase/SKILL.md": "dd66519916b23063363e0dc683d5a3d92d905f8c5433281a841e8532b6da8015",
     "skills/piano-paraphrase/agents/openai.yaml": "91120fa573598336bd510c1cd55e13e2542bf169a3fb1654833cb1c9d6affdde",
     "skills/piano-paraphrase/assets/icon-512.png": "d2c4ce2962fd47a519fa4ae2795243ca1f15dde1e52bd1227da07aa250413303",
@@ -186,6 +186,6 @@
     "skills/piano-paraphrase/piano_paraphrase/swing.py": "5f61fab9cf3341630ea5571866e47230d02151da5333b3e41a8c4050808a0953",
     "skills/piano-paraphrase/piano_paraphrase/variants.py": "92eaf084cf8241f01b435451a46b0cd75321f6bf10c61c11d6924417b3856952",
     "skills/piano-paraphrase/piano_paraphrase/write.py": "7d9337ad255189f68fd04bfec337ec5e5ac8ee85d9d3e274d495ff62d0d3ff14",
-    "skills/piano-paraphrase/scripts/piano.py": "c0e5230bd25c44a26a222a34652b3ba6f5acb57b098772ec86600650c54ec651"
+    "skills/piano-paraphrase/scripts/piano.py": "786e0985f50440ef920df0f24872e496e415534b1f7816db28f759a3bc630c1f"
   }
 }

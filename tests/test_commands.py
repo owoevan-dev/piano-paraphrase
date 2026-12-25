@@ -16,7 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import helpers
-from helpers import GREENSLEEVES, OUTPUTS, SKILL, run
+from helpers import GREENSLEEVES, OUTPUTS, ROOT, SKILL, run
 from piano_paraphrase import cards, check, make, perform, profile, rules
 from piano_paraphrase.leadsheet import project
 from piano_paraphrase.song import Song
@@ -814,6 +814,16 @@ class Render(InAFolder):
         want = ['render', str(Path('out') / 'song.json'), '--config', str(config)]
         self.assertEqual(given, [*want, '--output', str(Path('out') / 'render'), '--draft'])
         self.refused('render', 'out', '--studio=none.py', f'--config={config}', says='no such file: none.py')
+
+    def test_where_the_other_program_stops_the_version_it_must_have_is_named(self):
+        self.good('auto', GREENSLEEVES, 1, 'out')
+        studio, config = self.folder / 'studio.py', self.folder / 'config.json'
+        studio.write_text('import sys\nsys.exit("the bank is not configured")\n', encoding='utf-8')
+        config.write_text('{}', encoding='utf-8')
+        code, _, err = run('render', 'out', f'--studio={studio}', f'--config={config}', cwd=self.folder)
+        self.assertEqual(code, 1, err)  # the other program's own
+        needs = json.loads((ROOT / 'music-skill-plugin.json').read_text(encoding='utf-8'))['needs']['skill']
+        self.assertIn(f'music-skill {needs.removeprefix(">=")} or newer', err)
 
 
 if __name__ == '__main__':

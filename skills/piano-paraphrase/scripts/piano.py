@@ -502,6 +502,11 @@ def render(argv):
     if code == 0:
         made = [n for n in ('preview.mp3', 'master.wav', 'master.flac') if (out / n).is_file()]  # a draft has no FLAC
         print(f'audio: {", ".join(made) or "none"} in {out}; the music skill may also keep a cache folder in {a[0]}')
+    else:
+        print(
+            'the music skill stopped; what it says is above. Playing a version needs music-skill 0.18 or newer with its piano, piano_salamander: update an older one',
+            file=sys.stderr,
+        )
     return code
 
 
