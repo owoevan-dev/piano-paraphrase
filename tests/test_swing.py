@@ -388,11 +388,8 @@ class OnThePage(unittest.TestCase):
     def test_a_triplet_beside_swung_sixteenths_is_one_on_the_page_and_to_the_ear(self):
         bar = ' '.join(['C5/.1667 D5/.1666 E5/.1667 G5/.25 F5/.25'] * 4)
         text = 'title: x\nmeter: 4/4\ntempo: 60\n{}section: a 4\n' + f'C | {bar}\n' * 4
-        plan = {
-            'floridness': 3,
-            'seed': 1,
-            'rows': [{'from': 1, 'to': 4, 'tune': 'single', 'left': 'hold', 'fill': 'none', 'join': 'none'}],
-        }
+        row = {'from': 1, 'to': 4, 'tune': 'single', 'left': 'hold', 'fill': 'none', 'join': 'none'}
+        plan = {'floridness': 3, 'seed': 1, 'rows': [{**row, 'time': {'feel': 'steady'}}]}
         from piano_paraphrase.make import arranged
 
         for head, late in (('swing: 0.67 16ths\n', 0.833), ('swing: 0.55 16ths\n', 0.775), ('', 0.75)):

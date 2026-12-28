@@ -24,32 +24,41 @@
 
 <p align="center"><strong>Tu canción para piano solo, de sencilla a florida.</strong></p>
 
-En pocas palabras: piano-paraphrase es una [Agent Skill](https://agentskills.io) que arregla tu canción para piano solo. Dale una melodía con sus acordes y un nivel, del 1, el más fácil, al 5, para las manos de un concertista. Arregla la canción entera para dos manos y escribe una partitura, un archivo MIDI y un informe en palabras sencillas.
+piano-paraphrase arregla tu canción para piano solo. Es un plugin de [music-skill](https://github.com/owoevan-dev/music-skill) y también funciona por sí solo, como [agent skill](https://agentskills.io); music-skill solo hace falta para convertir una versión en sonido.
+
+Dale una melodía con sus acordes y un nivel, del 1, el más fácil, al 5, el más difícil. Arregla la canción entera para dos manos y escribe una partitura, un archivo MIDI y un informe en palabras sencillas. Es rápido: cada canción de esta página tardó menos de diez segundos en nuestro ordenador.
 
 Cada nota sale de reglas que se pueden leer: ningún modelo de audio, ninguna red neuronal, y la misma canción con los mismos ajustes y la misma semilla da las mismas notas. Detrás de las notas hay un plan, una fila por frase. ¿No te gusta un pasaje? Cambia su fila y vuelve a tocarlo.
 
-Funciona por sí sola o como plugin de [music-skill](https://github.com/owoevan-dev/music-skill), que solo hace falta para convertir una versión en sonido. No arregla tan bien como Claude Opus cuando escribe él mismo las notas, pero es rápida: cada canción de esta página tardó menos de un minuto.
-
 > **Experimental hasta la 1.0.** Las opciones, el formato del plan y las notas que da un nivel aún pueden cambiar, así que guarda los archivos de una versión que te guste. Las comprobaciones se basan en límites medidos de la mano, pero no sustituyen a un pianista: prueba la partitura al piano antes de enseñarla, tocarla en público o imprimirla.
 
-https://github.com/user-attachments/assets/5cadb875-a290-4b72-96e5-8a15ac5b5638
+https://github.com/user-attachments/assets/292e7509-c865-43c6-911a-1569b7e3efc1
 
-<p align="center">Noon Comes Down the Canyon entera, indie rock y folk-pop para banda, en el nivel 5<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/noon-comes-down-the-canyon-5.mp3">MP3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">partitura</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/noon-comes-down-the-canyon.mp3">el original</a></sub></p>
+<p align="center">Noon Comes Down the Canyon entera, indie rock y folk-pop para banda, en el nivel 5<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-5.mp3">MP3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">partitura</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/noon-comes-down-the-canyon.mp3">el original</a></sub></p>
 
 ## Un nivel o cuatro ajustes
 
 Un nivel del 1 al 5 es el camino rápido. Los mismos cuatro compases de esa canción en los niveles 1, 3 y 5:
 
-https://github.com/user-attachments/assets/0655cb86-ad98-4aaf-8183-e696b66f4a27
+https://github.com/user-attachments/assets/2fdecf15-ffd2-4dad-af3d-6a1fd4c24226
 
-<p align="center"><sub>Versiones completas (MP3): <a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/noon-comes-down-the-canyon-1.mp3">1</a> · <a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/noon-comes-down-the-canyon-3.mp3">3</a> · <a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/noon-comes-down-the-canyon-5.mp3">5</a> &nbsp;|&nbsp; Partituras: <a href="examples/noon-comes-down-the-canyon/setting-1/arrangement.pdf">1</a> · <a href="examples/noon-comes-down-the-canyon/setting-3/arrangement.pdf">3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">5</a></sub></p>
+<p align="center"><sub>Versiones completas (MP3): <a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-1.mp3">1</a> · <a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-3.mp3">3</a> · <a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-5.mp3">5</a> &nbsp;|&nbsp; Partituras: <a href="examples/noon-comes-down-the-canyon/setting-1/arrangement.pdf">1</a> · <a href="examples/noon-comes-down-the-canyon/setting-3/arrangement.pdf">3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">5</a></sub></p>
 
 Detrás del nivel hay cuatro ajustes, y cada uno se puede fijar por separado, del 1 al 5:
 
 - **Dificultad**: cuánto trabajo tienen las manos, hasta dónde llegan y a qué velocidad corren.
-- **Ornamentación**: lo llena y adornada que es la textura.
-- **Libertad**: qué se añade a la canción: una introducción, un pasaje o una cadencia hacia el clímax, un final.
+- **Ornamentación**: lo llenas que están las dos manos: cuánto crece la figura de la mano izquierda, si la melodía, en su punto más fuerte, suena en notas sueltas, en octavas o en acordes y, por encima de 4, cuánto toca la mano derecha entre sus notas.
+- **Libertad**: cuántos compases nuevos se añaden: desde 3, un final; con una melodía sola, desde 4 también una introducción y en 5 un pasaje intermedio.
 - **Dinámica**: cuánta distancia hay entre lo suave y lo fuerte.
+
+## Un diseño para cada canción
+
+Antes de arreglar, responde a cuatro preguntas sobre tu canción y se atiene a las respuestas de principio a fin; el informe las da con sus motivos. Si quieres otra cosa, dilo, o decide tú alguna de ellas:
+
+- **La idea**: unas pocas notas de la melodía que vuelven de vez en cuando. Pueden ser el comienzo de la frase que más se repite, las primeras notas de la melodía o un ritmo que comparte toda la canción.
+- **La mano izquierda**: una figura que se va llenando, una para cada tipo de sección o el propio bajo de la canción.
+- **La fuerza**: cada vez más hasta el final, fuerte desde el principio, un punto alto temprano antes del más alto o cada vez menos desde la mitad.
+- **La entrada en el lugar más fuerte**: una parada, un pasaje que sube corriendo hasta él o, de pronto, casi nada de sonido.
 
 ## Escuchar
 
@@ -57,12 +66,12 @@ Cada imagen lleva a un vídeo de la versión completa, con la partitura avanzand
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="https://github.com/user-attachments/assets/db0d086f-8393-4c84-a139-24ae590b57ad"><img src="docs/images/while-the-ink-is-still-wet.jpg" alt="While the Ink Is Still Wet: un compás de su partitura, marcado mientras suena"></a><br><b><a href="https://github.com/user-attachments/assets/db0d086f-8393-4c84-a139-24ae590b57ad">While the Ink Is Still Wet</a></b><br>el último estribillo de una canción de estilo chino, a partir de su melodía y sus acordes, en el nivel 3<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/while-the-ink-is-still-wet-3.mp3">MP3</a> · <a href="examples/while-the-ink-is-still-wet/setting-3/arrangement.pdf">partitura</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-7/while-the-ink-is-still-wet.mp3">el original</a></sub></td>
-<td width="50%" valign="top"><a href="https://github.com/user-attachments/assets/82c4d1d9-7b34-42c8-8780-0f5d18b38373"><img src="docs/images/neon-cloverleaf.jpg" alt="Neon Cloverleaf: un compás de su partitura, marcado mientras suena"></a><br><b><a href="https://github.com/user-attachments/assets/82c4d1d9-7b34-42c8-8780-0f5d18b38373">Neon Cloverleaf</a></b><br>synthwave, en el nivel 3<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/neon-cloverleaf-3.mp3">MP3</a> · <a href="examples/neon-cloverleaf/setting-3/arrangement.pdf">partitura</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/neon-cloverleaf.mp3">el original</a></sub></td>
+<td width="50%" valign="top"><a href="https://github.com/user-attachments/assets/72de82bf-2dc1-483d-90d3-29a3f5ade4a3"><img src="docs/images/while-the-ink-is-still-wet.jpg" alt="While the Ink Is Still Wet: un compás de su partitura, marcado mientras suena"></a><br><b><a href="https://github.com/user-attachments/assets/72de82bf-2dc1-483d-90d3-29a3f5ade4a3">While the Ink Is Still Wet</a></b><br>el último estribillo de una canción de estilo chino, a partir de su melodía y sus acordes, en el nivel 3<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/while-the-ink-is-still-wet-3.mp3">MP3</a> · <a href="examples/while-the-ink-is-still-wet/setting-3/arrangement.pdf">partitura</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-7/while-the-ink-is-still-wet.mp3">el original</a></sub></td>
+<td width="50%" valign="top"><a href="https://github.com/user-attachments/assets/6dc26ded-1bd2-4e2c-ae20-5c177b072555"><img src="docs/images/neon-cloverleaf.jpg" alt="Neon Cloverleaf: un compás de su partitura, marcado mientras suena"></a><br><b><a href="https://github.com/user-attachments/assets/6dc26ded-1bd2-4e2c-ae20-5c177b072555">Neon Cloverleaf</a></b><br>synthwave, en el nivel 3<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/neon-cloverleaf-3.mp3">MP3</a> · <a href="examples/neon-cloverleaf/setting-3/arrangement.pdf">partitura</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/neon-cloverleaf.mp3">el original</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://github.com/user-attachments/assets/6b540c83-4a01-4bd3-8038-69837fc79e97"><img src="docs/images/a-braid-of-three-roads.jpg" alt="A Braid of Three Roads: un compás de su partitura, marcado mientras suena"></a><br><b><a href="https://github.com/user-attachments/assets/6b540c83-4a01-4bd3-8038-69837fc79e97">A Braid of Three Roads</a></b><br>un tema de fantasía de color celta, en el nivel 4<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/a-braid-of-three-roads-4.mp3">MP3</a> · <a href="examples/a-braid-of-three-roads/setting-4/arrangement.pdf">partitura</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/a-braid-of-three-roads.mp3">el original</a></sub></td>
-<td width="50%" valign="top"><a href="https://github.com/user-attachments/assets/caabe207-1e23-4c37-abf7-d0d0dc9a369a"><img src="docs/images/the-haystack-beacons.jpg" alt="The Haystack Beacons: un compás de su partitura, marcado mientras suena"></a><br><b><a href="https://github.com/user-attachments/assets/caabe207-1e23-4c37-abf7-d0d0dc9a369a">The Haystack Beacons</a></b><br>música de tráiler para gran orquesta, en el nivel 5<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/the-haystack-beacons-5.mp3">MP3</a> · <a href="examples/the-haystack-beacons/setting-5/arrangement.pdf">partitura</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/the-haystack-beacons.mp3">el original</a></sub></td>
+<td width="50%" valign="top"><a href="https://github.com/user-attachments/assets/af0325c7-230d-4ab2-9ae4-06f50eebfaeb"><img src="docs/images/a-braid-of-three-roads.jpg" alt="A Braid of Three Roads: un compás de su partitura, marcado mientras suena"></a><br><b><a href="https://github.com/user-attachments/assets/af0325c7-230d-4ab2-9ae4-06f50eebfaeb">A Braid of Three Roads</a></b><br>un tema de fantasía de color celta, en el nivel 4<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/a-braid-of-three-roads-4.mp3">MP3</a> · <a href="examples/a-braid-of-three-roads/setting-4/arrangement.pdf">partitura</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/a-braid-of-three-roads.mp3">el original</a></sub></td>
+<td width="50%" valign="top"><a href="https://github.com/user-attachments/assets/e635d653-9bfd-4716-b5e2-32b6190ac4dc"><img src="docs/images/the-haystack-beacons.jpg" alt="The Haystack Beacons: un compás de su partitura, marcado mientras suena"></a><br><b><a href="https://github.com/user-attachments/assets/e635d653-9bfd-4716-b5e2-32b6190ac4dc">The Haystack Beacons</a></b><br>música de tráiler para gran orquesta, en el nivel 5<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/the-haystack-beacons-5.mp3">MP3</a> · <a href="examples/the-haystack-beacons/setting-5/arrangement.pdf">partitura</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/the-haystack-beacons.mp3">el original</a></sub></td>
 </tr>
 </table>
 
@@ -73,8 +82,8 @@ Cada versión es lo que escribió una sola orden: no se cambió a mano ninguna f
 - **Lee** lead sheets, MusicXML, MIDI y proyectos de [music-skill](https://github.com/owoevan-dev/music-skill): notas, no grabaciones.
 - **Escribe** una partitura con dinámicas, pedal, ligaduras, cifrado de acordes y digitación, para MuseScore u otro programa de notación, y un archivo MIDI de las dos manos.
 - **Se adapta a quien toca**: lo que no cabe en las manos del nivel elegido se quita, primero la nota menos importante; la melodía y el bajo de un acorde se quedan.
-- **Incluye a la banda**: la batería, el bajo, los acordes rítmicos y las segundas voces de la canción también pasan al piano, más cuanto más alto es el nivel.
-- **Sigue tus deseos**: la segunda estrofa más suave, octavas en el clímax, una mano izquierda de rock en el estribillo. Una frase que te guste se puede bloquear.
+- **Incluye a la banda**: la línea del bajo de la canción, las partes que cantan con la melodía y lo que toca otro instrumento mientras la melodía descansa también pasan al piano, más cuanto más alto es el nivel. Las demás se dejan fuera, y el informe lo dice.
+- **Sigue tus deseos**: la segunda estrofa más suave, una parada antes del clímax, octavas en el clímax, una mano izquierda de rock en el estribillo. Una frase que te guste se puede bloquear.
 - **Comprueba su trabajo**: la melodía completa y delante, el alcance, un registro grave claro, nada que choque con la melodía, un pedal limpio. Un fallo se muestra con sus compases y lo que hay que cambiar.
 - **Funciona** como skill de un agente, a mano o como plugin de music-skill.
 
@@ -93,6 +102,8 @@ Cada versión es lo que escribió una sola orden: no se cambió a mano ninguna f
    > Arregla song.mid para piano solo, para alguien de nivel intermedio.
 
    > Haz más suave la segunda estrofa y deja el último estribillo como está.
+
+   > Haz una parada antes del clímax y dale a cada tipo de sección otra mano izquierda.
 3. **Abre la partitura**, `arrangement.musicxml`, en MuseScore u otro programa de notación, o el archivo MIDI en un DAW.
 
 ## Cómo funciona
@@ -107,16 +118,15 @@ Cada versión es lo que escribió una sola orden: no se cambió a mano ninguna f
 <details>
 <summary><b>Los pasos en detalle</b></summary>
 
-- **Primero un plan.** Una fila por frase: cómo se trata la melodía (notas sueltas, sextas, octavas, acordes, locked hands...), qué hace la mano
-  izquierda (un acorde tenido, un bajo de Alberti, un walking bass, stride...), los pasajes rápidos que enlazan las notas, cómo la fila lleva a la siguiente, volumen,
-  tiempo y pedal, y el motivo de cada elección en palabras.
+- **Un diseño y luego un plan.** Responde a las cuatro preguntas de arriba y después escribe el plan, una fila por frase: cómo se trata la melodía (notas sueltas, octavas, acordes),
+  qué hace la mano izquierda, dónde vuelve la idea, cómo la fila lleva a la siguiente, volumen, tiempo y pedal, y el motivo de cada elección en palabras.
 - **Notas que un pianista puede tocar.** Un modelo de la mano (alcance, velocidad, cuánto debe quedar pulsada una tecla) decide qué cabe en el nivel
   elegido; lo que no cabe se quita, primero la nota menos importante. La melodía y el bajo de un acorde nunca se quitan; un
   salto de la melodía demasiado rápido para la mano de ese nivel también se queda, y el informe lo cuenta.
 - **Comprobaciones.** La melodía completa y audible, el alcance, una tecla una nota, ningún silencio no deseado, un registro grave claro, nada que
   choque con la melodía, las notas que definen cada acorde (y, en los acordes de jazz, cada tensión escrita), la melodía delante, un pedal limpio.
   Un fallo se muestra con sus compases y lo que hay que cambiar.
-- **70 técnicas**, cada una con su ficha: los compases, niveles y tempos para los que está hecha, de dónde viene y el patrón que debe estar en las
+- **81 técnicas**, cada una con su ficha: los compases, niveles y tempos para los que está hecha, de dónde viene y el patrón que debe estar en las
   notas finales para que cuente.
 
 </details>
@@ -137,6 +147,8 @@ Funciona donde tu agente pueda ejecutar Python 3.10 o posterior, y no necesita n
 /plugin install piano-paraphrase@piano-paraphrase
 ```
 
+Para actualizar: en `/plugin`, ábrelo en la pestaña Installed y elige **Update now**, o ejecuta `claude plugin update piano-paraphrase@piano-paraphrase` en una terminal.
+
 **Codex CLI**:
 
 ```
@@ -144,7 +156,9 @@ codex plugin marketplace add owoevan-dev/piano-paraphrase
 codex plugin add piano-paraphrase@piano-paraphrase
 ```
 
-**Otros agentes**: `npx skills add owoevan-dev/piano-paraphrase`, o copia la carpeta `skills/piano-paraphrase` en la carpeta de skills de tu agente (la de Claude Code es `~/.claude/skills/`, la de Codex `~/.codex/skills/`).
+Para actualizar: `codex plugin marketplace upgrade piano-paraphrase` y luego otra vez `codex plugin add piano-paraphrase@piano-paraphrase`.
+
+**Otros agentes**: `npx skills add owoevan-dev/piano-paraphrase` (para actualizar, `npx skills update`), o copia la carpeta `skills/piano-paraphrase` en la carpeta de skills de tu agente (la de Claude Code es `~/.claude/skills/`, la de Codex `~/.codex/skills/`).
 
 **Como plugin de music-skill** (0.18 o posterior), para usarlo sobre un proyecto de music-skill. Un plugin de este tipo se ejecuta con tus propios permisos, por eso music-skill solo lo activa con `--code`:
 
@@ -169,24 +183,37 @@ Lo habitual es **primero automático, luego ajustar**. Con el ejemplo que trae e
 
 ```text
 python <carpeta de la skill>/scripts/piano.py auto  <carpeta de la skill>/examples/ink.lead.txt 3 out1
-        un plan, sus notas, los archivos y el informe (lee out1/report.txt y luego out1/plan.json)
-python <carpeta de la skill>/scripts/piano.py build <canción> out1/plan.json out2
+        un diseño, un plan, sus notas, los archivos y el informe (lee out1/report.txt y luego out1/plan.json)
+python <carpeta de la skill>/scripts/piano.py auto  <canción> 3 out2 --arrival=stop --left=sections
+        lo que decides tú se respeta; al resto responde la canción
+python <carpeta de la skill>/scripts/piano.py build <canción> out1/plan.json out3
         el plan tal como lo cambiaste, tocado de nuevo, cada fila como está escrita (una técnica que las manos no pueden sostener ahí cede su lugar, y el informe lo dice)
-python <carpeta de la skill>/scripts/piano.py auto  <canción> 3 out3 --plan=out1/plan.json --seed=2
+python <carpeta de la skill>/scripts/piano.py auto  <canción> 3 out4 --plan=out1/plan.json
         un plan automático nuevo que conserva las filas marcadas con "lock": true
 ```
 
+Las cuatro preguntas tienen estas respuestas:
+
+- `--idea=` (la idea): `returning`, el comienzo de la frase que más se repite, a menudo el estribillo; `first`, las primeras notas de la melodía; `rhythm`, el ritmo que comparten muchos de sus compases.
+- `--left=` (la mano izquierda): `grow`, una figura que se va llenando; `sections`, una para cada tipo de sección; `bass`, el propio bajo de la canción, con acordes en los tiempos débiles.
+- `--shape=` (la fuerza): `rise`, cada vez más hasta el final; `full`, fuerte desde el principio; `two`, un punto alto temprano, un tramo tranquilo y luego el más alto; `thin`, cada vez menos desde la mitad.
+- `--arrival=` (la entrada en el lugar más fuerte): `stop`, la música se detiene un momento; `push`, sube corriendo hasta él; `hush`, antes baja casi hasta la nada.
+
+Una respuesta que la canción no puede dar se rechaza, mostrando las que sí puede. Para oír la canción arreglada de otra manera, añade `--seed=2`, `--seed=3`, etc.: cada vez se toma el siguiente conjunto de respuestas de la canción.
+
 Una fila solo puede pedir lo que la ficha de su técnica permite en el nivel del plan (`floridness`, de 1 a 5, al principio de plan.json), en el
 compás de la fila y a su tempo; cualquier otra cosa se rechaza antes de tocar una nota, mostrando lo que la fila permite en su lugar. Para una
-técnica de un nivel más alto, sube `floridness`. Si el plan tiene además `settings` (una canción con otras partes, o alguno de los cuatro ajustes de abajo), sube con él `settings.floridness`;
-lo que las manos pueden hacer lo decide entonces `settings.difficulty`, y una pieza que añade compases (una introducción, una cadencia, un final) se rige por `settings.freedom`.
+técnica de un nivel más alto, sube juntos `floridness` y `settings.floridness`; lo que las manos pueden hacer lo decide `settings.difficulty`, y una pieza que añade compases
+(una introducción, un pasaje, un final) se rige por `settings.freedom`.
 
-El plan automático elige también la forma: una melodía que llega sola (una parte) y dura menos de 75 segundos se toca dos o tres veces, sencilla
-la primera y más fuerte la última, y un plan puede añadir una apertura, un pasaje o una cadencia hacia el punto culminante, y un final; la línea
-`form:` del informe da los compases de la canción en el orden en que se tocan. En plan.json puedes quitar una fila (sus compases ya no se tocan ahí; el
+El plan automático elige también la forma: una melodía que llega sola (una parte) y dura menos de 75 segundos se toca dos o tres veces, con la fuerza según la respuesta de arriba.
+Una canción que termina en su punto más fuerte recibe un final desde 3; una melodía sola recibe además una introducción desde 4 y, desde 5, un pasaje cada vez antes de volver a tocarse. Todos estos compases nuevos
+salen de la idea de la canción. La línea `form:` del informe da los compases de la canción en el orden en que se tocan. En plan.json puedes quitar una fila (sus compases ya no se tocan ahí; el
 informe nombra los que ninguna fila toca) o añadir una.
 
-Cada versión va a una carpeta nueva: una carpeta que ya tiene una versión nunca se sobrescribe. `lock` es para `auto --plan`; una fila
+Para escribir tú unos compases: `piano.py bars out1 5 6 --as=write` muestra los compases 5 y 6 en una forma corta que puedes cambiar; ponla en `write`, en esa fila del plan, y tócalo con `build`.
+
+Cada versión va a una carpeta nueva: una carpeta que ya tiene una versión nunca se sobrescribe. `auto --plan` parte del plan anterior: sus cuatro respuestas y la fuerza de cada fila se mantienen, salvo que decidas de nuevo una respuesta o añadas `--seed` (entonces, las que nadie había decidido pasan al siguiente conjunto). `lock` es para `auto --plan`; una fila
 bloqueada se vuelve a encontrar por sus compases y por cuántas veces han aparecido ya (una canción tocada dos veces tiene dos filas con los
 mismos compases). Una fila bloqueada para la que el plan nuevo no tiene sitio se rechaza, nombrando la fila. En una canción con otras
 partes, una fila bloqueada conserva las que tomó, también con `build`.
@@ -273,40 +300,42 @@ E9sus4 E7@3     | r/.5 A5/.5 F#5/.5 E5/.5 C#5/.5 B4/1
 <details>
 <summary><b>Ajustes</b></summary>
 
-- **1, el más fácil**: una o dos notas a la vez, movimientos lentos, en algunos lugares tres notas contra dos. La melodía sola o con terceras, sextas u octavas, un acorde tenido o suavemente arpegiado debajo.
-- **2, intermedio inicial**: terceras y sextas, acordes arpegiados sencillos, algunos pasajes cortos.
-- **3, buen aficionado**: octavas y acordes en la melodía, bajos de Alberti, de nocturno y walking bass, pasajes y enlaces.
-- **4, avanzado**: locked hands, pasajes en octavas, manos alternándose por el teclado, una cadencia.
-- **5, concertista**: texturas en capas y acordes martilleados, la melodía en una voz interior, grandes pasajes de lucimiento.
+- **1, el más fácil**: la melodía en notas sueltas; la mano izquierda reparte cada acorde en tres golpes. Aun así se mueve más de una décima, así que no es fácil para un principiante.
+- **2, intermedio inicial**: la melodía en notas sueltas, en algunos lugares con otra nota debajo; la mano izquierda reparte cada acorde en cuatro golpes.
+- **3, buen aficionado**: octavas donde la melodía es fuerte, corcheas seguidas en la mano izquierda.
+- **4, avanzado**: semicorcheas en la mano izquierda donde está más llena (corcheas en una canción rápida), a lo largo de unas tres octavas.
+- **5, el más difícil**: salvo en los pasajes tranquilos, la mano derecha sigue tocando también entre las notas de la melodía, hasta en semicorcheas; la melodía en acordes en el lugar más fuerte, y octavas en el bajo.
 
-La ficha de cada técnica dice desde qué nivel se toca; algunas empiezan más abajo que la línea donde se nombran aquí (acordes martilleados en 4, la
-melodía en el medio desde 2, locked hands desde 3).
+Así arregla por sí solo. Las demás técnicas llegan con un deseo o cambiando una fila del plan: 18 maneras de tratar la melodía, 29 figuras de la mano izquierda, 12 pasajes rápidos, 11 enlaces y 11 pasajes de lucimiento, desde un simple
+acorde tenido hasta locked hands, stride y una cadencia. La ficha de cada técnica dice desde qué nivel se toca.
 
 **Las otras partes de la canción, y cuatro ajustes en vez de uno**
 
-Una canción con otras partes además de la melodía (un proyecto de music-production, un MusicXML o un MIDI con banda) se arregla con ellas por defecto. Lee cada parte en cada sección y en cada fila (una duplicación de la melodía, una segunda voz, acordes en un ritmo, acordes tenidos, una figuración, un riff, una línea propia, el bajo, los golpes de bombo y caja, los redobles y los acentos de la batería) y el piano los incorpora, cada uno desde su propio nivel: la mano izquierda conserva la figura que eligió el plan y la llena con la batería, el bajo, la figuración o los acordes tenidos de la canción; la mano derecha dobla la melodía en octavas donde una parte la dobla, rasguea al ritmo de la guitarra bajo la melodía, toca la segunda voz o la contramelodía, y los acentos y redobles de la batería. Cada nota tomada de una parte la nombra en arrangement.json (la batería entera como `drums`) y, cuando equivale a una de sus notas, también esa nota. `--parts=none` no incorpora ninguna de estas partes: el bajo y la batería de la canción solo guían entonces a la mano izquierda (los bajos de los acordes y las figuras `line` y `kit`); `--parts=double,comp,drums,bass,counter` (cualquiera de ellas) toma solo esas. Un archivo MIDI tocado en vivo o humanizado se arregla como se pensó: cada nota en la semicorchea o el tresillo de corcheas cercano, y una más libre en su propio momento.
+Una canción con otras partes además de la melodía (un proyecto de music-production, un MusicXML o un MIDI con banda) se arregla con ellas por defecto. Lee cada parte en cada sección y en cada fila (una duplicación de la melodía, una segunda voz, acordes en un ritmo, acordes tenidos, una figuración, un riff, una línea propia, el bajo, los golpes de bombo y caja, los redobles y los acentos de la batería) e incorpora lo que cabe en las dos manos: cuando la mano izquierda sigue al bajo, toca la línea de bajo de la canción, con sus acordes donde cae la caja; desde 2, octavas donde una parte dobla la melodía; desde 3, lo que toca otro instrumento mientras la melodía descansa, en lugar de la idea. Las demás se dejan fuera, y el informe lo dice; con `parts.set`, en una fila del plan, puedes pedir cualquiera de ellas. Cada nota tomada de una parte la nombra en arrangement.json (la batería entera como `drums`) y, cuando equivale a una de sus notas, también esa nota. `--parts=none` no incorpora ninguna de estas partes: el bajo y la batería de la canción solo guían entonces a la mano izquierda; `--parts=double,comp,drums,bass,counter` (cualquiera de ellas) toma solo esas. Un archivo MIDI tocado en vivo o humanizado se arregla como se pensó: cada nota en la semicorchea o el tresillo de corcheas cercano, y una más libre en su propio momento.
 
 ```text
-python <carpeta de la skill>/scripts/piano.py auto  <canción> out4                        cada ajuste estimado a partir de la canción, con su razón
-python <carpeta de la skill>/scripts/piano.py auto  <canción> 3 out5 --difficulty=2       todo en 3, solo la dificultad en 2, más fácil para las manos
-python <carpeta de la skill>/scripts/piano.py auto  <canción> out6 --preset=5 --form=own  lo más lleno, en la forma propia de la canción (nada añadido)
+python <carpeta de la skill>/scripts/piano.py auto  <canción> out5                        cada ajuste estimado a partir de la canción, con su razón
+python <carpeta de la skill>/scripts/piano.py auto  <canción> 3 out6 --difficulty=2       todo en 3, solo la dificultad en 2, más fácil para las manos
+python <carpeta de la skill>/scripts/piano.py auto  <canción> out7 --preset=5 --form=own  lo más lleno, en la forma propia de la canción (nada añadido)
 ```
 
 Cada uno de los cuatro va de 1.0 a 5.0:
 
-- `--difficulty`: el trabajo de las manos: la velocidad y el alcance del modelo de la mano, la velocidad de los pasajes.
-- `--floridness`: la textura: qué fichas y texturas, cuán brillante.
-- `--freedom`: qué se añade: una introducción, un pasaje o una cadencia hacia el clímax, una repetición de la última frase, un final, el motivo de la melodía de nuevo.
-- `--arc`: la dinámica: la amplitud de la dinámica, y el pasaje tranquilo.
+- `--difficulty`: el trabajo de las manos: la velocidad y el alcance del modelo de la mano.
+- `--floridness`: lo llenas que están las dos manos: cuánto crece la figura de la mano izquierda, si la melodía suena en notas sueltas, en octavas o en acordes y, por encima de 4, cuánto toca la mano derecha entre sus notas.
+- `--freedom`: cuántos compases nuevos se añaden: un final desde 3; con una melodía sola, una introducción desde 4 y, desde 5, un pasaje cada vez antes de volver a tocarse.
+- `--arc`: la amplitud de la dinámica.
 
-`--preset=3` fija los cuatro, y también un simple `3` en una canción con otras partes. Una melodía sola (o una canción con `--parts=none`) se arregla con un simple `3` como un único nivel, salvo que lo acompañe una opción de esta sección; con una melodía sola, también un plan anterior con `settings`. Un control nombrado por sí solo tiene prioridad; sin nivel y sin `--preset`, uno no nombrado se estima a partir de la canción. Además, `--hand=octave|ninth|tenth` (el acorde más amplio que toca una mano), `--form=own` (la forma propia de la canción una vez: nada añadido, una melodía corta no se repite) y `--colour=on` (cuando vuelve la sección con más filas, como mucho dos de sus cadencias con una sustitución tritonal o la subdominante menor (iv), donde la melodía encaja; desactivado por defecto). El informe dice cada ajuste y su razón, una línea por sección y una por fila de lo que hace cada parte allí, y cualquier lugar que siga siendo demasiado para una mano. Entre dos acordes de una misma mano queda el tiempo que el brazo necesita en la dificultad elegida. Si `--floridness` pide más de lo que unas manos con esa `--difficulty` pueden sostener en esta canción, o si un valor más bajo da más notas a esas manos, cede de medio en medio punto, como mucho hasta el valor de la dificultad (si está por debajo de la dificultad, medio punto como mucho). El informe dice con qué valor se tocó y por qué.
+`--preset=3` pone los cuatro en 3, igual que un simple `3`. Un control nombrado por sí solo tiene prioridad; sin nivel y sin `--preset`, uno no nombrado se estima a partir de la canción. Además, `--hand=octave|ninth|tenth` (el acorde más amplio que toca una mano), `--form=own` (la forma propia de la canción una vez: nada añadido, una melodía corta no se repite) y `--colour=on` (cuando vuelve la sección con más filas, como mucho dos de sus cadencias con una sustitución tritonal o la subdominante menor (iv), donde la melodía encaja; desactivado por defecto). El informe dice cada ajuste y su razón, una línea por sección y una por fila de lo que hace cada parte allí, y cualquier lugar que siga siendo demasiado para una mano. Entre dos acordes de una misma mano queda el tiempo que el brazo necesita en la dificultad elegida. Lo que unas manos de esa dificultad no pueden tocar en una fila cede su lugar a algo más sencillo, y el informe lo dice en la línea de esa fila.
+
+**La manera de 0.1**: `--design=off` no hace preguntas y elige las técnicas de cada fila entre todas las que hay; una canción con banda tarda entonces de medio minuto a varios minutos, y alguna vez diez o más. Un plan hecho con 0.1 se puede seguir tocando con `build`.
 
 </details>
 
 <details>
 <summary><b>Límites</b></summary>
 
-- Conserva la melodía nota por nota; no compone una nueva. (Las notas de menos de 60 ms, demasiado cortas para ser intencionadas, pueden omitirse, como mucho una por cada cien notas de la melodía; el informe las cuenta.)
+- Conserva la melodía nota por nota; no compone una nueva. Los adornos propios de un instrumento no cuentan como notas de la melodía y se omiten: las notas de adorno de una partitura y, en un archivo MIDI o un proyecto de music-skill, las notas de menos de 60 ms que una parte de viento, de arco o cantada (un whistle, un fiddle) toca justo antes de otra; las notas rápidas propias de un piano se quedan. De otras notas igual de cortas se omite como mucho una de cada cien. El informe cuenta ambas.
 - No puede saber si una versión es bonita. Las comprobaciones encuentran lo que un pianista no podría tocar o un oyente oiría como un error; el resto
   lo decide la escucha.
 - Un archivo necesita una melodía y algo de donde tomar los acordes (cifrado, una pista de acordes o notas en las que reconocerlos); si no, se
@@ -327,7 +356,7 @@ Cada uno de los cuatro va de 1.0 a 5.0:
   la nota más corta; donde suelta antes una nota de un acorde dentro de un compás, la partitura puede escribirla tan larga como las demás; y cualquier
   nota puede estar escrita hasta medio tiempo más larga de lo que suena.
 - No suena por sí mismo: music-skill renderiza sus versiones.
-- Una melodía sola tarda unos segundos. Una canción de cuatro o cinco minutos con banda tarda de medio minuto a varios minutos, y alguna vez diez o más.
+- Una melodía sola tarda uno o dos segundos; una canción de cuatro o cinco minutos con banda tarda de unos segundos a medio minuto, más en un ordenador lento.
 - Compases: sus técnicas están verificadas en 58 tipos de compás (cada agrupación de cinco a doce corcheas en grupos de dos y tres, 5/4 y 7/4 en cada
   agrupación, y 2/4, 3/4, 4/4, 6/4, 2/2 y 3/8); en otro compás, como 13/8, la melodía se toca sola sobre acordes sostenidos.
 - Los errores aparecen como `ERROR: ...` con código de salida 2; una versión que no pasa una comprobación obligatoria se escribe e informa igualmente, con código 1.
@@ -342,4 +371,4 @@ Los informes de errores y las impresiones de escucha son bienvenidos como [issue
 
 ## Licencia
 
-El código es [MIT](LICENSE). Las técnicas vienen de nuestras propias piezas para piano y de la bibliografía (citada en cada ficha). Algunos de los límites de las comprobaciones (cuánto puede esperar la melodía en un enlace, cuánto puede sonar un choque, cuánto pueden parecerse dos arreglos) y lo que distingue la melodía de su acompañamiento en una parte de piano se midieron en partituras de dominio público (ediciones CC BY 4.0, acreditadas en [CREDITS.md](skills/piano-paraphrase/CREDITS.md)); en un arreglo no se usa ninguna nota ni figura de ellas. piano-paraphrase no añade ninguna condición de crédito ni de licencia a la música que hagas con él. Una canción de otra persona conserva sus propias condiciones, también en el arreglo.
+El código es [MIT](LICENSE). Las técnicas vienen de nuestras propias piezas para piano y de la bibliografía (citada en cada ficha). Algunos de los límites de las comprobaciones (cuánto puede esperar la melodía en un enlace, cuánto puede sonar un choque, cuánto pueden parecerse dos arreglos), cada cuánto vuelve la idea de una canción y lo que distingue la melodía de su acompañamiento en una parte de piano se midieron en partituras de dominio público (ediciones CC BY 4.0, acreditadas en [CREDITS.md](skills/piano-paraphrase/CREDITS.md)); en un arreglo no se usa ninguna nota ni figura de ellas. piano-paraphrase no añade ninguna condición de crédito ni de licencia a la música que hagas con él. Una canción de otra persona conserva sus propias condiciones, también en el arreglo.

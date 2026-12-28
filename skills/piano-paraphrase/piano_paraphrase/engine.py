@@ -11,8 +11,8 @@ import math
 import random
 import statistics
 
-from . import left, pieces, profile, settle
-from .chords import pitch, scale_over
+from . import idea, left, pieces, profile, settle
+from .chords import nearest, pitch, scale_over
 from .figures import inside, run_paths, step_above, step_below, tones
 from .song import EPS
 
@@ -49,6 +49,7 @@ PRIO = {
     'approach': 25,
     'again': 15,
 }
+NEAR = 8  # beats either side of a figure that are tried with it
 
 
 def implied_octave(tune, energy, notes):
@@ -69,9 +70,11 @@ def implied_octave(tune, energy, notes):
     )
 
 
-def ripple_keys(p, c):
-    """The chord's tones within the octave under a tune note, from the top down."""
-    return [q for q in range(p - 3, p - 13, -1) if q % 12 in c.core and p - q != 11][:4]
+def ripple_keys(p, c, doubled=False):
+    """The chord's tones within the octave under a tune note, from the top down; `doubled`: with the tune's own lower
+    octave as the last."""
+    keys = [q for q in range(p - 3, p - 13, -1) if q % 12 in c.core and p - q != 11][:4]
+    return [q for q in keys if q != p - 12][:3] + [p - 12] if doubled else keys
 
 
 class Engine:
@@ -85,6 +88,10 @@ class Engine:
         self.runs = []  # [(from, to)] where the right hand plays a run
         self.fills = []  # [{'run', 'row', 'asked', 'played'}]: each run laid, the kind the plan asked and what it became
         self.busy = {'R': [], 'L': []}  # places a join, a set piece or written notes take over
+        self.to_write = []  # [(beat, keys)]: what a plan writes out, until it is laid
+        self.ways = {}  # how each row's tune divides its pulses (`tune_goes_in`)
+        self.places = {}  # {row: where it names its idea} (`idea.reserve`)
+        self.heard = self.last_word = self.tune_pace = None  # what `idea` keeps from row to row
         self.full = {}
         self.notes = []
         self.log = []
@@ -128,7 +135,12 @@ class Engine:
 
     def scale(self, beat):
         row = self.f.row_at(beat)
-        return scale_over(self.f.chord_at(beat), row.key)
+        return scale_over(self.f.chord_at(beat), row.key, row.scale)
+
+    def may_add(self, beat, keys):
+        """The keys of a stroke beside the tune, as its row lets them be."""
+        row = self.f.row_at(beat)
+        return keys if row.scale is None else nearest(keys, self.f.chord_at(beat), row.scale)
 
     def grid(self, a, b, div, ref=None):
         """The places in [a, b) of a part that cuts the pulse into `div` steps. A bar of equal pulses is cut as it
@@ -223,6 +235,10 @@ class Engine:
             options = (1, 2, 3, 6)
         elif self.swung(beat):  # beside a dotted eighth and a sixteenth, in these alone
             options = (1, 2)
+        elif profile.difficulty(self.level) <= 2 and abs(length - 1.5) > EPS and not getattr(self, 'trial', False):
+            # an easy hand goes with the tune, never in threes against twos
+            way = self.tune_goes_in(self.f.row_at(beat))
+            options = tuple(d for d in options if d == 1 or (d % 3 == 0) == (way == 3)) if way else options
 
         def fits(d):
             if swing is None:
@@ -239,6 +255,21 @@ class Engine:
                 + (0.28 if d in (3, 6) and abs(length - 1.5) > EPS and not threes else 0)
             ),
         )
+
+    def tune_goes_in(self, row):
+        """Whether a row's tune divides its pulses by three (3) or by two (2), whichever it does oftener; 0 where it divides
+        none."""
+        if row.n not in self.ways:
+            count = {2: 0, 3: 0}
+            ons = [n.on for n in self.notes if n.row == row.n]
+            for bar in self.f.bars[row.first - 1 : row.last]:
+                for o, d in bar.pulses:
+                    a = bar.start + o
+                    way = left.cut_in([(t - a) / d for t in ons if a < t < a + d - EPS])
+                    if way:
+                        count[way] += 1
+            self.ways[row.n] = 0 if not any(count.values()) else 3 if count[3] > count[2] else 2
+        return self.ways[row.n]
 
     @staticmethod
     def _ok_low(lower, upper=None):
@@ -307,11 +338,27 @@ class Engine:
         row.dyn.setdefault('from', round(50 + 58 * e))
         row.dyn.setdefault('to', row.dyn['from'])
         row.dyn.setdefault('shape', 'arch' if abs(row.dyn['to'] - row.dyn['from']) < 5 else 'level')
-        row.time.setdefault('feel', 'steady')
+        if 'feel' not in row.time:
+            row.time['feel'] = 'free' if self.goes_freely(row) else 'steady'
         if row.pedal is None:
-            row.pedal = {'leap': 'half', 'kit': 'strokes', 'bounce': 'half', 'march': 'half'}.get(
-                row.left['fig'], 'harmony'
-            )
+            row.pedal = {
+                'leap': 'half',
+                'kit': 'strokes',
+                'bounce': 'half',
+                'march': 'half',
+                'grow': 'held',
+                'grouped': 'held',
+                'own_bass': 'pulse',
+            }.get(row.left['fig'], 'harmony')
+
+    def goes_freely(self, row):
+        """Whether a row whose plan names no feel is played freely, as the planner's own rule has it: a quiet one, or a slow
+        one without drums. A plan the older planner wrote leaves the feel out where it means a steady one."""
+        if 'design' not in self.f.plan and self.f.plan.get('written_by') == 'rules':
+            return False
+        beats = self.f.seconds.bpm(row.start) / self.f.bars[row.first - 1].pulses[0][1]
+        drums = any(row.start - EPS <= t < row.end - EPS for t in (*self.f.kick, *self.f.snare))
+        return row.energy < 0.36 or beats < 92 and not drums
 
     # ---- the tune
     def octave(self, row, notes):
@@ -369,6 +416,8 @@ class Engine:
             _, d = self.pulse(n.on)
             inner = int(row.tune.get('inner', {'single': 0, 'chords': 2, 'drive': 2, 'shake': 2}.get(how, 0)))
             hold = min(n.dur, max(0.5, self._till_change(n)))
+            if how == 'ripple':
+                self._ripple(i, n, p, c, off, inner if full and 'inner' in row.tune else None, g)
             if how in ('octaves', 'chords', 'drive', 'shake', 'moving_inner') and full:
                 self.put('R', 'tune', n.on, n.dur, p - 12, off + lean - 9, 'octave', g, tune=n.id)
                 got = (
@@ -424,18 +473,17 @@ class Engine:
                 for q in got:
                     self.put('R', 'right', n.on, hold, q, off - 17, 'inner', g)
                 self.last_in = got or self.last_in
-            elif how == 'ripple':
-                self._ripple(i, n, p, c, off)
-        # a ripple that found room for no broken chord in a row is none: the tune goes alone there, and the arrangement
-        # says why
+        # a ripple that found room for no broken chord in a row is none: the tune goes alone there, or doubled as it was, and
+        # the arrangement says why
         for row in f.rows:
             if row.tune['set'] == 'ripple':
                 mine = {id(e) for e in self.ev if e['row'] == row.n and e['kind'] == 'again' and e['hand'] == 'R'}
                 if len(mine) < 4:
                     self.ev[:] = [e for e in self.ev if id(e) not in mine]
-                    row.tune['set'], row.tune['why'] = 'single', 'room'
+                    row.tune['set'], row.tune['why'] = self.under_it(row), 'room'
+                    said = {'single': 'alone', 'octaves': 'in octaves', 'chords': 'in chords'}[row.tune['set']]
                     self.missing.append(
-                        f'bars {row.first}-{row.last}: the tune leaves no room for a ripple, so it goes alone'
+                        f'bars {row.first}-{row.last}: the tune leaves no room for a ripple, so it goes {said}'
                     )
 
     def _till_change(self, n):
@@ -485,25 +533,37 @@ class Engine:
                     orn=True,
                 )
 
-    def _ripple(self, i, n, p, c, off):
-        """The tune on top of a running broken chord in the same hand."""
+    @staticmethod
+    def under_it(row):
+        """What a ripple is without its broken chord."""
+        return 'single' if 'inner' not in row.tune else 'chords' if row.tune['inner'] else 'octaves'
+
+    def _ripple(self, i, n, p, c, off, inner, group):
+        """The tune on top of a running broken chord in the same hand, down from under the tune and up again. `inner`: the
+        tune is struck with its lower octave and so many tones between, and the chord goes up from there. It makes way for
+        the idea where the row names a place for it."""
         div = self.division(n.on, self.row.tune.get('rate', 9.5))
         end = min(n.on + self.gap(i), self._row_end(self.row))
-        keys = ripple_keys(p, c)
+        doubled = inner is not None
+        keys = ripple_keys(p, c, doubled)
+        if doubled:
+            self.put('R', 'tune', n.on, n.dur, p - 12, off - 9, 'octave', group, tune=n.id)
+            for q in keys[: min(inner, len(keys) - 1)]:
+                self.put('R', 'right', n.on, min(n.dur, 0.25), q, off - 21, 'inner', group)
         if len(keys) < 2:
             return
         if len(keys) == 2:  # two notes going to and fro: at most two a pulse
             div = min(div, 3 if abs(self.pulse(n.on)[1] - 1.5) < EPS else 2)
-        k = 0
+        k, away = 0, self.row.n in self.places
         for t in self.grid(n.on + 0.01, min(end, n.on + 4), div, ref=n.on):
-            if t < n.on + 0.05 or t >= end - 0.02 or self.f.protected(t, scope='tune'):
+            if t < n.on + 0.05 or t >= end - 0.02 or self.f.protected(t, scope='tune') or away and self._taken('R', t):
                 continue
             ch = self.f.chord_at(t)
             if ch is not c:
-                new = ripple_keys(p, ch)
+                new = ripple_keys(p, ch, doubled)
                 c, keys = ch, new if len(new) > 1 else keys
             m = len(keys) - 1
-            x = k % (2 * m)  # down from under the tune to the lowest and up again
+            x = (k + (m + 1 if doubled else 0)) % (2 * m)
             q = keys[x if x <= m else 2 * m - x]
             self.put('R', 'right', t, (end - t) if end - t < 0.6 else 0.5, q, off - 22 + (2 if x == 0 else 0), 'again')
             k += 1
@@ -572,8 +632,9 @@ class Engine:
                 for _ in row.fill['spans']
             ]
             return
-        # both hands are the tune's: said, never dropped silently, each place the plan names on its own
-        if kinds and row.tune['set'] in ('tenor', 'layers', 'left', 'hammer', 'ripple', 'block', 'chorale'):
+        # both hands are the tune's: said, never dropped silently, each place the plan names on its own; a ripple makes way
+        # for the idea alone
+        if kinds and row.tune['set'] in (*idea.BOTH, *(['ripple'] if set(kinds) - set(idea.KEPT) else [])):
             at = row.fill.get('at') or []
             for kind in [kinds[k % len(kinds)] for k in range(len(at))] if at else dict.fromkeys(kinds):
                 self.fills.append({'run': None, 'row': row.n, 'asked': kind, 'played': 'none', 'why': 'hands'})
@@ -591,13 +652,22 @@ class Engine:
                     f'bars {row.first}-{row.last}: the tune rests there, so no {", ".join(dict.fromkeys(kinds))}'
                 )
             return
-        found = self.gaps(row)
+        late = [k for k in kinds if k in idea.KEPT]  # laid once the left hand is there (`idea.play`)
+        if len(late) == len(kinds):
+            return
+        found = [
+            g
+            for g in self.gaps(row)
+            if not late or not any(a < g[1] - EPS and b > g[0] + EPS for a, b in self.busy['R'])
+        ]
         # each place the plan names: its own kind and its own outcome (two places in one gap were one run, and a refused
         # first place shifted the kinds of the rest)
         if row.fill.get('at'):
             chosen, used = [], set()
             for k, x in enumerate(row.fill['at']):
                 p, kind = self.f._place(row, x), kinds[k % len(kinds)]
+                if kind in idea.KEPT:
+                    continue
                 # new mode, a drum fill's run: in the fill, where the tune leaves room there
                 if row.fill.get('drum_fill'):
                     a, b = row.fill['spans'][k]
@@ -660,10 +730,15 @@ class Engine:
 
     def _stripped(self, own):
         """Whether cleanup's relieve (the hand model with the planning margin), run on what is laid so far, would take
-        away more than a third of these notes: then the figure they make would not be left."""
+        away more than a third of these notes: then the figure they make would not be left. In a plan with a design, on
+        what lies within `NEAR` beats of them: conflicts further off are settled apart from these, and settling a whole
+        piece's again for every figure took most of a version's time."""
         if not own:
             return False
         saved, named = list(self.ev), list(getattr(self, 'unresolved', []))
+        if 'design' in self.f.plan:
+            a, b = min(e['on'] for e in own) - NEAR, max(e['on'] for e in own) + NEAR
+            self.ev[:] = [e for e in saved if a <= e['on'] <= b]
         try:
             # new mode: the staged resolver first, before a figure gives way
             if hasattr(self.level, 'settings'):
@@ -866,7 +941,7 @@ class Engine:
         up to the next note; laid only where both hands are free for its whole span: once the note held there has
         ended, outside what a join keeps or a silence, and the left hand's figure then leaves that span to it. The
         spans go into the arrangement, so that a fault in a chord it displaced is the fill's to answer first."""
-        rings = (self.row.pedal or 'harmony') == 'harmony' and not any(
+        rings = (self.row.pedal or 'harmony') in ('harmony', 'held') and not any(
             ts[0] < c.start < n.end - EPS for c in self.f.chords
         )
         # the note held there ends first, or the pedal holds it through its end
@@ -1005,14 +1080,13 @@ class Engine:
         return True
 
     def _call(self, row, ts, b, n, shift):
-        """The head of the plan's first motif, quick and high, on the chord there: the same figure answers at every
+        """The head of the first motif the row has, quick and high, on the chord there: the same figure answers at every
         phrase end."""
-        spec = next(iter((self.f.plan.get('motifs') or {}).values()), None)
-        if not spec:
+        found = self.f.motif(row)
+        if found is None:
             return False
-        s = self.f.song
-        x, y = (s._where(p[0], p[1] - 1) for p in (spec['from'], spec['to']))
-        head = [m.pitch for m in s.tune if x - EPS <= m.on < y - EPS][:4]
+        s, (x, _, line, home) = self.f.song, found
+        head = [m.pitch for m in line][:4]
         if len(head) < 3 or len(ts) < len(head):
             return False
         chord = self.f.chord_at(ts[0])
@@ -1020,7 +1094,7 @@ class Engine:
         here = n.pitch + shift
         # the figure's shape in scale steps, put on the chord tone nearest to the tune's own place
         own = sorted(p for p in range(24, 108) if p % 12 in pcs)
-        src = scale_over(s.chord_at(x), s.section_at(x).key)
+        src = scale_over(s.chord_at(x), home)
         steps = [
             sum(1 for p in range(min(head[0], h) + 1, max(head[0], h) + 1) if p % 12 in src)
             * (1 if h >= head[0] else -1)
@@ -1127,11 +1201,13 @@ class Engine:
                     'again' if not late else 'inner',
                     gate=0.85,
                 )
-            if how == 'shake' and end - n.on >= 1.5 * d and self.full.get(i):
-                div = self.division(n.on, 11)
+            # under every note where a pace is named, else under the held ones
+            paced = 'rate' in row.tune
+            if how == 'shake' and (paced or end - n.on >= 1.5 * d) and self.full.get(i):
+                div = self.division(n.on, row.tune.get('rate', 11))
                 eighths = {round(t, 4) for t in spots} | {round(n.on, 4)}
                 if div >= 4 or div == 3 and self.threes(n.on):
-                    for t in self.grid(n.on + 0.05, min(end, n.on + 4 * d) - 0.05, 4):
+                    for t in self.grid(n.on + 0.05, min(end, n.on + 4 * d) - 0.05, div if paced else 4):
                         if (
                             round(t, 4) in eighths
                             or any(a - 0.3 * d < t < b for a, b in self.runs)
@@ -1187,6 +1263,7 @@ class Engine:
                 e for e in chord_members(self.ev, c.start, c.end) if not self._doomed(e, tunes) and id(e) not in gone
             ]
             have = {e['pitch'] % 12 for e in counted}
+            have |= {p % 12 for t, ps in self.to_write if c.start - EPS <= t < c.end - EPS for p in ps}
             lack = [p for p in sorted(c.defining if self.level >= 3 else c.third) if p not in have]
             lack += [p for p in sorted(c.tensions) if p not in have and p not in lack]  # every written tension sounds
             if not lack or not here:
@@ -1399,7 +1476,7 @@ class Engine:
             and (sum(x['pitch'] % 12 == e['pitch'] % 12 for x in low) >= 2 or e['pitch'] % 12 not in needs | {c.bass})
         ]
         # the upper note of an open fifth struck with the bass (the drone's)
-        first = [e for e in low if abs(e['on'] - c.start) < EPS]
+        first = [e for e in low if abs(e['on'] - c.start) < EPS and e['kind'] != 'written']
         if len(first) == 2 and first[1 if first[1]['pitch'] > first[0]['pitch'] else 0]['pitch'] % 12 not in needs | {
             c.bass
         }:
@@ -1760,6 +1837,8 @@ class Engine:
         for row in f.rows:  # what takes a place over says so before anything is laid there
             self.row = row
             pieces.reserve(self, row)
+        for row in f.rows:
+            idea.reserve(self, row)
         mark = len(self.ev)
         self.play_tune()
         for e in self.ev[mark:]:
@@ -1811,6 +1890,8 @@ class Engine:
                     for e in self.ev:
                         if e.get('card') == 'drum_fill' and e['hand'] == 'L':
                             e.setdefault('tech', 'card:drum_fill')
+                idea.play(self, row)
+                left.together(self, row)
         if hasattr(self.level, 'settings'):  # the hits' left half, paired with what the left hand plays
             from . import borrow
 
@@ -1833,6 +1914,7 @@ class Engine:
             mark = len(self.ev)
             pieces.written(self, row)
             self.tag(mark, 'written')
+        self.to_write = []
         if not getattr(self, 'trial', False):
             mark = len(self.ev)
             self.breaths()
@@ -1847,6 +1929,7 @@ class Engine:
             self._no_new_ninths(snap)
             self.tag(mark, 'complete')
             self.ev.sort(key=lambda e: (e['on'], e['pitch']))
+            pieces.unplayed(self)
         return out
 
     def _no_new_ninths(self, snap):
@@ -1891,10 +1974,12 @@ class Engine:
                 'octave_run',
                 'hand_over_hand',
                 'ladder',
+                *idea.KEPT,
             ):
                 continue
             mine = [e for e in self.ev if e.get('run') == x['run'] and e['kind'] == 'run']
-            if not check('fill', x['played'], mine, {}):
+            # (an idea with a note missing is another one)
+            if len(mine) < x.get('laid', 0) or not check('fill', x['played'], mine, {}):
                 self._take_away(mine)
                 # its span stays on record: the left hand left it, and a fault there is the fill's to answer (the repair
                 # takes the fill away first)
@@ -1912,7 +1997,7 @@ class Engine:
             # its own notes and the row's tune notes, as the arrangement's list reads them
             mine = [e for e in self.ev if e['row'] == row.n and e.get('tech') in (f'tune:{how}', 'tune')]
             if not check('tune', how, mine, self._ctx(row)):
-                kinds, hand, instead = TEXTURE[how]
+                kinds, hand, instead = TEXTURE[how] if how != 'ripple' else (*TEXTURE[how][:2], self.under_it(row))
                 self._take_away([e for e in mine if e['kind'] in kinds and e['hand'] == hand])
                 for e in mine:  # what is left of it is of the setting it became (octaves read as cut down)
                     e['tech'] = 'tune' if e['tech'] == 'tune' else f'tune:{instead}'

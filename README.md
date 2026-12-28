@@ -24,32 +24,41 @@
 
 <p align="center"><strong>Your song for solo piano, from plain to florid.</strong></p>
 
-In short: piano-paraphrase is an [Agent Skill](https://agentskills.io) that arranges your song for solo piano. Give it a tune with its chords and a setting, from 1, the easiest, to 5, for a concert pianist's hands. It arranges the whole song for two hands and writes a score, a MIDI file and a report in plain words.
+piano-paraphrase arranges your song for solo piano. It is a plugin of [music-skill](https://github.com/owoevan-dev/music-skill), and also works on its own as an [agent skill](https://agentskills.io); you need music-skill only to turn a version into sound.
+
+Give it a tune with its chords and a setting, from 1, the easiest, to 5, the hardest. It arranges the whole song for two hands and writes a score, a MIDI file and a report in plain words. It is fast: each song on this page took under ten seconds on our computer.
 
 Every note comes from rules you can read: no audio model, no neural network, and the same song, settings and seed give the same notes. Behind the notes stands a plan, one row a phrase. Don't like a passage? Change its row and play it again.
 
-It works on its own or as a plugin of [music-skill](https://github.com/owoevan-dev/music-skill); you need music-skill only to turn a version into sound. It does not arrange as well as Claude Opus writing the notes itself, but it is fast: each song on this page took under a minute.
-
 > **Experimental until 1.0.** The options, the plan's format and the notes a setting gives may still change, so keep the files of a version you like. The checks hold a score to measured limits of the hand, but they do not replace a pianist: try it at the piano before you teach, perform or print it.
 
-https://github.com/user-attachments/assets/5cadb875-a290-4b72-96e5-8a15ac5b5638
+https://github.com/user-attachments/assets/292e7509-c865-43c6-911a-1569b7e3efc1
 
-<p align="center">The whole of Noon Comes Down the Canyon, indie rock and folk-pop for a band, at setting 5<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/noon-comes-down-the-canyon-5.mp3">MP3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">score</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/noon-comes-down-the-canyon.mp3">the original</a></sub></p>
+<p align="center">The whole of Noon Comes Down the Canyon, indie rock and folk-pop for a band, at setting 5<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-5.mp3">MP3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">score</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/noon-comes-down-the-canyon.mp3">the original</a></sub></p>
 
 ## One setting, or four
 
 A setting from 1 to 5 is the quick way. Here are four bars of the same song at 1, 3 and 5:
 
-https://github.com/user-attachments/assets/0655cb86-ad98-4aaf-8183-e696b66f4a27
+https://github.com/user-attachments/assets/2fdecf15-ffd2-4dad-af3d-6a1fd4c24226
 
-<p align="center"><sub>Whole versions (MP3): <a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/noon-comes-down-the-canyon-1.mp3">1</a> · <a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/noon-comes-down-the-canyon-3.mp3">3</a> · <a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/noon-comes-down-the-canyon-5.mp3">5</a> &nbsp;|&nbsp; Scores: <a href="examples/noon-comes-down-the-canyon/setting-1/arrangement.pdf">1</a> · <a href="examples/noon-comes-down-the-canyon/setting-3/arrangement.pdf">3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">5</a></sub></p>
+<p align="center"><sub>Whole versions (MP3): <a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-1.mp3">1</a> · <a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-3.mp3">3</a> · <a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-5.mp3">5</a> &nbsp;|&nbsp; Scores: <a href="examples/noon-comes-down-the-canyon/setting-1/arrangement.pdf">1</a> · <a href="examples/noon-comes-down-the-canyon/setting-3/arrangement.pdf">3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">5</a></sub></p>
 
 That one number sets four things at once, and each can also be set by itself, from 1 to 5:
 
 - **Difficulty**: how much the hands have to do, how far they reach and how fast they run.
-- **Floridness**: how full and how decorated the texture is.
-- **Freedom**: how much is added to the song: an opening, a run or cadenza into the high point, an ending.
+- **Floridness**: how full both hands are: how far the left hand's figure grows, whether the tune at its strongest comes in single notes, octaves or chords and, above 4, how much the right hand plays between its notes.
+- **Freedom**: how many new bars are added: from 3 an ending; for a tune alone, from 4 an opening too, and at 5 a passage in between.
 - **Dynamics**: how far apart soft and loud are.
+
+## A design for every song
+
+Before it arranges, it answers four questions about your song and keeps to the answers from beginning to end; the report gives them with their reasons. If you want something else, say so, or settle one yourself:
+
+- **The idea**: a few notes of the tune that come back now and then. They can be the start of the phrase that comes back most, the tune's first notes, or a rhythm the whole song shares.
+- **The left hand**: one figure that grows fuller, one for each kind of section, or the song's own bass.
+- **The strength**: more and more to the end, strong from the start, an early high point before the highest, or less and less from the middle on.
+- **The way into the strongest place**: a stop, a run up into it, or a sudden hush.
 
 ## Listen
 
@@ -57,12 +66,12 @@ Each picture leads to a video of the whole version, its score moving with the mu
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="https://github.com/user-attachments/assets/db0d086f-8393-4c84-a139-24ae590b57ad"><img src="docs/images/while-the-ink-is-still-wet.jpg" alt="While the Ink Is Still Wet: a bar of its score, marked as it plays"></a><br><b><a href="https://github.com/user-attachments/assets/db0d086f-8393-4c84-a139-24ae590b57ad">While the Ink Is Still Wet</a></b><br>the last chorus of a Chinese-style song, from its tune and chords, at setting 3<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/while-the-ink-is-still-wet-3.mp3">MP3</a> · <a href="examples/while-the-ink-is-still-wet/setting-3/arrangement.pdf">score</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-7/while-the-ink-is-still-wet.mp3">the original</a></sub></td>
-<td width="50%" valign="top"><a href="https://github.com/user-attachments/assets/82c4d1d9-7b34-42c8-8780-0f5d18b38373"><img src="docs/images/neon-cloverleaf.jpg" alt="Neon Cloverleaf: a bar of its score, marked as it plays"></a><br><b><a href="https://github.com/user-attachments/assets/82c4d1d9-7b34-42c8-8780-0f5d18b38373">Neon Cloverleaf</a></b><br>synthwave, at setting 3<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/neon-cloverleaf-3.mp3">MP3</a> · <a href="examples/neon-cloverleaf/setting-3/arrangement.pdf">score</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/neon-cloverleaf.mp3">the original</a></sub></td>
+<td width="50%" valign="top"><a href="https://github.com/user-attachments/assets/72de82bf-2dc1-483d-90d3-29a3f5ade4a3"><img src="docs/images/while-the-ink-is-still-wet.jpg" alt="While the Ink Is Still Wet: a bar of its score, marked as it plays"></a><br><b><a href="https://github.com/user-attachments/assets/72de82bf-2dc1-483d-90d3-29a3f5ade4a3">While the Ink Is Still Wet</a></b><br>the last chorus of a Chinese-style song, from its tune and chords, at setting 3<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/while-the-ink-is-still-wet-3.mp3">MP3</a> · <a href="examples/while-the-ink-is-still-wet/setting-3/arrangement.pdf">score</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-7/while-the-ink-is-still-wet.mp3">the original</a></sub></td>
+<td width="50%" valign="top"><a href="https://github.com/user-attachments/assets/6dc26ded-1bd2-4e2c-ae20-5c177b072555"><img src="docs/images/neon-cloverleaf.jpg" alt="Neon Cloverleaf: a bar of its score, marked as it plays"></a><br><b><a href="https://github.com/user-attachments/assets/6dc26ded-1bd2-4e2c-ae20-5c177b072555">Neon Cloverleaf</a></b><br>synthwave, at setting 3<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/neon-cloverleaf-3.mp3">MP3</a> · <a href="examples/neon-cloverleaf/setting-3/arrangement.pdf">score</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/neon-cloverleaf.mp3">the original</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://github.com/user-attachments/assets/6b540c83-4a01-4bd3-8038-69837fc79e97"><img src="docs/images/a-braid-of-three-roads.jpg" alt="A Braid of Three Roads: a bar of its score, marked as it plays"></a><br><b><a href="https://github.com/user-attachments/assets/6b540c83-4a01-4bd3-8038-69837fc79e97">A Braid of Three Roads</a></b><br>a fantasy theme, Celtic in colour, at setting 4<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/a-braid-of-three-roads-4.mp3">MP3</a> · <a href="examples/a-braid-of-three-roads/setting-4/arrangement.pdf">score</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/a-braid-of-three-roads.mp3">the original</a></sub></td>
-<td width="50%" valign="top"><a href="https://github.com/user-attachments/assets/caabe207-1e23-4c37-abf7-d0d0dc9a369a"><img src="docs/images/the-haystack-beacons.jpg" alt="The Haystack Beacons: a bar of its score, marked as it plays"></a><br><b><a href="https://github.com/user-attachments/assets/caabe207-1e23-4c37-abf7-d0d0dc9a369a">The Haystack Beacons</a></b><br>a trailer cue for full orchestra, at setting 5<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/the-haystack-beacons-5.mp3">MP3</a> · <a href="examples/the-haystack-beacons/setting-5/arrangement.pdf">score</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/the-haystack-beacons.mp3">the original</a></sub></td>
+<td width="50%" valign="top"><a href="https://github.com/user-attachments/assets/af0325c7-230d-4ab2-9ae4-06f50eebfaeb"><img src="docs/images/a-braid-of-three-roads.jpg" alt="A Braid of Three Roads: a bar of its score, marked as it plays"></a><br><b><a href="https://github.com/user-attachments/assets/af0325c7-230d-4ab2-9ae4-06f50eebfaeb">A Braid of Three Roads</a></b><br>a fantasy theme, Celtic in colour, at setting 4<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/a-braid-of-three-roads-4.mp3">MP3</a> · <a href="examples/a-braid-of-three-roads/setting-4/arrangement.pdf">score</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/a-braid-of-three-roads.mp3">the original</a></sub></td>
+<td width="50%" valign="top"><a href="https://github.com/user-attachments/assets/e635d653-9bfd-4716-b5e2-32b6190ac4dc"><img src="docs/images/the-haystack-beacons.jpg" alt="The Haystack Beacons: a bar of its score, marked as it plays"></a><br><b><a href="https://github.com/user-attachments/assets/e635d653-9bfd-4716-b5e2-32b6190ac4dc">The Haystack Beacons</a></b><br>a trailer cue for full orchestra, at setting 5<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/the-haystack-beacons-5.mp3">MP3</a> · <a href="examples/the-haystack-beacons/setting-5/arrangement.pdf">score</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/the-haystack-beacons.mp3">the original</a></sub></td>
 </tr>
 </table>
 
@@ -73,8 +82,8 @@ Each version is what one command wrote: no row of its plan and no note was chang
 - **Reads** lead sheets, MusicXML, MIDI and [music-skill](https://github.com/owoevan-dev/music-skill) projects: notes, not recordings.
 - **Writes** a score with dynamics, pedal, slurs, chord symbols and fingering, for MuseScore or another notation program, and a MIDI file of the two hands.
 - **Fits the player**: what does not fit the chosen setting's hands is left out, the least important note first; the tune and a chord's bass stay.
-- **Takes in the band**: the song's own drums, bass, rhythm chords and second lines go into the piano too, more of them the higher the setting.
-- **Follows your wishes**: the second verse quieter, octaves at the high point, a rock left hand in the chorus. A phrase you like can be locked.
+- **Takes in the band**: the line of the song's bass, the parts that sing with the tune, and what another instrument plays while the tune rests go into the piano too, more of them the higher the setting. The others are left out, and the report says so.
+- **Follows your wishes**: the second verse quieter, a stop before the high point, octaves at the high point, a rock left hand in the chorus. A phrase you like can be locked.
 - **Checks its work**: the tune kept and in front, the reach, a clear low register, no clashes with the tune, a clean pedal. A fault is shown with its bars and what to change.
 - **Runs** as an agent skill, by hand, or as a plugin of music-skill.
 
@@ -93,6 +102,8 @@ Each version is what one command wrote: no row of its plan and no note was chang
    > Arrange song.mid for solo piano, for an intermediate player.
 
    > Make the second verse quieter, and keep the last chorus as it is.
+
+   > Stop before the high point, and give each kind of section another left hand.
 3. **Open the score**, `arrangement.musicxml`, in MuseScore or another notation program, or the MIDI file in a DAW.
 
 ## How it works
@@ -107,15 +118,14 @@ Each version is what one command wrote: no row of its plan and no note was chang
 <details>
 <summary><b>The steps in detail</b></summary>
 
-- **A plan first.** One row a phrase: how the tune is set (single notes, sixths, octaves, chords, locked hands...), what the left hand does (a held
-  chord, an Alberti bass, a walking bass, stride...), the runs between notes, how the row leads into the next, loudness, time and pedal, and the
-  reason for each choice in words.
+- **A design, then a plan.** It answers the four questions above, then writes the plan, one row a phrase: how the tune is set (single notes, octaves, chords),
+  what the left hand does, where the idea comes back, how the row leads into the next, loudness, time and pedal, and the reason for each choice in words.
 - **Notes a pianist can play.** A model of the hand (reach, speed, how long a key must stay down) decides what fits at the chosen setting; what does
   not fit is left out, the least important note first. The tune and a chord's bass never go; a leap of the tune
   that is faster than the setting's hand stays too, and the report counts it.
 - **Checks.** The tune kept and heard, reach, one key one note, no unwanted silence, a clear low register, no clashes with the tune, every chord's
   defining tones (and, for jazz chords, every written tension), the tune in front, a clean pedal. A fault is shown with its bars and what to change.
-- **70 techniques**, each with its own card: the meters, settings and tempi it is made for, where it comes from, and the pattern that must be in the
+- **81 techniques**, each with its own card: the meters, settings and tempi it is made for, where it comes from, and the pattern that must be in the
   final notes for it to count.
 
 </details>
@@ -136,6 +146,8 @@ It runs wherever your agent can run Python 3.10 or newer, and needs nothing else
 /plugin install piano-paraphrase@piano-paraphrase
 ```
 
+To update: in `/plugin`, open it on the Installed tab and choose **Update now**, or run `claude plugin update piano-paraphrase@piano-paraphrase` in a shell.
+
 **Codex CLI**:
 
 ```
@@ -143,7 +155,9 @@ codex plugin marketplace add owoevan-dev/piano-paraphrase
 codex plugin add piano-paraphrase@piano-paraphrase
 ```
 
-**Other agents**: `npx skills add owoevan-dev/piano-paraphrase`, or copy the folder `skills/piano-paraphrase` into your agent's skills folder (Claude Code's is `~/.claude/skills/`, Codex's `~/.codex/skills/`).
+To update: `codex plugin marketplace upgrade piano-paraphrase`, then `codex plugin add piano-paraphrase@piano-paraphrase` again.
+
+**Other agents**: `npx skills add owoevan-dev/piano-paraphrase` (to update, `npx skills update`), or copy the folder `skills/piano-paraphrase` into your agent's skills folder (Claude Code's is `~/.claude/skills/`, Codex's `~/.codex/skills/`).
 
 **As a plugin of music-skill** (0.18 or newer), to run it on a music-skill project. A plugin of this kind runs with your own rights, so music-skill enables it only with `--code`:
 
@@ -168,23 +182,35 @@ The usual way is **automatic first, then adjust**. With the example that comes i
 
 ```text
 python <skill folder>/scripts/piano.py auto  <skill folder>/examples/ink.lead.txt 3 out1
-        a plan, its notes, the files and the report (read out1/report.txt, then out1/plan.json)
-python <skill folder>/scripts/piano.py build <song> out1/plan.json out2
+        a design, a plan, its notes, the files and the report (read out1/report.txt, then out1/plan.json)
+python <skill folder>/scripts/piano.py auto  <song> 3 out2 --arrival=stop --left=sections
+        what you settle is yours, the song answers the rest
+python <skill folder>/scripts/piano.py build <song> out1/plan.json out3
         the plan as you changed it, played again, every row as written (a technique the hands cannot keep there gives way, and the report says so)
-python <skill folder>/scripts/piano.py auto  <song> 3 out3 --plan=out1/plan.json --seed=2
+python <skill folder>/scripts/piano.py auto  <song> 3 out4 --plan=out1/plan.json
         a new automatic plan that keeps the rows you marked "lock": true
 ```
 
+The four questions have these answers:
+
+- `--idea=`: `returning`, the start of the phrase that comes back most, often the chorus; `first`, the tune's first notes; `rhythm`, the rhythm many of its bars share.
+- `--left=`: `grow`, one figure that grows fuller; `sections`, one for each kind of section; `bass`, the song's own bass, with chords on the back beats.
+- `--shape=` (the strength): `rise`, more and more to the end; `full`, strong from the start; `two`, an early high point, a quiet stretch, then the highest; `thin`, less and less from the middle on.
+- `--arrival=` (the way into the strongest place): `stop`, the music stands still for a moment; `push`, it runs up into it; `hush`, it drops to almost nothing first.
+
+An answer the song cannot give is refused, with those it can. To hear the song arranged another way, add `--seed=2`, `--seed=3` and so on: each takes the song's next set of answers.
+
 A row may ask only for what its technique's card allows at the plan's setting (`floridness`, 1 to 5, at the top of plan.json), in the row's meter
 and at its tempo; anything else is refused before a note is played, with what the row allows instead. For a technique of a higher setting, raise
-`floridness`. Where the plan also has `settings` (a song with other parts than the tune, or any of the four settings below), raise `settings.floridness` with it; the hands are then
-`settings.difficulty`'s, and a piece that adds bars (an opening, a cadenza, an ending) goes by `settings.freedom`.
+`floridness` and `settings.floridness` together; the hands are `settings.difficulty`'s, and a piece that adds bars (an opening, a passage, an ending) goes by `settings.freedom`.
 
-The automatic plan chooses the form too: a tune that comes alone (one part) and lasts under 75 seconds is played two or three times, plainly first and
-strongest last, and a plan may add an opening, a run or a cadenza into the high point, and an ending; the report's `form:` line gives the song's
-bars in the order played. In plan.json you may remove a row (its bars are then not played there; the report names bars that no row plays any more) or add one.
+The automatic plan chooses the form too: a tune that comes alone (one part) and lasts under 75 seconds is played two or three times, its strength as answered above.
+A song that stops at its strongest gets an ending from 3 on; a tune alone also gets an opening from 4, and from 5 a passage before each time it is played again. All these new bars are made of the song's
+idea. The report's `form:` line gives the song's bars in the order played. In plan.json you may remove a row (its bars are then not played there; the report names bars that no row plays any more) or add one.
 
-Every version goes into a new folder: one that already holds a version is never written over. `lock` is for `auto --plan`; a locked row is
+To write a few bars yourself: `piano.py bars out1 5 6 --as=write` prints bars 5 and 6 in a short form that you can change; put it into `write` in that row of the plan and play it with `build`.
+
+Every version goes into a new folder: one that already holds a version is never written over. `auto --plan` starts from the earlier plan: its four answers and the strength of each row stay, unless you settle one anew or add `--seed` (then those nobody had settled become the next set). `lock` is for `auto --plan`; a locked row is
 found again by its bars and by which time those bars come (a song played twice has two rows of the same bars). A locked row the new plan has no
 place for is refused, with the row named. Where the song has other parts, a locked row keeps the ones it took, in `build` too.
 
@@ -267,54 +293,55 @@ E9sus4 E7@3     | r/.5 A5/.5 F#5/.5 E5/.5 C#5/.5 B4/1
 <details>
 <summary><b>Settings</b></summary>
 
-- **1, the easiest**: a note or two at a time, slow moves, in places three notes against two. The tune alone or with thirds, sixths or octaves, a held or gently broken chord under it.
-- **2, an early intermediate's hands**: thirds and sixths, simple broken chords, a few short runs.
-- **3, a good amateur's**: octaves and chords in the tune, Alberti, nocturne and walking basses, runs and joins.
-- **4, an advanced player's**: locked hands, octave runs, hands in turn across the keyboard, a cadenza.
-- **5, a concert pianist's**: layered and hammered textures, the tune in the middle, big set pieces.
+- **1, the easiest**: the tune in single notes; the left hand opens each chord in three strokes. It still moves over more than a tenth, so this is not easy for a beginner.
+- **2, an early intermediate's hands**: the tune in single notes, in places with one more note under it; the left hand opens each chord in four strokes.
+- **3, a good amateur's**: octaves where the tune is strong, running eighths in the left hand.
+- **4, an advanced player's**: sixteenths in the left hand at its fullest (eighths in a quick song), over about three octaves.
+- **5, the hardest**: but for the quiet places, the right hand plays on between the tune's notes too, up to sixteenths; the tune in chords at the strongest place, and octaves in the bass.
 
-A technique's card says from which setting it is played; some begin lower than the line where they are named here (hammered chords at 4, the tune in
-the middle from 2, locked hands from 3).
+That is what it arranges by itself. The other techniques come by a wish, or by changing a row of the plan: 18 settings of the tune, 29 left-hand figures, 12 runs, 11 joins and 11 set pieces, from a plain
+held chord to locked hands, stride and a cadenza. Each technique's card says from which setting it is played.
 
 **The song's own parts, and four settings instead of one**
 
 A song with other parts than the tune (a music-production project, MusicXML or MIDI with a band) is arranged with them by default. It reads
 every part in every section and row (a doubling of the tune, a second line, chords in a rhythm, held chords, a figuration, a riff, a line of
-its own, the bass, the drums' kicks, snares, fills and hits) and the piano takes them in, each from its own setting: the left hand keeps the figure
-the plan chose and fills it with the song's own drums, bass, figuration or held chords; the right hand doubles the tune in octaves where a part doubles it,
-strums in the guitar's rhythm under the tune, plays the second line or the counter-line, and the drums' hits and fills. Every note taken from a
-part names it in arrangement.json (the drum kit as `drums`), and, where it stands for one of that part's notes, the note. `--parts=none` takes none of these parts in: the song's bass line and drums only guide the left hand then (the chords' basses, and the figures `line` and `kit`);
+its own, the bass, the drums' kicks, snares, fills and hits) and takes in what the two hands have room for: where the left hand goes with the bass, it plays the
+song's bass line, its chords where the snare falls; from 2 on, octaves where a part doubles the tune; from 3 on, what another instrument plays while the tune rests, in place of the idea.
+The others are left out, and the report says so; a row's `parts.set` in the plan asks for any of them. Every note taken from a
+part names it in arrangement.json (the drum kit as `drums`), and, where it stands for one of that part's notes, the note. `--parts=none` takes none of these parts in: the song's bass line and drums only guide the left hand then;
 `--parts=double,comp,drums,bass,counter` (any of them) takes only those. A MIDI file that was
 played in or humanised is arranged as it was meant: every note at the sixteenth or eighth triplet near it, a freer one at its own time.
 
 ```text
-python <skill folder>/scripts/piano.py auto  <song> out4                       every setting estimated from the song, each with its reason
-python <skill folder>/scripts/piano.py auto  <song> 3 out5 --difficulty=2       setting 3, but easier on the hands
-python <skill folder>/scripts/piano.py auto  <song> out6 --preset=5 --form=own  the fullest, in the song's own form (nothing added)
+python <skill folder>/scripts/piano.py auto  <song> out5                       every setting estimated from the song, each with its reason
+python <skill folder>/scripts/piano.py auto  <song> 3 out6 --difficulty=2       setting 3, but easier on the hands
+python <skill folder>/scripts/piano.py auto  <song> out7 --preset=5 --form=own  the fullest, in the song's own form (nothing added)
 ```
 
 Each of the four goes from 1.0 to 5.0:
 
-- `--difficulty`: the hands' work: the hand model's speed and reach, the runs' rates.
-- `--floridness`: the texture: which cards and textures, how bright.
-- `--freedom`: what is added: an opening, a run or cadenza into the high point, a tag, an ending, the tune's call heard again.
-- `--arc`: the dynamics: how wide the loudness goes, and the quiet place.
+- `--difficulty`: the hands' work: the hand model's speed and reach.
+- `--floridness`: how full both hands are: how far the left hand's figure grows, whether the tune comes in single notes, octaves or chords and, above 4, how much the right hand plays between its notes.
+- `--freedom`: how many new bars are added: an ending from 3; for a tune alone, an opening from 4, and from 5 a passage before each time it is played again.
+- `--arc`: how wide the loudness goes.
 
-`--preset=3` sets all four, and so does a plain `3` in a song with other parts. A tune alone (or a song with `--parts=none`) is arranged by a plain `3` as one setting, unless an option of this
-section comes with it; for a tune alone, an earlier plan that has `settings` does the same. A slider named on its own wins; with no setting and no `--preset`, one not named is estimated from the song. Also
+`--preset=3` sets all four to 3, and so does a plain `3`. A slider named on its own wins; with no setting and no `--preset`, one not named is estimated from the song. Also
 `--hand=octave|ninth|tenth` (the widest chord a hand strikes), `--form=own` (the song's own form once: nothing added, a short tune not played again)
 and `--colour=on` (where the section with the most rows comes again, at most two of its cadences with a tritone substitute or the minor iv, if the tune fits; off by
 default). The report says each setting and its reason, a line a section and a line a row of what each part does there, and any place
-that is still too much for one hand. Two chord strokes of one hand are kept apart by the time the arm needs at the chosen difficulty. Where `--floridness` asks for more than
-hands at that `--difficulty` can hold in this song, or where a lower value gives those hands more notes, it gives way by half steps, at most down to the difficulty's value (by half a step at most where it is under the difficulty). The report says which value
-was played and why.
+that is still too much for one hand. Two chord strokes of one hand are kept apart by the time the arm needs at the chosen difficulty. What hands of that difficulty
+cannot play in a row gives way to something simpler, and the report says so in that row's line.
+
+**The way of 0.1**: `--design=off` asks no questions and chooses each row's techniques from all there are; a song with a band then takes from half a minute to several minutes, now and then ten or more. A plan
+that 0.1 made can still be played with `build`.
 
 </details>
 
 <details>
 <summary><b>Limits</b></summary>
 
-- It keeps the tune, note for note; it does not compose a new one. (Notes too short to be meant, under 60 ms, may be left out, at most one for every hundred notes of the tune; the report counts them.)
+- It keeps the tune, note for note; it does not compose a new one. An instrument's own ornaments are no notes of the tune and are left out: a score's grace notes, and, in a MIDI file or a music-skill project, the notes under 60 ms that a blown, bowed or sung part (a whistle, a fiddle) strikes straight before another; a piano's own quick notes stay. Of other notes as short, at most one in every hundred is left out. The report counts both.
 - It cannot tell whether a version is beautiful. The checks find what a pianist could not play or a listener would hear as a mistake; listening
   decides the rest.
 - A file needs a tune and something to take chords from (chord symbols, a chord track, or notes to recognise chords in); otherwise it is refused, and
@@ -335,7 +362,7 @@ was played and why.
   chord go earlier inside a bar, the score may write it as long as the others; and any note may be
   written up to half a beat longer than it sounds.
 - It makes no sound by itself: music-skill renders its versions.
-- A tune alone takes a few seconds. A song of four or five minutes with a band takes from half a minute to several minutes, and now and then ten or more.
+- A tune alone takes a second or two; a song of four or five minutes with a band takes from a few seconds to half a minute, longer on a slow computer.
 - Meters: its techniques are verified in 58 meters (every grouping of five to twelve eighths in twos and threes, 5/4 and 7/4 in every grouping,
   and 2/4, 3/4, 4/4, 6/4, 2/2 and 3/8); in another meter, such as 13/8, the tune is played alone over held chords.
 - Errors go to the screen as `ERROR: ...` with exit code 2; a version with a hard fault is still written and reported, with exit code 1. `doctor`
@@ -349,4 +376,4 @@ Bug reports and listening notes are welcome as [issues](https://github.com/owoev
 
 ## Licence
 
-The code is [MIT](LICENSE). The techniques come from our own piano pieces and from the literature (cited on each card). Some of the checks' limits (how long the tune may wait at a join, how long a clash may ring, how alike two arrangements may be) and what tells the tune of a piano part from its accompaniment were measured in public-domain scores (CC BY 4.0 editions, credited in [CREDITS.md](skills/piano-paraphrase/CREDITS.md)); no note or figure of them is used in an arrangement. piano-paraphrase adds no credit or licence condition to the music you make with it. A song by someone else keeps its own terms, in the arrangement too.
+The code is [MIT](LICENSE). The techniques come from our own piano pieces and from the literature (cited on each card). Some of the checks' limits (how long the tune may wait at a join, how long a clash may ring, how alike two arrangements may be), how often a song's idea comes back, and what tells the tune of a piano part from its accompaniment were measured in public-domain scores (CC BY 4.0 editions, credited in [CREDITS.md](skills/piano-paraphrase/CREDITS.md)); no note or figure of them is used in an arrangement. piano-paraphrase adds no credit or licence condition to the music you make with it. A song by someone else keeps its own terms, in the arrangement too.

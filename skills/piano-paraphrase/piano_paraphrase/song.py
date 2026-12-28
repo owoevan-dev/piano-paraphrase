@@ -9,7 +9,7 @@ import bisect
 import collections
 import json
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from . import swing
@@ -213,6 +213,55 @@ def strokes(notes):
     for n in notes:
         at[round(n.on, 4)].append(n)
     return [(on, sorted(at[on], key=lambda n: -n.pitch)) for on in sorted(at)]
+
+
+SHORTEST = 0.06  # seconds: what sounds for less is no note of its own, to the hand or to the ear
+FLICKS = 3  # strokes: a longer row of such notes is a run, no ornament
+# the General MIDI programs of what is bowed (a fiddle's too, 110), sung (52 to 54) or blown
+BOWED_OR_BLOWN = {*range(40, 45), *range(48, 55), *range(56, 80), 109, 110, 111}
+
+
+def on_the_beat(begins, on):
+    """Whether an ornament takes its note's place and the note comes late, as notation programs play a mordent; else it
+    comes before the note's place, as most are played. The coarsest division of the quarter that only one of the two
+    falls on decides (both counted from the bar's start)."""
+    for parts in (1, 2, 3, 4, 6, 8):
+        first, note = (abs(x - round(x * parts) / parts) < 0.01 for x in (begins, on))
+        if first != note:
+            return first
+    return False
+
+
+def without_ornaments(notes, sec, bar_at):
+    """The notes of an instrument that is BOWED_OR_BLOWN without its own ornaments, and these: up to FLICKS strokes in a
+    row, each under SHORTEST, straight before a note that is not. A whistle's cut and a fiddle's roll are how such an
+    instrument begins a note, their pitch hardly heard (G. Larsen, "Ornamentation and Its Notation"). A piano begins
+    every note with a stroke already, and there each of them would be one more note, as loud as the tune. The time they
+    took goes back to the note they took it from."""
+    kept, row, ornaments = [], [], []  # strokes; `row`: the short ones since the last kept
+    every = [struck for _, struck in strokes(notes)]
+    for struck, after in zip(every, [*every[1:], None]):
+        on = struck[0].on
+        lasts = max(sec(n.end) for n in struck) - sec(on)
+        if lasts < SHORTEST and after and sec(after[0].on) - sec(on) < SHORTEST:
+            row.append(struck)
+            continue
+        if 0 < len(row) <= FLICKS and lasts >= SHORTEST:
+            begins = row[0][0].on
+            start, took = bar_at(on).start, on - begins
+            if on_the_beat(begins - start, on - start):
+                struck = [replace(n, on=begins, dur=round(n.dur + took, 6)) for n in struck]
+            elif kept:
+                kept[-1] = [
+                    replace(n, dur=round(n.dur + took, 6)) if abs(sec(n.end) - sec(begins)) < SHORTEST else n
+                    for n in kept[-1]
+                ]
+            ornaments += row
+        else:
+            kept += row
+        kept.append(struck)
+        row = []
+    return sorted((n for struck in kept for n in struck), key=lambda n: (n.on, n.pitch)), sum(ornaments, [])
 
 
 def texture(notes):
@@ -440,6 +489,14 @@ class Song:
             ]
             for t in project['tracks']
         }
+        # {part: its instrument's own ornaments, left out of its notes}. A piano, a harp or a guitar strikes its crushed
+        # notes too: they stay. So does all that a sheet or a score writes out, whose readers name no instrument: a score
+        # has a sign of its own for an ornament.
+        self.ornaments = {}
+        for t in project['tracks']:
+            if t.get('program') in BOWED_OR_BLOWN and not t.get('drums'):
+                p = t['id']
+                self.notes[p], self.ornaments[p] = without_ornaments(self.notes[p], self.seconds, self.bar_at)
         # a note's id is its own only inside its part
         self.raw = {(t['id'], n['id']): n for t in project['tracks'] for n in t['notes']}
         self.plan = project.get('plan') or {}
@@ -653,8 +710,18 @@ class Song:
                     f'{len(below)} of the {len(struck)} notes of {p} are struck while a higher one of it, twice as long, sounds on '
                     f'(bars {", ".join(f"{x}-{y}" if x != y else str(x) for x, y in bars)})'
                 )
+        ornaments = {p: len(ns) for p, ns in self.ornaments.items() if ns}
         out = {
             'the tune': tune + self._asked(arr),
+            **(
+                {
+                    'ornaments left out': f'{sum(ornaments.values())} notes '
+                    f'({", ".join(f"{p} {n}" for p, n in ornaments.items())}), each under {1000 * SHORTEST:.0f} ms and straight '
+                    'before a longer one; a piano would strike each as a note of its own'
+                }
+                if ornaments
+                else {}
+            ),
             **({'its line': f'{"; ".join(some)}; the others are taken for its accompaniment'} if some else {}),
             **(
                 {

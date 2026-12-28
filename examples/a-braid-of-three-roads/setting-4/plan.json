@@ -24,7 +24,7 @@
    "floridness": 4.0,
    "freedom": 2.0,
    "arc": 3.0,
-   "tune_rate": 7
+   "tune_rate": 6
   },
   "reasons": {
    "difficulty": "preset 4",
@@ -34,18 +34,59 @@
   }
  },
  "seed": 1,
- "character": {
-  "leading": [
-   "singing",
-   "flowing"
-  ],
-  "weights": {
-   "flowing": 0.759,
-   "leaping": 0.262,
-   "driving": 0.392,
-   "singing": 1.0
+ "design": {
+  "schema": "piano-paraphrase/design-1",
+  "idea": {
+   "kind": "returning",
+   "from": [
+    73,
+    1.0
+   ],
+   "to": [
+    75,
+    2.91
+   ],
+   "notes": [
+    [
+     0.0,
+     1.91,
+     "B5"
+    ],
+    [
+     2.0,
+     0.91,
+     "A5"
+    ],
+    [
+     3.0,
+     2.91,
+     "F#5"
+    ],
+    [
+     6.0,
+     1.91,
+     "E5"
+    ]
+   ],
+   "why": "the phrase it comes back to most, 2 times",
+   "by": "song"
   },
-  "kept": "layers"
+  "left": {
+   "kind": "sections",
+   "by": "song",
+   "why": "its sections differ in what the bass does"
+  },
+  "shape": {
+   "kind": "two",
+   "by": "song",
+   "why": "between its first and its last strong phrase it falls to 12%"
+  },
+  "arrival": {
+   "kind": "push",
+   "by": "song",
+   "why": "its tune climbs into the strongest arrival",
+   "row": 13
+  }
  },
  "rows": [
   {
@@ -53,50 +94,39 @@
    "from": 1,
    "to": 4,
    "energy": 0.2,
+   "key": "C",
+   "scale": "C D E G A B",
    "does": "statement",
    "tune": {
     "set": "single",
-    "octave": -1,
-    "inner": 1
+    "octave": 0,
+    "inner": 0
    },
    "left": {
-    "fig": "hold",
-    "low": 38,
-    "octave": true
+    "fig": "grow",
+    "full": 0.2,
+    "groups": [
+     3,
+     3
+    ],
+    "falls": true
    },
    "fill": {
     "kinds": [
-     "echo",
-     "turn",
-     "arpeggio"
-    ],
-    "amount": 0.33
+     "none"
+    ]
    },
    "join": {
-    "kind": "walk"
-   },
-   "dyn": {
-    "from": 60.6,
-    "to": 64.6,
-    "shape": "arch"
+    "kind": "none"
    },
    "time": {
     "feel": "free"
    },
-   "why": "the theme",
-   "occurrence": {
-    "span": [
-     [
-      1,
-      1
-     ],
-     [
-      5,
-      1
-     ]
-    ],
-    "pass": 1,
-    "purpose": "statement"
+   "pedal": "held",
+   "dyn": {
+    "from": 63.63,
+    "to": 67.06,
+    "shape": "grow"
    },
    "parts": {
     "schema": "parts-1",
@@ -206,43 +236,65 @@
       }
      }
     ],
+    "set": {
+     "second": false,
+     "accent": false,
+     "comp": false,
+     "held": false,
+     "figure": false,
+     "riff": false,
+     "counter": false,
+     "hit": false,
+     "drum_fill": false,
+     "left": false
+    },
     "take": [
      {
       "window": 1,
-      "figure": {
-       "part": "harp"
-      },
       "left": {
        "variant": null,
-       "why": "no held chords in the row"
+       "why": "set off in the plan"
       }
      }
     ],
     "for": {
      "left": {
-      "fig": "hold",
-      "low": 38,
-      "octave": true
+      "fig": "grow",
+      "full": 0.2,
+      "groups": [
+       3,
+       3
+      ],
+      "falls": true
      },
      "fill": {
       "kinds": [
-       "echo",
-       "turn",
-       "arpeggio"
-      ],
-      "amount": 0.33
+       "none"
+      ]
      }
     },
     "played": [
      {
-      "window": 1,
-      "figure": {
-       "written": 0,
-       "heard": 0,
-       "of": 23
-      }
+      "window": 1
      }
+    ],
+    "refused": [
+     "figure: set off in the plan"
     ]
+   },
+   "occurrence": {
+    "span": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
    }
   },
   {
@@ -250,43 +302,39 @@
    "from": 5,
    "to": 8,
    "energy": 0.33,
+   "key": "G",
+   "scale": "G A B C C# D E F#",
    "does": "statement",
    "tune": {
-    "set": "ornament",
-    "octave": -1
+    "set": "single",
+    "octave": 0,
+    "inner": 0
    },
    "left": {
-    "fig": "hold",
-    "low": 36,
-    "octave": true
+    "fig": "grow",
+    "full": 0.33,
+    "groups": [
+     3,
+     3
+    ],
+    "falls": true
    },
    "fill": {
     "kinds": [
-     "echo",
-     "turn",
-     "arpeggio"
-    ],
-    "amount": 0.39
+     "none"
+    ]
    },
+   "join": {
+    "kind": "none"
+   },
+   "time": {
+    "feel": "steady"
+   },
+   "pedal": "held",
    "dyn": {
-    "from": 68.02,
-    "to": 72.02,
-    "shape": "arch"
-   },
-   "why": "the theme",
-   "occurrence": {
-    "span": [
-     [
-      5,
-      1
-     ],
-     [
-      9,
-      1
-     ]
-    ],
-    "pass": 1,
-    "purpose": "statement"
+    "from": 71.27,
+    "to": 72.31,
+    "shape": "grow"
    },
    "parts": {
     "schema": "parts-1",
@@ -306,7 +354,7 @@
        "parts": [
         "whistle"
        ],
-       "notes": 14
+       "notes": 12
       },
       "bass": "bass",
       "parts": {
@@ -427,44 +475,65 @@
       }
      }
     ],
+    "set": {
+     "second": false,
+     "accent": false,
+     "comp": false,
+     "held": false,
+     "figure": false,
+     "riff": false,
+     "counter": false,
+     "hit": false,
+     "drum_fill": false,
+     "left": false
+    },
     "take": [
      {
       "window": 1,
-      "figure": {
-       "part": "harp"
-      },
       "left": {
-       "variant": "under",
-       "part": "bass",
-       "why": "no held chords in the row"
+       "variant": null,
+       "why": "set off in the plan"
       }
      }
     ],
     "for": {
      "left": {
-      "fig": "hold",
-      "low": 36,
-      "octave": true
+      "fig": "grow",
+      "full": 0.33,
+      "groups": [
+       3,
+       3
+      ],
+      "falls": true
      },
      "fill": {
       "kinds": [
-       "echo",
-       "turn",
-       "arpeggio"
-      ],
-      "amount": 0.39
+       "none"
+      ]
      }
     },
     "played": [
      {
-      "window": 1,
-      "figure": {
-       "written": 22,
-       "heard": 22,
-       "of": 24
-      }
+      "window": 1
      }
+    ],
+    "refused": [
+     "figure: set off in the plan"
     ]
+   },
+   "occurrence": {
+    "span": [
+     [
+      5,
+      1
+     ],
+     [
+      9,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
    }
   },
   {
@@ -472,43 +541,39 @@
    "from": 9,
    "to": 12,
    "energy": 0.37,
+   "key": "G",
+   "scale": "G A B C C# D E F#",
    "does": "answer",
    "tune": {
-    "set": "ornament",
-    "octave": -1
+    "set": "single",
+    "octave": 0,
+    "inner": 1
    },
    "left": {
-    "fig": "hold",
-    "low": 36,
-    "octave": true
+    "fig": "grow",
+    "full": 0.37,
+    "groups": [
+     3,
+     3
+    ],
+    "falls": true
    },
    "fill": {
     "kinds": [
-     "echo",
-     "arpeggio",
-     "cascade"
-    ],
-    "amount": 0.41
+     "none"
+    ]
    },
+   "join": {
+    "kind": "none"
+   },
+   "time": {
+    "feel": "steady"
+   },
+   "pedal": "held",
    "dyn": {
-    "from": 70.34,
-    "to": 74.34,
-    "shape": "arch"
-   },
-   "why": "the phrase goes on",
-   "occurrence": {
-    "span": [
-     [
-      9,
-      1
-     ],
-     [
-      13,
-      1
-     ]
-    ],
-    "pass": 1,
-    "purpose": "statement"
+    "from": 73.59,
+    "to": 74.62,
+    "shape": "grow"
    },
    "parts": {
     "schema": "parts-1",
@@ -526,10 +591,9 @@
       ],
       "tune": {
        "parts": [
-        "fiddle",
         "whistle"
        ],
-       "notes": 15
+       "notes": 13
       },
       "bass": "bass",
       "parts": {
@@ -665,52 +729,66 @@
       }
      }
     ],
+    "set": {
+     "second": false,
+     "accent": false,
+     "comp": false,
+     "held": false,
+     "figure": false,
+     "riff": false,
+     "counter": false,
+     "hit": false,
+     "drum_fill": false,
+     "left": false
+    },
     "take": [
      {
       "window": 1,
-      "figure": {
-       "part": "harp"
-      },
-      "second": {
-       "part": "cello"
-      },
       "left": {
-       "variant": "under",
-       "part": "bass",
-       "why": "no held chords in the row"
+       "variant": null,
+       "why": "set off in the plan"
       }
      }
     ],
     "for": {
      "left": {
-      "fig": "hold",
-      "low": 36,
-      "octave": true
+      "fig": "grow",
+      "full": 0.37,
+      "groups": [
+       3,
+       3
+      ],
+      "falls": true
      },
      "fill": {
       "kinds": [
-       "echo",
-       "arpeggio",
-       "cascade"
-      ],
-      "amount": 0.41
+       "none"
+      ]
      }
     },
     "played": [
      {
-      "window": 1,
-      "figure": {
-       "written": 22,
-       "heard": 22,
-       "of": 24
-      },
-      "second": {
-       "written": 1,
-       "heard": 1,
-       "of": 6
-      }
+      "window": 1
      }
+    ],
+    "refused": [
+     "figure: set off in the plan",
+     "second: set off in the plan"
     ]
+   },
+   "occurrence": {
+    "span": [
+     [
+      9,
+      1
+     ],
+     [
+      13,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
    }
   },
   {
@@ -718,42 +796,39 @@
    "from": 13,
    "to": 16,
    "energy": 0.41,
+   "key": "G",
+   "scale": "G A B C C# D E F#",
    "does": "answer",
    "tune": {
-    "set": "ornament",
-    "octave": 0
+    "set": "single",
+    "octave": 0,
+    "inner": 1
    },
    "left": {
-    "fig": "pedal_line",
-    "low": 35
+    "fig": "grow",
+    "full": 0.41,
+    "groups": [
+     3,
+     3
+    ],
+    "falls": true
    },
    "fill": {
     "kinds": [
-     "echo",
-     "arpeggio",
-     "cascade"
-    ],
-    "amount": 0.43
+     "none"
+    ]
    },
+   "join": {
+    "kind": "none"
+   },
+   "time": {
+    "feel": "steady"
+   },
+   "pedal": "held",
    "dyn": {
-    "from": 72.66,
-    "to": 76.66,
-    "shape": "arch"
-   },
-   "why": "the phrase goes on; kept from last time: setting; new: left hand, octave",
-   "occurrence": {
-    "span": [
-     [
-      13,
-      1
-     ],
-     [
-      17,
-      1
-     ]
-    ],
-    "pass": 1,
-    "purpose": "statement"
+    "from": 75.88,
+    "to": 76.91,
+    "shape": "grow"
    },
    "parts": {
     "schema": "parts-1",
@@ -773,7 +848,7 @@
        "parts": [
         "fiddle"
        ],
-       "notes": 20
+       "notes": 16
       },
       "bass": "bass",
       "parts": {
@@ -948,50 +1023,66 @@
       }
      }
     ],
+    "set": {
+     "second": false,
+     "accent": false,
+     "comp": false,
+     "held": false,
+     "figure": false,
+     "riff": false,
+     "counter": false,
+     "hit": false,
+     "drum_fill": false,
+     "left": false
+    },
     "take": [
      {
       "window": 1,
-      "comp": {
-       "part": "strum"
-      },
-      "second": {
-       "part": "harp"
-      },
       "left": {
-       "variant": "bass",
-       "part": "bass"
+       "variant": null,
+       "why": "set off in the plan"
       }
      }
     ],
     "for": {
      "left": {
-      "fig": "pedal_line",
-      "low": 35
+      "fig": "grow",
+      "full": 0.41,
+      "groups": [
+       3,
+       3
+      ],
+      "falls": true
      },
      "fill": {
       "kinds": [
-       "echo",
-       "arpeggio",
-       "cascade"
-      ],
-      "amount": 0.43
+       "none"
+      ]
      }
     },
     "played": [
      {
-      "window": 1,
-      "comp": {
-       "written": 14,
-       "heard": 14,
-       "of": 17
-      },
-      "second": {
-       "written": 4,
-       "heard": 4,
-       "of": 14
-      }
+      "window": 1
      }
+    ],
+    "refused": [
+     "comp: set off in the plan",
+     "second: set off in the plan"
     ]
+   },
+   "occurrence": {
+    "span": [
+     [
+      13,
+      1
+     ],
+     [
+      17,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
    }
   },
   {
@@ -999,42 +1090,46 @@
    "from": 17,
    "to": 20,
    "energy": 0.45,
+   "key": "G",
+   "scale": "G A B C C# D E F#",
    "does": "answer",
    "tune": {
-    "set": "ornament",
-    "octave": 0
+    "set": "single",
+    "octave": 1,
+    "inner": 1
    },
    "left": {
-    "fig": "pedal_line",
-    "low": 35
+    "fig": "grow",
+    "full": 0.45,
+    "groups": [
+     3,
+     3
+    ],
+    "falls": true
    },
    "fill": {
     "kinds": [
-     "echo",
-     "arpeggio",
-     "cascade"
+     "answer"
     ],
-    "amount": 0.45
-   },
-   "dyn": {
-    "from": 74.98,
-    "to": 78.98,
-    "shape": "arch"
-   },
-   "why": "the phrase goes on; kept from last time: setting; new: left hand, octave",
-   "occurrence": {
-    "span": [
+    "at": [
      [
-      17,
-      1
-     ],
-     [
-      21,
-      1
+      20,
+      2.0
      ]
     ],
-    "pass": 1,
-    "purpose": "statement"
+    "part": "whistle"
+   },
+   "join": {
+    "kind": "none"
+   },
+   "time": {
+    "feel": "steady"
+   },
+   "pedal": "held",
+   "dyn": {
+    "from": 78.16,
+    "to": 75.16,
+    "shape": "fade"
    },
    "parts": {
     "schema": "parts-1",
@@ -1054,7 +1149,7 @@
        "parts": [
         "fiddle"
        ],
-       "notes": 14
+       "notes": 13
       },
       "bass": "bass",
       "parts": {
@@ -1263,57 +1358,73 @@
       }
      }
     ],
+    "set": {
+     "second": false,
+     "accent": false,
+     "comp": false,
+     "held": false,
+     "figure": false,
+     "riff": false,
+     "counter": false,
+     "hit": false,
+     "drum_fill": false,
+     "left": false
+    },
     "take": [
      {
       "window": 1,
-      "drum_fill": {
-       "part": "drums"
-      },
-      "comp": {
-       "part": "strum"
-      },
-      "second": {
-       "part": "harp"
-      },
       "left": {
-       "variant": "bass",
-       "part": "bass"
+       "variant": null,
+       "why": "set off in the plan"
       }
      }
     ],
     "for": {
      "left": {
-      "fig": "pedal_line",
-      "low": 35
+      "fig": "grow",
+      "full": 0.45,
+      "groups": [
+       3,
+       3
+      ],
+      "falls": true
      },
      "fill": {
       "kinds": [
-       "echo",
-       "arpeggio",
-       "cascade"
+       "answer"
       ],
-      "amount": 0.45
+      "at": [
+       [
+        20,
+        2.0
+       ]
+      ],
+      "part": "whistle"
      }
     },
     "played": [
      {
-      "window": 1,
-      "drum_fill": {
-       "written": 1,
-       "of": 1
-      },
-      "comp": {
-       "written": 10,
-       "heard": 10,
-       "of": 17
-      },
-      "second": {
-       "written": 3,
-       "heard": 3,
-       "of": 15
-      }
+      "window": 1
      }
+    ],
+    "refused": [
+     "comp: set off in the plan",
+     "second: set off in the plan"
     ]
+   },
+   "occurrence": {
+    "span": [
+     [
+      17,
+      1
+     ],
+     [
+      21,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
    }
   },
   {
@@ -1321,43 +1432,39 @@
    "from": 21,
    "to": 24,
    "energy": 0.43,
+   "key": "D",
+   "scale": "D E F F# G A A# B C C#",
    "does": "statement",
    "tune": {
-    "set": "moving_inner",
-    "octave": 0
+    "set": "single",
+    "octave": 0,
+    "inner": 1
    },
    "left": {
-    "fig": "line",
-    "low": 35,
-    "octave": false
+    "fig": "grow",
+    "full": 0.43,
+    "groups": [
+     3,
+     3
+    ],
+    "falls": true
    },
    "fill": {
     "kinds": [
-     "echo",
-     "arpeggio",
-     "cascade"
-    ],
-    "amount": 0.44
+     "none"
+    ]
    },
+   "join": {
+    "kind": "none"
+   },
+   "time": {
+    "feel": "steady"
+   },
+   "pedal": "held",
    "dyn": {
-    "from": 73.82,
-    "to": 77.82,
-    "shape": "arch"
-   },
-   "why": "the theme",
-   "occurrence": {
-    "span": [
-     [
-      21,
-      1
-     ],
-     [
-      25,
-      1
-     ]
-    ],
-    "pass": 1,
-    "purpose": "statement"
+    "from": 77.02,
+    "to": 80.05,
+    "shape": "grow"
    },
    "parts": {
     "schema": "parts-1",
@@ -1378,7 +1485,7 @@
         "fiddle",
         "whistle"
        ],
-       "notes": 18
+       "notes": 16
       },
       "bass": "bass",
       "parts": {
@@ -1602,59 +1709,74 @@
       }
      }
     ],
+    "set": {
+     "second": false,
+     "accent": false,
+     "comp": false,
+     "held": false,
+     "figure": false,
+     "riff": false,
+     "counter": false,
+     "hit": false,
+     "drum_fill": false,
+     "left": false
+    },
     "take": [
      {
       "window": 1,
       "double": {
        "part": "cello"
       },
-      "comp": {
-       "part": "strum"
-      },
-      "figure": {
-       "part": "harp"
-      },
       "left": {
-       "variant": "bass",
-       "part": "bass"
+       "variant": null,
+       "why": "set off in the plan"
       }
      }
     ],
     "for": {
      "left": {
-      "fig": "line",
-      "low": 35,
-      "octave": false
+      "fig": "grow",
+      "full": 0.43,
+      "groups": [
+       3,
+       3
+      ],
+      "falls": true
      },
      "fill": {
       "kinds": [
-       "echo",
-       "arpeggio",
-       "cascade"
-      ],
-      "amount": 0.44
+       "none"
+      ]
      }
     },
     "played": [
      {
       "window": 1,
       "double": {
-       "written": 6,
-       "heard": 6,
+       "written": 8,
+       "heard": 8,
        "of": 8
-      },
-      "comp": {
-       "written": 13,
-       "heard": 13,
-       "of": 17
-      },
-      "figure": {
-       "written": 1,
-       "heard": 1,
-       "of": 24
       }
      }
+    ],
+    "refused": [
+     "comp: set off in the plan",
+     "figure: set off in the plan"
     ]
+   },
+   "occurrence": {
+    "span": [
+     [
+      21,
+      1
+     ],
+     [
+      25,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
    }
   },
   {
@@ -1662,46 +1784,39 @@
    "from": 25,
    "to": 28,
    "energy": 0.55,
+   "key": "D",
+   "scale": "D E F F# G A A# B C C#",
    "does": "answer",
    "tune": {
-    "set": "moving_inner",
-    "octave": 0
+    "set": "single",
+    "octave": 0,
+    "inner": 1
    },
    "left": {
-    "fig": "line",
-    "low": 34,
-    "octave": true
+    "fig": "grow",
+    "full": 0.55,
+    "groups": [
+     3,
+     3
+    ],
+    "falls": true
    },
    "fill": {
     "kinds": [
-     "echo",
-     "arpeggio",
-     "cascade"
-    ],
-    "amount": 0.49
+     "none"
+    ]
    },
    "join": {
-    "kind": "walk"
+    "kind": "none"
    },
+   "time": {
+    "feel": "steady"
+   },
+   "pedal": "held",
    "dyn": {
-    "from": 80.78,
-    "to": 84.78,
-    "shape": "arch"
-   },
-   "why": "the phrase goes on",
-   "occurrence": {
-    "span": [
-     [
-      25,
-      1
-     ],
-     [
-      29,
-      1
-     ]
-    ],
-    "pass": 1,
-    "purpose": "statement"
+    "from": 83.75,
+    "to": 80.75,
+    "shape": "fade"
    },
    "parts": {
     "schema": "parts-1",
@@ -1722,7 +1837,7 @@
         "fiddle",
         "whistle"
        ],
-       "notes": 18
+       "notes": 15
       },
       "bass": "bass",
       "parts": {
@@ -1931,58 +2046,66 @@
       }
      }
     ],
+    "set": {
+     "second": false,
+     "accent": false,
+     "comp": false,
+     "held": false,
+     "figure": false,
+     "riff": false,
+     "counter": false,
+     "hit": false,
+     "drum_fill": false,
+     "left": false
+    },
     "take": [
      {
       "window": 1,
-      "drum_fill": {
-       "part": "drums"
-      },
-      "comp": {
-       "part": "strum"
-      },
-      "second": {
-       "part": "harp"
-      },
       "left": {
-       "variant": "bass",
-       "part": "bass"
+       "variant": null,
+       "why": "set off in the plan"
       }
      }
     ],
     "for": {
      "left": {
-      "fig": "line",
-      "low": 34,
-      "octave": true
+      "fig": "grow",
+      "full": 0.55,
+      "groups": [
+       3,
+       3
+      ],
+      "falls": true
      },
      "fill": {
       "kinds": [
-       "echo",
-       "arpeggio",
-       "cascade"
-      ],
-      "amount": 0.49
+       "none"
+      ]
      }
     },
     "played": [
      {
-      "window": 1,
-      "drum_fill": {
-       "written": 0,
-       "of": 1
-      },
-      "comp": {
-       "written": 11,
-       "heard": 11,
-       "of": 14
-      },
-      "second": {
-       "written": 5,
-       "heard": 5,
-       "of": 21
-      }
+      "window": 1
      }
+    ],
+    "refused": [
+     "comp: set off in the plan",
+     "second: set off in the plan"
     ]
+   },
+   "occurrence": {
+    "span": [
+     [
+      25,
+      1
+     ],
+     [
+      29,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
    }
   },
   {
@@ -1990,42 +2113,40 @@
    "from": 29,
    "to": 32,
    "energy": 0.47,
+   "key": "D",
+   "scale": "D E F F# G A A# B C C#",
    "does": "statement",
    "tune": {
-    "set": "moving_inner",
-    "octave": 1
+    "set": "single",
+    "octave": 0,
+    "inner": 1
    },
    "left": {
-    "fig": "pedal_line",
-    "low": 35
+    "fig": "own_bass",
+    "full": 0.47,
+    "groups": [
+     3,
+     2,
+     2
+    ],
+    "falls": true
    },
    "fill": {
     "kinds": [
-     "echo",
-     "arpeggio",
-     "cascade"
-    ],
-    "amount": 0.46
+     "none"
+    ]
    },
+   "join": {
+    "kind": "none"
+   },
+   "time": {
+    "feel": "steady"
+   },
+   "pedal": "pulse",
    "dyn": {
-    "from": 76.14,
-    "to": 80.14,
-    "shape": "arch"
-   },
-   "why": "the theme",
-   "occurrence": {
-    "span": [
-     [
-      29,
-      1
-     ],
-     [
-      33,
-      1
-     ]
-    ],
-    "pass": 1,
-    "purpose": "statement"
+    "from": 79.29,
+    "to": 81.13,
+    "shape": "grow"
    },
    "parts": {
     "schema": "parts-1",
@@ -2045,7 +2166,7 @@
        "parts": [
         "fiddle"
        ],
-       "notes": 28
+       "notes": 22
       },
       "bass": "bass",
       "parts": {
@@ -2259,50 +2380,67 @@
       }
      }
     ],
+    "set": {
+     "second": false,
+     "accent": false,
+     "comp": false,
+     "held": false,
+     "figure": false,
+     "riff": false,
+     "counter": false,
+     "hit": false,
+     "drum_fill": false,
+     "left": false
+    },
     "take": [
      {
       "window": 1,
-      "comp": {
-       "part": "strum"
-      },
-      "second": {
-       "part": "whistle"
-      },
       "left": {
-       "variant": "bass",
-       "part": "bass"
+       "variant": null,
+       "why": "set off in the plan"
       }
      }
     ],
     "for": {
      "left": {
-      "fig": "pedal_line",
-      "low": 35
+      "fig": "own_bass",
+      "full": 0.47,
+      "groups": [
+       3,
+       2,
+       2
+      ],
+      "falls": true
      },
      "fill": {
       "kinds": [
-       "echo",
-       "arpeggio",
-       "cascade"
-      ],
-      "amount": 0.46
+       "none"
+      ]
      }
     },
     "played": [
      {
-      "window": 1,
-      "comp": {
-       "written": 15,
-       "heard": 15,
-       "of": 22
-      },
-      "second": {
-       "written": 0,
-       "heard": 0,
-       "of": 8
-      }
+      "window": 1
      }
+    ],
+    "refused": [
+     "comp: set off in the plan",
+     "second: set off in the plan"
     ]
+   },
+   "occurrence": {
+    "span": [
+     [
+      29,
+      1
+     ],
+     [
+      33,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
    }
   },
   {
@@ -2310,42 +2448,40 @@
    "from": 33,
    "to": 36,
    "energy": 0.54,
+   "key": "D",
+   "scale": "D E F F# G A A# B C C#",
    "does": "answer",
    "tune": {
-    "set": "restruck",
-    "octave": 1
+    "set": "single",
+    "octave": 0,
+    "inner": 1
    },
    "left": {
-    "fig": "pedal_line",
-    "low": 34
+    "fig": "own_bass",
+    "full": 0.54,
+    "groups": [
+     3,
+     2,
+     2
+    ],
+    "falls": true
    },
    "fill": {
     "kinds": [
-     "echo",
-     "arpeggio",
-     "cascade"
-    ],
-    "amount": 0.49
+     "none"
+    ]
    },
+   "join": {
+    "kind": "none"
+   },
+   "time": {
+    "feel": "steady"
+   },
+   "pedal": "pulse",
    "dyn": {
-    "from": 80.4,
-    "to": 84.4,
-    "shape": "arch"
-   },
-   "why": "the phrase goes on",
-   "occurrence": {
-    "span": [
-     [
-      33,
-      1
-     ],
-     [
-      37,
-      1
-     ]
-    ],
-    "pass": 1,
-    "purpose": "statement"
+    "from": 83.38,
+    "to": 85.2,
+    "shape": "grow"
    },
    "parts": {
     "schema": "parts-1",
@@ -2365,7 +2501,7 @@
        "parts": [
         "fiddle"
        ],
-       "notes": 22
+       "notes": 19
       },
       "bass": "bass",
       "parts": {
@@ -2594,65 +2730,68 @@
       }
      }
     ],
+    "set": {
+     "second": false,
+     "accent": false,
+     "comp": false,
+     "held": false,
+     "figure": false,
+     "riff": false,
+     "counter": false,
+     "hit": false,
+     "drum_fill": false,
+     "left": false
+    },
     "take": [
      {
       "window": 1,
-      "drum_fill": {
-       "part": "drums"
-      },
-      "comp": {
-       "part": "strum"
-      },
-      "second": {
-       "part": "cello"
-      },
-      "counter": {
-       "part": "whistle"
-      },
       "left": {
-       "variant": "bass",
-       "part": "bass"
+       "variant": null,
+       "why": "set off in the plan"
       }
      }
     ],
     "for": {
      "left": {
-      "fig": "pedal_line",
-      "low": 34
+      "fig": "own_bass",
+      "full": 0.54,
+      "groups": [
+       3,
+       2,
+       2
+      ],
+      "falls": true
      },
      "fill": {
       "kinds": [
-       "echo",
-       "arpeggio",
-       "cascade"
-      ],
-      "amount": 0.49
+       "none"
+      ]
      }
     },
     "played": [
      {
-      "window": 1,
-      "drum_fill": {
-       "written": 0,
-       "of": 1
-      },
-      "comp": {
-       "written": 0,
-       "heard": 0,
-       "of": 22
-      },
-      "second": {
-       "written": 1,
-       "heard": 1,
-       "of": 12
-      },
-      "counter": {
-       "written": 3,
-       "heard": 3,
-       "of": 4
-      }
+      "window": 1
      }
+    ],
+    "refused": [
+     "comp: set off in the plan",
+     "counter: set off in the plan",
+     "second: set off in the plan"
     ]
+   },
+   "occurrence": {
+    "span": [
+     [
+      33,
+      1
+     ],
+     [
+      37,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
    }
   },
   {
@@ -2660,42 +2799,40 @@
    "from": 37,
    "to": 40,
    "energy": 0.61,
+   "key": "D",
+   "scale": "D E F F# G A A# B C C#",
    "does": "answer",
    "tune": {
-    "set": "restruck",
-    "octave": 0
+    "set": "single",
+    "octave": 0,
+    "inner": 1
    },
    "left": {
-    "fig": "pedal_line",
-    "low": 33
+    "fig": "own_bass",
+    "full": 0.61,
+    "groups": [
+     3,
+     2,
+     2
+    ],
+    "falls": true
    },
    "fill": {
     "kinds": [
-     "echo",
-     "arpeggio",
-     "cascade"
-    ],
-    "amount": 0.53
+     "none"
+    ]
    },
+   "join": {
+    "kind": "none"
+   },
+   "time": {
+    "feel": "steady"
+   },
+   "pedal": "pulse",
    "dyn": {
-    "from": 84.65,
-    "to": 88.65,
-    "shape": "arch"
-   },
-   "why": "the phrase goes on; kept from last time: left hand; new: setting, octave",
-   "occurrence": {
-    "span": [
-     [
-      37,
-      1
-     ],
-     [
-      41,
-      1
-     ]
-    ],
-    "pass": 1,
-    "purpose": "statement"
+    "from": 87.43,
+    "to": 89.23,
+    "shape": "grow"
    },
    "parts": {
     "schema": "parts-1",
@@ -2715,7 +2852,7 @@
        "parts": [
         "whistle"
        ],
-       "notes": 28
+       "notes": 22
       },
       "bass": "bass",
       "parts": {
@@ -2944,50 +3081,67 @@
       }
      }
     ],
+    "set": {
+     "second": false,
+     "accent": false,
+     "comp": false,
+     "held": false,
+     "figure": false,
+     "riff": false,
+     "counter": false,
+     "hit": false,
+     "drum_fill": false,
+     "left": false
+    },
     "take": [
      {
       "window": 1,
-      "comp": {
-       "part": "harp"
-      },
-      "second": {
-       "part": "fiddle"
-      },
       "left": {
-       "variant": "bass",
-       "part": "bass"
+       "variant": null,
+       "why": "set off in the plan"
       }
      }
     ],
     "for": {
      "left": {
-      "fig": "pedal_line",
-      "low": 33
+      "fig": "own_bass",
+      "full": 0.61,
+      "groups": [
+       3,
+       2,
+       2
+      ],
+      "falls": true
      },
      "fill": {
       "kinds": [
-       "echo",
-       "arpeggio",
-       "cascade"
-      ],
-      "amount": 0.53
+       "none"
+      ]
      }
     },
     "played": [
      {
-      "window": 1,
-      "comp": {
-       "written": 0,
-       "heard": 0,
-       "of": 8
-      },
-      "second": {
-       "written": 1,
-       "heard": 1,
-       "of": 8
-      }
+      "window": 1
      }
+    ],
+    "refused": [
+     "comp: set off in the plan",
+     "second: set off in the plan"
     ]
+   },
+   "occurrence": {
+    "span": [
+     [
+      37,
+      1
+     ],
+     [
+      41,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
    }
   },
   {
@@ -2995,46 +3149,39 @@
    "from": 41,
    "to": 44,
    "energy": 0.69,
+   "key": "D",
+   "scale": "D E F F# G A A# B C C#",
    "does": "answer",
    "tune": {
-    "set": "restruck",
+    "set": "octaves",
     "octave": 0
    },
    "left": {
-    "fig": "line",
-    "low": 32,
-    "octave": true
+    "fig": "own_bass",
+    "full": 0.69,
+    "groups": [
+     3,
+     2,
+     2
+    ],
+    "falls": true
    },
    "fill": {
     "kinds": [
-     "echo",
-     "arpeggio",
-     "cascade"
-    ],
-    "amount": 0.56
+     "none"
+    ]
    },
    "join": {
-    "kind": "walk"
+    "kind": "none"
    },
+   "time": {
+    "feel": "steady"
+   },
+   "pedal": "pulse",
    "dyn": {
-    "from": 88.9,
-    "to": 92.9,
-    "shape": "arch"
-   },
-   "why": "the phrase goes on; kept from last time: setting; new: left hand, octave",
-   "occurrence": {
-    "span": [
-     [
-      41,
-      1
-     ],
-     [
-      45,
-      1
-     ]
-    ],
-    "pass": 1,
-    "purpose": "statement"
+    "from": 91.42,
+    "to": 88.42,
+    "shape": "fade"
    },
    "parts": {
     "schema": "parts-1",
@@ -3054,7 +3201,7 @@
        "parts": [
         "whistle"
        ],
-       "notes": 22
+       "notes": 19
       },
       "bass": "bass",
       "parts": {
@@ -3365,66 +3512,68 @@
       }
      }
     ],
+    "set": {
+     "second": false,
+     "accent": false,
+     "comp": false,
+     "held": false,
+     "figure": false,
+     "riff": false,
+     "counter": false,
+     "hit": false,
+     "drum_fill": false,
+     "left": false
+    },
     "take": [
      {
       "window": 1,
-      "drum_fill": {
-       "part": "drums"
-      },
-      "hit": {
-       "part": "drums"
-      },
-      "comp": {
-       "part": "harp"
-      },
-      "second": {
-       "part": "fiddle"
-      },
       "left": {
-       "variant": "bass",
-       "part": "bass"
+       "variant": null,
+       "why": "set off in the plan"
       }
      }
     ],
     "for": {
      "left": {
-      "fig": "line",
-      "low": 32,
-      "octave": true
+      "fig": "own_bass",
+      "full": 0.69,
+      "groups": [
+       3,
+       2,
+       2
+      ],
+      "falls": true
      },
      "fill": {
       "kinds": [
-       "echo",
-       "arpeggio",
-       "cascade"
-      ],
-      "amount": 0.56
+       "none"
+      ]
      }
     },
     "played": [
      {
-      "window": 1,
-      "drum_fill": {
-       "written": 0,
-       "of": 2
-      },
-      "hit": {
-       "written": 0,
-       "heard": 0,
-       "of": 7
-      },
-      "comp": {
-       "written": 0,
-       "heard": 0,
-       "of": 8
-      },
-      "second": {
-       "written": 3,
-       "heard": 3,
-       "of": 19
-      }
+      "window": 1
      }
+    ],
+    "refused": [
+     "comp: set off in the plan",
+     "hit: set off in the plan",
+     "second: set off in the plan"
     ]
+   },
+   "occurrence": {
+    "span": [
+     [
+      41,
+      1
+     ],
+     [
+      45,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
    }
   },
   {
@@ -3432,45 +3581,40 @@
    "from": 45,
    "to": 48,
    "energy": 0.68,
+   "key": "D",
+   "scale": "D E F F# G A A# B C C#",
    "does": "statement",
    "tune": {
-    "set": "moving_inner",
+    "set": "octaves",
     "octave": 0
    },
    "left": {
-    "fig": "shell",
-    "low": 32
+    "fig": "grow",
+    "full": 0.68,
+    "groups": [
+     3,
+     2,
+     2
+    ],
+    "falls": true
    },
    "fill": {
     "kinds": [
-     "echo",
-     "arpeggio",
-     "cascade"
-    ],
-    "amount": 0.56
+     "none"
+    ]
    },
    "join": {
-    "kind": "walk"
+    "kind": "push"
    },
+   "time": {
+    "feel": "steady",
+    "accel": 0.04
+   },
+   "pedal": "held",
    "dyn": {
-    "from": 88.32,
-    "to": 92.32,
-    "shape": "arch"
-   },
-   "why": "the theme",
-   "occurrence": {
-    "span": [
-     [
-      45,
-      1
-     ],
-     [
-      49,
-      1
-     ]
-    ],
-    "pass": 1,
-    "purpose": "statement"
+    "from": 90.88,
+    "to": 96.75,
+    "shape": "grow"
    },
    "parts": {
     "schema": "parts-1",
@@ -3491,7 +3635,7 @@
         "fiddle",
         "whistle"
        ],
-       "notes": 24
+       "notes": 20
       },
       "bass": "bass",
       "parts": {
@@ -3787,113 +3931,121 @@
       }
      }
     ],
+    "set": {
+     "second": false,
+     "accent": false,
+     "comp": false,
+     "held": false,
+     "figure": false,
+     "riff": false,
+     "counter": false,
+     "hit": false,
+     "drum_fill": false,
+     "left": false
+    },
     "take": [
      {
       "window": 1,
-      "drum_fill": {
-       "part": "drums"
-      },
-      "hit": {
-       "part": "drums"
-      },
-      "comp": {
-       "part": "harp"
-      },
-      "second": {
-       "part": "cello"
-      },
       "left": {
-       "variant": "under",
-       "part": "bass",
-       "why": "no held chords in the row"
+       "variant": null,
+       "why": "set off in the plan"
       }
      }
     ],
     "for": {
      "left": {
-      "fig": "shell",
-      "low": 32
+      "fig": "grow",
+      "full": 0.68,
+      "groups": [
+       3,
+       2,
+       2
+      ],
+      "falls": true
      },
      "fill": {
       "kinds": [
-       "echo",
-       "arpeggio",
-       "cascade"
-      ],
-      "amount": 0.56
+       "none"
+      ]
      }
     },
     "played": [
      {
-      "window": 1,
-      "drum_fill": {
-       "written": 1,
-       "of": 2
-      },
-      "hit": {
-       "written": 3,
-       "heard": 3,
-       "of": 7
-      },
-      "comp": {
-       "written": 4,
-       "heard": 4,
-       "of": 4
-      },
-      "second": {
-       "written": 2,
-       "heard": 2,
-       "of": 12
-      }
+      "window": 1
      }
+    ],
+    "refused": [
+     "comp: set off in the plan",
+     "hit: set off in the plan",
+     "second: set off in the plan"
     ]
+   },
+   "occurrence": {
+    "span": [
+     [
+      45,
+      1
+     ],
+     [
+      49,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
    }
   },
   {
    "section": "volley",
    "from": 49,
    "to": 52,
-   "energy": 0.8,
-   "does": "answer",
+   "energy": 0.9,
+   "key": "D",
+   "scale": "D E F F# G A A# B C C#",
+   "does": "peak",
    "tune": {
-    "set": "moving_inner",
+    "set": "octaves",
     "octave": 0
    },
    "left": {
-    "fig": "line",
-    "low": 31,
-    "octave": true
+    "fig": "grow",
+    "full": 0.9,
+    "groups": [
+     3,
+     2,
+     2
+    ],
+    "falls": true
    },
    "fill": {
     "kinds": [
-     "echo",
-     "arpeggio",
-     "cascade"
+     "idea"
     ],
-    "amount": 0.62
-   },
-   "join": {
-    "kind": "breath"
-   },
-   "dyn": {
-    "from": 95.28,
-    "to": 99.28,
-    "shape": "arch"
-   },
-   "why": "the phrase goes on",
-   "occurrence": {
-    "span": [
+    "at": [
      [
       49,
-      1
-     ],
-     [
-      53,
-      1
+      2.5
      ]
     ],
-    "pass": 1,
-    "purpose": "statement"
+    "how": [
+     {
+      "as": "run",
+      "from": "E6",
+      "step": 0.5
+     }
+    ]
+   },
+   "join": {
+    "kind": "none"
+   },
+   "time": {
+    "feel": "steady"
+   },
+   "pedal": "held",
+   "dyn": {
+    "from": 102.75,
+    "to": 99.75,
+    "shape": "fade"
    },
    "parts": {
     "schema": "parts-1",
@@ -3913,22 +4065,22 @@
        "parts": [
         "whistle"
        ],
-       "notes": 14
+       "notes": 13
       },
       "bass": "bass",
       "parts": {
        "fiddle": {
         "reading": "between",
         "over": "window",
-        "attacks": 14,
-        "coincidence": 0.571,
-        "octave": 0.571,
+        "attacks": 13,
+        "coincidence": 0.615,
+        "octave": 0.615,
         "third": 0.0,
         "poly": 1.0,
         "repeat": 0.25,
         "bars": 4,
         "shape": 0.333,
-        "chord_tones": 0.643,
+        "chord_tones": 0.615,
         "median_dur": 0.5,
         "kept": 0.0
        },
@@ -4204,74 +4356,82 @@
       }
      }
     ],
+    "set": {
+     "second": false,
+     "accent": false,
+     "comp": false,
+     "held": false,
+     "figure": false,
+     "riff": false,
+     "counter": false,
+     "hit": false,
+     "drum_fill": false,
+     "left": false
+    },
     "take": [
      {
       "window": 1,
-      "drum_fill": {
-       "part": "drums"
-      },
-      "hit": {
-       "part": "drums"
-      },
-      "accent": {
-       "part": "harp"
-      },
-      "comp": {
-       "part": "strum"
-      },
-      "riff": {
-       "part": "cello"
-      },
       "left": {
-       "variant": "bass",
-       "part": "bass"
+       "variant": null,
+       "why": "set off in the plan"
       }
      }
     ],
     "for": {
      "left": {
-      "fig": "line",
-      "low": 31,
-      "octave": true
+      "fig": "grow",
+      "full": 0.9,
+      "groups": [
+       3,
+       2,
+       2
+      ],
+      "falls": true
      },
      "fill": {
       "kinds": [
-       "echo",
-       "arpeggio",
-       "cascade"
+       "idea"
       ],
-      "amount": 0.62
+      "at": [
+       [
+        49,
+        2.5
+       ]
+      ],
+      "how": [
+       {
+        "as": "run",
+        "from": "E6",
+        "step": 0.5
+       }
+      ]
      }
     },
     "played": [
      {
-      "window": 1,
-      "drum_fill": {
-       "written": 1,
-       "of": 1
-      },
-      "hit": {
-       "written": 4,
-       "heard": 4,
-       "of": 5
-      },
-      "accent": {
-       "written": 2,
-       "heard": 2,
-       "of": 2
-      },
-      "comp": {
-       "written": 12,
-       "heard": 12,
-       "of": 17
-      },
-      "riff": {
-       "written": 0,
-       "heard": 0,
-       "of": 8
-      }
+      "window": 1
      }
+    ],
+    "refused": [
+     "accent: set off in the plan",
+     "comp: set off in the plan",
+     "hit: set off in the plan",
+     "riff: set off in the plan"
     ]
+   },
+   "occurrence": {
+    "span": [
+     [
+      49,
+      1
+     ],
+     [
+      53,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
    }
   },
   {
@@ -4279,44 +4439,40 @@
    "from": 53,
    "to": 56,
    "energy": 0.12,
+   "key": "Bb",
+   "scale": "Bb B C Db D Eb E F G Ab A",
    "does": "statement",
    "tune": {
     "set": "single",
-    "octave": -1
+    "octave": 0,
+    "inner": 0
    },
    "left": {
-    "fig": "hold",
-    "low": 38,
-    "roll": false
+    "fig": "grow",
+    "full": 0.12,
+    "groups": [
+     3,
+     3,
+     3
+    ],
+    "falls": true
    },
    "fill": {
     "kinds": [
      "none"
-    ],
-    "amount": 0
+    ]
    },
-   "dyn": {
-    "from": 55.84,
-    "to": 59.84,
-    "shape": "arch"
+   "join": {
+    "kind": "none"
    },
    "time": {
     "feel": "free"
    },
-   "why": "the theme",
-   "occurrence": {
-    "span": [
-     [
-      53,
-      1
-     ],
-     [
-      57,
-      1
-     ]
-    ],
-    "pass": 1,
-    "purpose": "statement"
+   "pedal": "held",
+   "dyn": {
+    "from": 58.47,
+    "to": 64.49,
+    "shape": "grow"
    },
    "parts": {
     "schema": "parts-1",
@@ -4446,58 +4602,75 @@
       }
      }
     ],
+    "set": {
+     "second": false,
+     "accent": false,
+     "comp": false,
+     "held": false,
+     "figure": false,
+     "riff": false,
+     "counter": false,
+     "hit": false,
+     "drum_fill": false,
+     "left": false
+    },
     "take": [
      {
       "window": 1,
       "double": {
        "part": "glass"
       },
-      "figure": {
-       "part": "harp"
-      },
-      "second": {
-       "part": "cello"
-      },
       "left": {
-       "variant": "under",
-       "part": "bow",
-       "why": "no held chords in the row"
+       "variant": null,
+       "why": "set off in the plan"
       }
      }
     ],
     "for": {
      "left": {
-      "fig": "hold",
-      "low": 38,
-      "roll": false
+      "fig": "grow",
+      "full": 0.12,
+      "groups": [
+       3,
+       3,
+       3
+      ],
+      "falls": true
      },
      "fill": {
       "kinds": [
        "none"
-      ],
-      "amount": 0
+      ]
      }
     },
     "played": [
      {
       "window": 1,
       "double": {
-       "written": 4,
-       "heard": 4,
+       "written": 3,
+       "heard": 3,
        "of": 4
-      },
-      "figure": {
-       "written": 22,
-       "heard": 22,
-       "of": 24
-      },
-      "second": {
-       "written": 2,
-       "heard": 2,
-       "of": 7
       }
      }
+    ],
+    "refused": [
+     "figure: set off in the plan",
+     "second: set off in the plan"
     ]
+   },
+   "occurrence": {
+    "span": [
+     [
+      53,
+      1
+     ],
+     [
+      57,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
    }
   },
   {
@@ -4505,43 +4678,40 @@
    "from": 57,
    "to": 60,
    "energy": 0.34,
+   "key": "Bb",
+   "scale": "Bb B C Db D Eb E F G Ab A",
    "does": "answer",
    "tune": {
-    "set": "ripple",
-    "octave": 0
+    "set": "single",
+    "octave": 0,
+    "inner": 0
    },
    "left": {
-    "fig": "pedal_line",
-    "low": 36
+    "fig": "grow",
+    "full": 0.34,
+    "groups": [
+     3,
+     3,
+     3
+    ],
+    "falls": true
    },
    "fill": {
     "kinds": [
      "none"
-    ],
-    "amount": 0
+    ]
    },
-   "dyn": {
-    "from": 68.6,
-    "to": 72.6,
-    "shape": "arch"
+   "join": {
+    "kind": "none"
    },
    "time": {
     "feel": "free"
    },
-   "why": "the phrase goes on",
-   "occurrence": {
-    "span": [
-     [
-      57,
-      1
-     ],
-     [
-      61,
-      1
-     ]
-    ],
-    "pass": 1,
-    "purpose": "statement"
+   "pedal": "held",
+   "dyn": {
+    "from": 71.85,
+    "to": 72.63,
+    "shape": "grow"
    },
    "parts": {
     "schema": "parts-1",
@@ -4695,49 +4865,67 @@
       }
      }
     ],
+    "set": {
+     "second": false,
+     "accent": false,
+     "comp": false,
+     "held": false,
+     "figure": false,
+     "riff": false,
+     "counter": false,
+     "hit": false,
+     "drum_fill": false,
+     "left": false
+    },
     "take": [
      {
       "window": 1,
-      "figure": {
-       "part": "harp"
-      },
-      "second": {
-       "part": "cello"
-      },
       "left": {
-       "variant": "under",
-       "part": "bow",
-       "why": "the bass plays under 1.2 attacks a bar"
+       "variant": null,
+       "why": "set off in the plan"
       }
      }
     ],
     "for": {
      "left": {
-      "fig": "pedal_line",
-      "low": 36
+      "fig": "grow",
+      "full": 0.34,
+      "groups": [
+       3,
+       3,
+       3
+      ],
+      "falls": true
      },
      "fill": {
       "kinds": [
        "none"
-      ],
-      "amount": 0
+      ]
      }
     },
     "played": [
      {
-      "window": 1,
-      "figure": {
-       "written": 2,
-       "heard": 2,
-       "of": 24
-      },
-      "second": {
-       "written": 0,
-       "heard": 0,
-       "of": 8
-      }
+      "window": 1
      }
+    ],
+    "refused": [
+     "figure: set off in the plan",
+     "second: set off in the plan"
     ]
+   },
+   "occurrence": {
+    "span": [
+     [
+      57,
+      1
+     ],
+     [
+      61,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
    }
   },
   {
@@ -4745,43 +4933,39 @@
    "from": 61,
    "to": 64,
    "energy": 0.37,
+   "key": "F",
+   "scale": "F G A Bb B C D E",
    "does": "statement",
    "tune": {
-    "set": "moving_inner",
-    "octave": 0
+    "set": "single",
+    "octave": 0,
+    "inner": 1
    },
    "left": {
-    "fig": "hold",
-    "low": 36,
-    "octave": true
+    "fig": "grow",
+    "full": 0.37,
+    "groups": [
+     3,
+     3
+    ],
+    "falls": true
    },
    "fill": {
     "kinds": [
-     "echo",
-     "arpeggio",
-     "cascade"
-    ],
-    "amount": 0.41
+     "none"
+    ]
    },
+   "join": {
+    "kind": "none"
+   },
+   "time": {
+    "feel": "steady"
+   },
+   "pedal": "held",
    "dyn": {
-    "from": 70.34,
-    "to": 74.34,
-    "shape": "arch"
-   },
-   "why": "the theme",
-   "occurrence": {
-    "span": [
-     [
-      61,
-      1
-     ],
-     [
-      65,
-      1
-     ]
-    ],
-    "pass": 1,
-    "purpose": "statement"
+    "from": 73.59,
+    "to": 79.16,
+    "shape": "grow"
    },
    "parts": {
     "schema": "parts-1",
@@ -4802,7 +4986,7 @@
         "fiddle",
         "whistle"
        ],
-       "notes": 13
+       "notes": 12
       },
       "bass": "bow",
       "parts": {
@@ -4971,60 +5155,67 @@
       }
      }
     ],
+    "set": {
+     "second": false,
+     "accent": false,
+     "comp": false,
+     "held": false,
+     "figure": false,
+     "riff": false,
+     "counter": false,
+     "hit": false,
+     "drum_fill": false,
+     "left": false
+    },
     "take": [
      {
       "window": 1,
-      "accent": {
-       "part": "trem"
-      },
-      "figure": {
-       "part": "harp"
-      },
-      "second": {
-       "part": "cello"
-      },
       "left": {
-       "variant": "under",
-       "part": "bow",
-       "why": "no held chords in the row"
+       "variant": null,
+       "why": "set off in the plan"
       }
      }
     ],
     "for": {
      "left": {
-      "fig": "hold",
-      "low": 36,
-      "octave": true
+      "fig": "grow",
+      "full": 0.37,
+      "groups": [
+       3,
+       3
+      ],
+      "falls": true
      },
      "fill": {
       "kinds": [
-       "echo",
-       "arpeggio",
-       "cascade"
-      ],
-      "amount": 0.41
+       "none"
+      ]
      }
     },
     "played": [
      {
-      "window": 1,
-      "accent": {
-       "written": 1,
-       "heard": 1,
-       "of": 2
-      },
-      "figure": {
-       "written": 11,
-       "heard": 11,
-       "of": 24
-      },
-      "second": {
-       "written": 0,
-       "heard": 0,
-       "of": 7
-      }
+      "window": 1
      }
+    ],
+    "refused": [
+     "accent: set off in the plan",
+     "figure: set off in the plan",
+     "second: set off in the plan"
     ]
+   },
+   "occurrence": {
+    "span": [
+     [
+      61,
+      1
+     ],
+     [
+      65,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
    }
   },
   {
@@ -5032,46 +5223,39 @@
    "from": 65,
    "to": 68,
    "energy": 0.59,
+   "key": "F",
+   "scale": "F G A Bb B C D E",
    "does": "build",
    "tune": {
-    "set": "moving_inner",
-    "octave": 0
+    "set": "single",
+    "octave": 0,
+    "inner": 1
    },
    "left": {
-    "fig": "pedal_line",
-    "low": 33
+    "fig": "grow",
+    "full": 0.59,
+    "groups": [
+     3,
+     3
+    ],
+    "falls": true
    },
    "fill": {
     "kinds": [
-     "echo",
-     "arpeggio",
-     "cascade",
-     "ladder"
-    ],
-    "amount": 0.51
+     "none"
+    ]
    },
    "join": {
-    "kind": "swell"
+    "kind": "none"
    },
+   "time": {
+    "feel": "steady"
+   },
+   "pedal": "held",
    "dyn": {
-    "from": 78.1,
-    "to": 90.1,
+    "from": 85.96,
+    "to": 89.15,
     "shape": "grow"
-   },
-   "why": "it gathers",
-   "occurrence": {
-    "span": [
-     [
-      65,
-      1
-     ],
-     [
-      69,
-      1
-     ]
-    ],
-    "pass": 1,
-    "purpose": "statement"
    },
    "parts": {
     "schema": "parts-1",
@@ -5343,40 +5527,44 @@
       }
      }
     ],
+    "set": {
+     "second": false,
+     "accent": false,
+     "comp": false,
+     "held": false,
+     "figure": false,
+     "riff": false,
+     "counter": false,
+     "hit": false,
+     "drum_fill": false,
+     "left": false
+    },
     "take": [
      {
       "window": 1,
       "double": {
        "part": "flute"
       },
-      "comp": {
-       "part": "strum"
-      },
-      "figure": {
-       "part": "harp"
-      },
-      "second": {
-       "part": "cello"
-      },
       "left": {
        "variant": null,
-       "why": "the bass plays under 1.2 attacks a bar"
+       "why": "set off in the plan"
       }
      }
     ],
     "for": {
      "left": {
-      "fig": "pedal_line",
-      "low": 33
+      "fig": "grow",
+      "full": 0.59,
+      "groups": [
+       3,
+       3
+      ],
+      "falls": true
      },
      "fill": {
       "kinds": [
-       "echo",
-       "arpeggio",
-       "cascade",
-       "ladder"
-      ],
-      "amount": 0.51
+       "none"
+      ]
      }
     },
     "played": [
@@ -5386,24 +5574,28 @@
        "written": 7,
        "heard": 7,
        "of": 7
-      },
-      "comp": {
-       "written": 11,
-       "heard": 11,
-       "of": 12
-      },
-      "figure": {
-       "written": 5,
-       "heard": 5,
-       "of": 21
-      },
-      "second": {
-       "written": 0,
-       "heard": 0,
-       "of": 6
       }
      }
+    ],
+    "refused": [
+     "comp: set off in the plan",
+     "figure: set off in the plan",
+     "second: set off in the plan"
     ]
+   },
+   "occurrence": {
+    "span": [
+     [
+      65,
+      1
+     ],
+     [
+      69,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
    }
   },
   {
@@ -5411,43 +5603,37 @@
    "from": 69,
    "to": 72,
    "energy": 0.72,
+   "key": "G",
+   "scale": "G A B C C# D E F#",
    "does": "statement",
    "tune": {
-    "set": "restruck",
+    "set": "octaves",
     "octave": 0
    },
    "left": {
-    "fig": "line",
-    "low": 32,
-    "octave": true
+    "fig": "grow",
+    "full": 0.72,
+    "groups": [
+     6
+    ],
+    "falls": true
    },
    "fill": {
     "kinds": [
-     "echo",
-     "arpeggio",
-     "cascade"
-    ],
-    "amount": 0.58
+     "none"
+    ]
    },
+   "join": {
+    "kind": "none"
+   },
+   "time": {
+    "feel": "steady"
+   },
+   "pedal": "pulse",
    "dyn": {
-    "from": 90.64,
-    "to": 94.64,
-    "shape": "arch"
-   },
-   "why": "the theme",
-   "occurrence": {
-    "span": [
-     [
-      69,
-      1
-     ],
-     [
-      73,
-      1
-     ]
-    ],
-    "pass": 1,
-    "purpose": "statement"
+    "from": 93.05,
+    "to": 94.82,
+    "shape": "grow"
    },
    "parts": {
     "schema": "parts-1",
@@ -5772,45 +5958,43 @@
       }
      }
     ],
-    "thin": true,
+    "set": {
+     "second": false,
+     "accent": false,
+     "comp": false,
+     "held": false,
+     "figure": false,
+     "riff": false,
+     "counter": false,
+     "hit": false,
+     "drum_fill": false,
+     "left": false
+    },
     "take": [
      {
       "window": 1,
       "double": {
        "part": "fiddle_song"
       },
-      "comp": {
-       "part": "strum"
-      },
-      "figure": {
-       "part": "harp"
-      },
-      "second": {
-       "part": "celli"
-      },
-      "counter": {
-       "part": "cello"
-      },
       "left": {
-       "variant": "under",
-       "part": "bow",
-       "why": "thinner than the setting asks"
+       "variant": null,
+       "why": "set off in the plan"
       }
      }
     ],
     "for": {
      "left": {
-      "fig": "line",
-      "low": 32,
-      "octave": true
+      "fig": "grow",
+      "full": 0.72,
+      "groups": [
+       6
+      ],
+      "falls": true
      },
      "fill": {
       "kinds": [
-       "echo",
-       "arpeggio",
-       "cascade"
-      ],
-      "amount": 0.58
+       "none"
+      ]
      }
     },
     "played": [
@@ -5820,29 +6004,29 @@
        "written": 6,
        "heard": 6,
        "of": 6
-      },
-      "comp": {
-       "written": 0,
-       "heard": 0,
-       "of": 18
-      },
-      "figure": {
-       "written": 1,
-       "heard": 1,
-       "of": 24
-      },
-      "second": {
-       "written": 1,
-       "heard": 1,
-       "of": 8
-      },
-      "counter": {
-       "written": 0,
-       "heard": 0,
-       "of": 8
       }
      }
+    ],
+    "refused": [
+     "comp: set off in the plan",
+     "counter: set off in the plan",
+     "figure: set off in the plan",
+     "second: set off in the plan"
     ]
+   },
+   "occurrence": {
+    "span": [
+     [
+      69,
+      1
+     ],
+     [
+      73,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
    }
   },
   {
@@ -5850,43 +6034,44 @@
    "from": 73,
    "to": 76,
    "energy": 0.79,
+   "key": "G",
+   "scale": "G A B C C# D E F#",
    "does": "answer",
    "tune": {
-    "set": "restruck",
+    "set": "octaves",
     "octave": 0
    },
    "left": {
-    "fig": "line",
-    "low": 31,
-    "octave": true
+    "fig": "grow",
+    "full": 0.79,
+    "groups": [
+     6
+    ],
+    "falls": true
    },
    "fill": {
     "kinds": [
-     "echo",
-     "arpeggio",
-     "cascade"
+     "answer"
     ],
-    "amount": 0.61
-   },
-   "dyn": {
-    "from": 94.9,
-    "to": 98.9,
-    "shape": "arch"
-   },
-   "why": "the phrase goes on",
-   "occurrence": {
-    "span": [
+    "at": [
      [
-      73,
-      1
-     ],
-     [
-      77,
-      1
+      76,
+      2.0
      ]
     ],
-    "pass": 1,
-    "purpose": "statement"
+    "part": "cello"
+   },
+   "join": {
+    "kind": "none"
+   },
+   "time": {
+    "feel": "steady"
+   },
+   "pedal": "held",
+   "dyn": {
+    "from": 96.98,
+    "to": 98.74,
+    "shape": "grow"
    },
    "parts": {
     "schema": "parts-1",
@@ -6234,84 +6419,82 @@
       }
      }
     ],
-    "thin": true,
+    "set": {
+     "second": false,
+     "accent": false,
+     "comp": false,
+     "held": false,
+     "figure": false,
+     "riff": false,
+     "counter": false,
+     "hit": false,
+     "drum_fill": false,
+     "left": false
+    },
     "take": [
      {
       "window": 1,
-      "drum_fill": {
-       "part": "drums"
-      },
       "double": {
        "part": "fiddle_song"
       },
-      "comp": {
-       "part": "strum"
-      },
-      "figure": {
-       "part": "harp"
-      },
-      "second": {
-       "part": "celli"
-      },
-      "counter": {
-       "part": "cello"
-      },
       "left": {
-       "variant": "under",
-       "part": "bow",
-       "why": "thinner than the setting asks"
+       "variant": null,
+       "why": "set off in the plan"
       }
      }
     ],
     "for": {
      "left": {
-      "fig": "line",
-      "low": 31,
-      "octave": true
+      "fig": "grow",
+      "full": 0.79,
+      "groups": [
+       6
+      ],
+      "falls": true
      },
      "fill": {
       "kinds": [
-       "echo",
-       "arpeggio",
-       "cascade"
+       "answer"
       ],
-      "amount": 0.61
+      "at": [
+       [
+        76,
+        2.0
+       ]
+      ],
+      "part": "cello"
      }
     },
     "played": [
      {
       "window": 1,
-      "drum_fill": {
-       "written": 0,
-       "of": 1
-      },
       "double": {
-       "written": 4,
-       "heard": 4,
+       "written": 6,
+       "heard": 6,
        "of": 6
-      },
-      "comp": {
-       "written": 0,
-       "heard": 0,
-       "of": 18
-      },
-      "figure": {
-       "written": 2,
-       "heard": 2,
-       "of": 24
-      },
-      "second": {
-       "written": 1,
-       "heard": 1,
-       "of": 8
-      },
-      "counter": {
-       "written": 1,
-       "heard": 1,
-       "of": 8
       }
      }
+    ],
+    "refused": [
+     "comp: set off in the plan",
+     "counter: set off in the plan",
+     "figure: set off in the plan",
+     "second: set off in the plan"
     ]
+   },
+   "occurrence": {
+    "span": [
+     [
+      73,
+      1
+     ],
+     [
+      77,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
    }
   },
   {
@@ -6319,41 +6502,37 @@
    "from": 77,
    "to": 80,
    "energy": 0.86,
+   "key": "G",
+   "scale": "G A B C C# D E F#",
    "does": "answer",
    "tune": {
-    "set": "hammer",
-    "octave": 0,
-    "inner": 2
+    "set": "octaves",
+    "octave": 0
    },
    "left": {
-    "fig": "none",
-    "low": 30
+    "fig": "grow",
+    "full": 0.86,
+    "groups": [
+     6
+    ],
+    "falls": true
    },
    "fill": {
     "kinds": [
      "none"
-    ],
-    "amount": 0
+    ]
    },
+   "join": {
+    "kind": "none"
+   },
+   "time": {
+    "feel": "steady"
+   },
+   "pedal": "held",
    "dyn": {
-    "from": 99.15,
-    "to": 103.15,
-    "shape": "arch"
-   },
-   "why": "the phrase goes on",
-   "occurrence": {
-    "span": [
-     [
-      77,
-      1
-     ],
-     [
-      81,
-      1
-     ]
-    ],
-    "pass": 1,
-    "purpose": "statement"
+    "from": 100.89,
+    "to": 102.63,
+    "shape": "grow"
    },
    "parts": {
     "schema": "parts-1",
@@ -6373,7 +6552,7 @@
        "parts": [
         "whistle"
        ],
-       "notes": 8
+       "notes": 7
       },
       "bass": "bow",
       "parts": {
@@ -6701,39 +6880,75 @@
       }
      }
     ],
+    "set": {
+     "second": false,
+     "accent": false,
+     "comp": false,
+     "held": false,
+     "figure": false,
+     "riff": false,
+     "counter": false,
+     "hit": false,
+     "drum_fill": false,
+     "left": false
+    },
     "take": [
      {
       "window": 1,
+      "double": {
+       "part": "flute"
+      },
       "left": {
        "variant": null,
-       "why": "the tune setting hammer places both hands"
+       "why": "set off in the plan"
       }
      }
     ],
     "for": {
      "left": {
-      "fig": "none",
-      "low": 30
+      "fig": "grow",
+      "full": 0.86,
+      "groups": [
+       6
+      ],
+      "falls": true
      },
      "fill": {
       "kinds": [
        "none"
-      ],
-      "amount": 0
+      ]
      }
     },
     "played": [
      {
-      "window": 1
+      "window": 1,
+      "double": {
+       "written": 7,
+       "heard": 7,
+       "of": 7
+      }
      }
     ],
     "refused": [
-     "comp: the tune setting hammer places both hands",
-     "counter: the tune setting hammer places both hands",
-     "double: the tune setting hammer places both hands",
-     "figure: the tune setting hammer places both hands",
-     "second: the tune setting hammer places both hands"
+     "comp: set off in the plan",
+     "counter: set off in the plan",
+     "figure: set off in the plan",
+     "second: set off in the plan"
     ]
+   },
+   "occurrence": {
+    "span": [
+     [
+      77,
+      1
+     ],
+     [
+      81,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
    }
   },
   {
@@ -6741,41 +6956,50 @@
    "from": 81,
    "to": 84,
    "energy": 0.94,
+   "key": "G",
+   "scale": "G A B C C# D E F#",
    "does": "answer",
    "tune": {
-    "set": "hammer",
-    "octave": 0,
-    "inner": 2
+    "set": "octaves",
+    "octave": 0
    },
    "left": {
-    "fig": "none",
-    "low": 29
+    "fig": "grow",
+    "full": 0.91,
+    "groups": [
+     6
+    ],
+    "falls": true
    },
    "fill": {
     "kinds": [
-     "none"
+     "idea"
     ],
-    "amount": 0
-   },
-   "dyn": {
-    "from": 103.4,
-    "to": 107.4,
-    "shape": "arch"
-   },
-   "why": "the phrase goes on",
-   "occurrence": {
-    "span": [
+    "at": [
      [
-      81,
-      1
-     ],
-     [
-      85,
-      1
+      83,
+      1.5
      ]
     ],
-    "pass": 1,
-    "purpose": "statement"
+    "how": [
+     {
+      "as": "second",
+      "from": "G5",
+      "step": 0.5
+     }
+    ]
+   },
+   "join": {
+    "kind": "none"
+   },
+   "time": {
+    "feel": "steady"
+   },
+   "pedal": "held",
+   "dyn": {
+    "from": 104.75,
+    "to": 101.75,
+    "shape": "fade"
    },
    "parts": {
     "schema": "parts-1",
@@ -7130,38 +7354,87 @@
       }
      }
     ],
+    "set": {
+     "second": false,
+     "accent": false,
+     "comp": false,
+     "held": false,
+     "figure": false,
+     "riff": false,
+     "counter": false,
+     "hit": false,
+     "drum_fill": false,
+     "left": false
+    },
     "take": [
      {
       "window": 1,
+      "double": {
+       "part": "flute"
+      },
       "left": {
        "variant": null,
-       "why": "the tune setting hammer places both hands"
+       "why": "set off in the plan"
       }
      }
     ],
     "for": {
      "left": {
-      "fig": "none",
-      "low": 29
+      "fig": "grow",
+      "full": 0.91,
+      "groups": [
+       6
+      ],
+      "falls": true
      },
      "fill": {
       "kinds": [
-       "none"
+       "idea"
       ],
-      "amount": 0
+      "at": [
+       [
+        83,
+        1.5
+       ]
+      ],
+      "how": [
+       {
+        "as": "second",
+        "from": "G5",
+        "step": 0.5
+       }
+      ]
      }
     },
     "played": [
      {
-      "window": 1
+      "window": 1,
+      "double": {
+       "written": 5,
+       "heard": 5,
+       "of": 5
+      }
      }
     ],
     "refused": [
-     "comp: the tune setting hammer places both hands",
-     "counter: the tune setting hammer places both hands",
-     "double: the tune setting hammer places both hands",
-     "figure: the tune setting hammer places both hands"
+     "comp: set off in the plan",
+     "counter: set off in the plan",
+     "figure: set off in the plan"
     ]
+   },
+   "occurrence": {
+    "span": [
+     [
+      81,
+      1
+     ],
+     [
+      85,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
    }
   },
   {
@@ -7169,43 +7442,37 @@
    "from": 85,
    "to": 88,
    "energy": 0.93,
-   "does": "peak",
+   "key": "D",
+   "scale": "D E F F# G A A# B C C#",
+   "does": "return",
    "tune": {
-    "set": "moving_inner",
+    "set": "octaves",
     "octave": 0
    },
    "left": {
-    "fig": "line",
-    "low": 30,
-    "octave": true
+    "fig": "grow",
+    "full": 0.91,
+    "groups": [
+     6
+    ],
+    "falls": true
    },
    "fill": {
     "kinds": [
-     "hand_over_hand",
-     "echo",
-     "arpeggio"
-    ],
-    "amount": 0.68
+     "none"
+    ]
    },
+   "join": {
+    "kind": "none"
+   },
+   "time": {
+    "feel": "steady"
+   },
+   "pedal": "held",
    "dyn": {
-    "from": 102.82,
-    "to": 106.82,
-    "shape": "arch"
-   },
-   "why": "the strong place; kept from last time: left hand, octave; new: setting",
-   "occurrence": {
-    "span": [
-     [
-      85,
-      1
-     ],
-     [
-      89,
-      1
-     ]
-    ],
-    "pass": 1,
-    "purpose": "statement"
+    "from": 104.23,
+    "to": 105.17,
+    "shape": "grow"
    },
    "parts": {
     "schema": "parts-1",
@@ -7545,43 +7812,43 @@
       }
      }
     ],
+    "set": {
+     "second": false,
+     "accent": false,
+     "comp": false,
+     "held": false,
+     "figure": false,
+     "riff": false,
+     "counter": false,
+     "hit": false,
+     "drum_fill": false,
+     "left": false
+    },
     "take": [
      {
       "window": 1,
       "double": {
        "part": "flute"
       },
-      "comp": {
-       "part": "strum"
-      },
-      "figure": {
-       "part": "fiddle"
-      },
-      "second": {
-       "part": "celli"
-      },
-      "counter": {
-       "part": "cello"
-      },
       "left": {
-       "variant": "bass",
-       "part": "bow"
+       "variant": null,
+       "why": "set off in the plan"
       }
      }
     ],
     "for": {
      "left": {
-      "fig": "line",
-      "low": 30,
-      "octave": true
+      "fig": "grow",
+      "full": 0.91,
+      "groups": [
+       6
+      ],
+      "falls": true
      },
      "fill": {
       "kinds": [
-       "hand_over_hand",
-       "echo",
-       "arpeggio"
-      ],
-      "amount": 0.68
+       "none"
+      ]
      }
     },
     "played": [
@@ -7591,29 +7858,29 @@
        "written": 6,
        "heard": 6,
        "of": 6
-      },
-      "comp": {
-       "written": 9,
-       "heard": 9,
-       "of": 18
-      },
-      "figure": {
-       "written": 3,
-       "heard": 3,
-       "of": 24
-      },
-      "second": {
-       "written": 0,
-       "heard": 0,
-       "of": 8
-      },
-      "counter": {
-       "written": 0,
-       "heard": 0,
-       "of": 8
       }
      }
+    ],
+    "refused": [
+     "comp: set off in the plan",
+     "counter: set off in the plan",
+     "figure: set off in the plan",
+     "second: set off in the plan"
     ]
+   },
+   "occurrence": {
+    "span": [
+     [
+      85,
+      1
+     ],
+     [
+      89,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
    }
   },
   {
@@ -7621,41 +7888,50 @@
    "from": 89,
    "to": 92,
    "energy": 0.97,
-   "does": "peak",
+   "key": "D",
+   "scale": "D E F F# G A A# B C C#",
+   "does": "return",
    "tune": {
-    "set": "hammer",
-    "octave": 0,
-    "inner": 2
+    "set": "octaves",
+    "octave": 0
    },
    "left": {
-    "fig": "none",
-    "low": 29
+    "fig": "grow",
+    "full": 0.91,
+    "groups": [
+     6
+    ],
+    "falls": true
    },
    "fill": {
     "kinds": [
-     "none"
+     "idea"
     ],
-    "amount": 0
-   },
-   "dyn": {
-    "from": 105.14,
-    "to": 109.14,
-    "shape": "arch"
-   },
-   "why": "the strong place; kept from last time: octave; new: left hand, setting",
-   "occurrence": {
-    "span": [
+    "at": [
      [
-      89,
-      1
-     ],
-     [
-      93,
-      1
+      92,
+      2.0
      ]
     ],
-    "pass": 1,
-    "purpose": "statement"
+    "how": [
+     {
+      "as": "second",
+      "from": "C#6",
+      "step": 0.25
+     }
+    ]
+   },
+   "join": {
+    "kind": "none"
+   },
+   "time": {
+    "feel": "steady"
+   },
+   "pedal": "held",
+   "dyn": {
+    "from": 106.33,
+    "to": 107.08,
+    "shape": "grow"
    },
    "parts": {
     "schema": "parts-1",
@@ -8018,39 +8294,81 @@
       }
      }
     ],
+    "set": {
+     "second": false,
+     "accent": false,
+     "comp": false,
+     "held": false,
+     "figure": false,
+     "riff": false,
+     "counter": false,
+     "hit": false,
+     "drum_fill": false,
+     "left": false
+    },
     "take": [
      {
       "window": 1,
+      "double": {
+       "part": "flute"
+      },
       "left": {
        "variant": null,
-       "why": "the tune setting hammer places both hands"
+       "why": "set off in the plan"
       }
      }
     ],
     "for": {
      "left": {
-      "fig": "none",
-      "low": 29
+      "fig": "grow",
+      "full": 0.91,
+      "groups": [
+       6
+      ],
+      "falls": true
      },
      "fill": {
       "kinds": [
-       "none"
+       "idea"
       ],
-      "amount": 0
+      "at": [
+       [
+        92,
+        2.0
+       ]
+      ]
      }
     },
     "played": [
      {
-      "window": 1
+      "window": 1,
+      "double": {
+       "written": 6,
+       "heard": 6,
+       "of": 6
+      }
      }
     ],
     "refused": [
-     "comp: the tune setting hammer places both hands",
-     "counter: the tune setting hammer places both hands",
-     "double: the tune setting hammer places both hands",
-     "figure: the tune setting hammer places both hands",
-     "second: the tune setting hammer places both hands"
+     "comp: set off in the plan",
+     "counter: set off in the plan",
+     "figure: set off in the plan",
+     "second: set off in the plan"
     ]
+   },
+   "occurrence": {
+    "span": [
+     [
+      89,
+      1
+     ],
+     [
+      93,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
    }
   },
   {
@@ -8058,52 +8376,37 @@
    "from": 93,
    "to": 96,
    "energy": 1.0,
-   "does": "peak",
+   "key": "D",
+   "scale": "D E F F# G A A# B C C#",
+   "does": "statement",
    "tune": {
-    "set": "layers",
-    "octave": -1
+    "set": "octaves",
+    "octave": 0
    },
    "left": {
-    "fig": "none",
-    "low": 24
+    "fig": "grow",
+    "full": 0.91,
+    "groups": [
+     6
+    ],
+    "falls": true
    },
    "fill": {
     "kinds": [
      "none"
-    ],
-    "amount": 0
+    ]
    },
+   "join": {
+    "kind": "none"
+   },
+   "time": {
+    "feel": "steady"
+   },
+   "pedal": "held",
    "dyn": {
-    "from": 107.0,
-    "to": 111.0,
-    "shape": "arch"
-   },
-   "keep": {
-    "from": [
-     95,
-     1.0
-    ],
-    "to": [
-     95,
-     2.83
-    ],
-    "scope": "tune",
-    "why": "the highest note rings"
-   },
-   "why": "the high point, with the gesture kept for it",
-   "occurrence": {
-    "span": [
-     [
-      93,
-      1
-     ],
-     [
-      97,
-      1
-     ]
-    ],
-    "pass": 1,
-    "purpose": "statement"
+    "from": 108.0,
+    "to": 105.0,
+    "shape": "fade"
    },
    "parts": {
     "schema": "parts-1",
@@ -8518,39 +8821,75 @@
       }
      }
     ],
+    "set": {
+     "second": false,
+     "accent": false,
+     "comp": false,
+     "held": false,
+     "figure": false,
+     "riff": false,
+     "counter": false,
+     "hit": false,
+     "drum_fill": false,
+     "left": false
+    },
     "take": [
      {
       "window": 1,
+      "double": {
+       "part": "fiddle_song"
+      },
       "left": {
        "variant": null,
-       "why": "the tune setting layers places both hands"
+       "why": "set off in the plan"
       }
      }
     ],
     "for": {
      "left": {
-      "fig": "none",
-      "low": 24
+      "fig": "grow",
+      "full": 0.91,
+      "groups": [
+       6
+      ],
+      "falls": true
      },
      "fill": {
       "kinds": [
        "none"
-      ],
-      "amount": 0
+      ]
      }
     },
     "played": [
      {
-      "window": 1
+      "window": 1,
+      "double": {
+       "written": 7,
+       "heard": 7,
+       "of": 7
+      }
      }
     ],
     "refused": [
-     "comp: the tune setting layers places both hands",
-     "counter: the tune setting layers places both hands",
-     "double: the tune setting layers places both hands",
-     "figure: the tune setting layers places both hands",
-     "second: the tune setting layers places both hands"
+     "comp: set off in the plan",
+     "counter: set off in the plan",
+     "figure: set off in the plan",
+     "second: set off in the plan"
     ]
+   },
+   "occurrence": {
+    "span": [
+     [
+      93,
+      1
+     ],
+     [
+      97,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
    }
   },
   {
@@ -8558,42 +8897,50 @@
    "from": 97,
    "to": 99,
    "energy": 0.98,
-   "does": "peak",
+   "key": "D",
+   "scale": "D E F F# G A A# B C C#",
+   "does": "statement",
    "tune": {
-    "set": "hammer",
-    "octave": -1,
-    "inner": 2
+    "set": "octaves",
+    "octave": 0
    },
    "left": {
-    "fig": "none",
-    "low": 29
+    "fig": "grow",
+    "full": 0.91,
+    "groups": [
+     6
+    ],
+    "falls": true
    },
    "fill": {
     "kinds": [
-     "none"
+     "idea"
     ],
-    "amount": 0
-   },
-   "dyn": {
-    "from": 105.84,
-    "to": 109.84,
-    "shape": "arch"
-   },
-   "time": {},
-   "why": "the strong place",
-   "occurrence": {
-    "span": [
+    "at": [
      [
-      97,
-      1
-     ],
-     [
-      100,
-      1
+      98,
+      1.5
      ]
     ],
-    "pass": 1,
-    "purpose": "statement"
+    "how": [
+     {
+      "as": "plain",
+      "from": "B5",
+      "step": 0.5
+     }
+    ]
+   },
+   "join": {
+    "kind": "none"
+   },
+   "time": {
+    "feel": "steady"
+   },
+   "pedal": "held",
+   "dyn": {
+    "from": 106.95,
+    "to": 110.95,
+    "shape": "grow"
    },
    "parts": {
     "schema": "parts-1",
@@ -8867,25 +9214,53 @@
       }
      }
     ],
+    "set": {
+     "second": false,
+     "accent": false,
+     "comp": false,
+     "held": false,
+     "figure": false,
+     "riff": false,
+     "counter": false,
+     "hit": false,
+     "drum_fill": false,
+     "left": false
+    },
     "take": [
      {
       "window": 1,
       "left": {
        "variant": null,
-       "why": "the tune setting hammer places both hands"
+       "why": "set off in the plan"
       }
      }
     ],
     "for": {
      "left": {
-      "fig": "none",
-      "low": 29
+      "fig": "grow",
+      "full": 0.91,
+      "groups": [
+       6
+      ],
+      "falls": true
      },
      "fill": {
       "kinds": [
-       "none"
+       "idea"
       ],
-      "amount": 0
+      "at": [
+       [
+        98,
+        1.5
+       ]
+      ],
+      "how": [
+       {
+        "as": "plain",
+        "from": "B5",
+        "step": 0.5
+       }
+      ]
      }
     },
     "played": [
@@ -8894,50 +9269,68 @@
      }
     ],
     "refused": [
-     "accent: the tune setting hammer places both hands",
-     "counter: the tune setting hammer places both hands",
-     "hit: the tune setting hammer places both hands"
+     "accent: set off in the plan",
+     "counter: set off in the plan",
+     "hit: set off in the plan"
     ]
+   },
+   "occurrence": {
+    "span": [
+     [
+      97,
+      1
+     ],
+     [
+      100,
+      1
+     ]
+    ],
+    "pass": 1,
+    "purpose": "statement"
    }
   },
   {
-   "section": "harbour",
-   "insert": 1,
-   "piece": "plunge",
-   "chords": "D",
-   "energy": 0.85,
+   "section": "ending",
+   "insert": 4,
+   "piece": "idea_ending",
+   "chords": "D | D | D | D",
+   "meter": [
+    3,
+    4
+   ],
+   "energy": 0.12,
+   "key": "D",
+   "scale": "D E F F# G A A# B C C#",
+   "does": "close",
+   "tune": {
+    "set": "none"
+   },
+   "left": {
+    "fig": "none"
+   },
+   "fill": {
+    "kinds": [
+     "none"
+    ]
+   },
+   "join": {
+    "kind": "none"
+   },
    "dyn": {
-    "from": 103,
-    "to": 111
+    "from": 66,
+    "to": 57,
+    "shape": "fade"
    },
    "time": {
-    "rit": 0.06
+    "feel": "free",
+    "rit": 0.3
    },
-   "why": "not in the song: the last chord from top to bottom",
+   "pedal": "held",
    "occurrence": {
     "span": null,
     "pass": 1,
     "purpose": "insert",
-    "piece": "plunge"
-   }
-  },
-  {
-   "section": "harbour",
-   "insert": 1,
-   "piece": "last_chords",
-   "chords": "D",
-   "energy": 0.9,
-   "dyn": 109,
-   "time": {
-    "rit": 0.16
-   },
-   "pedal": "pulse",
-   "why": "not in the song: the close",
-   "occurrence": {
-    "span": null,
-    "pass": 1,
-    "purpose": "insert",
-    "piece": "last_chords"
+    "piece": "idea_ending"
    }
   }
  ],

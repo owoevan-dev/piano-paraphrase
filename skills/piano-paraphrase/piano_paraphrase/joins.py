@@ -18,7 +18,7 @@ LIMITS = {
     False: {'notes': 1.74, 'left': 20.2, 'top': 27, 'tune': 21, 'step': 27, 'wait': 6.0},
     True: {'notes': 1.86, 'left': 24, 'top': 27, 'tune': 28, 'step': 32, 'wait': 6.0},
 }
-SET_PIECES = ('flourish', 'cadenza', 'plunge', 'last_chords')
+SET_PIECES = ('flourish', 'cadenza', 'plunge', 'last_chords', 'idea_opening', 'idea_passage', 'idea_ending')
 
 
 def _bars(arr):

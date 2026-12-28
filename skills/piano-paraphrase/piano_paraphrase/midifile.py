@@ -227,6 +227,15 @@ def read(source, tune=None, chords=None, name=None):
     if not parts:
         raise ValueError('no notes')
 
+    def program(k, ch):
+        """The instrument a part begins with, where the file names one: in its own track, else anywhere on its channel."""
+        begins = parts[k, ch][0]['on']
+        for among in ([tracks[k]], tracks):
+            named = [e for evs in among for e in evs if e[1] == 'program' and e[2] == ch and q(e[0]) <= begins]
+            if named:
+                return {'program': sorted(named, key=lambda e: e[0])[-1][3]}
+        return {}
+
     # ---- chords: the stream a user names, a track named chords or harmony, else the one chord stream
     judged = [(k, kind, items, judge([s for _, s in items])) for k, kind, items in streams]
     report['text streams'] = [
@@ -293,6 +302,16 @@ def read(source, tune=None, chords=None, name=None):
         k = max(0, min(bars - 1, next((j for j in range(bars) if j == bars - 1 or starts[j + 1] > t + 1e-9), 0)))
         return k + 1, round(t - starts[k], 9)
 
+    def meant(t):
+        """The bar and beat a word of the file belongs to: up to a thirty-second note off an eighth it is meant on it, as
+        words played in or laid by another program come a little early or late."""
+        k, beat = bar_beat(t)
+        length = 4 * bar_meters[k - 1][0] / bar_meters[k - 1][1]
+        near = min(round(beat * 2) / 2, length, key=lambda x: abs(x - beat))
+        if abs(near - beat) > 0.125 + 1e-9 or near >= length - 1e-9 and k == bars:
+            return k, beat
+        return (k, round(near, 9)) if near < length - 1e-9 else (k + 1, 0.0)
+
     clock = {
         'bars': bars,
         'meter': list(bar_meters[0]),
@@ -307,15 +326,18 @@ def read(source, tune=None, chords=None, name=None):
 
     harmony = []
     if chosen is not None:
-        bad = []
+        bad, moved = [], 0
         for t, s in chosen[2]:
             if chordish(s):
-                b, beat = bar_beat(q(t))
+                b, beat = meant(q(t))
+                moved += abs(starts[b - 1] + beat - q(t)) > 1e-6
                 harmony.append({'bar': b, 'symbol': s, **({'beat': beat} if beat > 1e-9 else {})})
             else:
                 bad.append(s)
         if bad:
             report['texts that are no chord'] = bad[:20]
+        if moved:
+            report.setdefault('notes', []).append(f'{moved} of the chord words lay a little off the beat: read on it')
         report['chords from'] = f'{chosen[0]}:{chosen[1]}'
 
     # ---- sections: a marker stream that is not the chords
@@ -329,7 +351,7 @@ def read(source, tune=None, chords=None, name=None):
         None,
     )
     if marks:
-        got = sorted({bar_beat(q(t))[0]: s for t, s in marks[2]}.items())
+        got = sorted({meant(q(t))[0]: s for t, s in marks[2]}.items())
         if got and got[0][0] != 1:
             got = [(1, 'intro')] + got
         for k, (b, s) in enumerate(got):
@@ -357,6 +379,7 @@ def read(source, tune=None, chords=None, name=None):
                 'id': tid,
                 'role': None,
                 'drums': ch == 9,
+                **program(k, ch),
                 'notes': [
                     {
                         'id': f'{tid}_{j}',

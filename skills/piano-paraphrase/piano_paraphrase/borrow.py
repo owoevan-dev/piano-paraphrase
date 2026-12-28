@@ -923,9 +923,8 @@ def fill_left(en, row):
             c1 = en.f.chord_at(b) or en.f.chord_at(b - 0.01)
             lows = [e['pitch'] for e in en.ev if e['hand'] == 'L' and e['row'] == row.n]
             goal = near(c1.bass, 28, 39, min(lows, default=33))
-            line = [q for q in range(goal + 1, goal + 26) if q % 12 in scale_over(en.f.chord_at(a), row.key)][
-                : len(strokes)
-            ][::-1]
+            pcs = scale_over(en.f.chord_at(a), row.key, row.scale)
+            line = [q for q in range(goal + 1, goal + 26) if q % 12 in pcs][: len(strokes)][::-1]
             if len(line) < len(strokes) or any(
                 e.get('piece') or e['kind'] == 'written' or e.get('roll') for e in there
             ):

@@ -16,7 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import helpers
-from helpers import GREENSLEEVES, OUTPUTS, ROOT, SKILL, run
+from helpers import GREENSLEEVES, INK, OUTPUTS, ROOT, SKILL, run
 from piano_paraphrase import cards, check, make, perform, profile, rules
 from piano_paraphrase.leadsheet import project
 from piano_paraphrase.song import Song
@@ -159,36 +159,38 @@ class AutoAndBuild(InAFolder):
 
     def test_a_wish_played_as_asked_is_not_said_impossible_for_anothers_sake(self):
         """The tune in octaves everywhere and a drone under the pickup: octaves cannot be played in the pickup, the drone
-        is, and only the octaves are said to be impossible there. Wished for the pickup alone, the drone given up with
-        the octaves says so."""
-        for name, wishes, says in (
-            ('all', [{'where': 'all', 'tune': 'octaves'}], ': the left hand drone\n'),
-            ('pickup', [{'where': 'section:pickup', 'tune': 'octaves'}], 'given up with another wish for the row'),
+        is, and only the octaves are said to be impossible there. Wished for the pickup alone it is so too; without a
+        design the drone is given up with the octaves there, and says so."""
+        played = ': the left hand drone\n'
+        for name, where, options, says in (
+            ('all', 'all', (), played),
+            ('all-off', 'all', ('--design=off',), played),
+            ('pickup', 'section:pickup', (), played),
+            ('pickup-off', 'section:pickup', ('--design=off',), 'given up with another wish for the row'),
         ):
-            wishes = wishes + [{'where': 'section:pickup', 'left': 'drone'}]
+            wishes = [{'where': where, 'tune': 'octaves'}, {'where': 'section:pickup', 'left': 'drone'}]
             (self.folder / f'{name}.json').write_text(json.dumps({'wishes': wishes}), encoding='utf-8')
-            said = self.good('auto', GREENSLEEVES, 3, name + '-out', f'--wishes={name}.json')
+            said = self.good('auto', GREENSLEEVES, 3, name + '-out', f'--wishes={name}.json', *options)
             line = next(x for x in said.splitlines() if x.startswith('asked: {"where": "section:pickup", "left"'))
             self.assertIn(says, line + '\n', name)
-            if name == 'all':
-                self.assertNotIn('not possible', line)
+            if says == played:
+                self.assertNotIn('not possible', line, name)
 
     def test_a_wish_is_held_to_what_it_still_asks_and_given_no_reason_it_lacks(self):
         """Thirds and bells everywhere, octaves in the verses: no row is said to give up the first wish where it plays
-        all that wish still asks there (bells in a verse, whose thirds the second wish asks instead), and thirds kept
-        nowhere they are asked do not read as kept. Chords and a held bass everywhere at setting 2: rows that allow each,
-        given other settings by the plan, are said to be not taken by this plan, and no more."""
+        all that wish still asks there (bells in a verse, whose thirds the second wish asks instead), and thirds read as
+        kept only where a row they are asked in has them. Chords and a held bass everywhere at setting 2, without a
+        design: rows that allow each, given other settings by the plan, are said to be not taken by this plan, and no
+        more."""
+        over = [{'where': 'all', 'tune': 'thirds', 'left': 'bells'}, {'where': 'section:verse', 'tune': 'octaves'}]
         cases = (
-            (
-                'over',
-                3,
-                [{'where': 'all', 'tune': 'thirds', 'left': 'bells'}, {'where': 'section:verse', 'tune': 'octaves'}],
-            ),
-            ('peak', 2, [{'where': 'all', 'tune': 'chords'}, {'where': 'all', 'left': 'hold'}]),
+            ('over', 3, over, ()),
+            ('over-off', 3, over, ('--design=off',)),
+            ('peak', 2, [{'where': 'all', 'tune': 'chords'}, {'where': 'all', 'left': 'hold'}], ('--design=off',)),
         )
-        for name, level, wishes in cases:
+        for name, level, wishes, options in cases:
             (self.folder / f'{name}.json').write_text(json.dumps({'wishes': wishes}), encoding='utf-8')
-            said = self.good('auto', GREENSLEEVES, level, name + '-out', f'--wishes={name}.json')
+            said = self.good('auto', GREENSLEEVES, level, name + '-out', f'--wishes={name}.json', *options)
             rows = self.plan(name + '-out')['rows']
             lines = [x for x in said.splitlines() if x.startswith('asked: {"where"')]
             self.assertEqual(len(lines), len(wishes))
@@ -202,8 +204,9 @@ class AutoAndBuild(InAFolder):
                         asks = {x: wish[x] for x in ('tune', 'left') if x in wish and not any(x in w for w in later)}
                         has = {'tune': (row.get('tune') or {}).get('set'), 'left': (row.get('left') or {}).get('fig')}
                         self.assertNotEqual({x: has[x] for x in asks}, asks, (name, n, part))
-            if name == 'over':
-                self.assertNotIn('the tune thirds', lines[0])
+            if wishes is over:
+                kept = any((r.get('tune') or {}).get('set') == 'thirds' for r in rows)
+                self.assertEqual('the tune thirds' in lines[0].split(' -> ', 1)[1].split(';')[0], kept, lines[0])
             else:
                 self.assertIn('not taken by this plan in rows ', lines[0])
 
@@ -307,7 +310,7 @@ class AutoAndBuild(InAFolder):
             of[out] = {(r['section'], r['from']): r['energy'] for r in rows}
         for row, asked in of['out'].items():
             if row[0].startswith('chorus'):
-                self.assertGreater(asked, of['unasked'][row], row)
+                self.assertTrue(asked > of['unasked'][row] or asked == of['unasked'][row] == 1, row)
             else:
                 self.assertLessEqual(asked, 0.22, row)
         chorus = [r for r in of['out'] if r[0].startswith('chorus')]
@@ -341,20 +344,110 @@ class AutoAndBuild(InAFolder):
         rest, after = (notes[out][1] for out in notes)
         self.assertLessEqual(len(rest ^ after), len(rest) / 20)
 
+    def test_a_locked_row_of_a_plan_made_without_the_design(self):
+        """Kept by the planner that made it, by the other one, and where the tune is read from another part."""
+        (self.folder / 'song.json').write_text(json.dumps(helpers.band_project()), encoding='utf-8')
+        without = '--design=off', '--parts=none'
+        self.good('auto', 'song.json', 3, 'first', *without)
+        plan = self.plan('first')
+        self.assertNotIn('settings', plan)
+        plan['rows'][1]['lock'] = True
+        (self.folder / 'plan.json').write_text(json.dumps(plan), encoding='utf-8')
+        said = lambda r: (r['from'], r['to'], r['left']['fig'], r['tune']['set'])
+        for k, more in enumerate((without, (without[1],), (*without, '--tune=viola'))):
+            self.good('auto', 'song.json', 3, f'again{k}', '--plan=plan.json', '--seed=2', *more)
+            kept = [said(r) for r in self.plan(f'again{k}')['rows'] if r.get('lock')]
+            self.assertEqual(kept, [said(plan['rows'][1])], more)
+        self.good('build', 'song.json', 'plan.json', 'built', '--tune=viola')
+
+    def test_a_phrase_printed_changed_and_written_back(self):
+        """What `bars --as=write` prints is what a row's `write` takes: put back as it is the row plays the same notes, and
+        a key changed in it is the key played."""
+        (self.folder / 'song.json').write_text(json.dumps(helpers.band_project('6/8')), encoding='utf-8')
+        self.good('auto', 'song.json', 4, 'first')
+
+        def struck(out, first, last):
+            made = json.loads((self.folder / out / 'arrangement.json').read_text(encoding='utf-8'))
+            a, b = made['bars'][first - 1]['start'], made['bars'][last - 1]['start'] + made['bars'][last - 1]['length']
+            return {(round(e['on'], 2), e['hand'], e['pitch']) for e in made['events'] if a <= e['on'] < b}
+
+        said = self.good('bars', 'first', 1, 8, '--as=write')
+        found = [json.loads(x) for x in map(str.strip, said.splitlines()) if x.startswith('{')]
+        self.assertIn('L', {x['hand'] for x in found})
+        self.assertIn('the tune, which stays', said)
+        plan, at = self.plan('first'), -1
+        for line in map(str.strip, said.splitlines()):
+            if line.startswith('row '):
+                at = int(line.split()[1]) - 1
+                plan['rows'][at]['write'] = []
+            elif line.startswith('{'):
+                plan['rows'][at]['write'].append(json.loads(line))
+        (self.folder / 'same.json').write_text(json.dumps(plan), encoding='utf-8')
+        self.good('build', 'song.json', 'same.json', 'same')
+        self.assertEqual(struck('same', 1, 8), struck('first', 1, 8))
+
+        entry = next(x for r in plan['rows'] for x in r.get('write', []) if x['hand'] == 'L' and x.get('over', True))
+        first = re.search(r'[A-G][#b]?\d', entry['notes'])[0]
+        entry['notes'] = entry['notes'].replace(first, first[:-1] + str(int(first[-1]) + 1), 1)
+        (self.folder / 'mine.json').write_text(json.dumps(plan), encoding='utf-8')
+        self.good('build', 'song.json', 'mine.json', 'mine')
+        new = struck('mine', 1, 8) - struck('first', 1, 8)
+        self.assertIn(
+            12, {p - q for t, h, p in new for u, g, q in struck('first', 1, 8) if (t, h) == (u, g) == (t, 'L')}
+        )
+        self.refused('bars', 'first', 1, 8, '--as=text', says='--as is write')
+
+    def test_the_guides_phrase_is_printed_so_and_can_be_written_so(self):
+        """The two bars the guide prints are what the program prints, and those it puts in their place are all played."""
+        guide = (SKILL / 'SKILL.md').read_text(encoding='utf-8').partition('## Writing a phrase yourself')[2]
+        printed = guide.partition('```text\n')[2].partition('```')[0].splitlines()
+        mine = json.loads('{' + guide.partition('```json\n')[2].partition('```')[0] + '}')['write']
+        self.good('auto', INK, 3, 'first')
+        self.assertEqual(self.good('bars', 'first', 5, 6, '--as=write').splitlines()[: len(printed)], printed)
+        plan = self.plan('first')
+        plan['rows'][int(printed[0].split()[1]) - 1]['write'] = mine
+        (self.folder / 'mine.json').write_text(json.dumps(plan), encoding='utf-8')
+        self.assertNotIn('not given', self.good('build', INK, 'mine.json', 'mine'))
+        again = [json.loads(x) for x in self.good('bars', 'mine', 5, 6, '--as=write').splitlines() if x[2:3] == '{']
+        self.assertEqual([x['notes'] for x in again], [x['notes'] for x in mine])
+
+    def test_a_mistake_in_notes_written_out_is_named(self):
+        self.good('auto', INK, 2, 'first', '--form=own')
+        for wrong, says in (
+            ({'notes': 'C4 H5'}, "cannot read 'H5'"),
+            ({'notes': 'C4*1.2.3'}, "cannot read 'C4*1.2.3'"),
+            ({'notes': ''}, 'notes is text'),
+            ({'at': [99, 1]}, "bar 99 is not one of the row's bars"),
+            ({'at': 4}, 'at is a place, [bar, beat]'),
+            ({'hand': 'both'}, 'hand is "R" or "L"'),
+            ({'step': 0}, 'step is a number of quarters above 0'),
+            ({'off': 'loud'}, 'off is a loudness offset'),
+            ({'over': 1}, 'over is true or false'),
+            ({'nots': 'C4'}, "unknown field 'nots'"),
+        ):
+            plan = self.plan('first')
+            plan['rows'][0]['write'] = [{'hand': 'L', 'at': [1, 1], 'step': 1, 'notes': 'C3 | G3', **wrong}]
+            (self.folder / 'plan.json').write_text(json.dumps(plan), encoding='utf-8')
+            self.refused('build', INK, 'plan.json', 'out', says=says)
+            self.assertFalse((self.folder / 'out').exists(), wrong)
+
     def test_stronger_again_is_stronger_and_quiet_stays_quiet(self):
-        """A version changed again: the chorus stronger than it was there, and the verse, unlocked too, as quiet."""
+        """A version changed again: the chorus stronger than it was there, or as strong as there is, and the verse, unlocked
+        too, as quiet; planned with a design and without."""
         (self.folder / 'song.json').write_text(json.dumps(helpers.band_project()), encoding='utf-8')
         wishes = [{'where': 'section:chorus', 'strong': True}, {'where': 'section:verse', 'quiet': True}]
         (self.folder / 'first.json').write_text(json.dumps({'wishes': wishes}), encoding='utf-8')
         (self.folder / 'then.json').write_text(json.dumps({'wishes': wishes[:1]}), encoding='utf-8')
-        self.good('auto', 'song.json', 2, 'first', '--wishes=first.json')
-        self.good('auto', 'song.json', 2, 'then', '--plan=first/plan.json', '--wishes=then.json')
-        of = []
-        for out in ('first', 'then'):
-            of.append({r['from']: (r['section'], r['energy']) for r in self.plan(out)['rows'] if 'from' in r})
-        for at, (name, was) in of[0].items():
-            now = of[1][at][1]
-            self.assertTrue(now > was if name.startswith('chorus') else now == was <= 0.22, (name, was, now))
+        for way, top in (('on', 1.0), ('off', 0)):
+            one, two, how = f'first-{way}', f'then-{way}', f'--design={way}'
+            self.good('auto', 'song.json', 2, one, how, '--wishes=first.json')
+            self.good('auto', 'song.json', 2, two, how, f'--plan={one}/plan.json', '--wishes=then.json')
+            of = [{r['from']: r for r in self.plan(out)['rows'] if 'from' in r} for out in (one, two)]
+            for at, row in of[0].items():
+                was, now = row['energy'], of[1][at]['energy']
+                strong = now > was or was == now == top
+                quiet = now == was <= 0.22
+                self.assertTrue(strong if row['section'].startswith('chorus') else quiet, (way, at, was, now))
 
     def test_a_row_that_cannot_get_stronger_is_told(self):
         """Everything stronger, and again: a row as strong as there is was told as made stronger too."""

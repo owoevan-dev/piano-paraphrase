@@ -873,7 +873,7 @@
   {
    "kind": "tune",
    "name": "shake",
-   "what": "the held notes shaken: chords and the lower octave again between",
+   "what": "the tune's notes shaken: chords and the lower octave again between",
    "allows": {
     "meters": "all",
     "settings": [
@@ -907,7 +907,7 @@
   {
    "kind": "tune",
    "name": "ripple",
-   "what": "the tune on top of a running broken chord in the same hand",
+   "what": "the tune, alone or in octaves or chords, on top of a running broken chord in the same hand",
    "allows": {
     "meters": "all",
     "settings": [
@@ -3018,6 +3018,175 @@
    "batch": 1
   },
   {
+   "kind": "join",
+   "name": "stop",
+   "what": "the left hand stops before the next row: each chord of the last bar once, low, and its fifth after it, left to ring",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ],
+    "except": [
+     {
+      "setting": 1,
+      "tempo": "fast",
+      "meters": [
+       "3/8"
+      ],
+      "why": "setting 1's hand has no time from the bar before down to the low octave (the sweep found it)"
+     }
+    ]
+   },
+   "refuses": [
+    {
+     "why": "left tune",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "end",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "silence",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "low_and_still",
+    "strokes": 2
+   },
+   "batch": 3
+  },
+  {
+   "kind": "join",
+   "name": "push",
+   "what": "a run up through the chord's scale from its bass into the next row",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ],
+    "except": [
+     {
+      "setting": 1,
+      "tempo": "fast",
+      "meters": [
+       "12/8 = 3+2+2+3+2",
+       "12/8 = 2+2+3+3+2",
+       "12/8 = 2+3+2+3+2"
+      ],
+      "why": "setting 1's hand strikes a key still down where the bass walks in the run's place (the sweep found it)"
+     },
+     {
+      "setting": 1,
+      "tempo": "middle",
+      "meters": [
+       "12/8 = 2+2+3+3+2"
+      ],
+      "why": "setting 1's hand strikes a key still down where the bass walks in the run's place (the sweep found it)"
+     }
+    ]
+   },
+   "refuses": [
+    {
+     "why": "left tune",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "end",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "silence",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "climbs"
+   },
+   "batch": 3
+  },
+  {
+   "kind": "join",
+   "name": "hush",
+   "what": "the last bar before the next row comes to rest, each chord opened in three soft strokes",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "left tune",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "end",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "silence",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "low_and_still",
+    "strokes": 5
+   },
+   "batch": 3
+  },
+  {
    "kind": "piece",
    "name": "tag_ending",
    "what": "the last phrase again, softly and an octave higher",
@@ -3239,6 +3408,163 @@
    "batch": 2
   },
   {
+   "kind": "left",
+   "name": "grow",
+   "what": "each chord opened from its bass, in three strokes where the row is quiet, then in four, in eighths, in sixteenths with an inner line, at last from low octaves",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "join",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "silence",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "opened_chords"
+   },
+   "batch": 3
+  },
+  {
+   "kind": "left",
+   "name": "grouped",
+   "what": "a bass where each group of the bar begins and chords between, on the bar's pulses where the row is quiet, then on its eighths, from low octaves where it is strong",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "join",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "silence",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "bass_then_chords"
+   },
+   "batch": 3
+  },
+  {
+   "kind": "left",
+   "name": "own_bass",
+   "what": "the song's own bass, its first notes, its moves or all of it as the row is strong, with the chord where the snare answers it",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "steps",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "bass",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "join",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "silence",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "bass_where_it_plays"
+   },
+   "batch": 3
+  },
+  {
    "kind": "tune",
    "name": "chorale",
    "what": "the tune on top of four-part chords, both hands struck together",
@@ -3366,6 +3692,120 @@
    "batch": 2
   },
   {
+   "kind": "fill",
+   "name": "idea",
+   "what": "the song's idea once where the tune leaves room, as it is, turned over or from its second note, on another line each time; into the arrival and out of it a run of its first notes",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ],
+    "except": [
+     {
+      "setting": 1,
+      "tempo": "fast",
+      "meters": [
+       "3/8"
+      ],
+      "why": "a bar so short leaves setting 1's hand no room for it (the sweep found it)"
+     }
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "room",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "heard",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "one_line"
+   },
+   "batch": 3
+  },
+  {
+   "kind": "fill",
+   "name": "answer",
+   "what": "another part of the band where the tune waits: that part's own notes there, one key at a time",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ],
+    "except": [
+     {
+      "setting": 1,
+      "tempo": "fast",
+      "meters": [
+       "3/8"
+      ],
+      "why": "a bar so short leaves setting 1's hand no room for it (the sweep found it)"
+     }
+    ]
+   },
+   "refuses": [
+    {
+     "why": "hands",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "room",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "line",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "hand",
+     "when": "at play: the arrangement says so"
+    },
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "parts_line"
+   },
+   "batch": 3
+  },
+  {
    "kind": "piece",
    "name": "bells_intro",
    "what": "open fifths low and high, like bells, before the song",
@@ -3422,6 +3862,90 @@
     "shape": "last_arpeggio"
    },
    "batch": 2
+  },
+  {
+   "kind": "piece",
+   "name": "idea_opening",
+   "what": "the song's idea alone and high over one low note a chord, then over the opened chords, at last an octave lower in half its time",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "high_over_low"
+   },
+   "batch": 3
+  },
+  {
+   "kind": "piece",
+   "name": "idea_passage",
+   "what": "the first notes of the song's idea run together, down through three octaves by the groups of the bar and a step higher every bar",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "tumbles"
+   },
+   "batch": 3
+  },
+  {
+   "kind": "piece",
+   "name": "idea_ending",
+   "what": "the song's idea over its last harmony, farther away each time, the last time an octave lower and at rest on the chord",
+   "allows": {
+    "meters": "all",
+    "settings": [
+     3,
+     4,
+     5
+    ],
+    "tempi": [
+     "slow",
+     "middle",
+     "fast"
+    ]
+   },
+   "refuses": [
+    {
+     "why": "cleanup",
+     "when": "at play: the arrangement says so"
+    }
+   ],
+   "source": "the plug-in's own design",
+   "pattern": {
+    "shape": "high_over_low"
+   },
+   "batch": 3
   }
  ],
  "reasons": {
@@ -3443,7 +3967,10 @@
   "kept": "the song keeps that silence already: nothing for the join to add",
   "cleanup": "cleanup took away part of it (what the hand cannot play, or what rubs against the tune), and its pattern is not left there",
   "hands": "the row's setting of the tune takes both hands there",
-  "rest": "the song's tune rests through the row: nothing to set"
+  "rest": "the song's tune rests through the row: nothing to set",
+  "heard": "every way the idea could go there was heard before",
+  "join": "the way into the next row takes the only bar it would play in",
+  "line": "the part it names has no line of its own there"
  },
  "tempo bands": {
   "slow": "under 90 quarters a minute",

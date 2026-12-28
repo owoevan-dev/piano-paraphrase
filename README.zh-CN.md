@@ -24,32 +24,41 @@
 
 <p align="center"><strong>你的歌，改成钢琴独奏，从朴素到华丽。</strong></p>
 
-简单说，piano-paraphrase 是一个 [Agent Skill](https://agentskills.io)，会把你的歌改编成钢琴独奏。给它一段旋律和和弦，再选等级：1 最简单，5 适合音乐会钢琴家。它会把整首歌改编给两只手弹，写出乐谱、MIDI 文件和一份大白话的报告。
+piano-paraphrase 会把你的歌改编成钢琴独奏。它是 [music-skill](https://github.com/owoevan-dev/music-skill) 的插件，也可以独立当 [agent skill](https://agentskills.io) 使用；要变成声音时才需要 music-skill。
+
+给它一段旋律和和弦，再选等级：1 最简单，5 最难。它会把整首歌改编给两只手弹，写出乐谱、MIDI 文件和一份大白话的报告。速度很快：这一页的歌，在我们的电脑上每首不到十秒就改编好。
 
 每个音都来自看得懂的规则：里面没有音频模型，也没有神经网络，同一首歌、同样的设置和种子（seed）会写出同样的音。音符背后有一份计划，一句一行。哪一段不满意，就改那一行，再弹一次。
 
-它可以单独使用，也可以当 [music-skill](https://github.com/owoevan-dev/music-skill) 的插件，要变成声音时才需要 music-skill。效果比不上直接请 Claude Opus 编曲，但它很快：这一页的歌，每首都不到一分钟就改编好。
-
 > **1.0 之前属实验性质。** 选项、计划文件的格式，以及每个等级写出的音符，以后都可能改变，喜欢的版本请把文件留好。检查依据的是测量出来的手部极限，不能代替钢琴家：教学、演出或印出来之前，请先在钢琴上弹过。
 
-https://github.com/user-attachments/assets/5cadb875-a290-4b72-96e5-8a15ac5b5638
+https://github.com/user-attachments/assets/292e7509-c865-43c6-911a-1569b7e3efc1
 
-<p align="center">〈Noon Comes Down the Canyon〉整首，等级 5，原曲是乐队编制的独立摇滚与民谣流行<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/noon-comes-down-the-canyon-5.mp3">MP3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">乐谱</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/noon-comes-down-the-canyon.mp3">原曲</a></sub></p>
+<p align="center">〈Noon Comes Down the Canyon〉整首，等级 5，原曲是乐队编制的独立摇滚与民谣流行<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-5.mp3">MP3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">乐谱</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/noon-comes-down-the-canyon.mp3">原曲</a></sub></p>
 
 ## 一个等级，或四项分开调
 
 选 1 到 5 的等级最快。同一首歌的同样四小节，依次是等级 1、3、5：
 
-https://github.com/user-attachments/assets/0655cb86-ad98-4aaf-8183-e696b66f4a27
+https://github.com/user-attachments/assets/2fdecf15-ffd2-4dad-af3d-6a1fd4c24226
 
-<p align="center"><sub>完整版 MP3： <a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/noon-comes-down-the-canyon-1.mp3">1</a> · <a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/noon-comes-down-the-canyon-3.mp3">3</a> · <a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/noon-comes-down-the-canyon-5.mp3">5</a> &nbsp;|&nbsp; 乐谱： <a href="examples/noon-comes-down-the-canyon/setting-1/arrangement.pdf">1</a> · <a href="examples/noon-comes-down-the-canyon/setting-3/arrangement.pdf">3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">5</a></sub></p>
+<p align="center"><sub>完整版 MP3： <a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-1.mp3">1</a> · <a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-3.mp3">3</a> · <a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-5.mp3">5</a> &nbsp;|&nbsp; 乐谱： <a href="examples/noon-comes-down-the-canyon/setting-1/arrangement.pdf">1</a> · <a href="examples/noon-comes-down-the-canyon/setting-3/arrangement.pdf">3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">5</a></sub></p>
 
 等级背后是四项设置，每一项也可以单独调，同样是 1 到 5：
 
 - **难度**：手的负担多重：要伸多远、跑多快。
-- **华丽度**：织体有多满，装饰有多少。
-- **改编自由度**：给原曲加进多少东西：前奏、进入高潮的快速音群或华彩、结尾。
+- **华丽度**：两只手有多满：左手的动作长到多大，旋律最强时用单音、八度还是和弦，超过 4 之后右手在旋律音之间再弹多少。
+- **改编自由度**：加进多少新的小节：3 起可以加结尾；只有旋律的歌，4 起再加开头，5 再加中间的一段。
 - **起伏**：小声和大声差多少。
+
+## 每首歌有自己的设计
+
+编之前，它先替这首歌回答四个问题，整首照着走，报告会写出答案和理由。想要别的，直接说，或自己勾选：
+
+- **主意**：旋律里的几个音，隔一阵子回来一次。可以取自最常回来的那一句、最前面的几个音，或整首共用的节奏。
+- **左手**：一个动作越来越满、每种段落换一种，或跟着原曲的贝斯。
+- **强弱**：越来越强、从头就满、前面先高一次，或后半越来越少。
+- **进最强的地方**：停一下、一路推上去，或突然变小声。
 
 ## 试听
 
@@ -57,12 +66,12 @@ https://github.com/user-attachments/assets/0655cb86-ad98-4aaf-8183-e696b66f4a27
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="https://github.com/user-attachments/assets/db0d086f-8393-4c84-a139-24ae590b57ad"><img src="docs/images/while-the-ink-is-still-wet.jpg" alt="墨未干时：乐谱中正在弹的一小节"></a><br><b><a href="https://github.com/user-attachments/assets/db0d086f-8393-4c84-a139-24ae590b57ad">墨未干时（While the Ink Is Still Wet）</a></b><br>中国风歌曲的最后一段副歌，由旋律与和弦改编，等级 3<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/while-the-ink-is-still-wet-3.mp3">MP3</a> · <a href="examples/while-the-ink-is-still-wet/setting-3/arrangement.pdf">乐谱</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-7/while-the-ink-is-still-wet.mp3">原曲</a></sub></td>
-<td width="50%" valign="top"><a href="https://github.com/user-attachments/assets/82c4d1d9-7b34-42c8-8780-0f5d18b38373"><img src="docs/images/neon-cloverleaf.jpg" alt="Neon Cloverleaf：乐谱中正在弹的一小节"></a><br><b><a href="https://github.com/user-attachments/assets/82c4d1d9-7b34-42c8-8780-0f5d18b38373">Neon Cloverleaf</a></b><br>synthwave，等级 3<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/neon-cloverleaf-3.mp3">MP3</a> · <a href="examples/neon-cloverleaf/setting-3/arrangement.pdf">乐谱</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/neon-cloverleaf.mp3">原曲</a></sub></td>
+<td width="50%" valign="top"><a href="https://github.com/user-attachments/assets/72de82bf-2dc1-483d-90d3-29a3f5ade4a3"><img src="docs/images/while-the-ink-is-still-wet.jpg" alt="墨未干时：乐谱中正在弹的一小节"></a><br><b><a href="https://github.com/user-attachments/assets/72de82bf-2dc1-483d-90d3-29a3f5ade4a3">墨未干时（While the Ink Is Still Wet）</a></b><br>中国风歌曲的最后一段副歌，由旋律与和弦改编，等级 3<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/while-the-ink-is-still-wet-3.mp3">MP3</a> · <a href="examples/while-the-ink-is-still-wet/setting-3/arrangement.pdf">乐谱</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-7/while-the-ink-is-still-wet.mp3">原曲</a></sub></td>
+<td width="50%" valign="top"><a href="https://github.com/user-attachments/assets/6dc26ded-1bd2-4e2c-ae20-5c177b072555"><img src="docs/images/neon-cloverleaf.jpg" alt="Neon Cloverleaf：乐谱中正在弹的一小节"></a><br><b><a href="https://github.com/user-attachments/assets/6dc26ded-1bd2-4e2c-ae20-5c177b072555">Neon Cloverleaf</a></b><br>synthwave，等级 3<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/neon-cloverleaf-3.mp3">MP3</a> · <a href="examples/neon-cloverleaf/setting-3/arrangement.pdf">乐谱</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/neon-cloverleaf.mp3">原曲</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://github.com/user-attachments/assets/6b540c83-4a01-4bd3-8038-69837fc79e97"><img src="docs/images/a-braid-of-three-roads.jpg" alt="A Braid of Three Roads：乐谱中正在弹的一小节"></a><br><b><a href="https://github.com/user-attachments/assets/6b540c83-4a01-4bd3-8038-69837fc79e97">A Braid of Three Roads</a></b><br>带凯尔特色彩的奇幻主题，等级 4<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/a-braid-of-three-roads-4.mp3">MP3</a> · <a href="examples/a-braid-of-three-roads/setting-4/arrangement.pdf">乐谱</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/a-braid-of-three-roads.mp3">原曲</a></sub></td>
-<td width="50%" valign="top"><a href="https://github.com/user-attachments/assets/caabe207-1e23-4c37-abf7-d0d0dc9a369a"><img src="docs/images/the-haystack-beacons.jpg" alt="The Haystack Beacons：乐谱中正在弹的一小节"></a><br><b><a href="https://github.com/user-attachments/assets/caabe207-1e23-4c37-abf7-d0d0dc9a369a">The Haystack Beacons</a></b><br>完整管弦乐团的预告片配乐，等级 5<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.1.0/the-haystack-beacons-5.mp3">MP3</a> · <a href="examples/the-haystack-beacons/setting-5/arrangement.pdf">乐谱</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/the-haystack-beacons.mp3">原曲</a></sub></td>
+<td width="50%" valign="top"><a href="https://github.com/user-attachments/assets/af0325c7-230d-4ab2-9ae4-06f50eebfaeb"><img src="docs/images/a-braid-of-three-roads.jpg" alt="A Braid of Three Roads：乐谱中正在弹的一小节"></a><br><b><a href="https://github.com/user-attachments/assets/af0325c7-230d-4ab2-9ae4-06f50eebfaeb">A Braid of Three Roads</a></b><br>带凯尔特色彩的奇幻主题，等级 4<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/a-braid-of-three-roads-4.mp3">MP3</a> · <a href="examples/a-braid-of-three-roads/setting-4/arrangement.pdf">乐谱</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/a-braid-of-three-roads.mp3">原曲</a></sub></td>
+<td width="50%" valign="top"><a href="https://github.com/user-attachments/assets/e635d653-9bfd-4716-b5e2-32b6190ac4dc"><img src="docs/images/the-haystack-beacons.jpg" alt="The Haystack Beacons：乐谱中正在弹的一小节"></a><br><b><a href="https://github.com/user-attachments/assets/e635d653-9bfd-4716-b5e2-32b6190ac4dc">The Haystack Beacons</a></b><br>完整管弦乐团的预告片配乐，等级 5<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/the-haystack-beacons-5.mp3">MP3</a> · <a href="examples/the-haystack-beacons/setting-5/arrangement.pdf">乐谱</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/the-haystack-beacons.mp3">原曲</a></sub></td>
 </tr>
 </table>
 
@@ -73,8 +82,8 @@ https://github.com/user-attachments/assets/0655cb86-ad98-4aaf-8183-e696b66f4a27
 - **读**：lead sheet、MusicXML、MIDI 和 [music-skill](https://github.com/owoevan-dev/music-skill) 项目。它读的是音符，不是录音。
 - **写**：一份乐谱，有强弱、踏板、圆滑线、和弦记号和指法，可以用 MuseScore 或其他打谱软件打开；还有两只手的 MIDI 文件。
 - **配合弹的人**：选定等级的手弹不来的音会拿掉，先拿最不重要的；旋律和和弦的低音一定留着。
-- **把乐队收进钢琴**：原曲的鼓、贝斯、有节奏的和弦和第二声部也会放进钢琴，等级越高，放进来的越多。
-- **听你的要求**：第二段主歌轻一点、高潮用八度、副歌左手用摇滚的弹法。喜欢的一句可以锁住。
+- **把乐队收进钢琴**：原曲贝斯的线条、和旋律一起唱的声部，以及旋律休息时别的乐器接的那一句，也会放进钢琴，等级越高，放进来的越多。其他的略去，报告会写明。
+- **听你的要求**：第二段主歌轻一点、高潮前停一下、高潮用八度、副歌左手用摇滚的弹法。喜欢的一句可以锁住。
 - **自己检查**：旋律完整而且在前面、手够得着、低音区清楚、不跟旋律相冲、踏板干净。出错时会指出是哪几小节、该怎么改。
 - **运行方式**：当 agent 的 skill、自己输入命令，或当 music-skill 的插件。
 
@@ -93,6 +102,8 @@ https://github.com/user-attachments/assets/0655cb86-ad98-4aaf-8183-e696b66f4a27
    > 把 song.mid 改成钢琴独奏，给中等程度的人弹。
 
    > 第二段主歌轻一点，最后一次副歌照现在这样保留。
+
+   > 高潮前停一下，左手每种段落换一种弹法。
 3. **打开乐谱** `arrangement.musicxml`，用 MuseScore 或其他打谱软件；或把 MIDI 文件放进 DAW。
 
 ## 工作方式
@@ -107,10 +118,10 @@ https://github.com/user-attachments/assets/0655cb86-ad98-4aaf-8183-e696b66f4a27
 <details>
 <summary><b>各步骤的细节</b></summary>
 
-- **先有计划。** 一句一行：旋律怎么处理（单音、六度、八度、和弦、锁手奏法（locked hands）……）、左手做什么（长音和弦、阿尔贝蒂低音、行走低音、大跳低音（stride）……）、音与音之间的经过句、怎么接到下一句、音量、速度和踏板，每个选择都附一句理由。
+- **先设计，再写计划。** 先回答上面的四个问题，再一句一行写成计划：旋律怎么弹（单音、八度、和弦）、左手做什么、主意在哪里回来、怎么接到下一句、音量、速度和踏板，每个选择都附一句理由。
 - **弹得出来的音符。** 一套手的模型（跨度、速度、一个键要按多久）决定在这个等级里什么放得下；放不下的就拿掉，先拿最不重要的音。旋律音和和弦的低音一律保留；旋律本身的大跳就算快过这个等级的手，也会保留，并在报告里计数。
 - **检查。** 旋律完整而且听得到、手够得着、一个键一个音、没有不该有的空白、低音区清楚、不跟旋律相冲、每个和弦的特征音都在（爵士和弦连写出来的延伸音也要在）、旋律在前面、踏板干净。出错时会指出小节和该怎么改。
-- **70 种手法**，每种一张卡片：适合哪些拍子、等级、速度，出处，以及乐谱里必须出现哪种音型，才算用到这项手法。
+- **81 种手法**，每种一张卡片：适合哪些拍子、等级、速度，出处，以及乐谱里必须出现哪种音型，才算用到这项手法。
 
 </details>
 
@@ -130,6 +141,8 @@ https://github.com/user-attachments/assets/0655cb86-ad98-4aaf-8183-e696b66f4a27
 /plugin install piano-paraphrase@piano-paraphrase
 ```
 
+更新：在 `/plugin` 的 Installed 标签页打开它，选 **Update now**，或在终端运行 `claude plugin update piano-paraphrase@piano-paraphrase`。
+
 **Codex CLI**：
 
 ```
@@ -137,7 +150,9 @@ codex plugin marketplace add owoevan-dev/piano-paraphrase
 codex plugin add piano-paraphrase@piano-paraphrase
 ```
 
-**其他 agent**：`npx skills add owoevan-dev/piano-paraphrase`，或把 `skills/piano-paraphrase` 这个文件夹复制到你的 agent 的 skills 文件夹（Claude Code 是 `~/.claude/skills/`，Codex 是 `~/.codex/skills/`）。
+更新：先运行 `codex plugin marketplace upgrade piano-paraphrase`，再运行一次 `codex plugin add piano-paraphrase@piano-paraphrase`。
+
+**其他 agent**：`npx skills add owoevan-dev/piano-paraphrase`（更新用 `npx skills update`），或把 `skills/piano-paraphrase` 这个文件夹复制到你的 agent 的 skills 文件夹（Claude Code 是 `~/.claude/skills/`，Codex 是 `~/.codex/skills/`）。
 
 **当作 music-skill 的插件**（0.18 以上），直接用在 music-skill 的项目上。这类插件会以你的权限运行，所以 music-skill 要看到 `--code` 才会启用它：
 
@@ -162,18 +177,31 @@ python <music-skill>/scripts/studio.py run piano-paraphrase arrange --project so
 
 ```text
 python <skill 文件夹>/scripts/piano.py auto  <skill 文件夹>/examples/ink.lead.txt 3 out1
-        计划、音符、文件和报告（先读 out1/report.txt，再读 out1/plan.json）
-python <skill 文件夹>/scripts/piano.py build <歌曲> out1/plan.json out2
+        设计、计划、音符、文件和报告（先读 out1/report.txt，再读 out1/plan.json）
+python <skill 文件夹>/scripts/piano.py auto  <歌曲> 3 out2 --arrival=stop --left=sections
+        勾选了的照你的，没勾选的由歌决定
+python <skill 文件夹>/scripts/piano.py build <歌曲> out1/plan.json out3
         照你改过的计划重新弹，每一行照写的弹（手在那里做不到的手法会让步，报告会注明）
-python <skill 文件夹>/scripts/piano.py auto  <歌曲> 3 out3 --plan=out1/plan.json --seed=2
+python <skill 文件夹>/scripts/piano.py auto  <歌曲> 3 out4 --plan=out1/plan.json
         重新自动生成，但保留你标了 "lock": true 的行
 ```
 
-每一行只能要求它的手法卡片在计划的等级（plan.json 开头的 `floridness`，1 到 5）、这一行的拍子和速度下允许的东西；其他的在弹出任何音之前就会被拒绝，并列出这一行可以改用什么。要用等级更高的手法，就把 `floridness` 调高；计划里有 `settings` 时（歌曲有其他声部，或用了下面四个设置中的任何一个），`settings.floridness` 也要一起调高，手的能力则由 `settings.difficulty` 决定；会增加小节的段落（前奏、华彩乐段、结尾）看 `settings.freedom`。
+四个问题各有这些答案：
 
-自动计划也会决定曲式：只有一个声部、长度不到 75 秒的旋律会弹两到三遍，第一遍朴素、最后一遍最强；计划也可能加上开头、通往高潮的经过句或华彩，以及结尾。报告的 `form:` 那一行会按弹奏的顺序列出歌曲的小节。在 plan.json 里可以删掉一行（那几小节在那里就不弹；如果再也没有一行弹到它们，报告会指出来）或加一行。
+- `--idea=`（主意）：`returning` 最常回来的那一句的开头，多半是副歌；`first` 旋律最前面的几个音；`rhythm` 很多小节共用的节奏。
+- `--left=`（左手）：`grow` 一个动作越来越满；`sections` 每种段落换一种；`bass` 原曲的贝斯，和弦落在弱拍。
+- `--shape=`（强弱）：`rise` 越来越强；`full` 从头就满；`two` 前面先高一次，静下来，再到最高；`thin` 后半越来越少。
+- `--arrival=`（进最强的地方）：`stop` 停一下；`push` 一路推上去；`hush` 先几乎没有声音。
 
-每个版本都放进新的文件夹：已经有版本的文件夹不会被覆盖。`lock` 是给 `auto --plan` 用的；锁住的行会按它的小节、以及这些小节是第几次出现来找回（一首弹两遍的歌，会有两行小节相同）。新计划里没有位置放的锁定行会被拒绝，并指出是哪一行。歌曲有其他声部时，锁定的行会保留它用过的声部，用 `build` 弹也一样。
+歌做不到的答案会被拒绝，并列出做得到的。想听别种编法，加 `--seed=2`、`--seed=3`，依次换成这首歌的下一组答案。
+
+每一行只能要求它的手法卡片在计划的等级（plan.json 开头的 `floridness`，1 到 5）、这一行的拍子和速度下允许的东西；其他的在弹出任何音之前就会被拒绝，并列出这一行可以改用什么。要用等级更高的手法，就把 `floridness` 和 `settings.floridness` 一起调高；手的能力则由 `settings.difficulty` 决定；会增加小节的段落（开头、中间的一段、结尾）看 `settings.freedom`。
+
+自动计划也会决定曲式：只有一个声部、长度不到 75 秒的旋律会弹两到三遍，强弱照上面的答案安排。停在最强处的歌，从 3 起会加结尾；只有旋律的歌，4 起再加开头，5 起每多弹一遍之前再加一段。这些新的小节都用这首歌的主意写成。报告的 `form:` 那一行会按弹奏的顺序列出歌曲的小节。在 plan.json 里可以删掉一行（那几小节在那里就不弹；如果再也没有一行弹到它们，报告会指出来）或加一行。
+
+想自己写几小节：`piano.py bars out1 5 6 --as=write` 会把第 5、6 小节打印成可以直接改的短格式，改好放进计划那一行的 `write`，再用 `build` 弹。
+
+每个版本都放进新的文件夹：已经有版本的文件夹不会被覆盖。`auto --plan` 从旧计划出发：四个答案和每一行的强弱照旧，除非这次另外勾选了，或加了 `--seed`（没勾选过的换成下一组）。`lock` 是给 `auto --plan` 用的；锁住的行会按它的小节、以及这些小节是第几次出现来找回（一首弹两遍的歌，会有两行小节相同）。新计划里没有位置放的锁定行会被拒绝，并指出是哪一行。歌曲有其他声部时，锁定的行会保留它用过的声部，用 `build` 弹也一样。
 
 也可以在自动之前先说想法，写在一个小文件里（`--wishes=wishes.json`）：
 
@@ -239,39 +267,41 @@ E9sus4 E7@3     | r/.5 A5/.5 F#5/.5 E5/.5 C#5/.5 B4/1
 <details>
 <summary><b>设置</b></summary>
 
-- **1，最简单**：一次一两个音，移动慢，有些地方是三对二的节奏。旋律单独，或加三度、六度、八度，下面是持续的或轻轻分解的和弦。
-- **2，初中级**：三度和六度、简单的分解和弦、几个短的经过句。
-- **3，程度不错的业余者**：旋律用八度和和弦，阿尔贝蒂、夜曲式、行走低音，经过句和衔接。
-- **4，进阶**：锁手奏法、八度跑动、两手轮流跨过键盘、华彩。
-- **5，演奏家**：层叠和连击的织体、旋律在中声部、插入的炫技段落。
+- **1，最简单**：旋律单音，左手把每个和弦拆成三下弹。左手仍然要移动十度以上，刚学琴的人还是不容易。
+- **2，初中级**：旋律单音，有些地方下面多垫一个音；左手把每个和弦拆成四下。
+- **3，程度不错的业余者**：强的地方旋律用八度，左手是连续的八分音符。
+- **4，进阶**：左手最满时是十六分音符（快歌用八分），跨约三个八度。
+- **5，最难**：除了安静的地方，右手在旋律音之间也一直弹，最快到十六分音符；最强的地方旋律用和弦，左手的低音也用八度。
 
-每种手法的卡片都写了它从哪个等级开始使用；有些比上面列的更早出现（连击和弦从 4 开始、旋律在中声部从 2 开始、锁手奏法从 3 开始）。
+这是自动编的弹法。另外的弹法可以用愿望指定，或改计划的一行：旋律 18 种、左手 29 种、经过句 12 种、衔接 11 种、独立段落 11 种，从简单的长音和弦到锁手奏法（locked hands）、大跳低音（stride）和华彩乐段。每种手法的卡片都写了它从哪个等级开始使用。
 
 **原曲的其他声部，以及四个设置**
 
-歌曲除了旋律还有其他声部时（music-production 项目、有乐队的 MusicXML 或 MIDI），默认会一起用进来。它逐段、逐行读出每个声部在做什么（加倍旋律、第二声部、有节奏的和弦、长和弦、分解音型、固定音型、独立的旋律线、贝斯，以及鼓的底鼓、军鼓、过门和重音），再把它们放进钢琴里，每一种从各自的等级开始用：左手保留计划选的音型，用原曲的鼓、贝斯、分解音型或长和弦来填；右手在有声部加倍旋律的地方加八度、在旋律下照吉他的节奏弹和弦、弹第二声部或对位旋律，以及鼓的重音和过门。每个从声部来的音，arrangement.json 里都记下是哪个声部（整套鼓记成 `drums`）；直接对应到那个声部某一个音的，也记下是哪一个。`--parts=none` 完全不把这些声部放进来：原曲的贝斯和鼓只用来引导左手（和弦的低音，以及 `line`、`kit` 这两种音型）；`--parts=double,comp,drums,bass,counter`（任选）只用指定的几种。演奏录制或做过人性化处理的 MIDI 文件，会按原本想要的拍点改编：每个音放到邻近的十六分音符或八分三连音上，离得太远的音保留自己的时间。
+歌曲除了旋律还有其他声部时（music-production 项目、有乐队的 MusicXML 或 MIDI），默认会一起用进来。它逐段、逐行读出每个声部在做什么（加倍旋律、第二声部、有节奏的和弦、长和弦、分解音型、固定音型、独立的旋律线、贝斯，以及鼓的底鼓、军鼓、过门和重音），再把两只手还有位置放的收进来：左手跟着贝斯时，弹原曲的贝斯线，和弦落在军鼓的位置；2 起，有声部加倍旋律的地方加八度；3 起，旋律休息时别的乐器接的那一句会弹出来，代替主意。其他的略去，报告会写明；要用哪一种，可以在计划那一行的 `parts.set` 指定。每个从声部来的音，arrangement.json 里都记下是哪个声部（整套鼓记成 `drums`）；直接对应到那个声部某一个音的，也记下是哪一个。`--parts=none` 完全不把这些声部放进来：原曲的贝斯和鼓只用来引导左手；`--parts=double,comp,drums,bass,counter`（任选）只用指定的几种。演奏录制或做过人性化处理的 MIDI 文件，会按原本想要的拍点改编：每个音放到邻近的十六分音符或八分三连音上，离得太远的音保留自己的时间。
 
 ```text
-python <skill 文件夹>/scripts/piano.py auto  <歌曲> out4                        每个设置都由歌曲估计，各附理由
-python <skill 文件夹>/scripts/piano.py auto  <歌曲> 3 out5 --difficulty=2       都用 3，只有难度降到 2，手比较轻松
-python <skill 文件夹>/scripts/piano.py auto  <歌曲> out6 --preset=5 --form=own  最丰富，按原曲曲式（不加任何段落）
+python <skill 文件夹>/scripts/piano.py auto  <歌曲> out5                        每个设置都由歌曲估计，各附理由
+python <skill 文件夹>/scripts/piano.py auto  <歌曲> 3 out6 --difficulty=2       都用 3，只有难度降到 2，手比较轻松
+python <skill 文件夹>/scripts/piano.py auto  <歌曲> out7 --preset=5 --form=own  最丰富，按原曲曲式（不加任何段落）
 ```
 
 四个都是 1.0 到 5.0：
 
-- `--difficulty`（难度）：手的负担：手部模型的速度和跨度、快速音群的速度。
-- `--floridness`（华丽度）：织体：用哪些卡片和织体、多明亮。
-- `--freedom`（改编自由度）：加进什么：前奏、进入高潮的快速音群或华彩、重复最后一句的尾奏、结尾、旋律动机的再现。
-- `--arc`（起伏）：力度：力度范围多宽、安静的地方。
+- `--difficulty`（难度）：手的负担：手部模型的速度和跨度。
+- `--floridness`（华丽度）：两只手有多满：左手的动作长到多大，旋律用单音、八度还是和弦，超过 4 之后右手在旋律音之间再弹多少。
+- `--freedom`（改编自由度）：加进多少新的小节：3 起结尾；只有旋律的歌，4 起开头，5 起每多弹一遍之前再一段。
+- `--arc`（起伏）：力度范围多宽。
 
-`--preset=3` 把四个都设成 3；歌曲有其他声部时，只写 `3` 也一样。只有一段旋律（或用了 `--parts=none`）时，只写 `3` 就是单一个等级，除非同时用了这一节的其他选项；只有一段旋律时，带有 `settings` 的旧计划也算。单独指定的设置优先；没给等级也没用 `--preset` 时，没指定的由歌曲估计。另外有 `--hand=octave|ninth|tenth`（一只手最宽能按的和弦）、`--form=own`（按原曲曲式弹一遍：不加段落，短曲也不重复）和 `--colour=on`（行数最多的段落再次出现时，最多把它的两个终止式换成三全音替代和弦或小下属和弦（iv），只在旋律相容的地方；默认关闭）。报告会写出每个设置和理由、每段一行和每行一句，说明各声部在那里做什么，以及单手仍然弹不过来的地方。同一只手的两个和弦之间，会留下所选难度下手臂移动需要的时间。如果这个 `--difficulty` 的手在这首歌里弹不动 `--floridness` 要求的织体，或较低的值反而让这双手弹得到更多音，它会每次降 0.5，最多降到难度的值（本来就低于难度时，最多只降 0.5）。报告会写出实际用的值和原因。
+`--preset=3` 把四个都设成 3，只写 `3` 也一样。单独指定的设置优先；没给等级也没用 `--preset` 时，没指定的由歌曲估计。另外有 `--hand=octave|ninth|tenth`（一只手最宽能按的和弦）、`--form=own`（按原曲曲式弹一遍：不加段落，短曲也不重复）和 `--colour=on`（行数最多的段落再次出现时，最多把它的两个终止式换成三全音替代和弦或小下属和弦（iv），只在旋律相容的地方；默认关闭）。报告会写出每个设置和理由、每段一行和每行一句，说明各声部在那里做什么，以及单手仍然弹不过来的地方。同一只手的两个和弦之间，会留下所选难度下手臂移动需要的时间。这个难度的手在某一行弹不来的动作，会换成比较简单的，报告在那一行注明。
+
+**0.1 的编法**：加 `--design=off`，就不问四个问题，每一行从所有手法里各挑一种，有乐队的歌要半分钟到几分钟，偶尔十分钟以上。0.1 做的计划仍然可以用 `build` 弹。
 
 </details>
 
 <details>
 <summary><b>限制</b></summary>
 
-- 它一个音一个音地保留原旋律，不会写新的旋律。（短于 60 毫秒、不像刻意弹的音可能略去，最多是旋律每一百个音里的一个；报告会列出数目。）
+- 它一个音一个音地保留原旋律，不会写新的旋律。乐器自己的装饰音不算旋律的音，会略去：乐谱上的倚音，还有 MIDI 文件和 music-skill 项目里，吹奏、拉弦或演唱的声部（例如哨笛、提琴）在一个音前面极快带过、短于 60 毫秒的小音；钢琴自己弹的快速小音会保留。其他这么短的音，最多略去每一百个音里的一个。两种在报告里都有数目。
 - 它判断不了一个版本好不好听。检查找的是钢琴家弹不出来、或听的人会听成错误的地方；其他的要靠听。
 - 文件里要有旋律，也要有能取得和弦的东西（和弦记号、和弦轨，或能识别出和弦的音）；没有的话会被拒绝，并说明原因。
 - 从音符找旋律时，有些地方可能取错声部，大编制尤其如此，报告有时不会提到：请看报告写的旋律取自哪个声部，取错的地方用 `--tune` 指定正确的声部。已知的情况如下，之后的版本会修：
@@ -285,7 +315,7 @@ python <skill 文件夹>/scripts/piano.py auto  <歌曲> out6 --preset=5 --form=
 - 乐谱每手最多两个声部，和弦里的音共用一个时值：MIDI 文件把键按得更久的地方（按住不放的分解和弦、在同一只手的音型下面按住的低音、踏板再次接住的音），乐谱会把那个音
   写得比较短；在小节里和弦有一个音先放开的地方，乐谱可能把它写得和其他音一样长；任何一个音都可能写得比实际响的长，最多半拍。
 - 它本身不会发出声音：由 music-skill 渲染它的版本。
-- 只有一段旋律时几秒就好；四五分钟、有乐队的歌，要半分钟到几分钟，偶尔要十分钟以上。
+- 只有一段旋律时一两秒；四五分钟、有乐队的歌，几秒到半分钟，慢的电脑要更久。
 - 拍子：手法在 58 种拍子里验证过（五到十二个八分音符以二和三分组的每一种分法、每一种分法的 5/4 和 7/4，以及 2/4、3/4、4/4、6/4、2/2、
   3/8）；其他拍子（例如 13/8）只弹旋律，配上持续的和弦。
 - 错误会以 `ERROR: ...` 显示，退出代码 2；没通过必要检查的版本仍会写出并报告，退出代码 1。`doctor` 发现安装包和打包时不一样时，退出代码 1：请重新复制整个文件夹。任何命令后面加 `--help` 会打印用法。
@@ -298,4 +328,4 @@ python <skill 文件夹>/scripts/piano.py auto  <歌曲> out6 --preset=5 --form=
 
 ## 许可
 
-代码采用 [MIT](LICENSE) 许可。手法来自我们自己的钢琴作品和文献（每张卡片上都有出处）。部分检查的界限（衔接时旋律能停多久、冲突能响多久、两个改编能多相像），以及在钢琴声部里分辨旋律和伴奏的标准，是在公共领域乐谱上量出来的（CC BY 4.0 的版本，列在 [CREDITS.md](skills/piano-paraphrase/CREDITS.md)）；改编里没有用到那些乐谱的任何音符或音型。piano-paraphrase 不会对你做出来的音乐附加任何署名或许可条件。别人的歌，改编后仍受原曲的许可条款约束。
+代码采用 [MIT](LICENSE) 许可。手法来自我们自己的钢琴作品和文献（每张卡片上都有出处）。部分检查的界限（衔接时旋律能停多久、冲突能响多久、两个改编能多相像）、主意多久回来一次，以及在钢琴声部里分辨旋律和伴奏的标准，是在公共领域乐谱上量出来的（CC BY 4.0 的版本，列在 [CREDITS.md](skills/piano-paraphrase/CREDITS.md)）；改编里没有用到那些乐谱的任何音符或音型。piano-paraphrase 不会对你做出来的音乐附加任何署名或许可条件。别人的歌，改编后仍受原曲的许可条款约束。

@@ -7,13 +7,13 @@ the song's own beats."""
 from dataclasses import dataclass, field
 
 from . import swing
-from .chords import Chord, pitch
+from .chords import TONICS, Chord, note_pc, pitch
 from .song import EPS, Bar, Note, Seconds, pulses, tail
 
 P, B, N, T, L = 'pitch', 'yes/no', 'number', 'text', 'list'
 _REG = {'low': P, 'top': P, 'off': N, 'alternate': T}  # `rate` only on the figures and settings that read it
 FIGURES = {
-    'none': {'low': P, 'off': N},
+    'none': {'low': P, 'off': N, 'groups': L},
     'hold': {**_REG, 'octave': B, 'roll': B, 'second': B},
     'rock': {**_REG, 'contour': T, 'rate': N},
     'wave': {**_REG, 'contour': T, 'crest': B, 'octave': B, 'rate': N},
@@ -40,6 +40,11 @@ FIGURES = {
     'motor': {**_REG, 'rate': N},
     'deep_dyads': {**_REG},
     'pedal_line': {**_REG},
+    # how full it plays, how it divides the bar in eighths, whether it falls from the top, and whether its few strokes
+    # stand where the groups begin (`growing`)
+    'grow': {**_REG, 'full': N, 'groups': L, 'falls': B, 'rhythm': B},
+    'grouped': {**_REG, 'full': N, 'groups': L, 'falls': B, 'rhythm': B},
+    'own_bass': {**_REG, 'full': N, 'groups': L, 'falls': B, 'rhythm': B},
 }
 SETTINGS = {
     'none': {'instead': T},
@@ -48,7 +53,7 @@ SETTINGS = {
     'octaves': {'octave': N, 'off': N},
     'chords': {'octave': N, 'inner': N, 'off': N},
     'drive': {'octave': N, 'inner': N, 'off': N},
-    'shake': {'octave': N, 'inner': N, 'off': N},
+    'shake': {'octave': N, 'inner': N, 'off': N, 'rate': N},
     'thirds': {'octave': N, 'off': N},
     'restruck': {'octave': N, 'off': N},
     'moving_inner': {'octave': N, 'off': N},
@@ -56,18 +61,55 @@ SETTINGS = {
     'block': {'octave': N, 'off': N},
     'chorale': {'octave': N, 'off': N},
     'rolled': {'octave': N, 'off': N},
-    'ripple': {'octave': N, 'off': N, 'rate': N, 'contour': T},
+    'ripple': {'octave': N, 'inner': N, 'off': N, 'rate': N, 'contour': T},
     'layers': {'octave': N, 'off': N, 'rate': N},
     'tenor': {'octave': N, 'off': N, 'rate': N, 'lace': T},
     'left': {'octave': N, 'off': N, 'rate': N, 'figure': T},
     'hammer': {'octave': N, 'inner': N, 'off': N},
 }
 TUNE_FIELDS = {'set': T, 'part': T, 'phrases': L, 'notes': L, 'high': N}
-FILLS = ('scale', 'arpeggio', 'chromatic', 'cascade', 'echo', 'turn', 'call', 'octave_run', 'hand_over_hand', 'ladder')
-JOINS = ('none', 'walk', 'rush_up', 'fall', 'closing', 'swell', 'breath', 'broaden', 'pickup_run')
-PIECES = ('flourish', 'cadenza', 'plunge', 'last_chords', 'vamp', 'tag_ending', 'bells_intro', 'final_arpeggio')
+FILLS = (
+    'scale',
+    'arpeggio',
+    'chromatic',
+    'cascade',
+    'echo',
+    'turn',
+    'call',
+    'octave_run',
+    'hand_over_hand',
+    'ladder',
+    'idea',
+    'answer',
+)
+JOINS = (
+    'none',
+    'walk',
+    'rush_up',
+    'fall',
+    'closing',
+    'swell',
+    'breath',
+    'broaden',
+    'pickup_run',
+    'stop',
+    'push',
+    'hush',
+)
+OF_IDEA = ('idea_opening', 'idea_passage', 'idea_ending')  # bars made of the song's idea
+PIECES = (
+    'flourish',
+    'cadenza',
+    'plunge',
+    'last_chords',
+    'vamp',
+    'tag_ending',
+    'bells_intro',
+    'final_arpeggio',
+    *OF_IDEA,
+)
 SHAPES = ('level', 'arch', 'grow', 'fade', 'dip')
-PEDALS = ('harmony', 'half', 'pulse', 'bar', 'strokes', 'dry')
+PEDALS = ('harmony', 'held', 'half', 'pulse', 'bar', 'strokes', 'dry')
 MOTIFS = ('low', 'high', 'slow', 'fast', 'sequence')
 DOES = ('intro', 'statement', 'answer', 'build', 'peak', 'relief', 'bridge', 'return', 'close')
 ROW = {
@@ -110,23 +152,123 @@ TOP = {
     'note',
     'comment',
 }
-NEW_ROW = ROW | {'occurrence', 'parts'}  # new mode's plan: a plan with `settings`
-NEW_TOP = TOP | {'settings', 'parts_sections'}
+# new mode's plan: a plan with `settings`; `key` and `scale` are what the row is played from, whatever the song's reading,
+# `idea` and `motifs` its own in place of the plan's, `of` the first and the last bar of the phrase it is a part of
+NEW_ROW = ROW | {'occurrence', 'parts', 'key', 'scale', 'idea', 'of', 'motifs'}
+NEW_TOP = TOP | {'settings', 'parts_sections', 'design'}
 PURPOSES = ('statement', 'repeat', 'quotation', 'tag', 'insert')
 # pieces that add bars: freedom's
-ADDED = ('flourish', 'cadenza', 'plunge', 'last_chords', 'tag_ending', 'bells_intro', 'final_arpeggio')
+ADDED = ('flourish', 'cadenza', 'plunge', 'last_chords', 'tag_ending', 'bells_intro', 'final_arpeggio', *OF_IDEA)
 
 
 class PlanError(ValueError):
     pass
 
 
+def steps_named(text):
+    """The pitch classes a row's `scale` names ("A B C# D E F#"), or None where it is no such text."""
+    if not isinstance(text, str) or not text.split():
+        return None
+    try:
+        return frozenset(note_pc(x) for x in text.split())
+    except ValueError:
+        return None
+
+
+def _kinds(r):
+    """The kinds of run a row asks for, however it is written; none where that is no list of names."""
+    x = r.get('fill')
+    x = x.get('kinds') if isinstance(x, dict) else x
+    return [x] if isinstance(x, str) else x if isinstance(x, list) else []
+
+
+def _part(r):
+    """Whether a row's `of` holds: the first and the last bar of a phrase, around the row's own."""
+    x = r.get('of')
+    return isinstance(x, list) and len(x) == 2 and all(map(_whole, x)) and x[0] <= r['from'] <= r['to'] <= x[1]
+
+
+def motifs_of(plan, r):
+    """The motifs a row may play, by name: its own, where it has any, in place of the plan's."""
+    mine = r.get('motifs') if 'settings' in plan else None
+    return mine if isinstance(mine, dict) and mine else plan.get('motifs') or {}
+
+
+def _part_wrong(f, song):
+    """What is wrong with the part a filling names: `answer` plays one of the song's, and nothing else does."""
+    if 'answer' not in f.get('kinds', []):
+        return ['fill.part goes with the fill "answer"']
+    tracks = [t for t in song.project['tracks'] if not t.get('drums')] if song is not None else []
+    if not isinstance(f.get('part'), str) or tracks and f['part'] not in [t['id'] for t in tracks]:
+        have = f': {", ".join(t["id"] for t in tracks)}' if tracks else ''
+        return [f'the fill "answer" plays a part of the song, named in fill.part{have} (not {f.get("part")!r})']
+    return []
+
+
+def _motifs_wrong(x, whose=''):
+    """What is wrong with the motifs of a plan or a row: each a place in the song, and where it holds its notes, these."""
+    if not isinstance(x or {}, dict):
+        return [f'{whose}motifs is an object of named motifs']
+    bad = []
+    for m, spec in (x or {}).items():
+        places = isinstance(spec, dict) and {'from', 'to'} <= set(spec) and _place(spec['from']) and _place(spec['to'])
+        if not places:
+            bad.append(f'{whose}motif {m}: needs "from" and "to", each [bar, beat] of the song, beats from 1')
+        elif 'notes' in spec:
+            from .idea import noted_wrong
+
+            if noted_wrong(spec['notes'], 1, 64):
+                said = '[beats from its beginning, length, key], such as [0, 0.5, "C#5"]'
+                bad.append(f'{whose}motif {m}: its notes are {said} (not {spec["notes"]!r})')
+            if not isinstance(spec.get('key'), str) or spec['key'] not in TONICS:
+                bad.append(f'{whose}motif {m}: with its notes goes their key, such as "A" (not {spec.get("key")!r})')
+    return bad
+
+
 def _span(r):
-    """A song row's source span as [[from, 1], [to + 1, 1]] (places [bar, beat], the end not included); None for an
-    inserted row."""
+    """A song row's source span as [[from, 1], [to + 1, 1]] (places [bar, beat], the end not included), the whole phrase's
+    where the row is a part of one (`of`); None for an inserted row."""
     if 'insert' in r or not isinstance(r.get('from'), int) or not isinstance(r.get('to'), int):
         return None
-    return [[r['from'], 1], [r['to'] + 1, 1]]
+    a, b = r['of'] if _part(r) else (r['from'], r['to'])
+    return [[a, 1], [b + 1, 1]]
+
+
+def phrase_of(r):
+    """The first and the last bar of the phrase a row of the song's bars is, or is a part of; None for another row."""
+    span = _span(r)
+    return span and (span[0][0], span[1][0] - 1)
+
+
+def part_of(r):
+    """The bars of a row that is a part of a phrase; None for a whole one."""
+    return (r['from'], r['to']) if _span(r) and _part(r) else None
+
+
+def fills_of(r):
+    """The kinds of run a row asks for, however it is written."""
+    return _kinds(r)
+
+
+def motifs_played(plan, r):
+    """The names of the motifs a row plays, in the order it has them: those it uses, the one its tune is given to, and for
+    a call the first."""
+    found, tune = motifs_of(plan, r), r.get('tune')
+    if not isinstance(found, dict):
+        return []
+    mine = {str(m.get('use')) for m in _list(r.get('motif')) if isinstance(m, dict)}
+    mine |= {str(tune.get('instead'))} if isinstance(tune, dict) else set()
+    mine |= set(list(found)[:1]) if 'call' in _kinds(r) else set()
+    return [m for m in found if m in mine]
+
+
+def key_of(song, r, before=None):
+    """The key a row is in: the one it names, else its section's (for bars of the song without one, that of the section they
+    lie in), else that of the row before it."""
+    sec = next((s for s in song.sections if s.id == r.get('section')), None)
+    if sec is None and 'insert' not in r:
+        sec = song.section_at(song.bars[r['from'] - 1].start)
+    return r.get('key') or (sec.key if sec else before or song.sections[0].key)
 
 
 def occurrences(rows):
@@ -135,7 +277,7 @@ def occurrences(rows):
     tag ending is a tag; another row of the song's bars is a statement the first time the traversal plays those bars
     and a repeat after; an inserted row is an insert of its piece. `pass` counts from 1 the earlier rows of the same
     purpose (statement and repeat together) and the same bars, or piece. Inserts do not change it, so removing a
-    quotation or a run renumbers no statement."""
+    quotation or a run renumbers no statement. The parts of a phrase cut in two are one time through it."""
     songs = [r for r in rows if isinstance(r, dict) and _span(r) is not None and r.get('piece') != 'tag_ending']
     first = min((r['from'] for r in songs), default=None)
     out, seen, begun = [], {}, False
@@ -154,10 +296,11 @@ def occurrences(rows):
         elif not begun and r['from'] != first:
             purpose, group = 'quotation', 'quotation'
         else:
-            begun, group = True, 'traversal'
-            purpose = 'repeat' if seen.get((group, str(span))) else 'statement'
-        seen[group, str(span)] = seen.get((group, str(span)), 0) + 1
-        out.append({'span': span, 'pass': seen[group, str(span)], 'purpose': purpose})
+            begun, purpose, group = True, None, 'traversal'
+        times = seen.get((group, str(span)), 0)
+        times += not times or r['from'] == span[0][0]  # (a later part of the phrase begins after it does)
+        seen[group, str(span)] = times
+        out.append({'span': span, 'pass': times, 'purpose': purpose or ('repeat' if times > 1 else 'statement')})
     return out
 
 
@@ -256,6 +399,10 @@ def _kind(value, kind):
 
 def _number(x):
     return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+
+def _whole(x):
+    return isinstance(x, int) and not isinstance(x, bool)
 
 
 def laid_tempi(r, before, song):
@@ -581,16 +728,14 @@ def problems(plan, song=None):
         from .profile import settings_problems
 
         bad += settings_problems(plan['settings'], plan.get('floridness', 3))
+    if new and 'design' in plan:
+        from .design import problems as design_problems
+
+        bad += design_problems(plan['design'], song)
     # fields of the wrong kind are named, never a crash
+    bad += _motifs_wrong(plan.get('motifs'))
     if not isinstance(plan.get('motifs') or {}, dict):
-        return ['motifs is an object of named motifs']
-    for m, spec in (plan.get('motifs') or {}).items():
-        if (
-            not isinstance(spec, dict)
-            or not {'from', 'to'} <= set(spec)
-            or not (_place(spec['from']) and _place(spec['to']))
-        ):
-            bad.append(f'motif {m}: needs "from" and "to", each [bar, beat] of the song, beats from 1')
+        return bad
     for i, r in enumerate(plan['rows'], 1):
         w = f'row {i}' + (
             (
@@ -611,6 +756,26 @@ def problems(plan, song=None):
             bad.append(f'{w}: parts is the record of the song\'s parts, an object with "schema": "parts-1"')
         if 'lock' in r and not isinstance(r['lock'], bool):
             bad.append(f'{w}: lock is true or false')
+        if new and r.get('key') is not None and not (isinstance(r['key'], str) and r['key'] in TONICS):
+            bad.append(
+                f'{w}: key is a major key, a minor one by its relative major: {", ".join(TONICS)} (not {r["key"]!r})'
+            )
+        if new and r.get('scale') is not None and steps_named(r['scale']) is None:
+            bad.append(f'{w}: scale is the notes the row may add, as text such as "A B C# D E F#" (not {r["scale"]!r})')
+        if new and 'of' in r and not (_span(r) and _part(r)):
+            bad.append(
+                f"{w}: of is the first and the last bar of the phrase the row is a part of, around the row's own (not {r['of']!r})"
+            )
+        if new and 'motifs' in r:
+            bad += _motifs_wrong(r['motifs'], f'{w}: ')
+        if new and 'idea' in r:
+            from .idea import problems as idea_problems
+
+            bad += [f'{w}: {x}' for x in idea_problems(r['idea'], song)]
+        elif 'idea' in _kinds(r) or r.get('piece') in OF_IDEA:
+            if not (new and isinstance(plan.get('design'), dict) and 'idea' in plan['design']):
+                what = f'the piece {r["piece"]}' if r.get('piece') in OF_IDEA else 'the fill "idea"'
+                bad.append(f"{w}: {what} plays an idea, and neither the row nor the plan's design names one")
         # a grouping written wrong is named, and one that cannot lay the row's bar, with its row, before any frame is
         # laid
         if r.get('groups') is not None:
@@ -647,6 +812,18 @@ def problems(plan, song=None):
             isinstance(r['write'], list) and all(isinstance(x, dict) for x in r['write'])
         ):
             bad.append(f'{w}: write is a list of notes, each an object')
+        elif r.get('write'):
+            from .pieces import misread, WRITES
+
+            for n, x in enumerate(r['write'], 1):
+                if new:
+                    names(f'{w}, write {n}', x, WRITES)
+                wrong, at = misread(x), x.get('at')
+                if not _place(at):
+                    wrong.append(f'at is a place, [bar, beat] (not {at!r})')
+                elif new and _where(at, r, plan['rows'][: i - 1], song):
+                    wrong.append(f'at {at}: {_where(at, r, plan["rows"][: i - 1], song)}')
+                bad += [f'{w}, write {n}: {y}' for y in wrong]
         if 'insert' in r:
             if not (isinstance(r['insert'], int) and 1 <= r['insert'] <= 32):
                 bad.append(f'{w}: insert is a number of bars')
@@ -669,6 +846,8 @@ def problems(plan, song=None):
             bad.append(f'{w}: from and to are bars of the song')
         elif song is not None and not (1 <= r['from'] and r['to'] <= len(song.bars)):
             bad.append(f'{w}: the song has {len(song.bars)} bars')
+        elif r.get('chords') is not None:
+            bad.append(f"{w}: chords are an inserted row's: a row of the song's bars plays the song's own chords")
         for key, table in (('tune', SETTINGS), ('left', FIGURES)):
             x = r.get(key)
             if x is None:
@@ -701,6 +880,10 @@ def problems(plan, song=None):
                 elif k == 'off' and _number(v) and not -60 <= v <= 60:
                     # a loudness offset; tones under the tune, whole
                     bad.append(f'{w}: {key}.off is a loudness offset from -60 to 60 (not {v!r})')
+                elif k == 'full' and _number(v) and not 0 <= v <= 1:
+                    bad.append(f'{w}: left.full is how full the hand plays, from 0 to 1 (not {v!r})')
+                elif k == 'groups' and isinstance(v, list) and not (v and all(_whole(y) and 1 <= y <= 16 for y in v)):
+                    bad.append(f'{w}: left.groups is how a bar divides, in eighths, such as [3, 3, 2] (not {v!r})')
                 elif k == 'inner' and _number(v) and not (v == int(v) and 0 <= v <= 4):
                     bad.append(f'{w}: {key}.inner is a whole number of tones from 0 to 4 (not {v!r})')
             # the labels the notes carry, text or number
@@ -737,7 +920,7 @@ def problems(plan, song=None):
                 and x.get('instead') is not None
                 and (
                     not isinstance(x['instead'], str)
-                    or x['instead'] not in (plan.get('motifs') or {})
+                    or x['instead'] not in motifs_of(plan, r)
                     and not (x['instead'] == 'write' and r.get('write'))
                 )
             ):
@@ -788,12 +971,18 @@ def problems(plan, song=None):
             f = None
         if f is not None:
             f = {'kinds': [f]} if isinstance(f, str) else f
-            names(f'{w}, fill', f, {'kinds', 'amount', 'rate', 'off', 'at'})
+            names(f'{w}, fill', f, {'kinds', 'amount', 'rate', 'off', 'at'} | ({'how', 'part'} if new else set()))
+            if new and ('part' in f or 'answer' in f.get('kinds', [])):
+                bad += [f'{w}: {x}' for x in _part_wrong(f, song)]
             # the share of a row's room the runs take (3 was taken) each a place, [bar, beat]
             if 'amount' in f and not (_number(f['amount']) and 0 <= f['amount'] <= 1):
                 bad.append(f'{w}: fill.amount is a number from 0 to 1 (not {f["amount"]!r})')
             if 'at' in f and not (isinstance(f['at'], list) and all(_place(x) for x in f['at'])):
                 bad.append(f'{w}: fill.at is a list of places, each [bar, beat] (not {f["at"]!r})')
+            if new and 'how' in f:
+                from .idea import how_problems
+
+                bad += [f'{w}: {x}' for x in how_problems(f['how'], f.get('at'))]
             if 'rate' in f and not (_number(f['rate']) and f['rate'] > 0):
                 bad.append(f'{w}: fill.rate is a number of notes a second above 0 (not {f["rate"]!r})')
             if 'off' in f and not (_number(f['off']) and -60 <= f['off'] <= 60):
@@ -854,6 +1043,9 @@ def problems(plan, song=None):
                 # does
                 if r['piece'] == 'bells_intro':
                     band = min(band, 3)
+                # bars of the song's own are none added: a row without a tune plays the opening at any freedom
+                if r['piece'] == 'idea_opening' and 'insert' not in r:
+                    band = 5
             why = refused_in('piece', r['piece'], band, r, plan['rows'][: i - 1], song, not new)
             if why:
                 bad.append(f'{w}: {why}{_instead("piece", band, r, plan["rows"][: i - 1], song, whose, not new)}')
@@ -902,7 +1094,7 @@ def problems(plan, song=None):
             if not isinstance(m.get('use'), str) or not isinstance(m.get('as', 'low'), str):
                 bad.append(f"{w}: a motif's use and as are names")
                 continue
-            if m.get('use') not in (plan.get('motifs') or {}):
+            if m.get('use') not in motifs_of(plan, r):
                 bad.append(f'{w}: motif {m.get("use")!r} is not defined in the plan')
             if m.get('as', 'low') not in MOTIFS:
                 bad.append(f'{w}: a motif is used as one of {", ".join(MOTIFS)}')
@@ -970,6 +1162,7 @@ class Row:
     piece: str = None
     motifs: list = field(default_factory=list)
     write: list = field(default_factory=list)
+    scale: frozenset = None  # the pitch classes the row may add (its `scale`), or None: any step of its key
 
 
 class Frame:
@@ -1056,7 +1249,7 @@ class Frame:
                 None if inserted else spec['from'],
                 spec.get('energy', sec.energy if sec else 0.5),
                 spec.get('does', 'statement'),
-                sec.key if sec else (self.rows[-1].key if self.rows else song.sections[0].key),
+                key_of(song, spec, self.rows[-1].key if self.rows else None),
                 _dict(spec.get('tune'), 'set'),
                 _dict(spec.get('left'), 'fig'),
                 _dict(spec.get('fill'), 'kinds'),
@@ -1069,6 +1262,7 @@ class Frame:
                 spec.get('piece'),
                 _list(spec.get('motif')),
                 _list(spec.get('write')),
+                steps_named(spec['scale']) if 'scale' in spec else None,
             )
             if isinstance(row.fill.get('kinds'), str):
                 row.fill['kinds'] = [row.fill['kinds']]
@@ -1112,6 +1306,21 @@ class Frame:
             self.colour = apply(self)
 
     # ---- laying out
+    def motif(self, row, name=None):
+        """A motif a row plays, the one named or the first it has: (where it begins and where it ends, in the song's beats,
+        its notes there, the key they are in), or None. One that holds its notes plays those, whatever the tune is now."""
+        found = motifs_of(self.plan, row.spec)
+        spec = found.get(name) if name is not None else next(iter(found.values()), None)
+        if spec is None:
+            return None
+        song = self.song
+        a, b = (song._where(p[0], p[1] - 1) for p in (spec['from'], spec['to']))
+        if spec.get('notes'):
+            line = [Note(f'motif_{k}', '', a + t, d, pitch(q)) for k, (t, d, q) in enumerate(spec['notes'])]
+        else:
+            line = [n for n in song.tune if a - EPS <= n.on < b - EPS]
+        return a, b, line, spec.get('key') or song.section_at(a).key
+
     def _place(self, row, place):
         """[bar, beat] of the song (beats in quarters from 1) as an output beat; in an inserted row, bars count from 1
         inside it."""

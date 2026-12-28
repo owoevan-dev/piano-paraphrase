@@ -230,10 +230,25 @@ def find_collection(weights, flats=0, sharps=0):
     return best
 
 
-def scale_over(chord, key):
+def nearest(keys, chord, known):
+    """The keys of a stroke as a row may add them (`known`, its `scale`): one that is neither such a step nor a tone of the
+    chord, as a figure's approach from a semitone or its own sixth can be, goes to the nearest free key that is."""
+    ok = known | chord.all
+    out = [p for p in keys if p % 12 in ok]
+    for p in sorted(p for p in keys if p % 12 not in ok):
+        q = next((q for k in (1, 2, 3) for q in (p - k, p + k) if q % 12 in ok and q not in out), None)
+        if q is not None:
+            out.append(q)
+    return sorted(out)
+
+
+def scale_over(chord, key, known=None):
     """The pitch classes a run takes over a chord: the key's steps, each chord tone in the place of the step of its own
     letter. A chord with two or more tones outside the key is a visit to another one: the nearest collection that
-    holds the whole chord."""
+    holds the whole chord. `known`: the pitch classes a row may add; a step that is none of them, nor a tone of the
+    chord, is left out."""
+    if known is not None:
+        return frozenset(p for p in scale_over(chord, key) if p in known or p in chord.all)
     steps = dict(collection(key)) if isinstance(key, str) else dict(key)
     here = set(steps.values())
     if len(chord.pcs - here) >= 2:

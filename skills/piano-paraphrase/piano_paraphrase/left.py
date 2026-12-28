@@ -6,7 +6,7 @@ import copy
 
 from .chords import pitch
 from .figures import approach, arch, clear, contour, cycle, grip, ladder, middle, near, stack, tones, twice
-from . import hands, profile
+from . import cards, growing, hands, profile
 from .song import EPS
 
 MARGIN = 1.05
@@ -97,6 +97,8 @@ FIRST_LOW = {
 
 def first_low(en, row):
     """The lowest bass a row's planned figure takes: where a bass walking into that row, or out of it, should be."""
+    if row.left.get('fig') in growing.FIGURES:
+        return growing.first_low(en.level, row)
     return low_of(en, row, FIRST_LOW.get(row.left.get('fig'), 36))
 
 
@@ -125,7 +127,23 @@ def free(en, t):
     return not en._taken('L', t) and not en.f.protected(t, scope='all')
 
 
-def strike(en, kind, on, dur, ps, off, **more):
+def again(en, c, key):
+    """Whether a bar would strike a bass again that the hand struck too lately for a second time: its chord came in ahead
+    of the bar, and the bass struck there, in whatever octave, is still the chord's (a row's edge cuts a chord in two)."""
+    before = en.f.chord_at(c.a - 0.01) if c.a > 0.01 else None
+    return (
+        before is not None
+        and before.symbol == c.chord.symbol
+        and any(
+            e['hand'] == 'L' and (e['pitch'] - key) % 12 == 0 and 0 < en.ms(e['on'], c.a) < en.limits[2] * MARGIN
+            for e in en.ev
+        )
+    )
+
+
+def strike(en, kind, on, dur, ps, off, own=False, **more):
+    """A stroke of the left hand's, where the song lets it be. `own`: notes of the song's own bass, which stay what they
+    are."""
     if ps and free(en, on):
         # the bar's bass under a chord that began before: it may give way
         if (
@@ -134,7 +152,7 @@ def strike(en, kind, on, dur, ps, off, **more):
             and not any(abs(b - on) < EPS for a, b, s in en.f.keeps if s == 'all')
         ):
             kind = 'bass'
-        en.chord('L', 'left', on, dur, sorted(ps), off, kind, **more)
+        en.chord('L', 'left', on, dur, sorted(ps if own else en.may_add(on, ps)), off, kind, **more)
 
 
 # what a figure turns into when the hand cannot do it at this setting and tempo: the same idea, simpler
@@ -166,6 +184,9 @@ SIMPLER = {
     'motor': 'rock',
     'deep_dyads': 'bounce',
     'pedal_line': 'hold',
+    'grouped': 'grow',
+    'own_bass': 'grow',
+    'grow': 'hold',
 }
 # the notes a second these figures ask for where the row names none
 FASTEST = {'rush': 11.5, 'pillar': 11.5, 'wave': 6.5}
@@ -233,7 +254,7 @@ def play_one(en, row):
     if fig == 'none' and not named(en, row):
         return
     cs = cells(en, row)
-    if not cs:
+    if not cs or cards.idle(fig, row, en.f.keeps):
         return
     en.mid = None if row.n == 0 else en.mid
     asked, mid = fig, en.mid
@@ -310,6 +331,9 @@ def play_one(en, row):
             'motor': motor,
             'deep_dyads': deep_dyads,
             'pedal_line': pedal_line,
+            'grow': growing.play,
+            'grouped': growing.play,
+            'own_bass': growing.play,
         }[row.left['fig']](en, row, cs)
         if isinstance(why, str):  # no pattern for a bar's pulses: the row gives way to hold
             del en.ev[mark:]
@@ -322,6 +346,7 @@ def play_one(en, row):
             }
             continue
         on_time(en, row, cs, mark)
+        together(en, row, mark)
         formed = _formed(en, row, mark)
         # nor a figure cleanup's relieve would empty (rock in 9/8 aksak)
         if (
@@ -331,6 +356,10 @@ def play_one(en, row):
         ):
             break
         del en.ev[mark:]
+        if row.left['fig'] in growing.FIGURES:  # the same hand, one step plainer
+            row.left = growing.simpler(en.level, row, 'hand' if formed else 'steps')
+            fig, en.mid = row.left['fig'], mid
+            continue
         # new mode: the same figure at the next slower division before a simpler one (a quicker hand chose eight to the
         # pulse, could not keep them, and played a wave half as fast as a slower hand's six)
         if formed and slowed < 2 and fig in FASTEST and hasattr(en.level, 'settings'):
@@ -363,11 +392,9 @@ def play_one(en, row):
 def _formed(en, row, mark):
     """Whether the figure just laid shows its own defining pattern (the registry's, `cards.json`): a wave that has no
     room to come back, a pulse with no chord to repeat, are not themselves at this tempo."""
-    from . import cards
-
     fig = row.left['fig']
     # the figures whose shape wants steps: an arch, a chord again, a broken chord
-    if fig not in ('wave', 'rush', 'pulse', 'rock') + BATCH1 or cards.card('left', fig) is None:
+    if fig not in ('wave', 'rush', 'pulse', 'rock') + BATCH1 + growing.FIGURES or cards.card('left', fig) is None:
         return True
     # the row's bars, as the report's check has them (walking reads their pulses)
     ctx = {
@@ -380,8 +407,40 @@ def _formed(en, row, mark):
         'song_bass': [n.on for n in en.f.bass],
         'kick': en.f.kick,
         'bars': en.f.bars[row.first - 1 : row.last],
+        'left until': cards.left_until(row),
     }
     return bool(cards.check('left', fig, en.ev[mark:], ctx))
+
+
+def cut_in(places):
+    """How strokes inside a pulse, each at its share of it, divide it: by three (3), by two (2), or by neither alone (0)."""
+    third, half = (any(abs(x - y) < 0.03 for x in places for y in ys) for ys in ((1 / 3, 2 / 3), (1 / 4, 1 / 2, 3 / 4)))
+    return 0 if third == half else 3 if third else 2
+
+
+def together(en, row, mark=0):
+    """At difficulty 1 and 2 no pulse goes in threes in one hand and in twos in the other: there the left hand keeps the
+    pulse's first stroke alone, held to its end. Not in a trial, by which the older planner compares techniques at every
+    setting: it chooses as it did."""
+    if profile.difficulty(en.level) > 2 or getattr(en, 'trial', False):
+        return
+    for bar in en.f.bars[row.first - 1 : row.last]:
+        for o, d in bar.pulses:
+            a, b = bar.start + o, bar.start + o + d
+            if en.swung(a):
+                continue
+            inside = [
+                e for e in en.ev if a + EPS < e['on'] < b - EPS and not e.get('roll')
+            ]  # (a rolled chord is one stroke)
+            laid = {id(e) for e in en.ev[mark:]}
+            mine = [e for e in inside if e['hand'] == 'L' and id(e) in laid]
+            over = [e for e in inside if e['hand'] == 'R']
+            if {cut_in([(e['on'] - a) / d for e in es]) for es in (mine, over)} == {2, 3}:
+                gone = {id(e) for e in mine}
+                en.ev[mark:] = [e for e in en.ev[mark:] if id(e) not in gone]
+                for e in en.ev[mark:]:
+                    if e['hand'] == 'L' and abs(e['on'] - a) < EPS:
+                        e['dur'] = max(e['dur'], round(d, 6))
 
 
 def on_time(en, row, cs, mark):
@@ -398,6 +457,8 @@ def on_time(en, row, cs, mark):
     )
     for c in cs:
         if abs(c.chord.start - c.a) > EPS or c.length < 0.45 or round(c.a, 3) in struck or not free(en, c.a):
+            continue
+        if not getattr(en, 'trial', False) and again(en, c, bass(c.chord, low)):
             continue
         for e in mine:
             if e['hand'] == 'L' and e['on'] < c.a - EPS < e['on'] + e['dur']:
@@ -445,6 +506,7 @@ def hold(en, row, cs):
     low = low_of(en, row, 36)
     off = p.get('off', 0)
     reach, step = en.limits[6], max(en.limits[7] + 6, 62)  # ms a key
+    trial = getattr(en, 'trial', False)  # there the older planner compares techniques, and chooses as it did
     for c in cs:
         top = ceiling(en, c.a, c.b, row, 64)
         b = bass(c.chord, low)
@@ -516,8 +578,13 @@ def hold(en, row, cs):
         for q in st[1:]:
             if q - keys[0] <= reach and len(keys) < 4:
                 keys.append(q)
+        lately = not trial and again(en, c, b)
         roll = (
-            p.get('roll', True) and len(keys) >= 3 and free(en, c.a) and not (lacking(c.chord, keys, tune) and not long)
+            p.get('roll', True)
+            and len(keys) >= 3
+            and free(en, c.a)
+            and not (lacking(c.chord, keys, tune) and not long)
+            and not lately
         )
         if roll:
             beat = step / (en.ms(c.a, c.a + 1))
@@ -535,7 +602,10 @@ def hold(en, row, cs):
                     roll=True,
                 )
         else:
-            strike(en, 'bass1', c.a, c.length, [b] + ([b + 12] if p.get('octave') and b + 12 <= top else []), off - 7)
+            if not lately:
+                strike(
+                    en, 'bass1', c.a, c.length, [b] + ([b + 12] if p.get('octave') and b + 12 <= top else []), off - 7
+                )
             keys = [b]
         # a plain band, or a hand of band 1-2 (new mode: no time for the grip's own stroke)
         if not long and (roll or c.length < 1.4 * d and (en.level < 3 or profile.difficulty(en.level) < 3)):
@@ -1133,6 +1203,7 @@ def line(en, row, cs):
             min(stop - n.on, max(n.dur, 0.5)),
             [q, q + 12] if octave else [q],
             off - (4 if first else 8),
+            own=True,
             gate=0.95,
         )
         if p.get('chords', True):

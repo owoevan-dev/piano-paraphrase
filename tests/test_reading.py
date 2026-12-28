@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import helpers
 
 from piano_paraphrase import leadsheet, melody, musicxml
+from piano_paraphrase.parts import meant
 from piano_paraphrase.song import Song, load
 
 STEPS = 'C C# D D# E F F# G G# A A# B'.split()
@@ -119,6 +120,21 @@ class TheSameSong(Reading):
         data = helpers.midi_file([self.tune], tempo=120, meter=(3, 4), words=words)
         self.same(load(self.put('song.mid', data)))
 
+    def test_a_midi_files_words_a_little_off_the_beat_are_read_on_it(self):
+        """As words laid by another program come: a chord late by a hair would leave the beat to the one before it, a section
+        early by a hair would begin a bar too soon. A chord a sixteenth ahead is meant there."""
+        sections = [(s.id, s.first) for s in self.song.sections]
+        for ticks in (-60, -12, 12, 60):
+            words = [(max(0, c.start + ticks / 480), 1, c.symbol) for c in self.song.chords]
+            words += [(max(0, self.song.bars[n - 1].start + ticks / 480), 6, name) for name, n in sections]
+            song = load(self.put('off.mid', helpers.midi_file([self.tune], tempo=120, meter=(3, 4), words=words)))
+            with self.subTest(ticks):
+                self.same(song)
+                self.assertEqual([(s.id, s.first) for s in song.sections], sections)
+        words = [(0, 6, 'Cm'), (2.75, 6, 'F7'), (6, 6, 'Gm')]
+        song = load(self.put('push.mid', helpers.midi_file([self.tune], tempo=120, meter=(3, 4), words=words)))
+        self.assertEqual([c.start for c in song.chords], [0, 2.75, 6])
+
     def test_a_midi_files_names_filled_up_with_zeros(self):
         """As some programs write them: they reach the version's title and sections, and no score could hold them."""
         words = [(c.start, 6, c.symbol) for c in self.song.chords] + [(0, 3, 'Night Song\0\0')]
@@ -129,6 +145,100 @@ class TheSameSong(Reading):
     def test_a_project(self):
         made = leadsheet.project(helpers.lead_sheet('3/4', 120))
         self.same(load(self.put('song.json', json.dumps(made))))
+
+
+class AnInstrumentsOwnOrnaments(Reading):
+    """Strokes too short to be notes, straight before one that is: a whistle's cut, a fiddle's roll."""
+
+    PIANO, FLUTE = 0, 73
+    FLICK = 0.08  # beats: 40 ms at this tempo
+
+    @staticmethod
+    def played(program, tempo=120):
+        """The song as a project, its tune an instrument's."""
+        made = leadsheet.project(helpers.lead_sheet('3/4', tempo))
+        made['tracks'][0]['program'] = program
+        return made
+
+    def flicked(self, flicks, program=FLUTE):
+        """That project with such strokes before some of its notes ({a note's number: their pitches}), their time taken
+        from the note before where that one lasts until then."""
+        made = self.played(program)
+        notes, more = made['tracks'][0]['notes'], []
+        for k, pitches in flicks.items():
+            before, main, took = notes[k - 1], notes[k], self.FLICK * len(pitches)
+            if abs(before['on'] + before['duration'] - main['on']) < 1e-6:
+                before['duration'] -= took
+            for i, pitch in enumerate(pitches):
+                on = main['on'] - took + i * self.FLICK
+                more.append({'id': f'flick_{k}_{i}', 'on': on, 'duration': self.FLICK, 'pitch': pitch})
+        notes += more
+        return made
+
+    # one before a note, three before a note, one after a rest
+    FLICKS = {2: [74], 6: [76], 9: [71], 12: [79, 76, 79], 16: [74]}
+
+    def midi(self, notes, program=FLUTE):
+        words = [(c.start, 6, c.symbol) for c in self.song.chords]
+        data = helpers.midi_file([notes], tempo=120, meter=(3, 4), words=words, programs=[program])
+        return load(self.put('song.mid', data))
+
+    def test_they_are_none_of_the_tunes_notes(self):
+        song = Song(self.flicked(self.FLICKS))
+        self.same(song)
+        self.assertIn('7 notes (tune 7)', song.described()['ornaments left out'])
+        self.assertNotIn('ornaments left out', self.song.described())
+
+    def test_nor_in_a_midi_file(self):
+        notes = [(n['on'], n['duration'], n['pitch']) for n in self.flicked(self.FLICKS)['tracks'][0]['notes']]
+        self.same(self.midi(notes))
+        self.assertEqual(len(self.midi(notes, self.PIANO).tune), len(self.tune) + 7)
+
+    def test_nor_in_a_file_played_in(self):
+        """Every note at the place it was meant for: a cut 25 ms before its note was meant for the same."""
+        played = [(max(0, n.on + (k * 7 % 11 - 5) * 0.006), n.dur, n.pitch) for k, n in enumerate(self.song.tune)]
+        cuts = [(played[k][0] - 0.05, 0.05, played[k][2] + 2) for k in (3, 8, 14)]
+        one, other = (meant(self.midi(notes)) for notes in (played, played + cuts))
+        self.assertTrue(one.played_in and other.played_in)
+        self.assertEqual([(n.on, n.pitch) for n in other.tune], [(n.on, n.pitch) for n in one.tune])
+        self.assertIn('3 notes', other.described()['ornaments left out'])
+
+    def test_one_played_on_the_beat_leaves_the_beat_to_its_note(self):
+        """As a notation program writes a mordent into a MIDI file: the note and its neighbour, a 32nd each from the
+        beat on, and the note again."""
+        made = self.played(self.FLUTE, tempo=140)
+        notes = made['tracks'][0]['notes']
+        for k in (3, 6, 10):  # on a bar line, on another, on half a beat
+            for i, step in enumerate((0, 2)):
+                on, pitch = notes[k]['on'] + i / 8, notes[k]['pitch'] + step
+                notes.append({'id': f'mordent_{k}_{i}', 'on': on, 'duration': 1 / 8, 'pitch': pitch})
+            notes[k]['on'] += 1 / 4
+            notes[k]['duration'] -= 1 / 4
+        self.same(Song(made))
+
+    def test_the_song_is_arranged_as_it_is_without_them(self):
+        made = []
+        for name, flicks in (('with', self.FLICKS), ('without', {})):
+            path = self.put(f'{name}.json', json.dumps(self.flicked(flicks)))
+            code, _, err = helpers.run('auto', path, '3', self.folder / name)
+            self.assertEqual(code, 0, err)
+            made.append((self.folder / name / 'arrangement.mid').read_bytes())
+        self.assertEqual(*made)
+        self.assertIn('read: ornaments left out: 7 notes', (self.folder / 'with' / 'report.txt').read_text('utf-8'))
+
+    def test_a_pianos_crushed_notes_and_what_a_score_writes_out_stay(self):
+        """A piano strikes them too, and a score has a sign of its own for an ornament."""
+        song = Song(self.flicked(self.FLICKS, self.PIANO))
+        self.assertEqual(len(song.tune), len(self.tune) + 7)
+        score = load(self.put('song.musicxml', as_musicxml(song)))
+        self.assertEqual([n.pitch for n in score.tune], [n.pitch for n in song.tune])
+
+    def test_a_run_and_a_short_note_before_a_rest_are_notes(self):
+        run = self.flicked({2: [65, 67, 69, 71]})
+        self.assertEqual(len(Song(run).tune), len(self.tune) + 4)
+        short = self.flicked({})
+        short['tracks'][0]['notes'][8]['duration'] = self.FLICK
+        self.assertEqual(len(Song(short).tune), len(self.tune))
 
 
 class AScoresSigns(Reading):
@@ -1259,7 +1369,7 @@ class TheLeadsOfAPlan(Reading):
         k = next(
             k
             for k, r in enumerate(plan['rows'])
-            if isinstance(r.get('tune'), dict) and r['tune'].get('set') not in ('octaves', 'none', 'single')
+            if isinstance(r.get('tune'), dict) and r['tune'].get('set') not in ('octaves', 'none')
         )
         plan['rows'][k]['lock'] = True
         self.put('mine.json', json.dumps(plan))

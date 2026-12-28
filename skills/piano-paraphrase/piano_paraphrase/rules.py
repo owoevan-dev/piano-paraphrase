@@ -18,7 +18,20 @@ import statistics
 from .chords import TONICS
 from . import cards, hands, left, profile
 from .engine import CEILING, Engine
-from .plan import Frame, chosen_tune, shaped
+from .plan import (
+    OF_IDEA,
+    Frame,
+    chosen_tune,
+    fills_of,
+    key_of,
+    motifs_of,
+    motifs_played,
+    occurrence_problems,
+    occurrences,
+    part_of,
+    phrase_of,
+    shaped,
+)
 from .song import EPS, clock_of, tail
 
 # what a figure is by its motion, the rhythm it gives a theme, and between which brilliances it is at home (0 plain, 1
@@ -335,27 +348,80 @@ def pinned(before, plan, after=None):
     return {**plan, 'rows': rows}, mixed, unnamed
 
 
+def stays(r):
+    """Whether a row keeps its tune when the song's is read from another part: a locked one, and one that names its part (not
+    one its `why` says was taken because nobody led there), its phrases or its notes by hand, or has no tune."""
+    t = r.get('tune') if isinstance(r, dict) else None
+    if not isinstance(t, dict) or r.get('lock'):
+        return True
+    named = t.get('part') and not borrowed(str(r.get('why') or ''), t['part'])
+    return bool(named or t.get('phrases') or t.get('notes') or t.get('set') == 'none')
+
+
+def completed(before, plan, kept=lambda r: r.get('lock')):
+    """The plan with all that its kept rows play from written into them, as it is read from the song they were made for
+    (`before`): the idea and the motifs with their notes, their key, and in a plan of the old way the time it gave them.
+    So such a row plays the same in a plan of another idea or key, or when the tune is read from another part."""
+    from .idea import KEPT, problems, whole
+
+    design = plan.get('design') if isinstance(plan.get('design'), dict) else {}
+    old, rows, key = plan.get('written_by') == 'rules' and not design, [], None
+    for r in plan.get('rows') or []:
+        bars = isinstance(r, dict) and ('insert' in r or _within(before, r))
+        key = key_of(before, r, key) if bars else key
+        if not bars or not kept(r):
+            rows.append(r)
+            continue
+        r = {**r, 'key': key}
+        own = r.get('idea') or design.get('idea')
+        if (set(KEPT) & set(fills_of(r)) or r.get('piece') in OF_IDEA) and own and not problems(own, before):
+            r['idea'] = {k: v for k, v in whole(before, own).items() if k not in ('by', 'why')}
+        names, found = motifs_played(plan, r), motifs_of(plan, r)
+        if names:
+            r['motifs'] = {m: noted_motif(before, found[m]) for m in names}
+        time = r.get('time') or {}
+        if old and isinstance(time, dict) and 'feel' not in time:
+            r['time'] = {**time, 'feel': 'steady'}
+        rows.append(r)
+    return {**plan, 'rows': rows}
+
+
+def _within(song, r):
+    """Whether a row names bars the song has."""
+    a, b = r.get('from'), r.get('to')
+    return isinstance(a, int) and isinstance(b, int) and 1 <= a <= b <= len(song.bars)
+
+
+def noted_motif(song, m):
+    """A motif with its notes and their key, as the tune has them now; as it is where its places are none of the song's, or
+    hold no notes."""
+    try:
+        a, b = (song._where(p[0], p[1] - 1) for p in (m['from'], m['to']))
+    except (KeyError, IndexError, TypeError, ValueError):
+        return m
+    key = m.get('key') or song.section_at(a).key
+    notes = m.get('notes') or [
+        [round(n.on - a, 4), round(n.dur, 4), f'{spell(n.pitch, key)}{n.pitch // 12 - 1}']
+        for n in song.tune
+        if a - EPS <= n.on < b - EPS
+    ]
+    return {**m, 'key': key, 'notes': notes} if notes else m
+
+
 def rebased(song, plan):
     """The plan for the song read another way (`build` with a new `--tune`): each row's tune part found again as `auto`
-    finds it, the tune as read now where it leads there, else the line `other_line` takes; but a part a row names by hand
-    (one its `why` does not say was taken because nobody led there), its phrases or notes, and a locked row stay."""
+    finds it, the tune as read now where it leads there, else the line `other_line` takes, and its key and steps with it;
+    but a row that keeps its tune (`stays`) stays."""
+    from .design import keyed
+
     rows = []
     for r in plan.get('rows') or []:
         t = r.get('tune') if isinstance(r, dict) else None
         whole = isinstance(r, dict) and isinstance(r.get('from'), int) and isinstance(r.get('to'), int)
-        if (
-            not isinstance(t, dict)
-            or not whole
-            or 'insert' in r
-            or r.get('lock')
-            or not 1 <= r['from'] <= r['to'] <= len(song.bars)
-        ):
+        if stays(r) or not whole or 'insert' in r or not _within(song, r):
             rows.append(r)
             continue
         old, why = t.get('part'), str(r.get('why') or '')
-        if old and not borrowed(why, old) or t.get('phrases') or t.get('notes') or t.get('set') == 'none':
-            rows.append(r)
-            continue
         q = Phrase(song, song.section_at(song.bars[r['from'] - 1].start), r['from'], r['to'])
         lead_from = min((n.on for n in q.notes), default=q.b)
         part = None
@@ -370,7 +436,10 @@ def rebased(song, plan):
             why = why[: gone.start()] + why[gone.end() :] if gone else why
             r = {**r, 'tune': t, 'why': why + (NOBODY.format(part) if part else '')}
         rows.append(r)
-    return {**plan, 'rows': rows}
+    anew = [
+        k for k, r in enumerate(rows) if isinstance(r, dict) and not r.get('lock') and ('insert' in r or not stays(r))
+    ]
+    return keyed(song, {**plan, 'rows': rows}, anew)
 
 
 def alike(p, q):
@@ -609,7 +678,7 @@ class Trials:
                 'fill': 'none',
                 'energy': round(p.energy, 2),
             }
-            f = Frame(self.song, {'floridness': self.level, 'rows': [spec]})
+            f = Frame(self.song, {'floridness': self.level, 'written_by': 'rules', 'rows': [spec]})
             en = Engine(f)
             en.trial = True  # the technique alone: no clash or breath pass (they would move its costs)
             en.run()
@@ -1624,15 +1693,7 @@ def draft(song, level, seed, ps, trials, bans, off, floor=None, rates=None):
         else:
             row['tune'], row['piece'] = 'none', 'vamp'
         row['left'] = left_details(p, i, fig, how, level, rng, theme_rng, high_low)
-        if (
-            harmony_of(p)[0] >= 0.5
-            and not row.get('pedal')
-            and any(c.tensions for c in song.chords if c.end > p.a + EPS and c.start < p.b - EPS)
-            and row['left'].get('fig')
-            in ('walking', 'boogie', 'stride', 'pulse', 'kit', 'march', 'line', 'bounce', 'leap')
-        ):
-            # jazz rows whose left hand strikes every beat: the pedal changes at every beat too; under a held figure it
-            # changes at every chord, as everywhere
+        if not row.get('pedal') and on_every_beat(song, p, row['left'].get('fig')):
             row['pedal'] = 'pulse'
         # a repair spread the hands apart: the left hand an octave lower
         if (i, 'deep') in off and 'low' in row['left']:
@@ -2409,6 +2470,12 @@ WISH = ('where', 'tune', 'left', 'quiet', 'strong', 'energy')  # what a wish may
 LEFT_OF_WAY = 0.4
 
 
+def unnumbered(section):
+    """A section's name without the number after it ("chorus" for "Chorus 2"); a number alone is its name."""
+    name = str(section.label or section.id).lower()
+    return re.sub(r'[\s_.-]*\d+$', '', name) or name
+
+
 def wished_rows(where, ps):
     """The phrases a wish names: 'all', 'peak' (every row of the high point), 'section:<name>' (every section of that
     name, whatever number follows it, every time it comes; with its number, that one), 'bars:<first>-<last>' (every
@@ -2426,8 +2493,7 @@ def wished_rows(where, ps):
 
         def called(s):
             """Its name with and without the number after it ("chorus1", "chorus"), and its own id ("chorus 2")."""
-            label = str(s.label or '').lower()
-            return {str(s.id).lower(), label, re.sub(r'[\s_.-]*\d+$', '', label)} - {''}
+            return {str(s.id).lower(), str(s.label or '').lower(), unnumbered(s)} - {''}
 
         rows = [i for i, p in enumerate(ps) if sid in called(p.section)]
         if not rows:
@@ -2451,12 +2517,14 @@ def wished_rows(where, ps):
 
 def strengths(ps, base):
     """{phrase: the strength its row has in an earlier plan}, the two read side by side in their order: an opening that
-    quotes the song's bars is none of its phrases. What was made quiet or strong in a version stays so where the
-    version is planned again, and stronger is stronger than it was there."""
+    quotes the song's bars is none of its phrases, and of a phrase cut in parts the first says how strong it is. What
+    was made quiet or strong in a version stays so where the version is planned again, and stronger is stronger than it
+    was there."""
     rows = [
-        (r.get('from'), r.get('to'), float(r['energy']))
+        (*phrase_of(r), float(r['energy']))
         for r in (base.get('rows') or [] if isinstance(base, dict) else [])
-        if isinstance(r, dict) and not r.get('insert') and isinstance(r.get('energy'), (int, float))
+        if isinstance(r, dict) and isinstance(r.get('energy'), (int, float)) and phrase_of(r)
+        if r['from'] == phrase_of(r)[0]
     ]
     same = difflib.SequenceMatcher(None, [(p.first, p.last) for p in ps], [r[:2] for r in rows], autojunk=False)
     return {i + k: max(0.0, min(1.0, rows[j + k][2])) for i, j, size in same.get_matching_blocks() for k in range(size)}
@@ -2468,11 +2536,14 @@ def _asks(w):
     return [k for k, has in (('strength', strength), ('tune', w.get('tune')), ('left', w.get('left'))) if has]
 
 
-def apply_wishes(wishes, ps, level, bans):
-    """Wishes told before the automatic plan: a tune setting or a left-hand figure for some rows, or rows kept quiet,
-    made stronger or given a strength. A setting or figure is wished by banning the others in those rows (the repairs only add bans, so the
-    wish stands while it can); a refused one is said so in the report. Returns [(wish, rows, what came of it)]."""
+def apply_wishes(wishes, ps, level, bans, figures=None):
+    """Wishes told before the automatic plan: a tune setting or a left-hand figure (of `figures`, all of them where none are
+    given) for some rows, or rows kept quiet, made stronger or given a strength. A setting or figure is wished by banning the
+    others in those rows (the repairs only add bans, so the wish stands while it can); a refused one is said so in the report.
+    Returns [(wish, rows, what came of it)]."""
     from . import cards
+
+    figures = tuple(figures or LEFT)
 
     if wishes is not None and not isinstance(wishes, list):
         raise ValueError('the wishes are a list: {"wishes": [{"where": "peak", "tune": "octaves"}, ...]}')
@@ -2488,8 +2559,8 @@ def apply_wishes(wishes, ps, level, bans):
         # a name, before it is looked up (a list crashed it)
         if 'tune' in w and (not isinstance(w['tune'], str) or w['tune'] not in TUNE):
             raise ValueError(f'no tune setting is called {w["tune"]!r}; the settings are {", ".join(TUNE)}')
-        if 'left' in w and (not isinstance(w['left'], str) or w['left'] not in LEFT):
-            raise ValueError(f'no left-hand figure is called {w["left"]!r}; the figures are {", ".join(LEFT)}')
+        if 'left' in w and (not isinstance(w['left'], str) or w['left'] not in figures):
+            raise ValueError(f'no left-hand figure is called {w["left"]!r}; the figures are {", ".join(figures)}')
         if w.get('left') and w.get('tune') in OWN:
             raise ValueError(
                 f'the tune setting {w["tune"]} places both hands, so no left-hand figure can go with it: {w}'
@@ -2544,7 +2615,7 @@ def apply_wishes(wishes, ps, level, bans):
         if w.get('left') and mine['left']:
             why = (
                 cards.refused('left', w['left'], level)
-                if w['left'] in LEFT
+                if w['left'] in figures
                 else f'no left-hand figure is called {w["left"]!r}'
             )
             if why:
@@ -2552,7 +2623,7 @@ def apply_wishes(wishes, ps, level, bans):
             else:
                 for i in mine['left']:
                     # its other ways too (leap:gallop)
-                    bans.update((i, f) for f in tuple(LEFT) + VARIANTS if f.split(':')[0] != w['left'])
+                    bans.update((i, f) for f in figures + VARIANTS if f.split(':')[0] != w['left'])
                     # a tune setting that places both hands would leave the figure out (stride wished, hammer chosen)
                     bans.update(
                         (i, h) for h in OWN if last.get((i, 'tune')) is None or h != read[last[i, 'tune']][0]['tune']
@@ -2562,6 +2633,16 @@ def apply_wishes(wishes, ps, level, bans):
         aim = {i: ps[i].energy for i in mine.get('strength', ())}
         out.append({'wish': w, 'rows': [i + 1 for i in rows], 'taken': said, 'over': over, 'was': was, 'aim': aim})
     return out
+
+
+def on_every_beat(song, p, fig):
+    """Whether a phrase is a jazz one whose left hand strikes every beat: the pedal changes at every beat there too; under a
+    held figure it changes at every chord, as everywhere."""
+    return (
+        harmony_of(p)[0] >= 0.5
+        and any(c.tensions for c in song.chords if c.end > p.a + EPS and c.start < p.b - EPS)
+        and fig in ('walking', 'boogie', 'stride', 'pulse', 'kit', 'march', 'line', 'bounce', 'leap')
+    )
 
 
 def _place(r):
@@ -2640,26 +2721,31 @@ def apply_locks(plan, base):
     return kept
 
 
-def _locks_by_occurrence(plan, base):
-    """New mode's locks: a locked row of the earlier plan goes to the one row of this plan with its occurrence (its
-    purpose, its bars or piece, its pass); its recorded occurrence, else the one its plan's structure gives. A lock
-    whose occurrence this plan does not have, or has more than once, is refused by name before any row is copied."""
-    from .plan import occurrence_problems, occurrences
-
-    rows = base.get('rows', []) if isinstance(base, dict) else []
-    old = [
+def came(rows):
+    """Which of a plan's times through its bars each row is: the occurrence recorded in it, else the one the plan's
+    structure gives."""
+    return [
         r['occurrence']
         if isinstance(r, dict) and isinstance(r.get('occurrence'), dict) and not occurrence_problems(r)
         else o
         for r, o in zip(rows, occurrences(rows))
     ]
+
+
+def _locks_by_occurrence(plan, base):
+    """New mode's locks: a locked row of the earlier plan goes to the one row of this plan with its occurrence (its
+    purpose, its bars or piece, its pass, and of a phrase cut in parts its own bars); its recorded occurrence, else the
+    one its plan's structure gives. A lock whose occurrence this plan does not have, or has more than once, is refused
+    by name before any row is copied."""
+    rows = base.get('rows', []) if isinstance(base, dict) else []
+    old = came(rows)
     new = [
         x['occurrence'] if isinstance(x.get('occurrence'), dict) else o
         for x, o in zip(plan['rows'], occurrences(plan['rows']))
     ]
 
-    def key(o):
-        return o['purpose'], str(o.get('piece') if o['purpose'] == 'insert' else o['span']), o['pass']
+    def key(o, r):
+        return o['purpose'], str(o.get('piece') if o['purpose'] == 'insert' else o['span']), o['pass'], part_of(r)
 
     def named(j, o):
         what = (
@@ -2688,7 +2774,7 @@ def _locks_by_occurrence(plan, base):
             r.get('motif') or 'call' in (fill.get('kinds') or [] if isinstance(fill, dict) else [fill])
         ):
             calls.append(named(j, old[j]))
-        hits = [k for k, o in enumerate(new) if o is not None and key(o) == key(old[j])]
+        hits = [k for k, o in enumerate(new) if o is not None and key(o, plan['rows'][k]) == key(old[j], r)]
         if len(hits) == 1 and hits[0] not in goes.values():
             goes[j] = hits[0]
         else:
@@ -2703,9 +2789,15 @@ def _locks_by_occurrence(plan, base):
                 )
             )
     if lost:
+        way = 'design' in plan and 'design' not in base
         raise ValueError(
             f'{"locked rows" if len(lost) > 1 else "a locked row"} of the earlier plan cannot be kept: row {"; row ".join(lost)}. A locked row '
             'keeps its place only where this plan plays the same occurrence (purpose, bars or piece, and pass); unlock it, or edit this plan'
+            + (
+                '; the earlier plan is of the old way, and --design=off plans that way, with its openings and endings'
+                if way
+                else ''
+            )
         )
     if off:
         raise ValueError(
