@@ -28,7 +28,7 @@ O piano-paraphrase faz o arranjo da sua música para piano solo. É um plugin do
 
 Dê a ele uma melodia com os acordes e um nível, de 1, o mais fácil, a 5, o mais difícil. Ele faz o arranjo da música inteira para duas mãos e escreve uma partitura, um arquivo MIDI e um relatório em palavras simples. É rápido: cada música desta página levou menos de dez segundos no nosso computador.
 
-Cada nota vem de regras que podem ser lidas: nenhum modelo de áudio, nenhuma rede neural, e a mesma música com os mesmos ajustes e a mesma semente dá as mesmas notas. Por trás das notas há um plano, uma linha por frase. Não gostou de um trecho? Mude a linha dele e toque de novo.
+Cada nota vem de regras que podem ser lidas, sem modelo de áudio nem rede neural. A mesma música com os mesmos ajustes e a mesma semente dá as mesmas notas. Primeiro ele escreve um plano, uma linha por frase, e toca a partir dele. Se você não gostar de um trecho, mude a linha dele e toque de novo.
 
 > **Experimental até a 1.0.** As opções, o formato do plano e as notas que um nível dá ainda podem mudar, então guarde os arquivos de uma versão de que você gostar. As verificações seguem limites medidos da mão, mas não substituem um pianista: experimente a partitura ao piano antes de ensiná-la, apresentá-la ou imprimi-la.
 
@@ -47,8 +47,8 @@ https://github.com/user-attachments/assets/2fdecf15-ffd2-4dad-af3d-6a1fd4c24226
 Por trás do nível há quatro ajustes, e cada um também pode ser definido sozinho, de 1 a 5:
 
 - **Dificuldade**: quanto as mãos têm que fazer, até onde alcançam e com que velocidade correm.
-- **Ornamentação**: quão cheias estão as duas mãos: até onde cresce a figura da mão esquerda, se a melodia, no ponto mais forte, vem em notas soltas, em oitavas ou em acordes e, acima de 4, quanto a mão direita toca entre as notas dela.
-- **Liberdade**: quantos compassos novos se acrescentam: a partir de 3, um final; numa melodia sozinha, a partir de 4 também uma introdução e, em 5, um trecho intermediário.
+- **Ornamentação**: quanto cada mão toca. Ela define o quanto o acompanhamento da mão esquerda se enriquece, se a melodia, no ponto mais forte, vem em notas soltas, em oitavas ou em acordes e, acima de 4, quanto a mão direita toca entre as notas dela.
+- **Liberdade**: quantos compassos novos se acrescentam. A partir de 3 pode haver um final; numa melodia sozinha, a partir de 4 também uma introdução e, em 5, um trecho intermediário.
 - **Dinâmica**: a distância entre o suave e o forte.
 
 ## Um projeto para cada música
@@ -75,11 +75,11 @@ Cada imagem leva a um vídeo da versão inteira, com a partitura acompanhando a 
 </tr>
 </table>
 
-Cada versão é o que um único comando escreveu: nenhuma linha do plano e nenhuma nota foi mudada à mão. O music-skill as toca no [Salamander Grand Piano](https://rytmenpinne.wordpress.com/sounds-and-such/salamander-grandpiano/) de Alexander Holm. As cinco músicas são exemplos do [music-skill](https://github.com/owoevan-dev/music-skill). As músicas, todas as versões para piano e as gravações são [CC0](https://creativecommons.org/publicdomain/zero/1.0/). As partituras, os arquivos MIDI, os planos e os relatórios estão em [examples](examples).
+Cada versão foi gerada com um único comando, e ninguém mudou à mão nenhuma linha do plano nem nenhuma nota. O music-skill as toca no [Salamander Grand Piano](https://rytmenpinne.wordpress.com/sounds-and-such/salamander-grandpiano/) de Alexander Holm. As cinco músicas são exemplos do [music-skill](https://github.com/owoevan-dev/music-skill). As músicas, todas as versões para piano e as gravações são [CC0](https://creativecommons.org/publicdomain/zero/1.0/). As partituras, os arquivos MIDI, os planos e os relatórios estão em [examples](examples).
 
 ## O que ele sabe fazer
 
-- **Lê** lead sheets, MusicXML, MIDI e projetos do [music-skill](https://github.com/owoevan-dev/music-skill): notas, não gravações.
+- **Lê** lead sheets, MusicXML, MIDI e projetos do [music-skill](https://github.com/owoevan-dev/music-skill). Como precisa das notas, ele não lê gravações de áudio.
 - **Escreve** uma partitura com dinâmicas, pedal, ligaduras, cifras e dedilhado, para o MuseScore ou outro programa de notação, e um arquivo MIDI das duas mãos.
 - **Adapta-se a quem toca**: o que não cabe nas mãos do nível escolhido sai, a nota menos importante primeiro; a melodia e o baixo de um acorde ficam.
 - **Leva a banda junto**: a linha do baixo da música, as partes que cantam com a melodia e o que outro instrumento toca enquanto a melodia descansa também vão para o piano, em maior número quanto mais alto o nível. As outras ficam de fora, e o relatório diz isso.
@@ -103,7 +103,7 @@ Cada versão é o que um único comando escreveu: nenhuma linha do plano e nenhu
 
    > Deixe a segunda estrofe mais suave e mantenha o último refrão como está.
 
-   > Faça uma parada antes do clímax e dê a cada tipo de seção outra mão esquerda.
+   > Faça uma parada antes do clímax e use um acompanhamento diferente na mão esquerda para cada tipo de seção.
 3. **Abra a partitura**, `arrangement.musicxml`, no MuseScore ou em outro programa de notação, ou o arquivo MIDI em uma DAW.
 
 ## Como funciona
@@ -199,7 +199,7 @@ As quatro perguntas têm estas respostas:
 - `--shape=` (a força): `rise`, cada vez mais até o fim; `full`, forte desde o começo; `two`, um primeiro ponto alto, um trecho calmo e depois o mais alto; `thin`, cada vez menos a partir do meio.
 - `--arrival=` (a chegada ao ponto mais forte): `stop`, a música para por um momento; `push`, ela sobe correndo até ele; `hush`, antes ela cai quase a nada.
 
-Uma resposta que a música não pode dar é recusada, com as que ela pode. Para ouvir a música com outro arranjo, acrescente `--seed=2`, `--seed=3` e assim por diante: cada vez vem o próximo conjunto de respostas da música.
+Uma resposta que não serve para a sua música é recusada, e as que servem são mostradas. Para ouvir a música com outro arranjo, acrescente `--seed=2`, `--seed=3` e assim por diante: cada vez vem o próximo conjunto de respostas da música.
 
 Uma linha só pode pedir o que a ficha da sua técnica permite no nível do plano (`floridness`, de 1 a 5, no topo do plan.json), no compasso da
 linha e no seu andamento; qualquer outra coisa é recusada antes de se tocar uma nota, mostrando o que a linha permite no lugar. Para uma técnica de
@@ -207,7 +207,7 @@ um nível mais alto, aumente juntos `floridness` e `settings.floridness`; as mã
 intermediário, um final) segue `settings.freedom`.
 
 O plano automático também escolhe a forma: uma melodia que vem sozinha (uma parte) e dura menos de 75 segundos é tocada duas ou três vezes, com a força conforme a resposta acima.
-Uma música que para no ponto mais forte ganha um final a partir de 3; uma melodia sozinha ganha também uma introdução a partir de 4 e, a partir de 5, um trecho cada vez antes de ser tocada de novo. Todos esses compassos novos
+Uma música que para no ponto mais forte ganha um final a partir de 3; uma melodia sozinha ganha também uma introdução a partir de 4 e, a partir de 5, um trecho antes de cada repetição da melodia. Todos esses compassos novos
 são feitos da ideia da música. A linha `form:` do relatório dá os compassos da canção na ordem em que são tocados. No plan.json você pode tirar uma linha (seus compassos deixam de
 ser tocados ali; o relatório nomeia os que nenhuma linha toca mais) ou acrescentar uma.
 
@@ -322,12 +322,12 @@ python <pasta da skill>/scripts/piano.py auto  <canção> out7 --preset=5 --form
 
 Cada um dos quatro vai de 1.0 a 5.0:
 
-- `--difficulty`: o trabalho das mãos: a velocidade e o alcance do modelo da mão.
-- `--floridness`: quão cheias estão as duas mãos: até onde cresce a figura da mão esquerda, se a melodia vem em notas soltas, em oitavas ou em acordes e, acima de 4, quanto a mão direita toca entre as notas dela.
-- `--freedom`: quantos compassos novos se acrescentam: um final a partir de 3; numa melodia sozinha, uma introdução a partir de 4 e, a partir de 5, um trecho cada vez antes de ser tocada de novo.
+- `--difficulty`: com que velocidade o modelo da mão consegue se mover e até onde alcança.
+- `--floridness`: quanto cada mão toca. A opção define o quanto o acompanhamento da mão esquerda se enriquece, se a melodia vem em notas soltas, em oitavas ou em acordes e, acima de 4, quanto a mão direita toca entre as notas dela.
+- `--freedom`: quantos compassos novos se acrescentam. A partir de 3 pode haver um final; numa melodia sozinha, também uma introdução a partir de 4 e, a partir de 5, um trecho antes de cada repetição da melodia.
 - `--arc`: a amplitude da dinâmica.
 
-`--preset=3` põe os quatro em 3, assim como um simples `3`. Um controle nomeado sozinho tem prioridade; sem nível e sem `--preset`, um não nomeado é estimado a partir da música. Também `--hand=octave|ninth|tenth` (o acorde mais largo que uma mão toca), `--form=own` (a forma própria da música uma vez: nada acrescentado, uma melodia curta não repetida) e `--colour=on` (quando volta a seção com mais linhas, no máximo duas das suas cadências com uma substituição de trítono ou a subdominante menor (iv), onde a melodia cabe; desligado por padrão). O relatório diz cada ajuste e sua razão, uma linha por seção e uma por linha do que cada parte faz ali, e qualquer lugar que ainda seja demais para uma mão só. Entre dois acordes de uma mesma mão sobra o tempo de que o braço precisa na dificuldade escolhida. O que mãos dessa dificuldade não conseguem tocar numa linha dá lugar a algo mais simples, e o relatório diz isso naquela linha.
+`--preset=3` põe os quatro em 3, assim como um simples `3`. Os que você define têm prioridade; sem nível e sem `--preset`, os que você não define são estimados a partir da música. Também `--hand=octave|ninth|tenth` (o acorde mais largo que uma mão toca), `--form=own` (a forma própria da música uma vez: nada acrescentado, uma melodia curta não repetida) e `--colour=on` (quando volta a seção com mais linhas, no máximo duas das suas cadências com uma substituição de trítono ou a subdominante menor (iv), onde a melodia cabe; desligado por padrão). O relatório diz cada ajuste e sua razão, uma linha por seção e uma por linha do que cada parte faz ali, e qualquer lugar que ainda seja demais para uma mão só. Entre dois acordes de uma mesma mão sobra o tempo de que o braço precisa na dificuldade escolhida. O que mãos dessa dificuldade não conseguem tocar numa linha dá lugar a algo mais simples, e o relatório diz isso naquela linha.
 
 **O modo da 0.1**: `--design=off` não faz perguntas e escolhe as técnicas de cada linha entre todas as que existem; uma música com banda leva então de meio minuto a vários minutos, e às vezes dez ou mais. Um plano feito pela 0.1 ainda pode ser tocado com `build`.
 
@@ -338,19 +338,21 @@ Cada um dos quatro vai de 1.0 a 5.0:
 
 - Ele mantém a melodia, nota por nota; não compõe uma nova. Os ornamentos próprios de um instrumento não contam como notas da melodia e são omitidos: as notas ornamentais de uma partitura e, num arquivo MIDI ou num projeto do music-skill, as notas de menos de 60 ms que uma parte de sopro, de arco ou cantada (um whistle, um fiddle) toca logo antes de outra; as notas rápidas próprias de um piano ficam. De outras notas igualmente curtas, omite-se no máximo uma em cada cem. O relatório conta as duas.
 - Ele não sabe dizer se uma versão é bonita. As verificações encontram o que um pianista não conseguiria tocar ou o que um ouvinte ouviria como erro;
-  o resto, a escuta decide.
+  o resto você precisa julgar ouvindo.
 - Um arquivo precisa de uma melodia e de algo de onde tirar os acordes (cifras, uma faixa de acordes ou notas em que reconhecê-los); senão é recusado,
   e o motivo é dado.
 - Quando procura a melodia nas notas, pode tomar em alguns lugares uma parte errada, sobretudo num arranjo grande, às vezes sem que o relatório diga: veja a parte que o relatório dá
   como melodia e, onde estiver errada, indique a certa com `--tune`. Estes casos são conhecidos e serão corrigidos numa versão posterior:
   - melodia e acompanhamento numa só faixa, com o acompanhamento quase tão forte ou tão longo quanto a melodia: parte do acompanhamento pode entrar na melodia;
+  - uma frase da melodia que a mão esquerda de um piano toca sob os acordes da direita: as notas mais altas desses acordes são tomadas como melodia;
   - uma melodia que passa de um instrumento a outro mais de uma vez dentro de um compasso pode perder uma nota ali;
   - alguns tempos cantados por outra pessoa bem no começo ou no fim, ou uma voz que canta sozinha antes de outra assumir a letra, podem ficar de fora;
   - uma mudança de andamento que dura cerca de um tempo, ou uma mudança curta e sua volta, pode não ser marcada na partitura, e uma frase que desacelera ou acelera
     do começo ao fim pode ser marcada num só andamento; o arquivo MIDI as toca como a música.
 - Um desejo ou uma linha travada que as mãos não conseguem tocar é recusado ou relatado com o motivo; nada do que foi pedido some em silêncio.
 - Numa partitura MusicXML, as repetições e suas casas (primeira vez, segunda vez) são tocadas; os saltos de um D.C., um D.S. ou uma coda não são seguidos: a partitura é
-  lida até o fim como está escrita, e o relatório diz isso.
+  lida até o fim como está escrita, e o relatório diz isso. Uma repetição dentro de outra é recusada, porque cada programa a toca do seu jeito: escreva as
+  repetições por extenso na partitura ou use um arquivo MIDI exportado dela.
 - Numa partitura MusicXML, se o plano foi feito com um `--tune` que nomeava uma só voz de uma parte (como `P1:2`), ou se `--tune` nomeia uma agora, e o plano antigo é mantido com o novo `--tune` (`build` ou `auto --plan`): uma linha travada ou uma linha cujo `tune` nomeia uma parte pode tocar as notas que essa parte tem na nova leitura em vez das que tinha, e um plano salvo depois dessa troca pode ser recusado quando `--tune` troca de novo. Será corrigido numa versão posterior; até lá, refaça essa versão com `auto` e o novo `--tune`, sem o plano antigo.
 - A partitura tem no máximo duas vozes por mão, e as notas de um acorde dividem uma mesma figura: onde o arquivo MIDI segura uma tecla por mais
   tempo (um acorde quebrado mantido, um baixo sustentado sob a figura da mesma mão, uma nota que o pedal pega de novo), a partitura escreve a nota mais curta;

@@ -1245,6 +1245,17 @@ class RightHand(unittest.TestCase):
         self.assertGreater(self.played('4/4 x2', 0.7)[0], 3)
         self.assertLess(self.played('ahead', 0.7)[0], 2.5)
 
+    def test_beside_a_tune_in_threes_it_goes_in_threes_at_any_tempo(self):
+        bars = 'C | C5/2/3 D5/1/3 E5/1 G5/1/3 E5/1/3 D5/1/3 C5/1\n' * 8
+        for tempo in range(90, 151, 5):
+            song = Song(project(f'title: In threes\nmeter: 4/4\ntempo: {tempo}\nsection: verse 8\n{bars}'))
+            tune = design.moving(rules.phrases(song)[0], 0.55, False, False, True)
+            row = {'from': 1, 'to': 8, 'tune': tune, 'left': {'fig': 'grow', 'full': 0.6}}
+            arr, _ = make.arranged(song, {'floridness': profile.resolve(song, 5, {}), 'rows': [row]})
+            on = [3 * e['on'] for e in arr['events'] if e['hand'] == 'R' and e['kind'] == 'again']
+            self.assertGreater(len(on), 20, tempo)
+            self.assertFalse([t for t in on if abs(t - round(t)) > 0.05], tempo)
+
     def test_it_comes_with_the_floridness_the_strongest_phrases_first(self):
         for name in ('greensleeves', '4/4 x3'):
             count = []

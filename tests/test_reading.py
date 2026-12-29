@@ -12,7 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import helpers
 
-from piano_paraphrase import leadsheet, melody, musicxml
+from piano_paraphrase import leadsheet, melody, midifile, musicxml
 from piano_paraphrase.parts import meant
 from piano_paraphrase.song import Song, load
 
@@ -119,6 +119,44 @@ class TheSameSong(Reading):
         words = [(c.start, 6, c.symbol) for c in self.song.chords]
         data = helpers.midi_file([self.tune], tempo=120, meter=(3, 4), words=words)
         self.same(load(self.put('song.mid', data)))
+
+    def test_a_file_whose_notes_lie_off_its_beats_says_so(self):
+        """As a recording turned into MIDI at a set tempo: nothing in it tells where the music's bars are."""
+        for tempo, late in ((120, 0), (97, 0.02), (133, 0.02)):
+            put = lambda beat: beat * 120 / tempo + late
+            notes = [(put(n.on), n.dur * 120 / tempo, n.pitch) for n in self.song.tune]
+            words = [(put(c.start), 6, c.symbol) for c in self.song.chords]
+            told = load(self.put('recorded.mid', helpers.midi_file([notes], words=words))).described()
+            self.assertEqual("off the file's beats" in told.get('the timing', ''), tempo != 120, tempo)
+
+    def test_a_midi_note_that_nothing_ends_hides_no_other(self):
+        """One whose end is left out, or of no length and its end written first: it took the end of the next on its key, that
+        one the next one's, and a long note lay over the tune."""
+        tune = [(float(k), 1, 67 + 5 * k % 7 if k % 4 else 84) for k in range(32)]
+        bass = [(4 * k, 4, (36, 33, 29, 31)[k % 4]) for k in range(8)]
+        chords = [(on, 4, pitch + tone) for on, _, pitch in bass for tone in (12, 19, 24)]
+        for length in (0, None):
+            for some in ([0], [4], [4, 20]):
+                notes = [(on, length if on in some else dur, pitch) for on, dur, pitch in tune]
+                song = load(self.put('open.mid', helpers.midi_file([notes, bass, chords])))
+                self.assertEqual([(n.on, n.pitch) for n in song.tune], [(on, p) for on, _, p in tune], (length, some))
+                self.assertEqual(song.reading['notes without an end'], len(some))
+
+    def test_a_midi_file_with_an_end_too_many_keeps_every_length(self):
+        """As where two voices leave a key together: the stroke that follows on it at once has an end of its own."""
+        on, off = lambda t: (t, 'on', 0, 60, 90), lambda t: (t, 'off', 0, 60)
+        self.assertEqual(midifile._unended([on(0), off(480), off(480), on(480), off(960)]), set())
+        self.assertEqual(midifile._unended([off(480), on(480), on(960), off(1440)]), {1})
+        self.assertEqual(midifile._unended([on(0), on(480), off(960), on(960), off(1440)]), {0})
+
+    def test_of_two_tempi_or_meters_at_one_moment_the_later_holds(self):
+        """Some programs write a file's first ones after their own 120 and 4/4."""
+        words = [(c.start, 6, c.symbol) for c in self.song.chords]
+        words += [(0, 0x51, '\x07S\0'), (0, 0x58, '\x03\x02\x18\x08')]  # 125 beats a minute, in 3/4
+        song = load(self.put('twice.mid', helpers.midi_file([self.tune], tempo=60, meter=(4, 4), words=words)))
+        self.same(song)
+        self.assertEqual({(b.num, b.den) for b in song.bars}, {(3, 4)})
+        self.assertAlmostEqual(song.seconds.bpm(0.0), 125, places=3)
 
     def test_a_midi_files_words_a_little_off_the_beat_are_read_on_it(self):
         """As words laid by another program come: a chord late by a hair would leave the beat to the one before it, a section
@@ -373,6 +411,35 @@ class Repeats(Reading):
         ):
             self.assertEqual(self.played(self.score(1, *measures)), played, measures)
 
+    def test_the_report_names_a_repeat_that_has_no_sign_of_its_own(self):
+        told = 'repeats without a start sign, each played from where the one before it ended: '
+        for said, *measures in (  # (measures printed from 0)
+            ('measures 2-3', 'C', 'D :|', 'E', 'F :|', 'G'),
+            ('measures 2-3, measure 4', '|: C', 'D :|', 'E', 'F :|', 'G :|'),
+            ('', 'C', 'D :|', 'E'),  # the first goes back to the beginning
+            ('', 'C', 'D :|', '|: E', 'F :|', '> G', 'A :|'),
+        ):
+            notes = [x for x in self.score(1, *measures).reading['notes'] if 'start sign' in x]
+            self.assertEqual(notes, [told + said] * bool(said), measures)
+
+    def test_a_repeat_inside_another_is_refused(self):
+        for said, *measures in (  # (measures printed from 0)
+            ('0-5', '|: C', 'D', '|: E', 'F :|', 'G', 'A :|', 'B'),
+            ('0-3', '|: C', '|: D :|', '|: E :|', 'F :|'),
+            ('1-3', '|: C', '|: D', '|: E :|', 'F :|', 'G :|'),
+            ('0-3', '|: C', '|: D :|', '[1 E :|', '[2 F'),
+            ('0-4', '|: C', '|: D', '[1 E :|', '[2 F', 'G :|'),
+        ):
+            with self.assertRaisesRegex(ValueError, f'a repeat inside another, in measures {said}'):
+                self.score(1, *measures)
+
+    def test_a_forward_sign_whose_repeat_never_ends_changes_nothing(self):
+        for played, *measures in (
+            ('CDDE', '|: C', '|: D :|', 'E'),
+            ('CDEDEFFG', '|: C', '|: D', 'E :|', '|: F :|', 'G'),
+        ):
+            self.assertEqual(self.played(self.score(1, *measures)), played, measures)
+
     def test_a_bar_cut_in_two_by_a_repeat_is_one_bar(self):
         strains = ('~G', 'CDEF', 'GAB :|', '|: ~E', 'FGAB', 'CDE :|')
         for low in ((), ('-', '----', '---', '-', '----', '---')):  # (alone, and over a part that rests)
@@ -380,6 +447,70 @@ class Repeats(Reading):
             self.assertEqual(self.played(song), 'GCDEFGAB' * 2 + 'EFGABCDE' * 2)
             self.assertEqual([n.on for n in song.tune], [3.0 + k for k in range(32)])
             self.assertEqual(len(song.bars), 9)
+
+    def test_a_pickup_played_again_after_a_full_bar_stands_before_its_phrase(self):
+        song = self.score(4, '~G', 'CDEF', 'GABC :|', 'DEFG')
+        self.assertEqual(self.played(song), 'GCDEFGABC' * 2 + 'DEFG')
+        self.assertEqual([n.on for n in song.tune], [3.0 + k for k in range(9)] + [15.0 + k for k in range(13)])
+
+    def test_a_repeat_that_one_part_alone_shows_is_played(self):
+        for played, *measures in (('CDEFG' * 2 + 'A', '|: C', 'DEFG :|', 'A'), ('CDCE', '|: C', '[1 D :|', '[2 E')):
+            self.assertEqual(self.played(self.score(4, *measures, low=['C'] * len(measures))), played)
+            text = (self.folder / 'repeats.musicxml').read_text(encoding='utf-8')
+            for k in (0, 1):  # (without the signs of the first part, and of the second)
+                parts = text.split('</part>')
+                parts[k] = re.sub('<(repeat|ending)[^>]*>', '', parts[k])
+                song = load(self.put(f'one-{k}.musicxml', '</part>'.join(parts)))
+                self.assertEqual(self.played(song), played, (measures, k))
+
+    def test_a_measure_longer_than_its_meter_keeps_every_note(self):
+        """As a cadenza is written: the bars it fills, the last one longer, and what follows after them."""
+        four = (4, 4)
+        for bars, *measures in (
+            ([four] * 4, 'CDEF', 'GABCDEFG', 'ABCD'),
+            ([four, (5, 4), four], 'CDEF', 'GABCD', 'EFGA'),
+            ([four] * 3 + [(7, 4), four], 'CDEF', 'GABCDEFGABCDEFG', 'ABCD'),
+            ([(6, 4), four], 'CDEFGA', 'BCDE'),
+        ):
+            for low in ((), ['----'] * len(measures)):
+                song = self.score(4, *measures, low=low)
+                self.assertEqual([(b.num, b.den) for b in song.bars], bars)
+                self.assertEqual(self.played(song), ''.join(measures))
+                self.assertEqual([n.on for n in song.tune], [float(k) for k in range(len(song.tune))])
+                self.assertTrue(any('more in them than their meter has room for' in x for x in song.reading['notes']))
+
+    def test_a_note_that_only_rings_past_its_measure_moves_nothing(self):
+        self.score(4, 'CDEF', 'GABC', 'DEFG')
+        text = (self.folder / 'repeats.musicxml').read_text(encoding='utf-8')
+        long = text.replace('<duration>1</duration></note></measure>', '<duration>3</duration></note></measure>', 2)
+        self.assertNotEqual(long, text)
+        song = load(self.put('rings.musicxml', long))
+        self.assertEqual([(b.num, b.den) for b in song.bars], [(4, 4)] * 3)
+        self.assertEqual([n.on for n in song.tune], [float(k) for k in range(12)])
+        self.assertFalse([x for x in song.reading['notes'] if 'more in them' in x])
+
+    def test_the_last_bar_of_a_long_measure_has_a_meter_that_holds_it(self):
+        for length, num, den, last in (
+            (4.5, 4, 4, ('2+2+2+3', (9, 8))),
+            (4.25, 4, 4, ('2+2+2+3', (9, 8))),  # (with a rest at its end)
+            (3.5, 3, 4, ('2+2+3', (7, 8))),
+            (3.5, 6, 8, ('3+2+2', (7, 8))),
+            (4.0, 6, 8, ('3+3+2', (8, 8))),
+            (4.5, 6, 8, ('3+3+3', (9, 8))),
+            (6.0, 2, 2, ('6', (6, 4))),
+        ):
+            self.assertEqual(musicxml._fitted(length, num, den), [last])
+        self.assertEqual(musicxml._fitted(17.0, 4, 4), [('4', (4, 4))] * 3 + [('5', (5, 4))])
+
+    def test_a_measure_of_the_tune_with_nothing_written_in_it_is_told(self):
+        sign = '<attributes><measure-style><measure-repeat type="start">1</measure-repeat></measure-style></attributes>'
+        for told, first, *measures in (
+            (True, '', 'CDEF', '', 'GABC'),
+            (True, sign, 'CDEF', '----', 'GABC'),  # (under the sign of a repeated bar a rest says no more)
+            (False, '', 'CDEF', '----', 'GABC'),
+        ):
+            notes = self.score(4, *measures, first=first).reading['notes']
+            self.assertEqual(any('nothing is written in measure 1 of P0' in x for x in notes), told, measures)
 
     def test_printed_numbers_that_are_not_the_bars_own_are_told(self):
         for said, *measures in (  # (measures printed from 0, as after a pickup)
@@ -792,6 +923,29 @@ class WhoHasTheTune(Reading):
         got = self.tune_in([first, chords, then])
         self.assertEqual([p % 12 for p in got], [p % 12 for p in self.line])
 
+    def test_a_phrase_of_the_tune_in_octaves_or_chords(self):
+        """A note a bar, between two bars of rest, over a pad: it was taken for held chords, and the phrase was lost."""
+        end, slow = self.song.bars[-1].end, (77, 74, 71, 72)
+        pad = [(k * 3.0, 3.0, p) for k in range(22) for p in (48, 52, 55)]
+        after = [(on + end + 18, d, p) for on, d, p in self.tune]
+        for name, under in (('octaves', (0, 12)), ('thirds', (0, 4)), ('sixths', (0, 9)), ('chords', (0, 4, 7))):
+            with self.subTest(name):
+                phrase = [(end + 3 + 3 * k, 3.0, p - d) for k, p in enumerate(slow) for d in under]
+                self.assertEqual(self.tune_in([self.tune + phrase + after, pad]), [*self.line, *slow, *self.line])
+
+    def test_the_report_names_bars_in_which_nobody_has_the_tune(self):
+        """Where only a pad goes on: a phrase the reader missed would lie there too. One bar's rest is not named."""
+        end = self.song.bars[-1].end
+        pad = [(k * 3.0, 3.0, p) for k in range(21) for p in (48, 52, 55)]
+        for rests, told in ((4, '; none in bars 9-12, where channel_2 plays'), (1, '')):
+            with self.subTest(rests=rests):
+                after = [(on + end + 3 * rests, d, p) for on, d, p in self.tune]
+                self.tune_in([self.tune + after, [n for n in pad if n[0] < 2 * end + 3 * rests]])
+                code, _, err = helpers.run('auto', self.folder / 'who.mid', '3', self.folder / f'out{rests}')
+                self.assertEqual(code, 0, err)
+                said = (self.folder / f'out{rests}' / 'report.txt').read_text(encoding='utf-8')
+                self.assertIn(f'read: the tune: channel_1 (melody){told}\n', said)
+
     def test_a_tune_that_goes_to_another_part_and_back(self):
         """At any bar, for any number of bars: while a player rests the other one has it, and then it comes back."""
         chords = [(b.start, b.end - b.start, p) for b in self.song.bars for p in (48, 52, 55)]
@@ -911,6 +1065,19 @@ class WhoHasTheTune(Reading):
                     else:
                         self.assertEqual(got, self.line)
 
+    def test_a_piano_whose_keys_ring_on_keeps_its_tune(self):
+        """A recording turned into notes holds each key as long as the pedal did: half of the tune lay under a higher note
+        of it that sounded on, and was taken for the accompaniment."""
+        broken = [(k / 2, 0.5, (48, 55, 52, 55)[k % 4]) for b in range(8) for k in range(6 * b, 6 * b + 6)]
+        both = sorted(self.tune + broken)
+        again = lambda i: next((on for on, _, pitch in both[i + 1 :] if pitch == both[i][2]), 24.0)
+        for name, until in (('a beat more', lambda on, d: on + d + 1), ('to the bar', lambda on, d: on - on % 3 + 3)):
+            with self.subTest(held=name):
+                held = [(on, min(max(d, until(on, d) - on), again(i) - on), p) for i, (on, d, p) in enumerate(both)]
+                rest = iter(self.tune_in([held]))
+                self.assertTrue(all(p in rest for p in self.line))
+                self.assertIn('whose keys ring on', load(self.folder / 'who.mid').described()['its line'])
+
     def test_the_top_key_of_a_chord_is_its_tune(self):
         """One leap in a right hand that plays in chords: the note under it was nearer, and was taken."""
         tops = [64, 72, 65, 64, 62, 64, 65, 67] * 3
@@ -997,6 +1164,172 @@ class WhoHasTheTune(Reading):
                 names = said.rsplit(': ', 1)[1].rstrip(')').split(', ')
                 self.assertEqual(len(names), 2, said)
                 self.assertEqual(len(self.tune_in([chords, bass], tune=names[0])), len(self.song.bars))
+
+
+class TwoWhoLeadByTurns(Reading):
+    """A score of two players, or of a singer and players: where the one who has the tune rests, the other's line is the
+    tune; what an accompaniment plays on alone is not."""
+
+    ASKS = [(72, 1), (76, 1), (79, 1), (76, 1), (69, 1), (72, 1), (76, 2), (77, 1), (76, 1), (74, 1), (72, 1), (74, 4)]
+    ANSWERS = [(67, 0.5), (69, 0.5), (72, 1), (74, 1), (76, 1), (76, 2), (72, 2)]
+    ANSWERS += [(69, 1), (72, 1), (77, 1), (76, 1), (74, 4)]
+    RESTS = [(None, 4)] * 4
+    HOLDS = [(60, 4), (60, 4), (65, 4), (62, 4)]
+    BASS = [(48, 2), (52, 2), (45, 2), (48, 2), (41, 2), (45, 2), (43, 2), (47, 2)]
+    MOVES = [(48, 1), (52, 0.5), (55, 0.5), (57, 1), (55, 1), (45, 1.5), (48, 0.5), (52, 1), (50, 1)]
+    MOVES += [(41, 1), (45, 0.5), (48, 0.5), (50, 1), (48, 1), (43, 1), (47, 0.5), (50, 0.5), (47, 2)]
+
+    def score(self, parts, words=0):
+        """A MusicXML file of these parts, {name: [(pitch or None, quarters)]}, in 4/4; so many of them have `words`."""
+        out = ['<score-partwise version="4.0"><part-list>']
+        out += [f'<score-part id="P{k}"><part-name>{name}</part-name></score-part>' for k, name in enumerate(parts, 1)]
+        out.append('</part-list>')
+        for k, notes in enumerate(parts.values(), 1):
+            out.append(f'<part id="P{k}"><measure number="1"><attributes><divisions>4</divisions><time>')
+            out.append('<beats>4</beats><beat-type>4</beat-type></time></attributes>')
+            at = 0
+            for pitches, long in notes:
+                if at and at % 4 == 0:
+                    out.append(f'</measure><measure number="{at // 4 + 1:.0f}">')
+                for i, pitch in enumerate(pitches if isinstance(pitches, tuple) else (pitches,)):
+                    step = STEPS[(pitch or 0) % 12]
+                    alter = '<alter>1</alter>' if '#' in step else ''
+                    key = f'<pitch><step>{step[0]}</step>{alter}<octave>{(pitch or 0) // 12 - 1}</octave></pitch>'
+                    word = '<lyric><text>la</text></lyric>' if k <= words and pitch else ''
+                    out.append(f'<note>{"<chord/>" if i else ""}{key if pitch else "<rest/>"}')
+                    out.append(f'<duration>{long * 4:.0f}</duration>{word}</note>')
+                at += long
+            out.append('</measure></part>')
+        return load(self.put('turns.musicxml', ''.join(out) + '</score-partwise>'))
+
+    def tune_of(self, song):
+        return [n.pitch for n in song.tune], next(x for x in song.reading['notes'] if x.startswith('the tune'))
+
+    def test_the_second_player_has_the_tune_where_the_first_rests_or_only_holds(self):
+        both = [p for p, _ in self.ASKS + self.ANSWERS] * 2
+        for name, first, second in (
+            ('rests', self.RESTS, self.HOLDS),
+            ('both rest', self.RESTS, self.RESTS),
+            ('holds', self.HOLDS, self.BASS),
+        ):
+            with self.subTest(name):
+                song = self.score({'Flute': (self.ASKS + first) * 2, 'Violin': (second + self.ANSWERS) * 2})
+                tune, said = self.tune_of(song)
+                self.assertEqual(tune, both)
+                turns = 'and where it rests or only holds, Violin in bars 5-8, 13-16'
+                self.assertEqual(
+                    said, f"the tune: Flute, the first part's top voice, {turns} (name another with --tune=)"
+                )
+
+    def test_answers_of_a_bar_and_of_two(self):
+        """Not the phrases of the song's own rows: a question of a bar or two and its answer in one phrase."""
+        asks = [(72, 1), (76, 1), (79, 1), (76, 1), (77, 1), (76, 1), (74, 2)]
+        answers = [(67, 0.5), (69, 0.5), (72, 1), (74, 1), (76, 1), (69, 1), (72, 1), (76, 2)]
+        two = {'Flute': (asks + self.RESTS[:2]) * 4, 'Violin': (self.RESTS[:2] + answers) * 4}
+        self.assertEqual(self.tune_of(self.score(two))[0], [p for p, _ in asks + answers] * 4)
+        one = {
+            'Flute': [*asks[:4], (None, 4), *asks[4:], (None, 4)] * 4,
+            'Violin': [(None, 4), *answers[:5], (None, 4), *answers[5:]] * 4,
+        }
+        turns = [*asks[:4], *answers[:5], *asks[4:], *answers[5:]]
+        self.assertEqual(self.tune_of(self.score(one))[0], [p for p, _ in turns] * 4)
+
+    def test_an_accompaniment_that_goes_on_alone_is_no_tune(self):
+        """Before the tune begins, between its phrases and after it, a line of its own among them, no higher there than
+        under the tune; the report says who plays there."""
+        triads = ((48, 52, 55, 60), (45, 48, 52, 57), (41, 45, 48, 53), (43, 47, 50, 55))
+        figures = {
+            'broken chords': [(c[k], 0.5) for c in triads for k in (0, 1, 2, 3, 2, 1, 2, 1)],
+            'a figure of the left hand': [(c[k] + 12, 0.5) for c in triads for k in (0, 2, 1, 2, 0, 2, 1, 2)],
+            'a walking bass': [(c[k] - 12, 1) for c in triads for k in (0, 1, 2, 1)],
+            'a bass': self.BASS,
+            'chords': [(c[1:], 1) for c in triads for _ in range(4)],
+            'a left hand that moves': self.MOVES,
+        }
+        for name, figure in figures.items():
+            with self.subTest(name):
+                flute = self.RESTS + self.ASKS * 2 + self.RESTS + self.ASKS + self.RESTS
+                tune, said = self.tune_of(self.score({'Flute': flute, 'Guitar': figure * 6}))
+                self.assertEqual(tune, [p for p, _ in self.ASKS] * 3)
+                self.assertIn('none in bars 1-4, 13-16, 21-24, where only Guitar plays', said)
+
+    def test_a_tune_beside_a_first_player_who_goes_on_is_told(self):
+        """With a broken chord: the first part keeps the tune, and the report says where the second reads more like it."""
+        chords = ((60, 64, 67), (57, 60, 64), (53, 57, 60), (55, 59, 62))
+        goes_on = [(c[k], 0.5) for c in chords for k in (0, 1, 2, 1, 0, 1, 2, 1)]
+        song = self.score({'Violin 1': (self.ASKS + goes_on) * 2, 'Violin 2': (self.HOLDS + self.ANSWERS) * 2})
+        tune, said = self.tune_of(song)
+        self.assertEqual(tune, [p for p, _ in self.ASKS + goes_on] * 2)
+        self.assertIn(", the first part's top voice, but Violin 2 reads more like it in bars 5-8, 13-16", said)
+
+    def test_two_parts_of_one_name_are_told_apart(self):
+        """A piano's hands, each a part of its own: the left hand is named by its number, and only where it has the tune."""
+        path = self.folder / 'turns.musicxml'
+        goes_on = [(p + 12, long) for p, long in self.MOVES]
+        for right, left in (('Piano', 'Piano'), ('Piano, rh', 'Piano, lh'), ('Right Hand', 'Left Hand')):
+            for first in (self.RESTS, goes_on):
+                with self.subTest(left, rests=first is self.RESTS):
+                    self.score({'one': (self.ASKS + first) * 2, 'two': (self.BASS + self.ANSWERS) * 2})
+                    named = (
+                        path.read_text(encoding='utf-8').replace('>one<', f'>{right}<').replace('>two<', f'>{left}<')
+                    )
+                    path.write_text(named, encoding='utf-8')
+                    tune, said = self.tune_of(load(path))
+                    self.assertNotIn('reads more like it', said)
+                    if first is self.RESTS:
+                        self.assertEqual(tune, [p for p, _ in self.ASKS + self.ANSWERS] * 2)
+                        self.assertIn(f'and where it rests or only holds, {left} (P2) in bars 5-8, 13-16 (name', said)
+
+    def test_a_player_between_a_singers_phrases(self):
+        """Beside a piano or not. A piano's chords had been played in its place, or nothing."""
+        chords = [((48, 52, 55, 60), 1)] * 4 + [((45, 48, 52, 57), 1)] * 4
+        chords += [((41, 45, 48, 53), 1)] * 4 + [((43, 47, 50, 55), 1)] * 4
+        sings, plays = (self.ASKS + self.RESTS) * 2, (self.HOLDS + self.ANSWERS) * 2
+        for more in ({}, {'Piano': chords * 4}):
+            tune, said = self.tune_of(self.score({'Voice': sings, 'Violin': plays, **more}, words=1))
+            self.assertEqual(tune, [p for p, _ in self.ASKS + self.ANSWERS] * 2)
+            self.assertEqual(
+                said, 'the tune: Voice, the part with lyrics, and where it rests, Violin in bars 5-8, 13-16'
+            )
+
+    def test_every_player_between_a_singers_phrases(self):
+        """Not at the bars of the song's own rows: one of two players was asked, and the other's phrase was lost."""
+        sings = [(72, 4)] + (self.ASKS + self.RESTS) * 2 + self.ASKS
+        violin = self.RESTS[:1] + self.RESTS + self.ANSWERS + self.RESTS * 3
+        oboe = self.RESTS[:1] + self.RESTS * 3 + self.ANSWERS + self.RESTS
+        asks, answers = ([p for p, _ in x] for x in (self.ASKS, self.ANSWERS))
+        for held in ({}, {'Cello': self.BASS * 5 + self.BASS[:2]}):
+            tune, said = self.tune_of(self.score({'Voice': sings, 'Violin': violin, 'Oboe': oboe, **held}, words=1))
+            self.assertEqual(tune, [72, *asks, *answers, *asks, *answers, *asks])
+            turns = 'Violin in bars 6-9, Oboe in bars 14-17'
+            self.assertEqual(said, f'the tune: Voice, the part with lyrics, and where it rests, {turns}')
+
+    def test_a_player_after_two_singers(self):
+        low = [(p - 5, long) for p, long in self.ASKS]
+        parts = {
+            'Soprano': self.ASKS + self.RESTS * 2 + self.ASKS,
+            'Alto': self.RESTS + low + self.RESTS * 2,
+            'Violin': self.HOLDS * 2 + self.ANSWERS + self.HOLDS,
+        }
+        tune, said = self.tune_of(self.score(parts, words=2))
+        self.assertEqual(tune, [p for p, _ in self.ASKS + low + self.ANSWERS + self.ASKS])
+        self.assertIn('the parts with lyrics, and where they rest, Violin in bars 9-12; if it is in', said)
+
+    def test_a_pianos_phrase_between_a_singers(self):
+        """The piano's chords under the singer are no tune, the top of its own phrase is."""
+        chords = [((48, 55, 60), 4), ((45, 52, 60), 4), ((41, 48, 57), 4), ((43, 50, 59), 4)]
+        phrase = [((p - 12, p, p + 12), long) for p, long in self.ANSWERS]
+        song = self.score({'Voice': (self.ASKS + self.RESTS) * 2, 'Piano': (chords + phrase) * 2}, words=1)
+        tune, said = self.tune_of(song)
+        self.assertEqual(tune, [p for p, _ in self.ASKS + [(p + 12, 0) for p, _ in self.ANSWERS]] * 2)
+        self.assertIn('and where it rests, Piano in bars 5-8, 13-16', said)
+
+    def test_a_singers_long_notes_stay_the_tune(self):
+        """Under a player who moves over them."""
+        sings = [(72, 2), (76, 2), (74, 4), (77, 2), (74, 2), (72, 4)] * 4
+        over = [(p + 12, long) for p, long in self.ANSWERS] * 4
+        tune, said = self.tune_of(self.score({'Voice': sings, 'Violin': over}, words=1))
+        self.assertEqual((tune, said), ([p for p, _ in sings], 'the tune: Voice, the part with lyrics'))
 
 
 class NamedInTheProject(Reading):

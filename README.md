@@ -28,7 +28,7 @@ piano-paraphrase arranges your song for solo piano. It is a plugin of [music-ski
 
 Give it a tune with its chords and a setting, from 1, the easiest, to 5, the hardest. It arranges the whole song for two hands and writes a score, a MIDI file and a report in plain words. It is fast: each song on this page took under ten seconds on our computer.
 
-Every note comes from rules you can read: no audio model, no neural network, and the same song, settings and seed give the same notes. Behind the notes stands a plan, one row a phrase. Don't like a passage? Change its row and play it again.
+Every note comes from rules you can read, not from an audio model or a neural network. The same song, settings and seed give the same notes. It writes a plan first, one row for each phrase, and plays from that. If you don't like a passage, change its row and play it again.
 
 > **Experimental until 1.0.** The options, the plan's format and the notes a setting gives may still change, so keep the files of a version you like. The checks hold a score to measured limits of the hand, but they do not replace a pianist: try it at the piano before you teach, perform or print it.
 
@@ -47,13 +47,13 @@ https://github.com/user-attachments/assets/2fdecf15-ffd2-4dad-af3d-6a1fd4c24226
 That one number sets four things at once, and each can also be set by itself, from 1 to 5:
 
 - **Difficulty**: how much the hands have to do, how far they reach and how fast they run.
-- **Floridness**: how full both hands are: how far the left hand's figure grows, whether the tune at its strongest comes in single notes, octaves or chords and, above 4, how much the right hand plays between its notes.
-- **Freedom**: how many new bars are added: from 3 an ending; for a tune alone, from 4 an opening too, and at 5 a passage in between.
+- **Floridness**: how full both hands are. It sets how elaborate the left hand's pattern gets, whether the tune at its strongest comes in single notes, octaves or chords and, above 4, how much the right hand plays between its notes.
+- **Freedom**: how many new bars are added. From 3 a song can get an ending; a tune alone can also get an opening from 4, and a passage in between at 5.
 - **Dynamics**: how far apart soft and loud are.
 
 ## A design for every song
 
-Before it arranges, it answers four questions about your song and keeps to the answers from beginning to end; the report gives them with their reasons. If you want something else, say so, or settle one yourself:
+Before it arranges, it answers four questions about your song and keeps to the answers from beginning to end; the report gives them with their reasons. If you want something else, say so, or choose an answer yourself:
 
 - **The idea**: a few notes of the tune that come back now and then. They can be the start of the phrase that comes back most, the tune's first notes, or a rhythm the whole song shares.
 - **The left hand**: one figure that grows fuller, one for each kind of section, or the song's own bass.
@@ -75,11 +75,11 @@ Each picture leads to a video of the whole version, its score moving with the mu
 </tr>
 </table>
 
-Each version is what one command wrote: no row of its plan and no note was changed by hand. music-skill plays them on the [Salamander Grand Piano](https://rytmenpinne.wordpress.com/sounds-and-such/salamander-grandpiano/) by Alexander Holm. The five songs are examples of [music-skill](https://github.com/owoevan-dev/music-skill). The songs, all the piano versions and the recordings are [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The scores, MIDI files, plans and reports are in [examples](examples).
+One command wrote each version, and nobody changed a row of its plan or a note by hand. music-skill plays them on the [Salamander Grand Piano](https://rytmenpinne.wordpress.com/sounds-and-such/salamander-grandpiano/) by Alexander Holm. The five songs are examples of [music-skill](https://github.com/owoevan-dev/music-skill). The songs, all the piano versions and the recordings are [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The scores, MIDI files, plans and reports are in [examples](examples).
 
 ## What it can do
 
-- **Reads** lead sheets, MusicXML, MIDI and [music-skill](https://github.com/owoevan-dev/music-skill) projects: notes, not recordings.
+- **Reads** lead sheets, MusicXML, MIDI and [music-skill](https://github.com/owoevan-dev/music-skill) projects. It needs notes, so it cannot read an audio recording.
 - **Writes** a score with dynamics, pedal, slurs, chord symbols and fingering, for MuseScore or another notation program, and a MIDI file of the two hands.
 - **Fits the player**: what does not fit the chosen setting's hands is left out, the least important note first; the tune and a chord's bass stay.
 - **Takes in the band**: the line of the song's bass, the parts that sing with the tune, and what another instrument plays while the tune rests go into the piano too, more of them the higher the setting. The others are left out, and the report says so.
@@ -103,7 +103,7 @@ Each version is what one command wrote: no row of its plan and no note was chang
 
    > Make the second verse quieter, and keep the last chorus as it is.
 
-   > Stop before the high point, and give each kind of section another left hand.
+   > Stop before the high point, and use a different left-hand pattern for each kind of section.
 3. **Open the score**, `arrangement.musicxml`, in MuseScore or another notation program, or the MIDI file in a DAW.
 
 ## How it works
@@ -198,14 +198,14 @@ The four questions have these answers:
 - `--shape=` (the strength): `rise`, more and more to the end; `full`, strong from the start; `two`, an early high point, a quiet stretch, then the highest; `thin`, less and less from the middle on.
 - `--arrival=` (the way into the strongest place): `stop`, the music stands still for a moment; `push`, it runs up into it; `hush`, it drops to almost nothing first.
 
-An answer the song cannot give is refused, with those it can. To hear the song arranged another way, add `--seed=2`, `--seed=3` and so on: each takes the song's next set of answers.
+An answer that does not work for your song is refused, and the ones that do are listed. To hear the song arranged another way, add `--seed=2`, `--seed=3` and so on: each takes the song's next set of answers.
 
 A row may ask only for what its technique's card allows at the plan's setting (`floridness`, 1 to 5, at the top of plan.json), in the row's meter
 and at its tempo; anything else is refused before a note is played, with what the row allows instead. For a technique of a higher setting, raise
 `floridness` and `settings.floridness` together; the hands are `settings.difficulty`'s, and a piece that adds bars (an opening, a passage, an ending) goes by `settings.freedom`.
 
 The automatic plan chooses the form too: a tune that comes alone (one part) and lasts under 75 seconds is played two or three times, its strength as answered above.
-A song that stops at its strongest gets an ending from 3 on; a tune alone also gets an opening from 4, and from 5 a passage before each time it is played again. All these new bars are made of the song's
+A song that stops at its strongest gets an ending from 3 on; a tune alone also gets an opening from 4 and, from 5, a passage before each repeat of the tune. All these new bars are made of the song's
 idea. The report's `form:` line gives the song's bars in the order played. In plan.json you may remove a row (its bars are then not played there; the report names bars that no row plays any more) or add one.
 
 To write a few bars yourself: `piano.py bars out1 5 6 --as=write` prints bars 5 and 6 in a short form that you can change; put it into `write` in that row of the plan and play it with `build`.
@@ -321,12 +321,12 @@ python <skill folder>/scripts/piano.py auto  <song> out7 --preset=5 --form=own  
 
 Each of the four goes from 1.0 to 5.0:
 
-- `--difficulty`: the hands' work: the hand model's speed and reach.
-- `--floridness`: how full both hands are: how far the left hand's figure grows, whether the tune comes in single notes, octaves or chords and, above 4, how much the right hand plays between its notes.
-- `--freedom`: how many new bars are added: an ending from 3; for a tune alone, an opening from 4, and from 5 a passage before each time it is played again.
+- `--difficulty`: how fast the hand model can move and how far it can reach.
+- `--floridness`: how full both hands are. It sets how elaborate the left hand's pattern gets, whether the tune comes in single notes, octaves or chords and, above 4, how much the right hand plays between its notes.
+- `--freedom`: how many new bars are added. From 3 a song can get an ending; a tune alone can also get an opening from 4 and, from 5, a passage before each repeat of the tune.
 - `--arc`: how wide the loudness goes.
 
-`--preset=3` sets all four to 3, and so does a plain `3`. A slider named on its own wins; with no setting and no `--preset`, one not named is estimated from the song. Also
+`--preset=3` sets all four to 3, and so does a plain `3`. Any of them you set yourself takes priority; with no setting and no `--preset`, the ones you leave out are estimated from the song. Also
 `--hand=octave|ninth|tenth` (the widest chord a hand strikes), `--form=own` (the song's own form once: nothing added, a short tune not played again)
 and `--colour=on` (where the section with the most rows comes again, at most two of its cadences with a tritone substitute or the minor iv, if the tune fits; off by
 default). The report says each setting and its reason, a line a section and a line a row of what each part does there, and any place
@@ -342,20 +342,21 @@ that 0.1 made can still be played with `build`.
 <summary><b>Limits</b></summary>
 
 - It keeps the tune, note for note; it does not compose a new one. An instrument's own ornaments are no notes of the tune and are left out: a score's grace notes, and, in a MIDI file or a music-skill project, the notes under 60 ms that a blown, bowed or sung part (a whistle, a fiddle) strikes straight before another; a piano's own quick notes stay. Of other notes as short, at most one in every hundred is left out. The report counts both.
-- It cannot tell whether a version is beautiful. The checks find what a pianist could not play or a listener would hear as a mistake; listening
-  decides the rest.
+- It cannot tell whether a version is beautiful. The checks find what a pianist could not play or a listener would hear as a mistake; the rest
+  you have to judge by listening.
 - A file needs a tune and something to take chords from (chord symbols, a chord track, or notes to recognise chords in); otherwise it is refused, and
   the reason is given.
 - Where it finds the tune from the notes, it can take a wrong part in places, above all in a large arrangement, at times without the report saying so: look at the part the report names
   for the tune, and where it is wrong, name the right one with `--tune`. The known cases, to be mended in a later version:
   - a tune and its accompaniment on one track, the accompaniment nearly as loud or as long as the tune: some of the accompaniment may be taken into the tune;
+  - a phrase of the tune that a piano's left hand plays under the right hand's chords: the top notes of those chords are taken for the tune;
   - a tune passed between instruments more than once inside a bar may lose a note there;
   - a few beats sung by another singer at the very beginning or end, or a voice that sings alone before another takes up the words, may be left out;
   - a change of tempo that lasts about a beat, or a short change and its return, may go unmarked in the score, and a phrase that slows down or speeds up
     throughout may be marked at one tempo; the MIDI file plays them as the song does.
 - A wish or a locked row the hands cannot play is refused or reported with the reason; nothing asked is dropped silently.
 - In a MusicXML score, repeats and their endings are played out; the jumps of a D.C., a D.S. or a coda are not followed: the score is read to its end as it stands, and the report
-  says so.
+  says so. A repeat inside another is refused, as programs play it in different ways: write the repeats out in the score, or use a MIDI file exported from it.
 - In a MusicXML score, where the plan was made with `--tune` naming one voice of a part (as `P1:2`) or `--tune` now names one, and the old plan is kept with the new `--tune` (`build`, or `auto --plan`): a locked row, or a row whose `tune` names a part, may play the notes that part has as read now instead of the notes it had, and a plan saved after such a change may be refused when `--tune` changes again. To be mended in a later version; until then, make that version again with `auto` and the new `--tune`, without the old plan.
 - The score has at most two voices a hand, and the notes of a chord share one value: where the MIDI file holds a key down longer (a broken
   chord held down, a bass held under the hand's own figure, a note the pedal catches again), the score writes the note shorter; where it lets one note of a

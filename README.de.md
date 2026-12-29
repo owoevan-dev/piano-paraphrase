@@ -28,7 +28,7 @@ piano-paraphrase arrangiert Ihr Lied für Klavier solo. Es ist ein Plugin von [m
 
 Geben Sie ihm eine Melodie mit ihren Akkorden und eine Stufe, von 1, der leichtesten, bis 5, der schwersten. Es arrangiert das ganze Lied für zwei Hände und schreibt Noten, eine MIDI-Datei und einen Bericht in einfachen Worten. Es ist schnell: Jedes Lied auf dieser Seite war auf unserem Rechner in weniger als zehn Sekunden fertig.
 
-Jede Note entsteht aus lesbaren Regeln: kein Audiomodell, kein neuronales Netz, und dasselbe Lied ergibt mit denselben Einstellungen und demselben Seed dieselben Noten. Hinter den Noten steht ein Plan, eine Zeile je Phrase. Eine Stelle gefällt Ihnen nicht? Ändern Sie ihre Zeile und lassen Sie sie neu spielen.
+Jede Note entsteht aus Regeln, die Sie nachlesen können; ein Audiomodell oder ein neuronales Netz ist nicht beteiligt. Dasselbe Lied ergibt mit denselben Einstellungen und demselben Seed dieselben Noten. Zuerst schreibt es einen Plan mit einer Zeile je Phrase und spielt dann nach diesem Plan. Wenn Ihnen eine Stelle nicht gefällt, ändern Sie ihre Zeile und lassen Sie sie neu spielen.
 
 > **Bis 1.0 experimentell.** Die Optionen, das Format des Plans und die Noten, die eine Stufe ergibt, können sich noch ändern; heben Sie die Dateien einer Fassung auf, die Ihnen gefällt. Die Prüfungen richten sich nach gemessenen Grenzen der Hand, ersetzen aber keinen Pianisten: Spielen Sie eine Partitur am Klavier durch, bevor Sie sie im Unterricht verwenden, aufführen oder drucken.
 
@@ -47,8 +47,8 @@ https://github.com/user-attachments/assets/2fdecf15-ffd2-4dad-af3d-6a1fd4c24226
 Hinter der Stufe stehen vier Einstellungen, und jede lässt sich auch einzeln wählen, von 1 bis 5:
 
 - **Schwierigkeit**: wie viel die Hände zu tun haben, wie weit sie greifen und wie schnell sie laufen.
-- **Verzierung**: wie voll beide Hände sind: wie weit die Figur der linken Hand wächst, ob die Melodie an ihrer stärksten Stelle in Einzeltönen, Oktaven oder Akkorden kommt und, über 4, wie viel die rechte Hand zwischen ihren Tönen spielt.
-- **Freiheit**: wie viele neue Takte hinzukommen: ab 3 ein Schluss; bei einer Melodie allein ab 4 auch ein Vorspiel und bei 5 eine Passage dazwischen.
+- **Verzierung**: wie viel beide Hände spielen. Sie bestimmt, wie reich die Begleitung der linken Hand wird, ob die Melodie an ihrer stärksten Stelle in Einzeltönen, Oktaven oder Akkorden kommt und, über 4, wie viel die rechte Hand zwischen ihren Tönen spielt.
+- **Freiheit**: wie viele neue Takte hinzukommen. Ab 3 ist ein Schluss möglich, bei einer Melodie allein ab 4 auch ein Vorspiel und bei 5 eine Passage dazwischen.
 - **Dynamik**: wie weit leise und laut auseinanderliegen.
 
 ## Ein Entwurf für jedes Lied
@@ -75,11 +75,11 @@ Jedes Bild führt zu einem Video der ganzen Fassung, in dem die Noten mit der Mu
 </tr>
 </table>
 
-Jede Fassung ist so, wie ein einziger Befehl sie geschrieben hat: Keine Zeile des Plans und keine Note wurde von Hand geändert. music-skill spielt sie auf dem [Salamander Grand Piano](https://rytmenpinne.wordpress.com/sounds-and-such/salamander-grandpiano/) von Alexander Holm. Die fünf Lieder sind Beispiele von [music-skill](https://github.com/owoevan-dev/music-skill). Die Lieder, alle Klavierfassungen und die Aufnahmen stehen unter [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Noten, MIDI-Dateien, Pläne und Berichte liegen in [examples](examples).
+Jede Fassung entstand mit einem einzigen Befehl; weder am Plan noch an den Noten wurde von Hand etwas geändert. music-skill spielt sie auf dem [Salamander Grand Piano](https://rytmenpinne.wordpress.com/sounds-and-such/salamander-grandpiano/) von Alexander Holm. Die fünf Lieder sind Beispiele von [music-skill](https://github.com/owoevan-dev/music-skill). Die Lieder, alle Klavierfassungen und die Aufnahmen stehen unter [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Noten, MIDI-Dateien, Pläne und Berichte liegen in [examples](examples).
 
 ## Was es kann
 
-- **Liest** Leadsheets, MusicXML, MIDI und [music-skill](https://github.com/owoevan-dev/music-skill)-Projekte: Noten, keine Aufnahmen.
+- **Liest** Leadsheets, MusicXML, MIDI und [music-skill](https://github.com/owoevan-dev/music-skill)-Projekte. Tonaufnahmen kann es nicht lesen, denn es braucht die einzelnen Noten.
 - **Schreibt** Noten mit Dynamik, Pedal, Bögen, Akkordsymbolen und Fingersatz, für MuseScore oder ein anderes Notenprogramm, und eine MIDI-Datei der beiden Hände.
 - **Richtet sich nach den Spielenden**: Was auf der gewählten Stufe nicht in die Hände passt, fällt weg, die unwichtigste Note zuerst; die Melodie und der Bass eines Akkords bleiben.
 - **Nimmt die Band mit**: Die Basslinie des Lieds, die Stimmen, die mit der Melodie singen, und was ein anderes Instrument spielt, während die Melodie pausiert, kommen mit ins Klavier, umso mehr, je höher die Stufe. Die übrigen bleiben weg, und der Bericht sagt es.
@@ -103,7 +103,7 @@ Jede Fassung ist so, wie ein einziger Befehl sie geschrieben hat: Keine Zeile de
 
    > Mach die zweite Strophe leiser und lass den letzten Refrain, wie er ist.
 
-   > Halte vor dem Höhepunkt inne und gib jeder Art von Abschnitt eine andere linke Hand.
+   > Halte vor dem Höhepunkt inne und lass die linke Hand in jeder Art von Abschnitt etwas anderes spielen.
 3. **Die Noten öffnen**: `arrangement.musicxml` in MuseScore oder einem anderen Notenprogramm, oder die MIDI-Datei in einer DAW.
 
 ## Wie es arbeitet
@@ -199,7 +199,7 @@ Die vier Fragen haben diese Antworten:
 - `--shape=` (die Stärke): `rise`, immer mehr bis zum Ende; `full`, von Anfang an stark; `two`, ein früher Höhepunkt, eine ruhige Strecke, dann der höchste; `thin`, ab der Mitte immer weniger.
 - `--arrival=` (der Weg zur stärksten Stelle): `stop`, die Musik steht einen Moment still; `push`, sie läuft hinauf; `hush`, sie wird davor fast unhörbar.
 
-Eine Antwort, die das Lied nicht geben kann, wird abgelehnt, und die möglichen werden genannt. Um das Lied anders arrangiert zu hören, fügen Sie `--seed=2`, `--seed=3` und so weiter hinzu: Damit kommt jeweils die nächste Reihe von Antworten des Lieds.
+Eine Antwort, die zu Ihrem Lied nicht passt, wird abgelehnt, und die passenden werden genannt. Um das Lied anders arrangiert zu hören, fügen Sie `--seed=2`, `--seed=3` und so weiter hinzu: Damit kommt jeweils die nächste Reihe von Antworten des Lieds.
 
 Eine Zeile darf nur verlangen, was die Karte ihrer Technik auf der Stufe des Plans (`floridness`, 1 bis 5, oben in plan.json), in der Taktart der
 Zeile und in ihrem Tempo erlaubt; alles andere wird abgelehnt, bevor ein Ton gespielt wird, zusammen mit dem, was die Zeile stattdessen erlaubt. Für
@@ -207,7 +207,7 @@ eine Technik einer höheren Stufe erhöhen Sie `floridness` und `settings.florid
 (Vorspiel, Passage, Schluss), gilt `settings.freedom`.
 
 Der automatische Plan wählt auch die Form: Eine Melodie, die allein kommt (eine Stimme) und kürzer als 75 Sekunden ist, wird zwei- oder dreimal gespielt, ihre Stärke nach der Antwort oben.
-Ein Lied, das an seiner stärksten Stelle aufhört, bekommt ab 3 einen Schluss; eine Melodie allein bekommt ab 4 auch ein Vorspiel und ab 5 jedes Mal eine Passage, bevor sie noch einmal gespielt wird. Alle diese neuen Takte
+Ein Lied, das an seiner stärksten Stelle aufhört, bekommt ab 3 einen Schluss; eine Melodie allein bekommt ab 4 auch ein Vorspiel und ab 5 eine Passage vor jeder Wiederholung der Melodie. Alle diese neuen Takte
 sind aus der Idee des Lieds gemacht. Die Zeile `form:` im Bericht nennt die Takte des Lieds in der gespielten Reihenfolge. In plan.json können Sie eine Zeile entfernen (ihre
 Takte werden dort dann nicht gespielt; Takte, die keine Zeile mehr spielt, nennt der Bericht) oder eine hinzufügen.
 
@@ -319,12 +319,12 @@ python <Skill-Ordner>/scripts/piano.py auto  <Lied> out7 --preset=5 --form=own  
 
 Jede der vier geht von 1.0 bis 5.0:
 
-- `--difficulty`: die Arbeit der Hände: Tempo und Reichweite des Handmodells.
-- `--floridness`: wie voll beide Hände sind: wie weit die Figur der linken Hand wächst, ob die Melodie in Einzeltönen, Oktaven oder Akkorden kommt und, über 4, wie viel die rechte Hand zwischen ihren Tönen spielt.
-- `--freedom`: wie viele neue Takte hinzukommen: ab 3 ein Schluss; bei einer Melodie allein ab 4 ein Vorspiel und ab 5 jedes Mal eine Passage, bevor sie noch einmal gespielt wird.
+- `--difficulty`: wie schnell sich das Handmodell bewegen und wie weit es greifen kann.
+- `--floridness`: wie viel beide Hände spielen. Die Option bestimmt, wie reich die Begleitung der linken Hand wird, ob die Melodie in Einzeltönen, Oktaven oder Akkorden kommt und, über 4, wie viel die rechte Hand zwischen ihren Tönen spielt.
+- `--freedom`: wie viele neue Takte hinzukommen. Ab 3 ist ein Schluss möglich, bei einer Melodie allein ab 4 auch ein Vorspiel und ab 5 eine Passage vor jeder Wiederholung der Melodie.
 - `--arc`: wie weit die Lautstärke reicht.
 
-`--preset=3` setzt alle vier auf 3, ebenso eine bloße `3`. Ein einzeln genannter Regler gewinnt; ohne Stufe und ohne `--preset` wird ein nicht genannter aus dem Lied geschätzt. Dazu `--hand=octave|ninth|tenth` (der weiteste Akkord, den eine Hand anschlägt), `--form=own` (die eigene Form des Lieds einmal: nichts hinzugefügt, eine kurze Melodie nicht wiederholt) und `--colour=on` (wo der Abschnitt mit den meisten Zeilen wiederkehrt, höchstens zwei seiner Kadenzen mit einer Tritonussubstitution oder der Mollsubdominante (iv), wo die Melodie passt; standardmäßig aus). Der Bericht nennt jede Einstellung und ihren Grund, eine Zeile je Abschnitt und eine je Zeile, was jede Stimme dort tut, und jede Stelle, die für eine Hand noch zu viel ist. Zwischen zwei Akkorden einer Hand bleibt die Zeit, die der Arm bei der gewählten Schwierigkeit braucht. Was Hände dieser Schwierigkeit in einer Zeile nicht spielen können, weicht etwas Einfacherem, und der Bericht sagt es bei dieser Zeile.
+`--preset=3` setzt alle vier auf 3, ebenso eine bloße `3`. Was Sie einzeln einstellen, hat Vorrang; ohne Stufe und ohne `--preset` wird alles Übrige aus dem Lied geschätzt. Dazu `--hand=octave|ninth|tenth` (der weiteste Akkord, den eine Hand anschlägt), `--form=own` (die eigene Form des Lieds einmal: nichts hinzugefügt, eine kurze Melodie nicht wiederholt) und `--colour=on` (wo der Abschnitt mit den meisten Zeilen wiederkehrt, höchstens zwei seiner Kadenzen mit einer Tritonussubstitution oder der Mollsubdominante (iv), wo die Melodie passt; standardmäßig aus). Der Bericht nennt jede Einstellung und ihren Grund, eine Zeile je Abschnitt und eine je Zeile, was jede Stimme dort tut, und jede Stelle, die für eine Hand noch zu viel ist. Zwischen zwei Akkorden einer Hand bleibt die Zeit, die der Arm bei der gewählten Schwierigkeit braucht. Was Hände dieser Schwierigkeit in einer Zeile nicht spielen können, weicht etwas Einfacherem, und der Bericht sagt es bei dieser Zeile.
 
 **Der Weg von 0.1**: `--design=off` stellt keine Fragen und wählt die Techniken jeder Zeile aus allen, die es gibt; ein Lied mit Band braucht dann eine halbe Minute bis mehrere Minuten, gelegentlich zehn oder mehr. Ein Plan aus 0.1 lässt sich weiterhin mit `build` spielen.
 
@@ -335,12 +335,13 @@ Jede der vier geht von 1.0 bis 5.0:
 
 - Es behält die Melodie Note für Note; es komponiert keine neue. Die eigenen Verzierungen eines Instruments gelten nicht als Töne der Melodie und fallen weg: die Vorschlagsnoten einer Partitur und, in einer MIDI-Datei oder einem music-skill-Projekt, Töne unter 60 ms, die eine geblasene, gestrichene oder gesungene Stimme (eine Whistle, eine Fiddle) unmittelbar vor einem anderen anschlägt; die schnellen Töne eines Klaviers bleiben. Von anderen, ebenso kurzen Tönen fällt höchstens einer auf hundert weg. Der Bericht zählt beide.
 - Es kann nicht sagen, ob eine Fassung schön ist. Die Prüfungen finden, was ein Pianist nicht spielen könnte oder ein Hörer als Fehler hören würde;
-  den Rest entscheidet das Hören.
+  den Rest müssen Sie beim Hören selbst beurteilen.
 - Eine Datei braucht eine Melodie und etwas, woraus sich Akkorde nehmen lassen (Akkordsymbole, eine Akkordspur oder Noten, in denen sie sich erkennen
   lassen); sonst wird sie abgelehnt, und der Grund wird genannt.
 - Wo es die Melodie aus den Noten sucht, kann es stellenweise eine falsche Stimme nehmen, vor allem in einem großen Arrangement, manchmal ohne dass der Bericht es sagt: Sehen Sie sich die Stimme an,
   die der Bericht für die Melodie nennt, und nennen Sie, wo sie falsch ist, die richtige mit `--tune`. Bekannt sind diese Fälle, die eine spätere Version beheben soll:
   - Melodie und Begleitung auf einer Spur, die Begleitung fast so laut oder so lang wie die Melodie: Ein Teil der Begleitung kann in die Melodie geraten.
+  - Spielt am Klavier die linke Hand eine Phrase der Melodie unter Akkorden der rechten, werden die obersten Töne dieser Akkorde für die Melodie gehalten.
   - Wandert die Melodie innerhalb eines Takts mehr als einmal von einem Instrument zum anderen, kann dort ein Ton fehlen.
   - Ein paar Schläge, die ganz am Anfang oder am Ende eine andere Person singt, oder eine Stimme, die allein singt, bevor eine andere den Text übernimmt, können fehlen.
   - Ein Tempowechsel, der etwa einen Schlag dauert, oder ein kurzer Wechsel samt Rückkehr steht vielleicht nicht in den Noten, und eine Phrase, die durchgehend
@@ -348,7 +349,8 @@ Jede der vier geht von 1.0 bis 5.0:
 - Ein Wunsch oder eine gesperrte Zeile, die die Hände nicht spielen können, wird abgelehnt oder mit dem Grund berichtet; nichts Verlangtes geht
   stillschweigend verloren.
 - In einer MusicXML-Partitur werden Wiederholungen mit ihren Klammern (erstes Mal, zweites Mal) ausgespielt; den Sprüngen eines D.C., eines D.S. oder einer Coda folgt das
-  Programm nicht: Die Partitur wird so, wie sie dasteht, bis zum Ende gelesen, und der Bericht sagt es.
+  Programm nicht: Die Partitur wird so, wie sie dasteht, bis zum Ende gelesen, und der Bericht sagt es. Eine Wiederholung in einer anderen wird abgelehnt, weil jedes Programm sie anders spielt:
+  Schreiben Sie die Wiederholungen in der Partitur aus, oder nehmen Sie eine daraus exportierte MIDI-Datei.
 - In einer MusicXML-Partitur, wenn der Plan mit einem `--tune` gemacht wurde, das eine einzelne Stimme einer Partie nennt (wie `P1:2`), oder `--tune` jetzt eine nennt, und der alte Plan mit dem neuen `--tune` behalten wird (`build` oder `auto --plan`): Eine gesperrte Zeile oder eine Zeile, deren `tune` eine Partie nennt, kann statt ihrer bisherigen Noten die Noten spielen, die diese Partie nach der neuen Lesart hat, und ein nach einem solchen Wechsel gespeicherter Plan kann abgelehnt werden, wenn `--tune` erneut wechselt. Das wird in einer späteren Version behoben; bis dahin erstellen Sie diese Version mit `auto` und dem neuen `--tune` neu, ohne den alten Plan.
 - Die Partitur hat höchstens zwei Stimmen je Hand, und die Töne eines Akkords teilen sich einen Notenwert: Wo die MIDI-Datei eine Taste länger hält
   (ein gehaltener gebrochener Akkord, ein Bass unter der eigenen Figur der Hand, ein Ton, den das Pedal noch einmal auffängt), schreibt die Partitur den Ton

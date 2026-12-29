@@ -13,12 +13,13 @@ second player for one to eight bars at a time, at a bar line or inside a bar; fi
 
 import bisect
 import collections
+import itertools
 import math
 import re
 
 # what each measure adds to a part's score in a bar, for 1 of its own unit
 WEIGHTS = {
-    'single': 1.8,  # the share of its strokes that are one key: a tune is a line, an accompaniment often chords
+    'single': 1.8,  # the share of its strokes that are one note (`one_note`): a tune is a line, an accompaniment often chords
     'above': 1.6,  # how far its top line lies over the middle of all parts, in spreads of their heights (at most 2)
     'step': 2.2,  # the share of its moves that are a semitone or a whole tone: a tune walks, a broken chord leaps
     'again': -3.1,  # the share of its bars that repeat another of them note for note: a riff, a pattern
@@ -28,7 +29,7 @@ WEIGHTS = {
 BASE = 0.3
 NOBODY = -1.0  # the score of "no part has the tune here"
 SILENT = -2.0  # of a part in a bar in which it does not sound
-ABSENT = -6.0  # of a part that has only chords, held or struck again
+ABSENT = -6.0  # of a part that has only chords, held or struck again, and is no line in the rest of the song either
 HELD = 0.5  # strokes a beat: chords that come no oftener are held, and no tune
 CHANGE = 2.5  # what a change of part costs where the one that had the tune plays on
 TOGETHER = 0.04  # beats: notes struck this near are one stroke (a file played in)
@@ -81,6 +82,11 @@ def strokes(notes):
     return out
 
 
+def one_note(struck):
+    """Whether what is struck together, [(pitch, ...)], is one note of a line: one key, or one with its octaves."""
+    return len({pitch % 12 for pitch, *_ in struck}) == 1
+
+
 def _mean(xs):
     return sum(xs) / len(xs)
 
@@ -103,6 +109,8 @@ def scores(parts, bars):
         cells[p], sounds[p] = row, on_here
     height = {p: [_mean([x[0] for _, s in c for x in s]) if c else None for c in row] for p, row in cells.items()}
     level = {p: [_mean([x[2] for _, s in c for x in s]) if c else None for c in row] for p, row in cells.items()}
+    # a part that plays a line for most of the song has its tune in chords where it plays chords for a phrase
+    lines = {p: _mean([one_note(s) for c in row for _, s in c] or [0]) >= 0.5 for p, row in cells.items()}
     out = {p: [] for p in parts}
     for k in range(len(bars)):
         first, last = max(0, k - 2), min(len(bars), k + 3) - 1
@@ -124,8 +132,9 @@ def scores(parts, bars):
             near = range(a, b + 1)
             beats = sum(bars[j][1] - bars[j][0] for j in near)
             mine = [s for j in near for s in cells[p][j]]
-            single = sum(len(s) == 1 for _, s in mine) / len(mine) if mine else 0.0
-            if not mine or single < 0.5 and len(mine) <= HELD * beats + 1e-6:
+            single = sum(one_note(s) for _, s in mine) / len(mine) if mine else 0.0
+            chords = single < 0.5 and not lines[p]
+            if not mine or chords and len(mine) <= HELD * beats + 1e-6:
                 out[p].append(ABSENT)
                 continue
             # single notes held as long as chords, bar after bar under every other part: a bass (an answer of a bar is not)
@@ -136,7 +145,7 @@ def scores(parts, bars):
                     continue
             line = [max(x[0] for x in s) for _, s in mine]
             moves = [abs(a - b) for a, b in zip(line, line[1:])]
-            if single < 0.5 and len(moves) > 3 and sum(x > 0 for x in moves) < len(moves) / 3:
+            if chords and len(moves) > 3 and sum(x > 0 for x in moves) < len(moves) / 3:
                 out[p].append(ABSENT)  # chords struck again and again, whose top hardly moves: an accompaniment
                 continue
             playing = [cells[p][j] for j in near if cells[p][j]]
@@ -277,11 +286,12 @@ def fills(line, others):
         found = []
         for name, notes in others.items():
             run = sorted(n for n in notes if stop - TOUCH - 1e-6 <= n[0] < go - 1e-6)
-            if not run or any(b[0] - a[0] <= TOGETHER for a, b in zip(run, run[1:])):
+            struck = [s for _, s in strokes(run)]
+            if not run or not all(map(one_note, struck)):
                 continue
             if run[0][0] - stop > JOIN or go - (run[-1][0] + run[-1][1]) > JOIN:
                 continue
-            if abs(run[0][2] - line[k][2]) > CLOSE or abs(run[-1][2] - line[k + 1][2]) > CLOSE:
+            if abs(max(struck[0])[0] - line[k][2]) > CLOSE or abs(max(struck[-1])[0] - line[k + 1][2]) > CLOSE:
                 continue
             lo, hi = stop - NEAR, go + NEAR
             theirs = [n for n in notes if n[0] < hi and n[0] + n[1] > lo]
@@ -291,6 +301,115 @@ def fills(line, others):
         if len(found) == 1:
             out += found
     return out
+
+
+HIGHER = 4  # semitones: a player who takes the tune over stands so much above where the same one accompanies
+PLAIN = 2.5  # the score of a line that is a tune at any height: of left hands alone for four bars 7 in 100 reach it
+RUN = 4  # bars: of a longer rest that does not as a whole, so many together that do
+
+
+def tops(notes, bars):
+    """In each bar the highest note of every stroke that begins there."""
+    starts, line, out = [a for a, _ in bars], {}, [[] for _ in bars]
+    for on, _, pitch, _ in notes:
+        line[round(on, 6)] = max(pitch, line.get(round(on, 6), 0))
+    for on, pitch in line.items():
+        out[bisect.bisect_right(starts, on + 1e-6) - 1].append(pitch)
+    return out
+
+
+def by_turns(parts, bars, sung=False, among=None):
+    """Players who lead by turns. `parts` {name: notes in time}: the tune's own, then the others, of whom these `among`
+    them may take it (None: all). [[from, to, name]], who has the tune from where to where, and the bars, from 0, of two
+    or more together in which the first rests and others go on without one.
+    Another has it where the first rests for a bar or more: of several the one whose notes there read most like a tune
+    (`carriers`). A first that is not `sung` has one other beside it, who has the tune too where that first for two bars
+    or more only holds long notes under it while it moves twice as much. What the other plays there has to read as a tune
+    and stand higher than where it accompanies the first (`HIGHER`), or be a tune beyond doubt (`PLAIN`). A shorter rest
+    may be answered (`fills`).
+    Of accompaniments left alone for two to eight bars this takes 19 in 100 for the tune (left hands of 90 old piano
+    scores) and 7 in 100 (parts of 36 songs); of the same bars with the tune's line put into them it misses 3 and 14.
+    With 45 songs' main tune sung and all their other parts beside it, it finds .89 of the 2,195 notes that others have
+    of the tune while the singer rests, and takes none of the singer's; with the same piano scores as songs for a voice
+    and a piano, .93 of what the piano plays of the tune between the voice's phrases."""
+    first, *others = [p for p in parts if among is None or p in among or p == next(iter(parts))]
+    given, top = scores(parts, bars)[0], leading(parts, bars)[1]
+    starts, ends = [a for a, _ in bars], [b for _, b in bars]
+    line = {p: tops(notes, bars) for p, notes in parts.items()}
+
+    rests, stop = [], starts[0]
+    for on, length, *_ in [*parts[first], (ends[-1], 0)]:
+        whole = range(bisect.bisect_left(starts, stop - 1e-6), bisect.bisect_right(ends, on + 1e-6))
+        rests.append([k for k in whole if any(line[q][k] for q in others)])
+        stop = max(stop, on + length)
+    passages = [ks for ks in rests if ks]
+    if not sung:
+        held, moves = line[first], line[others[0]]
+        under = [top[k] == others[0] and len(held[k]) <= HELD * (b - a) + 1e-6 for k, (a, b) in enumerate(bars)]
+        for only_holds, run in itertools.groupby(range(len(bars)), key=under.__getitem__):
+            run = list(run)
+            many, few = (sum(len(x[k]) for k in run) for x in (moves, held))
+            if only_holds and len(run) > 1 and many >= 2 * max(len(run), few):
+                passages.append(run)
+    alone = {k for ks in passages for k in ks}
+    accompanies = {
+        q: [x for k in range(len(bars)) if line[first][k] and k not in alone for x in line[q][k]] for q in others
+    }
+
+    def leads(q, ks):
+        there = [x for k in ks for x in line[q][k]]
+        higher = there and (not accompanies[q] or _mean(there) >= _mean(accompanies[q]) + HIGHER)
+        return _mean([given[q][k] for k in ks]) >= (0 if higher else PLAIN)
+
+    led = {}
+    for passage in passages:
+        for q, ks in likeliest({q: parts[q] for q in others}, bars, passage):
+            if leads(q, ks):
+                led |= dict.fromkeys(ks, q)
+                continue
+            lone = {}
+            for i, k in enumerate(ks):  # (a bar in which a note only rings on goes with the one before it)
+                lone[k] = leads(q, [k]) if line[q][k] else i > 0 and lone[ks[i - 1]]
+            for plain, run in itertools.groupby(ks, key=lone.__getitem__):
+                run = list(run)
+                if plain and len(run) >= RUN:
+                    led |= dict.fromkeys(run, q)
+    return handed(led, parts, bars), {k for ks in rests if len(ks) > 1 for k in ks} - set(led)
+
+
+def likeliest(others, bars, passage):
+    """[(part, [bars])]: who of `others` {name: notes} plays what reads most like a tune in the bars of `passage`, by what
+    they play in it alone; one other has it all to itself."""
+    if len(others) == 1:
+        return [(next(iter(others)), passage)]
+    here = [bars[k] for k in passage]
+    inside = {q: [n for n in notes if any(a - 1e-6 <= n[0] < b - 1e-6 for a, b in here)] for q, notes in others.items()}
+    who = carriers(inside, here)
+    return [
+        (q, [k for k, _ in run]) for q, run in itertools.groupby(zip(passage, who), key=lambda x: x[1]) if q is not None
+    ]
+
+
+def handed(led, parts, bars):
+    """[[from, to, name]]: the bars `led` {bar: part} as passages of those parts, all else the first's. Each from where the
+    first stops, so that an upbeat of the other's belongs to its phrase, to where it goes on; from one of the others to
+    another as `passes` has it."""
+    first, starts, ends = next(iter(parts)), [a for a, _ in bars], [b for _, b in bars]
+    out, at = [], starts[0]
+    for k in sorted(led):
+        q, old = led[k], led.get(k - 1)
+        if old is None:
+            stop = max((n[0] + n[1] for n in parts[first] if n[0] < starts[k] - 1e-6), default=starts[0])
+            start = max(at, min(starts[k], max(stop, starts[max(0, k - 1)])))
+            out.append([at, start, first])
+        elif old != q:
+            start = passes([n[0] for n in parts[old]], [n[0] for n in parts[q]], bars[k - 1], bars[k])
+            out[-1][1] = start
+        if led.get(k + 1) != q:
+            on = min((n[0] for n in parts[first] if n[0] > ends[k] - 1e-6), default=ends[-1])
+            at = on if k + 1 < len(bars) and k + 1 not in led and on < ends[k + 1] else ends[k]
+            out.append([start, at, q])
+    return answered([*out, [at, ends[-1], first]], parts)
 
 
 def pieces(who, parts, bars):
@@ -308,8 +427,13 @@ def pieces(who, parts, bars):
             start = passes(old, new, bars[k - 1], bars[k])
             out[-1][1] = start
         out.append([start, end, p])
+    return answered(out, parts)
+
+
+def answered(spans, parts):
+    """`spans`, [(from, to, part)], cut where their part rests and another one takes the tune (`fills`)."""
     whole = []
-    for a, b, p in out:
+    for a, b, p in spans:
         line = [n for n in parts[p] if a - 1e-6 <= n[0] < b - 1e-6]
         others = {q: [n for n in ns if a - 1e-6 <= n[0] < b - 1e-6] for q, ns in parts.items() if q != p}
         for x, y, q, _ in fills(line, others):

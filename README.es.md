@@ -28,7 +28,7 @@ piano-paraphrase arregla tu canción para piano solo. Es un plugin de [music-ski
 
 Dale una melodía con sus acordes y un nivel, del 1, el más fácil, al 5, el más difícil. Arregla la canción entera para dos manos y escribe una partitura, un archivo MIDI y un informe en palabras sencillas. Es rápido: cada canción de esta página tardó menos de diez segundos en nuestro ordenador.
 
-Cada nota sale de reglas que se pueden leer: ningún modelo de audio, ninguna red neuronal, y la misma canción con los mismos ajustes y la misma semilla da las mismas notas. Detrás de las notas hay un plan, una fila por frase. ¿No te gusta un pasaje? Cambia su fila y vuelve a tocarlo.
+Cada nota sale de reglas que se pueden leer, sin ningún modelo de audio ni red neuronal. La misma canción con los mismos ajustes y la misma semilla da las mismas notas. Primero escribe un plan, una fila por frase, y toca a partir de él. Si no te gusta un pasaje, cambia su fila y vuelve a tocarlo.
 
 > **Experimental hasta la 1.0.** Las opciones, el formato del plan y las notas que da un nivel aún pueden cambiar, así que guarda los archivos de una versión que te guste. Las comprobaciones se basan en límites medidos de la mano, pero no sustituyen a un pianista: prueba la partitura al piano antes de enseñarla, tocarla en público o imprimirla.
 
@@ -47,8 +47,8 @@ https://github.com/user-attachments/assets/2fdecf15-ffd2-4dad-af3d-6a1fd4c24226
 Detrás del nivel hay cuatro ajustes, y cada uno se puede fijar por separado, del 1 al 5:
 
 - **Dificultad**: cuánto trabajo tienen las manos, hasta dónde llegan y a qué velocidad corren.
-- **Ornamentación**: lo llenas que están las dos manos: cuánto crece la figura de la mano izquierda, si la melodía, en su punto más fuerte, suena en notas sueltas, en octavas o en acordes y, por encima de 4, cuánto toca la mano derecha entre sus notas.
-- **Libertad**: cuántos compases nuevos se añaden: desde 3, un final; con una melodía sola, desde 4 también una introducción y en 5 un pasaje intermedio.
+- **Ornamentación**: cuánto toca cada mano. Determina hasta qué punto se enriquece el acompañamiento de la mano izquierda, si la melodía, en su punto más fuerte, suena en notas sueltas, en octavas o en acordes y, por encima de 4, cuánto toca la mano derecha entre sus notas.
+- **Libertad**: cuántos compases nuevos se añaden. Desde 3 puede haber un final; con una melodía sola, desde 4 también una introducción y en 5 un pasaje intermedio.
 - **Dinámica**: cuánta distancia hay entre lo suave y lo fuerte.
 
 ## Un diseño para cada canción
@@ -75,11 +75,11 @@ Cada imagen lleva a un vídeo de la versión completa, con la partitura avanzand
 </tr>
 </table>
 
-Cada versión es lo que escribió una sola orden: no se cambió a mano ninguna fila del plan ni ninguna nota. music-skill las toca en el [Salamander Grand Piano](https://rytmenpinne.wordpress.com/sounds-and-such/salamander-grandpiano/) de Alexander Holm. Las cinco canciones son ejemplos de [music-skill](https://github.com/owoevan-dev/music-skill). Las canciones, todas las versiones para piano y las grabaciones son [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Las partituras, los archivos MIDI, los planes y los informes están en [examples](examples).
+Cada versión se generó con una sola orden, y nadie cambió a mano ninguna fila del plan ni ninguna nota. music-skill las toca en el [Salamander Grand Piano](https://rytmenpinne.wordpress.com/sounds-and-such/salamander-grandpiano/) de Alexander Holm. Las cinco canciones son ejemplos de [music-skill](https://github.com/owoevan-dev/music-skill). Las canciones, todas las versiones para piano y las grabaciones son [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Las partituras, los archivos MIDI, los planes y los informes están en [examples](examples).
 
 ## Qué puede hacer
 
-- **Lee** lead sheets, MusicXML, MIDI y proyectos de [music-skill](https://github.com/owoevan-dev/music-skill): notas, no grabaciones.
+- **Lee** lead sheets, MusicXML, MIDI y proyectos de [music-skill](https://github.com/owoevan-dev/music-skill). Necesita notas, así que no puede leer una grabación de audio.
 - **Escribe** una partitura con dinámicas, pedal, ligaduras, cifrado de acordes y digitación, para MuseScore u otro programa de notación, y un archivo MIDI de las dos manos.
 - **Se adapta a quien toca**: lo que no cabe en las manos del nivel elegido se quita, primero la nota menos importante; la melodía y el bajo de un acorde se quedan.
 - **Incluye a la banda**: la línea del bajo de la canción, las partes que cantan con la melodía y lo que toca otro instrumento mientras la melodía descansa también pasan al piano, más cuanto más alto es el nivel. Las demás se dejan fuera, y el informe lo dice.
@@ -103,7 +103,7 @@ Cada versión es lo que escribió una sola orden: no se cambió a mano ninguna f
 
    > Haz más suave la segunda estrofa y deja el último estribillo como está.
 
-   > Haz una parada antes del clímax y dale a cada tipo de sección otra mano izquierda.
+   > Haz una parada antes del clímax y usa un acompañamiento distinto en la mano izquierda para cada tipo de sección.
 3. **Abre la partitura**, `arrangement.musicxml`, en MuseScore u otro programa de notación, o el archivo MIDI en un DAW.
 
 ## Cómo funciona
@@ -199,7 +199,7 @@ Las cuatro preguntas tienen estas respuestas:
 - `--shape=` (la fuerza): `rise`, cada vez más hasta el final; `full`, fuerte desde el principio; `two`, un punto alto temprano, un tramo tranquilo y luego el más alto; `thin`, cada vez menos desde la mitad.
 - `--arrival=` (la entrada en el lugar más fuerte): `stop`, la música se detiene un momento; `push`, sube corriendo hasta él; `hush`, antes baja casi hasta la nada.
 
-Una respuesta que la canción no puede dar se rechaza, mostrando las que sí puede. Para oír la canción arreglada de otra manera, añade `--seed=2`, `--seed=3`, etc.: cada vez se toma el siguiente conjunto de respuestas de la canción.
+Una respuesta que no sirve para tu canción se rechaza, y se muestran las que sí sirven. Para oír la canción arreglada de otra manera, añade `--seed=2`, `--seed=3`, etc.: cada vez se toma el siguiente conjunto de respuestas de la canción.
 
 Una fila solo puede pedir lo que la ficha de su técnica permite en el nivel del plan (`floridness`, de 1 a 5, al principio de plan.json), en el
 compás de la fila y a su tempo; cualquier otra cosa se rechaza antes de tocar una nota, mostrando lo que la fila permite en su lugar. Para una
@@ -207,7 +207,7 @@ técnica de un nivel más alto, sube juntos `floridness` y `settings.floridness`
 (una introducción, un pasaje, un final) se rige por `settings.freedom`.
 
 El plan automático elige también la forma: una melodía que llega sola (una parte) y dura menos de 75 segundos se toca dos o tres veces, con la fuerza según la respuesta de arriba.
-Una canción que termina en su punto más fuerte recibe un final desde 3; una melodía sola recibe además una introducción desde 4 y, desde 5, un pasaje cada vez antes de volver a tocarse. Todos estos compases nuevos
+Una canción que termina en su punto más fuerte recibe un final desde 3; una melodía sola recibe además una introducción desde 4 y, desde 5, un pasaje antes de cada repetición de la melodía. Todos estos compases nuevos
 salen de la idea de la canción. La línea `form:` del informe da los compases de la canción en el orden en que se tocan. En plan.json puedes quitar una fila (sus compases ya no se tocan ahí; el
 informe nombra los que ninguna fila toca) o añadir una.
 
@@ -321,12 +321,12 @@ python <carpeta de la skill>/scripts/piano.py auto  <canción> out7 --preset=5 -
 
 Cada uno de los cuatro va de 1.0 a 5.0:
 
-- `--difficulty`: el trabajo de las manos: la velocidad y el alcance del modelo de la mano.
-- `--floridness`: lo llenas que están las dos manos: cuánto crece la figura de la mano izquierda, si la melodía suena en notas sueltas, en octavas o en acordes y, por encima de 4, cuánto toca la mano derecha entre sus notas.
-- `--freedom`: cuántos compases nuevos se añaden: un final desde 3; con una melodía sola, una introducción desde 4 y, desde 5, un pasaje cada vez antes de volver a tocarse.
+- `--difficulty`: a qué velocidad puede moverse el modelo de la mano y hasta dónde llega.
+- `--floridness`: cuánto toca cada mano. Determina hasta qué punto se enriquece el acompañamiento de la mano izquierda, si la melodía suena en notas sueltas, en octavas o en acordes y, por encima de 4, cuánto toca la mano derecha entre sus notas.
+- `--freedom`: cuántos compases nuevos se añaden. Desde 3 puede haber un final; con una melodía sola, también una introducción desde 4 y, desde 5, un pasaje antes de cada repetición de la melodía.
 - `--arc`: la amplitud de la dinámica.
 
-`--preset=3` pone los cuatro en 3, igual que un simple `3`. Un control nombrado por sí solo tiene prioridad; sin nivel y sin `--preset`, uno no nombrado se estima a partir de la canción. Además, `--hand=octave|ninth|tenth` (el acorde más amplio que toca una mano), `--form=own` (la forma propia de la canción una vez: nada añadido, una melodía corta no se repite) y `--colour=on` (cuando vuelve la sección con más filas, como mucho dos de sus cadencias con una sustitución tritonal o la subdominante menor (iv), donde la melodía encaja; desactivado por defecto). El informe dice cada ajuste y su razón, una línea por sección y una por fila de lo que hace cada parte allí, y cualquier lugar que siga siendo demasiado para una mano. Entre dos acordes de una misma mano queda el tiempo que el brazo necesita en la dificultad elegida. Lo que unas manos de esa dificultad no pueden tocar en una fila cede su lugar a algo más sencillo, y el informe lo dice en la línea de esa fila.
+`--preset=3` pone los cuatro en 3, igual que un simple `3`. Los que fijas tú tienen prioridad; sin nivel y sin `--preset`, los que no fijas se estiman a partir de la canción. Además, `--hand=octave|ninth|tenth` (el acorde más amplio que toca una mano), `--form=own` (la forma propia de la canción una vez: nada añadido, una melodía corta no se repite) y `--colour=on` (cuando vuelve la sección con más filas, como mucho dos de sus cadencias con una sustitución tritonal o la subdominante menor (iv), donde la melodía encaja; desactivado por defecto). El informe dice cada ajuste y su razón, una línea por sección y una por fila de lo que hace cada parte allí, y cualquier lugar que siga siendo demasiado para una mano. Entre dos acordes de una misma mano queda el tiempo que el brazo necesita en la dificultad elegida. Lo que unas manos de esa dificultad no pueden tocar en una fila cede su lugar a algo más sencillo, y el informe lo dice en la línea de esa fila.
 
 **La manera de 0.1**: `--design=off` no hace preguntas y elige las técnicas de cada fila entre todas las que hay; una canción con banda tarda entonces de medio minuto a varios minutos, y alguna vez diez o más. Un plan hecho con 0.1 se puede seguir tocando con `build`.
 
@@ -337,19 +337,21 @@ Cada uno de los cuatro va de 1.0 a 5.0:
 
 - Conserva la melodía nota por nota; no compone una nueva. Los adornos propios de un instrumento no cuentan como notas de la melodía y se omiten: las notas de adorno de una partitura y, en un archivo MIDI o un proyecto de music-skill, las notas de menos de 60 ms que una parte de viento, de arco o cantada (un whistle, un fiddle) toca justo antes de otra; las notas rápidas propias de un piano se quedan. De otras notas igual de cortas se omite como mucho una de cada cien. El informe cuenta ambas.
 - No puede saber si una versión es bonita. Las comprobaciones encuentran lo que un pianista no podría tocar o un oyente oiría como un error; el resto
-  lo decide la escucha.
+  tienes que juzgarlo escuchando.
 - Un archivo necesita una melodía y algo de donde tomar los acordes (cifrado, una pista de acordes o notas en las que reconocerlos); si no, se
   rechaza y se da el motivo.
 - Cuando busca la melodía en las notas, puede tomar en algunos lugares una parte equivocada, sobre todo en un arreglo grande, a veces sin que el informe lo diga: mira la parte que el informe
   da para la melodía y, donde esté mal, nombra la correcta con `--tune`. Estos casos son conocidos y se corregirán en una versión posterior:
   - melodía y acompañamiento en una sola pista, con el acompañamiento casi tan fuerte o tan largo como la melodía: parte del acompañamiento puede entrar en la melodía;
+  - una frase de la melodía que la mano izquierda de un piano toca bajo los acordes de la derecha: las notas más altas de esos acordes se toman por la melodía;
   - si la melodía pasa de un instrumento a otro más de una vez dentro de un compás, puede perderse una nota allí;
   - unos pocos tiempos cantados por otra persona al principio o al final, o una voz que canta sola antes de que otra tome la letra, pueden quedar fuera;
   - un cambio de tempo que dura alrededor de un tiempo, o un cambio breve y su vuelta, puede no marcarse en la partitura, y una frase que se ralentiza o se acelera
     de principio a fin puede marcarse con un solo tempo; el archivo MIDI los toca como la canción.
 - Un deseo o una fila bloqueada que las manos no pueden tocar se rechaza o se informa con el motivo; nada de lo que se pide se pierde en silencio.
 - En una partitura MusicXML se tocan las repeticiones con sus casillas (primera vez, segunda vez); los saltos de un D.C., un D.S. o una coda no se siguen: la partitura
-  se lee hasta el final tal como está escrita, y el informe lo dice.
+  se lee hasta el final tal como está escrita, y el informe lo dice. Una repetición dentro de otra se rechaza, porque cada programa la toca a su manera: escribe las
+  repeticiones desarrolladas en la partitura o usa un archivo MIDI exportado de ella.
 - En una partitura MusicXML, si el plan se hizo con un `--tune` que nombraba una sola voz de una parte (como `P1:2`), o `--tune` nombra ahora una, y se conserva el plan anterior con el nuevo `--tune` (`build` o `auto --plan`): una fila bloqueada o una fila cuyo `tune` nombra una parte puede tocar las notas que esa parte tiene según la nueva lectura en lugar de las que tenía, y un plan guardado después de ese cambio puede rechazarse cuando `--tune` vuelve a cambiar. Se corregirá en una versión posterior; mientras tanto, vuelve a hacer esa versión con `auto` y el nuevo `--tune`, sin el plan anterior.
 - La partitura tiene como mucho dos voces por mano, y las notas de un acorde comparten una misma figura: donde el archivo MIDI mantiene una tecla más
   tiempo (un acorde quebrado que se mantiene, un bajo sostenido bajo la figura de la misma mano, una nota que el pedal vuelve a recoger), la partitura escribe

@@ -221,8 +221,9 @@ class Engine:
         """Whether the eighths there are two thirds of a triplet and one, so that a figure beside them goes in threes."""
         return self.swung(beat) and self.f.swing.leans
 
-    def division(self, beat, rate, cap=None, uneven=True):
-        """Steps a pulse for a wished number of notes a second, inside the hand's limits."""
+    def division(self, beat, rate, cap=None, uneven=True, way=0):
+        """Steps a pulse for a wished number of notes a second, inside the hand's limits. `way` 3: only such as go with a
+        tune in threes, however the tempo moves in its phrase."""
         start, length = self.pulse(beat)
         sec = self.sec(start + length) - self.sec(start)
         quickest = min(1000 / (self.limits[1] * MARGIN), cap or 99)
@@ -235,6 +236,8 @@ class Engine:
             options = (1, 2, 3, 6)
         elif self.swung(beat):  # beside a dotted eighth and a sixteenth, in these alone
             options = (1, 2)
+        elif way == 3 and uneven:
+            options = tuple(d for d in options if d == 1 or d % 3 == 0)
         elif profile.difficulty(self.level) <= 2 and abs(length - 1.5) > EPS and not getattr(self, 'trial', False):
             # an easy hand goes with the tune, never in threes against twos
             way = self.tune_goes_in(self.f.row_at(beat))
@@ -542,7 +545,8 @@ class Engine:
         """The tune on top of a running broken chord in the same hand, down from under the tune and up again. `inner`: the
         tune is struck with its lower octave and so many tones between, and the chord goes up from there. It makes way for
         the idea where the row names a place for it."""
-        div = self.division(n.on, self.row.tune.get('rate', 9.5))
+        way = 0 if getattr(self, 'trial', False) else self.tune_goes_in(self.row)
+        div = self.division(n.on, self.row.tune.get('rate', 9.5), way=way)
         end = min(n.on + self.gap(i), self._row_end(self.row))
         doubled = inner is not None
         keys = ripple_keys(p, c, doubled)
@@ -552,8 +556,8 @@ class Engine:
                 self.put('R', 'right', n.on, min(n.dur, 0.25), q, off - 21, 'inner', group)
         if len(keys) < 2:
             return
-        if len(keys) == 2:  # two notes going to and fro: at most two a pulse
-            div = min(div, 3 if abs(self.pulse(n.on)[1] - 1.5) < EPS else 2)
+        if len(keys) == 2:  # two notes going to and fro: at most two a pulse, or three where the tune goes in threes
+            div = min(div, 3 if abs(self.pulse(n.on)[1] - 1.5) < EPS or way == 3 and div % 3 == 0 else 2)
         k, away = 0, self.row.n in self.places
         for t in self.grid(n.on + 0.01, min(end, n.on + 4), div, ref=n.on):
             if t < n.on + 0.05 or t >= end - 0.02 or self.f.protected(t, scope='tune') or away and self._taken('R', t):

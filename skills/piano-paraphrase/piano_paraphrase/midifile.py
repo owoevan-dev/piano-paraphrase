@@ -152,6 +152,41 @@ def judge(texts):
     return 'lyrics' if n < len(texts) / 2 else 'mixed'
 
 
+def _unended(evs):
+    """The places in a track of the strokes that nothing ends. Such a stroke would take the end of the next one on its key,
+    that one the end of the one after it, and the first of them that is long hides the tune under it."""
+    keys, out = {}, set()
+    for i, e in enumerate(evs):
+        if e[1] in ('on', 'off'):
+            keys.setdefault(e[2:4], []).append((i, e[0], e[1] == 'on'))
+    for strokes in keys.values():
+        down = 0
+        for _, _, on in strokes:
+            down = down + 1 if on else max(0, down - 1)
+        if not down:  # each has an end (an end too many, as where two voices leave a key together, does nothing)
+            continue
+        down, alone, rest = 0, None, []
+        for i, t, on in strokes:
+            if on and t == alone:  # a note of no length, its end written before it
+                out.add(i)
+                alone = None
+            elif on or down:
+                down += 1 if on else -1
+                rest.append((i, on))
+            else:
+                alone = t
+        # an end left out: counted from the last one back, it is missing at its own stroke and not at a later one
+        ends = 0
+        for i, on in reversed(rest):
+            if not on:
+                ends += 1
+            elif ends:
+                ends -= 1
+            else:
+                out.add(i)
+    return out
+
+
 def read(source, tune=None, chords=None, name=None):
     """(project, report) of a Standard MIDI File."""
     data = Path(source).read_bytes() if isinstance(source, (str, Path)) else source
@@ -203,8 +238,8 @@ def read(source, tune=None, chords=None, name=None):
     # ---- parts: one a track and channel
     parts, order = {}, []
     for k, evs in enumerate(tracks):
-        open_ = {}
-        for e in evs:
+        open_, unended = {}, _unended(evs)
+        for i, e in enumerate(evs):
             if e[1] == 'on':
                 _, _, ch, p, v = e
                 key = (k, ch)
@@ -213,17 +248,17 @@ def read(source, tune=None, chords=None, name=None):
                     order.append(key)
                 n = {'on': q(e[0]), 'pitch': p, 'velocity': v, 'duration': None}
                 parts[key].append(n)
-                open_.setdefault((ch, p), []).append(n)
+                if i in unended:
+                    n['duration'] = 0.25
+                    report['notes without an end'] = report.get('notes without an end', 0) + 1
+                else:
+                    open_.setdefault((ch, p), []).append(n)
             elif e[1] == 'off':
                 _, _, ch, p = e
                 held = open_.get((ch, p))
                 if held:
                     n = held.pop(0)  # the earliest note of that key ends first
                     n['duration'] = q(e[0]) - n['on']
-        for held in open_.values():
-            for n in held:
-                n['duration'] = n['duration'] or 1.0 / 4
-                report['notes without an end'] = report.get('notes without an end', 0) + 1
     if not parts:
         raise ValueError('no notes')
 
@@ -281,7 +316,9 @@ def read(source, tune=None, chords=None, name=None):
     need = max(
         (s['start_bar'] + s['bars'] for s in (meta or {}).get('sections') or [] if isinstance(s, dict)), default=0
     )
-    meters = sorted(meters) or [(0, 4, 4)]
+    # (by their time alone: of two at the same moment the one written later holds, as when the file is played)
+    tempo.sort(key=lambda e: e[0])
+    meters = sorted(meters, key=lambda e: e[0]) or [(0, 4, 4)]
     if meters[0][0] > 0:
         meters.insert(0, (0, 4, 4))
     bar_meters, starts, at, i = [], [], 0.0, 0
@@ -315,7 +352,7 @@ def read(source, tune=None, chords=None, name=None):
     clock = {
         'bars': bars,
         'meter': list(bar_meters[0]),
-        'tempo': [[round(q(t), 9), round(60e6 / us, 2)] for t, us in sorted(tempo)] or [[0.0, 120.0]],
+        'tempo': [[round(q(t), 9), round(60e6 / us, 2)] for t, us in dict(tempo).items()] or [[0.0, 120.0]],
     }
     # before the first tempo event, the standard's 120 (the first event's tempo was copied back to the start)
     if clock['tempo'][0][0] > 0:

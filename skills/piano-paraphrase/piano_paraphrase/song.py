@@ -264,6 +264,22 @@ def without_ornaments(notes, sec, bar_at):
     return sorted((n for struck in kept for n in struck), key=lambda n: (n.on, n.pitch)), sum(ornaments, [])
 
 
+def together(numbers):
+    """[[first, last], ...]: numbers as runs of consecutive ones."""
+    runs = []
+    for k in sorted(numbers):
+        if runs and k == runs[-1][1] + 1:
+            runs[-1][1] = k
+        else:
+            runs.append([k, k])
+    return runs
+
+
+def in_words(runs):
+    """'1-4, 9' of [[1, 4], [9, 9]]."""
+    return ', '.join(f'{a}-{b}' if a != b else str(a) for a, b in runs)
+
+
 def texture(notes):
     """What a part plays: 'a line', one key at a time or in octaves, every stroke of it the line's, whatever rings on (a
     picked guitar, a harp, a player's legato); 'a line with grips', two keys here and there (a guitar whose thumb plays a
@@ -320,11 +336,35 @@ BESIDE = {
 }
 
 
-def follow(notes, plays='a tune and more'):
+RINGS = 0.4  # of the times it goes up: a line whose keys sound on into the next one as often or more
+
+
+def ringing(notes):
+    """Whether the keys of a part's line sound on past their own time, as the pedal holds them in a recording turned into
+    notes: of the keys struck under no higher one that sounds on, each that lies less than an octave over the one before is
+    asked whether that one still sounds for half of its length. (An accompaniment's keys may ring on under a tune whose own
+    do not.) Of 100 old piano scores (CREDITS.md) none does so as written, and 89 to 100 with every key
+    held longer, by how long."""
+    held, last, up, on_into = [], None, 0, 0
+    for on, struck in strokes(notes):
+        held = [n for n in held if n.end > on + 1e-6]
+        top = struck[0]
+        if not under(top, [n.end for n in held if n.pitch > top.pitch]):
+            if last and 0 < top.pitch - last.pitch < 12:
+                up += 1
+                on_into += under(top, [last.end])
+            last = top
+        held += struck
+    return up > 0 and on_into >= RINGS * up
+
+
+def follow(notes, plays='a tune and more', rung=False):
     """One line out of what a part plays (`texture`): the top key of its strokes, but for those that are the
     accompaniment's alone. Of a line it is every stroke, and of two registers what the upper one plays. In a line with
     grips only a stroke that dips a fifth or more under both the one before and the one after can be the accompaniment's,
-    and what rings on over a stroke says nothing of it."""
+    and what rings on over a stroke says nothing of it. `rung`: the part's keys sound on past their time (`ringing`), and
+    one is over, for the line, once another within a fifth of it is struck. (With the keys of the old scores held half a
+    beat to two beats longer, .44 to .64 of the tune were taken without that, and .91 or .92 with it.)"""
     every = strokes(notes)
     if plays == 'two registers' and to_and_fro(notes) is None:  # of fewer notes than were read so: what these play
         plays = texture(notes)
@@ -332,12 +372,15 @@ def follow(notes, plays='a tune and more'):
         return [struck[0] for _, struck in every]
     if plays == 'two registers':
         upper = [n for n in notes if n.pitch > to_and_fro(notes)[0][1]]
-        return follow(upper, texture(upper))
+        return follow(upper, texture(upper), rung)
     rings = plays == 'a line with grips'
+    rung = rung and not rings
     ons, tops, loud = ([x[i] for x in ((on, g[0].pitch, g[0].vel) for on, g in every)] for i in range(3))
     held, below, covered = [], [], []
     for on, struck in every:
-        held = [(e, p) for e, p in held if e > on + 1e-6]
+        held = [
+            (e, p) for e, p in held if e > on + 1e-6 and not (rung and any(abs(n.pitch - p) <= DIP for n in struck))
+        ]
         covered.append(under(struck[0], [e for e, p in held if p > struck[0].pitch]))
         low = [n.pitch for n in struck[1:]] + ([struck[0].pitch] if covered[-1] else [])
         below.append(max(low) if low else None)
@@ -654,6 +697,8 @@ class Song:
     def described(self, arr=None):
         """What was read, in words for the report: which part carries the tune and where the chords come from; a meter
         outside those the techniques are verified in, and, given the arrangement, the song's bars it leaves out."""
+        from .parts import off_beat
+
         parts = sorted({p for v in self.leads.values() for _, _, p in v})
         role = {t['id']: t.get('role') for t in self.project.get('tracks', [])}
         spans = self._took(arr)
@@ -689,7 +734,8 @@ class Song:
             struck = {round(n.on, 3) for a, b in led for n in self.notes[p] if a - EPS <= n.on < b - EPS}
             taken = struck & {round(n.on, 3) for n in self.tune if n.part == p}
             if len(taken) < len(struck):
-                some.append(f'{len(taken)} of the {len(struck)} strokes of {p}')
+                less_sure = ', whose keys ring on over the next ones, which makes this less sure'
+                some.append(f'{len(taken)} of the {len(struck)} strokes of {p}' + less_sure * ringing(self.notes[p]))
             line = [n for a, b in led for n in self.notes[p] if a - EPS <= n.on < b - EPS]
             apart = to_and_fro(line) if len(taken) == len(struck) >= 16 else None
             below = held_under(line) if len(taken) == len(struck) >= 8 and not apart else []
@@ -711,8 +757,20 @@ class Song:
                     f'(bars {", ".join(f"{x}-{y}" if x != y else str(x) for x, y in bars)})'
                 )
         ornaments = {p: len(ns) for p, ns in self.ornaments.items() if ns}
+        timing = None
+        if getattr(self, 'played_in', False):
+            timing = (
+                "played in, so every note, the tune's too, is read at the place it was meant for (the sixteenth or eighth "
+                'triplet near it)'
+            )
+        elif off_beat(self):
+            timing = (
+                "the notes lie off the file's beats as if by chance: if a recording was turned into MIDI at a set tempo, the "
+                "bars, the rhythms on the page and the chords by the bar are not the music's; put its own beats into the file "
+                'first, and read it again'
+            )
         out = {
-            'the tune': tune + self._asked(arr),
+            'the tune': tune + self._without_a_tune(arr) + self._asked(arr),
             **(
                 {
                     'ornaments left out': f'{sum(ornaments.values())} notes '
@@ -731,14 +789,7 @@ class Song:
                 if twofold
                 else {}
             ),
-            **(
-                {
-                    'the timing': "played in, so every note, the tune's too, is read at the place it was meant for (the sixteenth or eighth "
-                    'triplet near it)'
-                }
-                if getattr(self, 'played_in', False)
-                else {}
-            ),
+            **({'the timing': timing} if timing else {}),
             **({'the swing': swing.told(self.project['clock']['swing'], self.bars)} if self.swing else {}),
             'the chords': f'{len(self.chords)} chords, {how}',
         }
@@ -763,14 +814,9 @@ class Song:
                     'eighths or sixteenths): `render` is refused; the score and the MIDI file are whole'
                 )
             played = {b.get('src') for b in arr.get('bars', [])}
-            gone, spans = [b.n for b in self.bars if b.n not in played], []
-            for n in gone:
-                if spans and n == spans[-1][1] + 1:
-                    spans[-1][1] = n
-                else:
-                    spans.append([n, n])
-            if spans:
-                out['not played'] = "the song's bars " + ', '.join(f'{a}-{z}' if a != z else str(a) for a, z in spans)
+            gone = [b.n for b in self.bars if b.n not in played]
+            if gone:
+                out['not played'] = f"the song's bars {in_words(together(gone))}"
         return out
 
     def _asked(self, arr):
@@ -783,40 +829,64 @@ class Song:
             t = r.get('tune') if isinstance(r.get('tune'), dict) else {}
             if (t.get('part') not in (None, self._tune) or t.get('set') == 'none') and isinstance(r.get('src'), int):
                 other.update(range(r['src'], r['src'] + r['last'] - r['first'] + 1))
-        spans = []
-        for k in sorted(mine & other):
-            if spans and k == spans[-1][1] + 1:
-                spans[-1][1] = k
-            else:
-                spans.append([k, k])
-        if not spans:
+        if not mine & other:
             return ', as asked (--tune)'
-        bars = ', '.join(f'{x}-{y}' if x != y else str(x) for x, y in spans)
+        bars = in_words(together(mine & other))
         return f'; --tune={self._tune} was asked, but in bars {bars} the rows of the plan name another part or no tune'
 
-    def _took(self, arr):
-        """{part: [[first, last], ...]}: the song's bars the arranged tune's notes of each part sound in, joined across
-        bars where no tune note sounds, a part taken where nobody leads (`rules.other_line`) as well as the leads; None
-        without an arrangement."""
-        if arr is None or not arr.get('tune'):
-            return None
+    def _sounding(self, arr):
+        """{part: the song's bars, by number, in which the arranged tune's notes of it sound}, a part taken where nobody
+        leads (`rules.other_line`) as well as the leads; nothing without an arrangement."""
+        if arr is None:
+            return {}
         by_id = {f'{n.part}/{n.id}': n for v in self.notes.values() for n in v}
         bars = collections.defaultdict(set)
-        for t in arr['tune']:
+        for t in arr.get('tune') or []:
             n = by_id.get(t.get('id'))
             if n is not None:  # as long as the arrangement holds it, where a row's end cuts it
                 end = n.on + min(n.dur, t.get('dur', n.dur))
                 bars[n.part].update(range(self.bar_at(n.on).n, self.bar_at(max(n.on, end - 10 * EPS)).n + 1))
-        sounding = set().union(*bars.values())
+        return bars
+
+    def _took(self, arr):
+        """{part: [[first, last], ...]}: the bars of `_sounding`, joined across bars where no tune note sounds, but not
+        across those the report names (`_unled`); None without an arrangement."""
+        bars = self._sounding(arr)
+        apart = set().union(*bars.values(), self._unled(arr))
         out = {}
         for p, v in bars.items():
             out[p] = []
             for k in sorted(v):
-                if out[p] and not sounding.intersection(range(out[p][-1][1] + 1, k)):
+                if out[p] and not apart.intersection(range(out[p][-1][1] + 1, k)):
                     out[p][-1][1] = k
                 else:
                     out[p].append([k, k])
         return out or None
+
+    def _unled(self, arr):
+        """{bar of the song, by number: the parts that play in it}, two bars or more together, in which none of the
+        arranged tune sounds though a part plays. The tune may rest there; but a phrase its reader missed lies there too,
+        and the checks, which know the tune only as it was read, cannot tell."""
+        bars = self._sounding(arr)
+        if not bars:
+            return {}
+        plays = collections.defaultdict(set)
+        for t in self.project['tracks']:
+            if not t.get('drums'):
+                for n in self.notes[t['id']]:
+                    plays[self.bar_at(n.on).n].add(t['id'])
+        rests = {b.get('src') for b in arr.get('bars', [])} - set().union(*bars.values())
+        runs = [[k for k in range(a, b + 1) if k in plays] for a, b in together(k for k in rests if k is not None)]
+        return {k: plays[k] for run in runs if len(run) > 1 for k in run}
+
+    def _without_a_tune(self, arr):
+        """What the tune's line adds for the bars of `_unled`: '; none in bars 7-10, where Piano, Strings play'."""
+        bars = self._unled(arr)
+        if not bars:
+            return ''
+        who = sorted(set().union(*bars.values()))
+        some = ', '.join(who[:4]) + (f' and {len(who) - 4} more' if len(who) > 4 else '')
+        return f'; none in bars {in_words(together(bars))}, where {some} {"plays" if len(who) == 1 else "play"}'
 
     def _leads(self, s):
         """[(from, to, part)] of a section as the project's plan has it. Where the plan names nobody (a section it leaves
@@ -912,7 +982,7 @@ class Song:
                 elif any(tag(n) for n in here) and any(not tag(n) for n in all_):
                     got = [n for n in here if tag(n)]
                 if got is here or len({round(n.on, 4) for n in got}) < len(got):
-                    got = follow(got, plays if got is here else texture(got))
+                    got = follow(got, plays if got is here else texture(got), ringing(all_))
         got.sort(key=lambda n: (n.on, -n.pitch))
         out = []
         for n in got:

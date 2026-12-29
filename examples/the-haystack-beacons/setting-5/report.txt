@@ -5,7 +5,7 @@ design, the strength: rise (the song's own: its strength grows to the end)
 design, the arrival: stop into bar 38 (the song's own: its tune rests before the strongest arrival); not laid: the song keeps a silence there, and too little time is left before it
 design, bars that are not the song's: an ending in 58-61
 design, the song's band: played a line of its own where the tune rests; what doubles its tune; left out: its bass line; chords, held or in a rhythm, and figurations; the drums (a row's parts.set asks for one)
-read: the tune: solo_cello in bars 2-3, 6-8; horn_mute in bars 4-5; vc_sp in bars 9-12; call_a in bars 13-16, 21-27, 31, 33; low_a in bars 19-20, 29-30; tpt1 in bars 28, 32, 34-36, 46-49, 54-57; horn_a in bars 38-45; vln1 in bars 50-53
+read: the tune: solo_cello in bars 2-3, 6-8; horn_mute in bars 4-5; vc_sp in bars 9-12; call_a in bars 13-16, 21-27, 31, 33; low_a in bars 19-20, 29-30; tpt1 in bars 28, 32, 34-36, 46-49, 54-57; horn_a in bars 38-45; vln1 in bars 50-53; none in bars 17-18, where bn, cb_sp, piano, sub and 3 more play
 read: the chords: 56 chords, the song's chord symbols
 ok     H1 tune kept: 196 of 196 notes of the tune as read
 ok     H1 tune right: 0 tune notes with another pitch, or doubled at another interval than the octave

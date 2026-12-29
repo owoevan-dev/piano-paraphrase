@@ -103,17 +103,23 @@ def performed(song):
         for group in (song.notes, {p: ns for p, ns in song.notes.items() if p not in drums}):
             ons = [n.on for ns in group.values() for n in ns]
             off = sum(1 for x in ons if min(abs(x * k - round(x * k)) / k for k in (16, 24)) > 0.003)
+            song._off_beat = False
             if 2 * off > len(ons):
                 lead = leads(song)
-                song._performed = (
-                    statistics.fmean(
-                        abs(n.on - lead[p] - straight(song, n.on - lead[p])) for p, ns in group.items() for n in ns
-                    )
-                    < 0.024
+                far = statistics.fmean(
+                    abs(n.on - lead[p] - straight(song, n.on - lead[p])) for p, ns in group.items() for n in ns
                 )
+                song._performed, song._off_beat = far < 0.024, far > 0.035
             if song._performed:
                 break
     return song._performed
+
+
+def off_beat(song):
+    """Whether the notes of the song's file lie about its beats as if by chance: on no fine part of them, and about as far
+    from the sixteenths and eighth triplets as onsets at random (`performed`). A recording turned into MIDI is often written
+    so, at a set tempo whatever its own."""
+    return not performed(song) and song.__dict__.get('_off_beat', False)
 
 
 def leads(song):

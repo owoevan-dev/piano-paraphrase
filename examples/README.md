@@ -1,6 +1,6 @@
 # Examples
 
-Nine versions of five songs, each as one command wrote it with the first seed: no row of its plan and no note was changed by hand.
+Nine versions of five songs. One command wrote each of them with the first seed, and nobody changed a row of its plan or a note by hand.
 
 | Version | Song | Recording |
 |---|---|---|

@@ -174,8 +174,9 @@ def variable(n):
 
 
 def midi_file(tracks, tempo=110, meter=(4, 4), words=(), division=480, programs=()):
-    """A standard MIDI file: tracks as [[(beat, length, pitch), ...]], a loudness after the pitch where it matters, and
-    words as [(beat, type, text)] in the first; `programs`, the General MIDI number of each track's instrument."""
+    """A standard MIDI file: tracks as [[(beat, length, pitch), ...]], a loudness after the pitch where it matters, no end
+    where the length is None, and words as [(beat, type, text)] in the first; `programs`, the General MIDI number of each
+    track's instrument."""
 
     def chunk(events):
         body, now = b'', 0
@@ -197,6 +198,7 @@ def midi_file(tracks, tempo=110, meter=(4, 4), words=(), division=480, programs=
         events = [(0, bytes([192 + channel, number])) for number in programs[channel : channel + 1]]
         for on, length, pitch, *loud in notes:
             events.append((round(on * division), bytes([144 + channel, pitch, *(loud or [90])])))
-            events.append((round((on + length) * division), bytes([128 + channel, pitch, 0])))
+            if length is not None:
+                events.append((round((on + length) * division), bytes([128 + channel, pitch, 0])))
         chunks.append(chunk(events))
     return b'MThd' + struct.pack('>IHHH', 6, 1, len(chunks), division) + b''.join(chunks)

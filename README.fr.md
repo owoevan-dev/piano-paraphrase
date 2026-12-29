@@ -28,7 +28,7 @@ piano-paraphrase arrange votre chanson pour piano seul. C'est un plugin de [musi
 
 Donnez-lui une mélodie avec ses accords et un niveau, de 1, le plus facile, à 5, le plus difficile. Toute la chanson est arrangée pour deux mains, avec une partition, un fichier MIDI et un rapport en mots simples. C'est rapide : chaque chanson de cette page a pris moins de dix secondes sur notre ordinateur.
 
-Chaque note vient de règles lisibles : aucun modèle audio, aucun réseau de neurones, et la même chanson avec les mêmes réglages et la même graine donne les mêmes notes. Derrière les notes, il y a un plan, une ligne par phrase. Un passage ne vous plaît pas ? Changez sa ligne et faites-le rejouer.
+Chaque note vient de règles que l'on peut lire, sans modèle audio ni réseau de neurones. La même chanson avec les mêmes réglages et la même graine donne les mêmes notes. Un plan est d'abord écrit, une ligne par phrase, et la version est jouée d'après ce plan. Si un passage ne vous plaît pas, changez sa ligne et faites-le rejouer.
 
 > **Expérimental jusqu'à la 1.0.** Les options, le format du plan et les notes que donne un niveau peuvent encore changer : gardez les fichiers d'une version qui vous plaît. Les vérifications s'appuient sur des limites mesurées de la main, mais ne remplacent pas un pianiste : essayez la partition au piano avant de l'enseigner, de la jouer en public ou de l'imprimer.
 
@@ -47,8 +47,8 @@ https://github.com/user-attachments/assets/2fdecf15-ffd2-4dad-af3d-6a1fd4c24226
 Derrière le niveau, il y a quatre réglages, et chacun peut aussi se régler seul, de 1 à 5 :
 
 - **Difficulté** : ce que les mains ont à faire, jusqu'où elles s'écartent et à quelle vitesse elles courent.
-- **Ornementation** : à quel point les deux mains sont remplies : jusqu'où grandit la figure de la main gauche, si la mélodie, là où elle est la plus forte, vient en notes seules, en octaves ou en accords et, au-delà de 4, combien la main droite joue entre ses notes.
-- **Liberté** : combien de mesures nouvelles s'ajoutent : dès 3, une fin ; pour une mélodie seule, dès 4 une introduction aussi, et à 5 un passage intermédiaire.
+- **Ornementation** : la densité du jeu des deux mains. Elle détermine à quel point l'accompagnement de la main gauche s'enrichit, si la mélodie, là où elle est la plus forte, vient en notes seules, en octaves ou en accords et, au-delà de 4, combien la main droite joue entre ses notes.
+- **Liberté** : combien de mesures nouvelles s'ajoutent. Dès 3, une fin est possible ; pour une mélodie seule, dès 4 une introduction aussi, et à 5 un passage intermédiaire.
 - **Nuances** : l'écart entre le doux et le fort.
 
 ## Une conception pour chaque chanson
@@ -75,11 +75,11 @@ Chaque image mène à une vidéo de la version entière, où la partition avance
 </tr>
 </table>
 
-Chaque version est ce qu'une seule commande a écrit : aucune ligne du plan et aucune note n'a été changée à la main. music-skill les joue sur le [Salamander Grand Piano](https://rytmenpinne.wordpress.com/sounds-and-such/salamander-grandpiano/) d'Alexander Holm. Les cinq chansons sont des exemples de [music-skill](https://github.com/owoevan-dev/music-skill). Les chansons, toutes les versions pour piano et les enregistrements sont [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Les partitions, fichiers MIDI, plans et rapports sont dans [examples](examples).
+Chaque version a été générée avec une seule commande, et personne n'a changé à la main une ligne du plan ni une note. music-skill les joue sur le [Salamander Grand Piano](https://rytmenpinne.wordpress.com/sounds-and-such/salamander-grandpiano/) d'Alexander Holm. Les cinq chansons sont des exemples de [music-skill](https://github.com/owoevan-dev/music-skill). Les chansons, toutes les versions pour piano et les enregistrements sont [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Les partitions, fichiers MIDI, plans et rapports sont dans [examples](examples).
 
 ## Ce qu'il sait faire
 
-- **Lit** des lead sheets, du MusicXML, du MIDI et des projets [music-skill](https://github.com/owoevan-dev/music-skill) : des notes, pas des enregistrements.
+- **Lit** des lead sheets, du MusicXML, du MIDI et des projets [music-skill](https://github.com/owoevan-dev/music-skill). Comme il lui faut des notes, il ne peut pas lire un enregistrement audio.
 - **Écrit** une partition avec nuances, pédale, liaisons, accords chiffrés et doigtés, pour MuseScore ou un autre logiciel de notation, et un fichier MIDI des deux mains.
 - **S'adapte à qui joue** : ce qui ne tient pas dans les mains du niveau choisi est retiré, la note la moins importante d'abord ; la mélodie et la basse d'un accord restent.
 - **Intègre le groupe** : la ligne de basse de la chanson, les parties qui chantent avec la mélodie et ce que joue un autre instrument pendant que la mélodie se repose passent aussi au piano, d'autant plus que le niveau est élevé. Les autres sont laissées de côté, et le rapport le dit.
@@ -103,7 +103,7 @@ Chaque version est ce qu'une seule commande a écrit : aucune ligne du plan et a
 
    > Rends le deuxième couplet plus doux et garde le dernier refrain tel quel.
 
-   > Fais un arrêt avant le sommet et donne à chaque type de section une autre main gauche.
+   > Fais un arrêt avant le sommet et utilise un accompagnement de main gauche différent pour chaque type de section.
 3. **Ouvrez la partition**, `arrangement.musicxml`, dans MuseScore ou un autre logiciel de notation, ou le fichier MIDI dans une station de travail audionumérique (DAW).
 
 ## Comment il fonctionne
@@ -199,7 +199,7 @@ Les quatre questions ont ces réponses :
 - `--shape=` (la force) : `rise`, de plus en plus jusqu'à la fin ; `full`, forte dès le début ; `two`, un premier sommet, un moment calme, puis le plus haut ; `thin`, de moins en moins à partir du milieu.
 - `--arrival=` (l'arrivée au passage le plus fort) : `stop`, la musique s'arrête un instant ; `push`, elle s'élance vers le haut ; `hush`, elle tombe d'abord presque à rien.
 
-Une réponse que la chanson ne peut pas donner est refusée, avec celles qu'elle peut donner. Pour entendre la chanson arrangée autrement, ajoutez `--seed=2`, `--seed=3`, etc. : chaque fois vient la série de réponses suivante de la chanson.
+Une réponse qui ne convient pas à votre chanson est refusée, et celles qui conviennent sont indiquées. Pour entendre la chanson arrangée autrement, ajoutez `--seed=2`, `--seed=3`, etc. : chaque fois vient la série de réponses suivante de la chanson.
 
 Une ligne ne peut demander que ce que la fiche de sa technique permet au niveau du plan (`floridness`, de 1 à 5, en tête de plan.json), dans la
 mesure de la ligne et à son tempo ; tout le reste est refusé avant qu'une note soit jouée, avec ce que la ligne permet à la place. Pour une technique
@@ -207,7 +207,7 @@ d'un niveau plus haut, montez ensemble `floridness` et `settings.floridness` ; l
 (une introduction, un passage intermédiaire, une fin) dépend de `settings.freedom`.
 
 Le plan automatique choisit aussi la forme : une mélodie qui vient seule (une partie) et dure moins de 75 secondes est jouée deux ou trois fois, sa force selon la réponse ci-dessus.
-Une chanson qui s'arrête à son plus fort reçoit une fin dès 3 ; une mélodie seule reçoit aussi une introduction dès 4 et, dès 5, un passage chaque fois avant d'être rejouée. Toutes ces mesures nouvelles sont faites
+Une chanson qui s'arrête à son plus fort reçoit une fin dès 3 ; une mélodie seule reçoit aussi une introduction dès 4 et, dès 5, un passage avant chaque reprise de la mélodie. Toutes ces mesures nouvelles sont faites
 de l'idée de la chanson. La ligne `form:` du rapport donne les mesures de la chanson dans l'ordre où elles sont jouées. Dans plan.json, vous pouvez retirer une ligne (ses mesures ne
 sont alors pas jouées à cet endroit ; le rapport nomme celles qu'aucune ligne ne joue plus) ou en ajouter une.
 
@@ -320,12 +320,12 @@ python <dossier de la skill>/scripts/piano.py auto  <chanson> out7 --preset=5 --
 
 Chacun des quatre va de 1.0 à 5.0 :
 
-- `--difficulty` : le travail des mains : la vitesse et l'écart du modèle de la main.
-- `--floridness` : à quel point les deux mains sont remplies : jusqu'où grandit la figure de la main gauche, si la mélodie vient en notes seules, en octaves ou en accords et, au-delà de 4, combien la main droite joue entre ses notes.
-- `--freedom` : combien de mesures nouvelles s'ajoutent : une fin dès 3 ; pour une mélodie seule, une introduction dès 4 et, dès 5, un passage chaque fois avant d'être rejouée.
+- `--difficulty` : à quelle vitesse le modèle de la main peut se déplacer et jusqu'où il peut s'écarter.
+- `--floridness` : la densité du jeu des deux mains. L'option détermine à quel point l'accompagnement de la main gauche s'enrichit, si la mélodie vient en notes seules, en octaves ou en accords et, au-delà de 4, combien la main droite joue entre ses notes.
+- `--freedom` : combien de mesures nouvelles s'ajoutent. Dès 3, une fin est possible ; pour une mélodie seule, une introduction aussi dès 4 et, dès 5, un passage avant chaque reprise de la mélodie.
 - `--arc` : l'étendue des nuances.
 
-`--preset=3` met les quatre à 3, de même qu'un simple `3`. Un curseur nommé seul l'emporte ; sans niveau ni `--preset`, un curseur non nommé est estimé d'après le morceau. Aussi `--hand=octave|ninth|tenth` (l'accord le plus large qu'une main frappe), `--form=own` (la forme propre du morceau une fois : rien d'ajouté, une mélodie courte non rejouée) et `--colour=on` (quand revient la section qui a le plus de lignes, au plus deux de ses cadences avec une substitution tritonique ou la sous-dominante mineure (iv), là où la mélodie convient ; désactivé par défaut). Le rapport donne chaque réglage et sa raison, une ligne par section et une par ligne de ce que fait chaque partie à cet endroit, et tout endroit qui reste de trop pour une seule main. Entre deux accords d'une même main, il reste le temps dont le bras a besoin à la difficulté choisie. Ce que des mains de cette difficulté ne peuvent pas jouer dans une ligne cède la place à quelque chose de plus simple, et le rapport le dit à cette ligne.
+`--preset=3` met les quatre à 3, de même qu'un simple `3`. Ceux que vous réglez vous-même ont la priorité ; sans niveau ni `--preset`, ceux que vous ne réglez pas sont estimés d'après le morceau. Aussi `--hand=octave|ninth|tenth` (l'accord le plus large qu'une main frappe), `--form=own` (la forme propre du morceau une fois : rien d'ajouté, une mélodie courte non rejouée) et `--colour=on` (quand revient la section qui a le plus de lignes, au plus deux de ses cadences avec une substitution tritonique ou la sous-dominante mineure (iv), là où la mélodie convient ; désactivé par défaut). Le rapport donne chaque réglage et sa raison, une ligne par section et une par ligne de ce que fait chaque partie à cet endroit, et tout endroit qui reste de trop pour une seule main. Entre deux accords d'une même main, il reste le temps dont le bras a besoin à la difficulté choisie. Ce que des mains de cette difficulté ne peuvent pas jouer dans une ligne cède la place à quelque chose de plus simple, et le rapport le dit à cette ligne.
 
 **La manière de 0.1** : `--design=off` ne pose aucune question et choisit les techniques de chaque ligne parmi toutes celles qui existent ; un morceau avec un groupe prend alors d'une demi-minute à plusieurs minutes, et parfois dix ou plus. Un plan fait par 0.1 peut toujours être joué avec `build`.
 
@@ -336,12 +336,13 @@ Chacun des quatre va de 1.0 à 5.0 :
 
 - Il garde la mélodie, note pour note ; il n'en compose pas de nouvelle. Les ornements propres à un instrument ne comptent pas comme notes de la mélodie et sont omis : les petites notes d'une partition et, dans un fichier MIDI ou un projet music-skill, les notes de moins de 60 ms qu'une partie à vent, à archet ou chantée (un whistle, un fiddle) joue juste avant une autre ; les notes rapides propres à un piano restent. Des autres notes aussi courtes, une sur cent au plus est omise. Le rapport compte les deux.
 - Il ne peut pas dire si une version est belle. Les vérifications trouvent ce qu'un pianiste ne pourrait pas jouer ou ce qu'un auditeur entendrait
-  comme une erreur ; l'écoute décide du reste.
+  comme une erreur ; pour le reste, c'est à vous de juger à l'oreille.
 - Un fichier a besoin d'une mélodie et de quelque chose d'où tirer les accords (des chiffrages, une piste d'accords, ou des notes où les reconnaître) ;
   sinon il est refusé, et la raison est donnée.
 - Quand il cherche la mélodie dans les notes, il peut prendre par endroits une mauvaise partie, surtout dans un grand arrangement, parfois sans que le rapport le dise : regardez la partie que le
   rapport donne pour la mélodie et, là où elle est fausse, nommez la bonne avec `--tune`. Ces cas sont connus, et une version suivante les corrigera :
   - mélodie et accompagnement sur une seule piste, l'accompagnement presque aussi fort ou aussi long que la mélodie : une partie de l'accompagnement peut entrer dans la mélodie ;
+  - une phrase de la mélodie que la main gauche d'un piano joue sous les accords de la main droite : les notes les plus hautes de ces accords sont prises pour la mélodie ;
   - une mélodie qui passe d'un instrument à l'autre plus d'une fois dans une mesure peut y perdre une note ;
   - quelques temps chantés par une autre personne tout au début ou à la fin, ou une voix qui chante seule avant qu'une autre ne prenne les paroles, peuvent manquer ;
   - un changement de tempo qui dure environ un temps, ou un bref changement et son retour, peut ne pas être noté sur la partition, et une phrase qui ralentit ou accélère
@@ -349,7 +350,8 @@ Chacun des quatre va de 1.0 à 5.0 :
 - Un souhait ou une ligne verrouillée que les mains ne peuvent pas jouer est refusé ou signalé avec la raison ; rien de ce qui est demandé ne
   disparaît en silence.
 - Dans une partition MusicXML, les reprises et leurs fins (première fois, deuxième fois) sont jouées ; les sauts d'un D.C., d'un D.S. ou d'une coda ne sont pas suivis : la
-  partition est lue jusqu'au bout telle qu'elle est écrite, et le rapport le dit.
+  partition est lue jusqu'au bout telle qu'elle est écrite, et le rapport le dit. Une reprise à l'intérieur d'une autre est refusée, car chaque logiciel la joue à sa
+  façon : écrivez les reprises en toutes notes dans la partition, ou prenez un fichier MIDI exporté.
 - Dans une partition MusicXML, si le plan a été fait avec un `--tune` qui nommait une seule voix d'une partie (comme `P1:2`), ou si `--tune` en nomme une maintenant, et que l'ancien plan est gardé avec le nouveau `--tune` (`build` ou `auto --plan`) : une ligne verrouillée ou une ligne dont le `tune` nomme une partie peut jouer les notes que cette partie a selon la nouvelle lecture au lieu de celles qu'elle avait, et un plan enregistré après un tel changement peut être refusé quand `--tune` change de nouveau. Ce sera corrigé dans une version ultérieure ; d'ici là, refaites cette version avec `auto` et le nouveau `--tune`, sans l'ancien plan.
 - La partition a deux voix au plus par main, et les notes d'un accord partagent une même valeur : là où le fichier MIDI tient une touche plus
   longtemps (un accord brisé tenu, une basse tenue sous la figure de la même main, une note que la pédale reprend), la partition écrit la note plus courte ; là

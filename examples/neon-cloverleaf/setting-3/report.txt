@@ -5,7 +5,7 @@ design, the strength: two (the song's own: between its first and its last strong
 design, the arrival: push into bar 49 (the song's own: its tune climbs into the strongest arrival)
 design, the song's bars with no tune: an opening in 1-4
 design, the song's band: played what doubles its tune; left out: its bass line; chords, held or in a rhythm, and figurations; lines of their own; the drums (a row's parts.set asks for one)
-read: the tune: lead in bars 5-12, 21-32, 49-68; keys in bars 13-20; intercom in bars 33-48
+read: the tune: lead in bars 5-12, 21-32, 49-68; keys in bars 13-20; intercom in bars 33-48; none in bars 1-4, where arp, pad, rev play
 read: the chords: 65 chords, the song's chord symbols
 ok     H1 tune kept: 220 of 220 notes of the tune as read
 ok     H1 tune right: 0 tune notes with another pitch, or doubled at another interval than the octave
