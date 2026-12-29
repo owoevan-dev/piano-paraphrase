@@ -32,13 +32,9 @@ Cada nota vem de regras que podem ser lidas, sem modelo de áudio nem rede neura
 
 > **Experimental até a 1.0.** As opções, o formato do plano e as notas que um nível dá ainda podem mudar, então guarde os arquivos de uma versão de que você gostar. As verificações seguem limites medidos da mão, mas não substituem um pianista: experimente a partitura ao piano antes de ensiná-la, apresentá-la ou imprimi-la.
 
-https://github.com/user-attachments/assets/292e7509-c865-43c6-911a-1569b7e3efc1
-
-<p align="center">Noon Comes Down the Canyon inteira, indie rock e folk-pop para banda, no nível 5<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-5.mp3">MP3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">partitura</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/noon-comes-down-the-canyon.mp3">o original</a></sub></p>
-
 ## Um nível ou quatro ajustes
 
-Um nível de 1 a 5 é o caminho rápido. Os mesmos quatro compassos dessa música nos níveis 1, 3 e 5:
+Um nível de 1 a 5 é o caminho rápido. Os mesmos quatro compassos nos níveis 1, 3 e 5:
 
 https://github.com/user-attachments/assets/2fdecf15-ffd2-4dad-af3d-6a1fd4c24226
 
@@ -61,6 +57,10 @@ Antes do arranjo, ele responde a quatro perguntas sobre a sua música e segue as
 - **A chegada ao ponto mais forte**: uma parada, uma subida corrida até ele ou, de repente, quase nenhum som.
 
 ## Ouvir
+
+https://github.com/user-attachments/assets/292e7509-c865-43c6-911a-1569b7e3efc1
+
+<p align="center">Noon Comes Down the Canyon inteira, indie rock e folk-pop para banda, no nível 5<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-5.mp3">MP3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">partitura</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/noon-comes-down-the-canyon.mp3">o original</a></sub></p>
 
 Cada imagem leva a um vídeo da versão inteira, com a partitura acompanhando a música.
 

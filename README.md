@@ -32,13 +32,9 @@ Every note comes from rules you can read, not from an audio model or a neural ne
 
 > **Experimental until 1.0.** The options, the plan's format and the notes a setting gives may still change, so keep the files of a version you like. The checks hold a score to measured limits of the hand, but they do not replace a pianist: try it at the piano before you teach, perform or print it.
 
-https://github.com/user-attachments/assets/292e7509-c865-43c6-911a-1569b7e3efc1
-
-<p align="center">The whole of Noon Comes Down the Canyon, indie rock and folk-pop for a band, at setting 5<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-5.mp3">MP3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">score</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/noon-comes-down-the-canyon.mp3">the original</a></sub></p>
-
 ## One setting, or four
 
-A setting from 1 to 5 is the quick way. Here are four bars of the same song at 1, 3 and 5:
+A setting from 1 to 5 is the quick way. Here are the same four bars at 1, 3 and 5:
 
 https://github.com/user-attachments/assets/2fdecf15-ffd2-4dad-af3d-6a1fd4c24226
 
@@ -61,6 +57,10 @@ Before it arranges, it answers four questions about your song and keeps to the a
 - **The way into the strongest place**: a stop, a run up into it, or a sudden hush.
 
 ## Listen
+
+https://github.com/user-attachments/assets/292e7509-c865-43c6-911a-1569b7e3efc1
+
+<p align="center">The whole of Noon Comes Down the Canyon, indie rock and folk-pop for a band, at setting 5<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-5.mp3">MP3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">score</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/noon-comes-down-the-canyon.mp3">the original</a></sub></p>
 
 Each picture leads to a video of the whole version, its score moving with the music.
 

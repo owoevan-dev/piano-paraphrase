@@ -32,10 +32,6 @@ piano-paraphrase 会把你的歌改编成钢琴独奏。它是 [music-skill](htt
 
 > **1.0 之前属实验性质。** 选项、计划文件的格式，以及每个等级写出的音符，以后都可能改变，喜欢的版本请把文件留好。检查依据的是测量出来的手部极限，不能代替钢琴家：教学、演出或印出来之前，请先在钢琴上弹过。
 
-https://github.com/user-attachments/assets/292e7509-c865-43c6-911a-1569b7e3efc1
-
-<p align="center">〈Noon Comes Down the Canyon〉整首，等级 5，原曲是乐队编制的独立摇滚与民谣流行<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-5.mp3">MP3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">乐谱</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/noon-comes-down-the-canyon.mp3">原曲</a></sub></p>
-
 ## 一个等级，或四项分开调
 
 选 1 到 5 的等级最快。同一首歌的同样四小节，依次是等级 1、3、5：
@@ -61,6 +57,10 @@ https://github.com/user-attachments/assets/2fdecf15-ffd2-4dad-af3d-6a1fd4c24226
 - **怎么进入高潮**：停一下、一路推上去，或突然变小声。
 
 ## 试听
+
+https://github.com/user-attachments/assets/292e7509-c865-43c6-911a-1569b7e3efc1
+
+<p align="center">〈Noon Comes Down the Canyon〉整首，等级 5，原曲是乐队编制的独立摇滚与民谣流行<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-5.mp3">MP3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">乐谱</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/noon-comes-down-the-canyon.mp3">原曲</a></sub></p>
 
 点图片可以看完整的视频，乐谱会跟着音乐走。
 

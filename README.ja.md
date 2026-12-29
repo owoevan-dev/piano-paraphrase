@@ -32,10 +32,6 @@ piano-paraphrase はあなたの歌をピアノ独奏に編曲します。[music
 
 > **1.0 までは実験的な段階です。** オプション、プランの形式、各段階で書かれる音は、今後変わることがあります。気に入った版のファイルは残しておいてください。検査の基準は測定にもとづく手の限界で、ピアニストの代わりにはなりません。レッスンや演奏、印刷に使う前に、ピアノで弾いて確かめてください。
 
-https://github.com/user-attachments/assets/292e7509-c865-43c6-911a-1569b7e3efc1
-
-<p align="center">「Noon Comes Down the Canyon」の全曲、段階 5。原曲はバンドのインディーロックとフォークポップ<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-5.mp3">MP3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">楽譜</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/noon-comes-down-the-canyon.mp3">原曲</a></sub></p>
-
 ## 一つの段階、または四つの設定
 
 1 から 5 の段階を選ぶのがいちばん手軽です。同じ曲の同じ 4 小節を、段階 1、3、5 の順に：
@@ -61,6 +57,10 @@ https://github.com/user-attachments/assets/2fdecf15-ffd2-4dad-af3d-6a1fd4c24226
 - **いちばん強いところへの入り方**：一度止まる、駆け上がる、または急に静かになる。
 
 ## 試聴
+
+https://github.com/user-attachments/assets/292e7509-c865-43c6-911a-1569b7e3efc1
+
+<p align="center">「Noon Comes Down the Canyon」の全曲、段階 5。原曲はバンドのインディーロックとフォークポップ<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-5.mp3">MP3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">楽譜</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/noon-comes-down-the-canyon.mp3">原曲</a></sub></p>
 
 画像を開くと、動画が見られます。楽譜が音楽に合わせて進みます。
 

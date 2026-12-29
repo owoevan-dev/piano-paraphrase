@@ -32,13 +32,9 @@ Chaque note vient de règles que l'on peut lire, sans modèle audio ni réseau d
 
 > **Expérimental jusqu'à la 1.0.** Les options, le format du plan et les notes que donne un niveau peuvent encore changer : gardez les fichiers d'une version qui vous plaît. Les vérifications s'appuient sur des limites mesurées de la main, mais ne remplacent pas un pianiste : essayez la partition au piano avant de l'enseigner, de la jouer en public ou de l'imprimer.
 
-https://github.com/user-attachments/assets/292e7509-c865-43c6-911a-1569b7e3efc1
-
-<p align="center">Noon Comes Down the Canyon en entier, rock indé et folk-pop pour un groupe, au niveau 5<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-5.mp3">MP3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">partition</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/noon-comes-down-the-canyon.mp3">l'original</a></sub></p>
-
 ## Un niveau, ou quatre réglages
 
-Un niveau de 1 à 5 est la voie rapide. Quatre mesures de la même chanson aux niveaux 1, 3 et 5 :
+Un niveau de 1 à 5 est la voie rapide. Les mêmes quatre mesures aux niveaux 1, 3 et 5 :
 
 https://github.com/user-attachments/assets/2fdecf15-ffd2-4dad-af3d-6a1fd4c24226
 
@@ -61,6 +57,10 @@ Avant d'arranger, il répond à quatre questions sur votre chanson et s'en tient
 - **L'arrivée au passage le plus fort** : un arrêt, un élan vers le haut ou, soudain, presque plus de son.
 
 ## Écouter
+
+https://github.com/user-attachments/assets/292e7509-c865-43c6-911a-1569b7e3efc1
+
+<p align="center">Noon Comes Down the Canyon en entier, rock indé et folk-pop pour un groupe, au niveau 5<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-5.mp3">MP3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">partition</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/noon-comes-down-the-canyon.mp3">l'original</a></sub></p>
 
 Chaque image mène à une vidéo de la version entière, où la partition avance avec la musique.
 

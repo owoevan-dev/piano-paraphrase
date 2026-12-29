@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [0.2.0] - 2026-12-29
+## [0.2.0] - 2026-12-30
 
 Every version is now designed from its song. With the same song, setting and seed, 0.2.0 gives different notes from 0.1.0; `--design=off` plans as 0.1.0 did, with the repairs below.
 

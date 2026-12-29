@@ -32,10 +32,6 @@ piano-paraphrase 會把你的歌改編成鋼琴獨奏。它是 [music-skill](htt
 
 > **1.0 之前屬實驗性質。** 選項、計畫檔的格式，以及每個等級寫出的音符，之後都可能改變，喜歡的版本請把檔案留著。檢查依據的是量測出來的手部極限，不能代替鋼琴家：教學、演出或印出來之前，請先在鋼琴上彈過。
 
-https://github.com/user-attachments/assets/292e7509-c865-43c6-911a-1569b7e3efc1
-
-<p align="center">〈Noon Comes Down the Canyon〉整首，等級 5，原曲是樂團編制的獨立搖滾與民謠流行<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-5.mp3">MP3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">樂譜</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/noon-comes-down-the-canyon.mp3">原曲</a></sub></p>
-
 ## 一個等級，或四項分開調
 
 選 1 到 5 的等級最快。同一首歌的同樣四小節，依序是等級 1、3、5：
@@ -61,6 +57,10 @@ https://github.com/user-attachments/assets/2fdecf15-ffd2-4dad-af3d-6a1fd4c24226
 - **怎麼進入高潮**：停一下、一路推上去，或突然變小聲。
 
 ## 試聽
+
+https://github.com/user-attachments/assets/292e7509-c865-43c6-911a-1569b7e3efc1
+
+<p align="center">〈Noon Comes Down the Canyon〉整首，等級 5，原曲是樂團編制的獨立搖滾與民謠流行<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-5.mp3">MP3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">樂譜</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/noon-comes-down-the-canyon.mp3">原曲</a></sub></p>
 
 點圖片可以看完整的影片，樂譜會跟著音樂走。
 

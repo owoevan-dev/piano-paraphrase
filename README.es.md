@@ -32,13 +32,9 @@ Cada nota sale de reglas que se pueden leer, sin ningún modelo de audio ni red 
 
 > **Experimental hasta la 1.0.** Las opciones, el formato del plan y las notas que da un nivel aún pueden cambiar, así que guarda los archivos de una versión que te guste. Las comprobaciones se basan en límites medidos de la mano, pero no sustituyen a un pianista: prueba la partitura al piano antes de enseñarla, tocarla en público o imprimirla.
 
-https://github.com/user-attachments/assets/292e7509-c865-43c6-911a-1569b7e3efc1
-
-<p align="center">Noon Comes Down the Canyon entera, indie rock y folk-pop para banda, en el nivel 5<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-5.mp3">MP3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">partitura</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/noon-comes-down-the-canyon.mp3">el original</a></sub></p>
-
 ## Un nivel o cuatro ajustes
 
-Un nivel del 1 al 5 es el camino rápido. Los mismos cuatro compases de esa canción en los niveles 1, 3 y 5:
+Un nivel del 1 al 5 es el camino rápido. Los mismos cuatro compases en los niveles 1, 3 y 5:
 
 https://github.com/user-attachments/assets/2fdecf15-ffd2-4dad-af3d-6a1fd4c24226
 
@@ -61,6 +57,10 @@ Antes de arreglar, responde a cuatro preguntas sobre tu canción y se atiene a l
 - **La entrada en el lugar más fuerte**: una parada, un pasaje que sube corriendo hasta él o, de pronto, casi nada de sonido.
 
 ## Escuchar
+
+https://github.com/user-attachments/assets/292e7509-c865-43c6-911a-1569b7e3efc1
+
+<p align="center">Noon Comes Down the Canyon entera, indie rock y folk-pop para banda, en el nivel 5<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-5.mp3">MP3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">partitura</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/noon-comes-down-the-canyon.mp3">el original</a></sub></p>
 
 Cada imagen lleva a un vídeo de la versión completa, con la partitura avanzando al compás de la música.
 

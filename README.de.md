@@ -32,13 +32,9 @@ Jede Note entsteht aus Regeln, die Sie nachlesen können; ein Audiomodell oder e
 
 > **Bis 1.0 experimentell.** Die Optionen, das Format des Plans und die Noten, die eine Stufe ergibt, können sich noch ändern; heben Sie die Dateien einer Fassung auf, die Ihnen gefällt. Die Prüfungen richten sich nach gemessenen Grenzen der Hand, ersetzen aber keinen Pianisten: Spielen Sie eine Partitur am Klavier durch, bevor Sie sie im Unterricht verwenden, aufführen oder drucken.
 
-https://github.com/user-attachments/assets/292e7509-c865-43c6-911a-1569b7e3efc1
-
-<p align="center">Das ganze Lied Noon Comes Down the Canyon, Indie-Rock und Folk-Pop für eine Band, auf Stufe 5<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-5.mp3">MP3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">Noten</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/noon-comes-down-the-canyon.mp3">das Original</a></sub></p>
-
 ## Eine Stufe oder vier Einstellungen
 
-Eine Stufe von 1 bis 5 ist der schnelle Weg. Dieselben vier Takte dieses Liedes auf den Stufen 1, 3 und 5:
+Eine Stufe von 1 bis 5 ist der schnelle Weg. Dieselben vier Takte auf den Stufen 1, 3 und 5:
 
 https://github.com/user-attachments/assets/2fdecf15-ffd2-4dad-af3d-6a1fd4c24226
 
@@ -61,6 +57,10 @@ Bevor es arrangiert, beantwortet es vier Fragen zu Ihrem Lied und bleibt von Anf
 - **Der Weg zur stärksten Stelle**: ein Innehalten, ein Lauf hinauf oder plötzlich ganz leise.
 
 ## Anhören
+
+https://github.com/user-attachments/assets/292e7509-c865-43c6-911a-1569b7e3efc1
+
+<p align="center">Das ganze Lied Noon Comes Down the Canyon, Indie-Rock und Folk-Pop für eine Band, auf Stufe 5<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-5.mp3">MP3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">Noten</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/noon-comes-down-the-canyon.mp3">das Original</a></sub></p>
 
 Jedes Bild führt zu einem Video der ganzen Fassung, in dem die Noten mit der Musik mitlaufen.
 

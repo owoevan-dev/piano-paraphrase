@@ -32,10 +32,6 @@ piano-paraphrase는 당신의 노래를 피아노 독주로 편곡합니다. [mu
 
 > **1.0 전까지는 실험 단계입니다.** 옵션, 계획의 형식, 각 단계에서 쓰는 음은 앞으로 바뀔 수 있으니, 마음에 드는 버전의 파일은 보관해 두세요. 검사는 측정된 손의 한계를 기준으로 할 뿐 피아니스트를 대신하지 못합니다. 레슨이나 연주, 인쇄에 쓰기 전에 피아노로 직접 쳐 보세요.
 
-https://github.com/user-attachments/assets/292e7509-c865-43c6-911a-1569b7e3efc1
-
-<p align="center">〈Noon Comes Down the Canyon〉 전곡, 5단계. 원곡은 밴드 편성의 인디 록과 포크 팝<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-5.mp3">MP3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">악보</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/noon-comes-down-the-canyon.mp3">원곡</a></sub></p>
-
 ## 단계 하나, 또는 설정 네 가지
 
 1에서 5까지의 단계를 고르는 것이 가장 간편합니다. 같은 곡의 같은 네 마디를 1단계, 3단계, 5단계 순서로:
@@ -61,6 +57,10 @@ https://github.com/user-attachments/assets/2fdecf15-ffd2-4dad-af3d-6a1fd4c24226
 - **가장 센 곳으로 들어가는 방법**: 잠시 멈추거나, 위로 달려 올라가거나, 갑자기 조용해집니다.
 
 ## 들어 보기
+
+https://github.com/user-attachments/assets/292e7509-c865-43c6-911a-1569b7e3efc1
+
+<p align="center">〈Noon Comes Down the Canyon〉 전곡, 5단계. 원곡은 밴드 편성의 인디 록과 포크 팝<br><sub><a href="https://github.com/owoevan-dev/piano-paraphrase/releases/download/v0.2.0/noon-comes-down-the-canyon-5.mp3">MP3</a> · <a href="examples/noon-comes-down-the-canyon/setting-5/arrangement.pdf">악보</a> · <a href="https://github.com/owoevan-dev/music-skill/releases/download/examples-6/noon-comes-down-the-canyon.mp3">원곡</a></sub></p>
 
 그림을 누르면 영상을 볼 수 있습니다. 악보가 음악에 맞춰 움직입니다.
 
