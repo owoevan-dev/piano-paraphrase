@@ -343,6 +343,7 @@ def clear_clashes(en, changes):
     pedal the performance will make of `changes` (those it keeps; `sounding_end`). Bars in `en.stand_down` are left
     alone (make.arranged). Returns the undo log."""
     from .check import bass_holds, chord_members, needed, LOW_LIMIT
+    from .growing import room
 
     f = en.f
     level = en.level
@@ -365,6 +366,8 @@ def clear_clashes(en, changes):
         for t in tune[bisect.bisect_right(starts, e['on'] + EPS) :]:
             if t['on'] >= end - EPS:
                 break
+            if e.get('open') and t['dur'] < 0.5 - EPS:  # a note that only passes over a chord opened from its bass
+                continue
             if (
                 abs(t['pitch'] - p) in CLASH
                 and min(end, sounds[id(t)]) - t['on'] >= 0.5 * (sounds[id(t)] - t['on']) - EPS
@@ -437,7 +440,7 @@ def clear_clashes(en, changes):
                     for lo, hi in zip(ps2, ps2[1:])
                 ):
                     continue
-            if _ringing_heap(ring, q):
+            if _ringing_heap(ring, q) or e.get('open') and any(abs(q - x) < room(min(q, x)) for x in ring):
                 continue
             old = e['pitch']
             e['pitch'] = q
@@ -498,7 +501,10 @@ def _of_its_own(en, c, pc):
             ):
                 continue
             before = en._near('L', t)
-            added = en.put('L', 'left', t, c.end - t, q, en.row.left.get('off', 0) - 19, 'mid')
+            end = min([c.end, *(a for a, _, s in en.f.keeps if s == 'all' and a > t + EPS)])  # not into a stop
+            if end - t < 0.3:
+                continue
+            added = en.put('L', 'left', t, end - t, q, en.row.left.get('off', 0) - 19, 'mid')
             if added is not None and not en._worse('L', t, before):
                 added['tech'] = 'complete'
                 return True
@@ -694,7 +700,10 @@ def clear_ninths(en):
                     if a not in en.ev or b not in en.ev:
                         continue
                     for v in sorted((a, b), key=lambda e: (_only_needed(en, e), e['prio'], e['pitch'] == b['pitch'])):
-                        if v['prio'] >= 90 or v['kind'] in ('bass1',):
+                        if v['prio'] >= 90 or v['kind'] in (
+                            'bass1',
+                            'written',
+                        ):  # (what a plan writes out keeps its key)
                             continue
                         rest = [x for x in ring if x is not v and x in en.ev]
                         group = [

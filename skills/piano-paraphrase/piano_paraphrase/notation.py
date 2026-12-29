@@ -1263,30 +1263,46 @@ def scale_of(fifths):
 
 
 def signatures(arr, bars):
-    """Each bar's signature, in fifths: the cheapest way through the phrases, an accidental one, a change CHANGE."""
+    """Each bar's signature, in fifths: the cheapest way through the phrases, an accidental one, a change CHANGE. Where
+    two cost the same, the one that leaves the song the fewest signatures (one chorus is not printed under two), then the
+    nearer to the one most of the song stands under. It is read from the tune and the chords, which every version of a
+    song has: from all that the hands strike, eight songs of 36 had one signature at a plain setting and another at a
+    florid one. Bars that are not the song's have no say."""
     rows = arr['rows']
     used = [set() for _ in rows]
     where = [None] * len(bars)
     for k, r in enumerate(rows):
         for i in range(r['first'] - 1, r['last']):
             where[i] = k
-    for e in arr['events']:
-        i = bar_index(bars, exact(e['on'] + TOL))
-        if where[i] is not None:
-            used[where[i]].add((i, e['hand'], e['pitch']))
-    best = {f: (0.05 * abs(f), [f]) for f in SIGNATURE}
-    for k, notes in enumerate(used):
-        cost = {f: sum(p % 12 not in scale_of(f) for _, _, p in notes) + 0.01 * abs(f) for f in SIGNATURE}
-        if k:
-            low = min(best, key=lambda f: best[f][0])
-            best = {
-                f: min((best[f][0], best[f][1]), (best[low][0] + CHANGE, best[low][1]), key=lambda x: x[0])
-                for f in SIGNATURE
-            }
-            best = {f: (c + cost[f], way + [f]) for f, (c, way) in best.items()}
-        else:
-            best = {f: (c + cost[f], way) for f, (c, way) in best.items()}
-    way = min(best.values(), key=lambda x: x[0])[1] if rows else [0]
+    at = lambda beat: bar_index(bars, exact(beat))
+    heard = [(at(e['on'] + TOL), 'tune', e['pitch'] % 12) for e in arr['events'] if e['kind'] == 'tune']
+    for c in arr['chords']:
+        spans = range(at(c['start'] + TOL), at(c['end'] - TOL) + 1)
+        heard += [(i, 'chord', pc) for i in spans for pc in {*c['pcs'], c['bass']}]
+    for i, what, pc in heard:
+        if where[i] is not None and not rows[where[i]].get('insert'):
+            used[where[i]].add((i, what, pc))
+    outside = [{f: sum(pc not in scale_of(f) for _, _, pc in notes) for f in SIGNATURE} for notes in used]
+
+    def through(near):
+        """The cheapest way, a signature a row, ties to the nearer to `near`."""
+        best = {f: (0.05 * abs(f - near), [f]) for f in SIGNATURE}
+        for k, count in enumerate(outside):
+            if k:
+                low = min(best, key=lambda f: best[f][0])
+                best = {
+                    f: min((best[f][0], best[f][1]), (best[low][0] + CHANGE, best[low][1]), key=lambda x: x[0])
+                    for f in SIGNATURE
+                }
+                best = {f: (c, way + [f]) for f, (c, way) in best.items()}
+            best = {f: (c + count[f] + 0.01 * abs(f - near), way) for f, (c, way) in best.items()}
+        return min(best.values(), key=lambda x: x[0])[1]
+
+    way = through(0) if rows else [0]
+    songs = [k for k in where if k is not None and not rows[k].get('insert')]
+    if songs:
+        ways = [through(f) for f, _ in collections.Counter(way[k] for k in songs).most_common()]
+        way = min(ways, key=lambda w: len({w[k] for k in songs}))
     out, last = [], way[0]
     for i in range(len(bars)):
         last = way[where[i]] if where[i] is not None else last

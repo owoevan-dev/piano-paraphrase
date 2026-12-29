@@ -19,6 +19,7 @@ import collections
 import io
 import itertools
 import json
+import math
 import re
 import zipfile
 from pathlib import Path
@@ -345,6 +346,18 @@ def _swings(rows, order, pickup, report):
     return got
 
 
+def _marked(rows):
+    """The measures with the repeats and endings of every part: a repeat that one part alone shows, as in a scan, is
+    played by all."""
+    out = []
+    for same in zip(*rows):
+        m = ET.Element('measure', same[0].attrib)
+        m.extend(b for one in same for b in one.findall('barline'))
+        m.extend(s for one in same for s in one.iter('sound') if s.get('forward-repeat'))
+        out.append(m)
+    return out
+
+
 def _signs(measures):
     """Of each measure: does a repeat begin with it, how often what it ends is played (0: it ends none), the passes of
     the ending it is in, and the pass of the repeat before whose ending begins with it (0: none) where the next repeat
@@ -370,15 +383,31 @@ def _signs(measures):
     return out
 
 
-def _order(measures):
+def _order(measures, report):
     """The measures as they are played, repeats and endings written out. A repeat goes back to its forward sign; one
-    without goes back to where the repeat before it ended, or to the beginning. Every measure is played."""
+    without goes back to the beginning, or to where the repeat before it ended, as the second half of a two-part form
+    does, and the report says so. Every measure is played. A repeat inside another is refused: programs go back to
+    different places in it, so the file alone does not say how the tune goes."""
     signs, order, start = _signs(measures), [], 0
+    waiting, unsigned = [], []  # the forward signs that another came after, and the repeats that have none
+
+    def printed(a, b):
+        a, b = (measures[k].get('number') or str(k + 1) for k in (a, b))
+        return f'measure {a}' if a == b else f'measures {a}-{b}'
 
     def play(end, passes):
         nonlocal start
-        if len(passes) > 1 and len(order) + (end - start) * len(passes) > MOST:
-            raise ValueError(f'the repeats of the score make more than {MOST:,} measures')
+        if len(passes) > 1:
+            if len(order) + (end - start) * len(passes) > MOST:
+                raise ValueError(f'the repeats of the score make more than {MOST:,} measures')
+            if not signs[start][0] and waiting:
+                raise ValueError(
+                    f'the score has a repeat inside another, in {printed(waiting[-1], end - 1)}. Programs play this in '
+                    'different ways: write the repeats out in the score (MuseScore has "Unroll repeats") and export it '
+                    'again, or export a MIDI file, which holds them as that program plays them'
+                )
+            if not signs[start][0] and start:
+                unsigned.append(printed(start, end - 1))
         for n in passes:
             order.extend(k for k in range(start, end) if not signs[k][2] or n in signs[k][2])
         start = end
@@ -390,6 +419,8 @@ def _order(measures):
     while i < len(signs):
         forward, back, passes, _ = signs[i]
         if forward:
+            if start < i and signs[start][0]:
+                waiting.append(start)
             play(i, [1])
         end = i + 1
         if passes:  # one ending after another
@@ -406,7 +437,24 @@ def _order(measures):
             play(end, sorted(named(start, end) | set(range(1, min(back, MOST + 1) + 1))))
         i = end
     play(len(signs), [1])
+    if unsigned:
+        report.setdefault('notes', []).append(
+            f'repeats without a start sign, each played from where the one before it ended: {", ".join(unsigned)}'
+        )
     return order
+
+
+def _left_out(ms):
+    """The measures of a part whose notes its program may not have written, as some do where the score shows a repeated
+    bar by its sign (%): those without even a rest, and those under that sign without a note."""
+    out, under = [], False
+    for k, m in enumerate(ms):
+        for sign in m.iter('measure-repeat'):
+            under = sign.get('type') == 'start'
+        notes = m.findall('note')
+        if not notes or under and all(n.find('rest') is not None for n in notes):
+            out.append(m.get('number') or str(k + 1))
+    return out if len(out) < len(ms) else []
 
 
 def _goes_on_elsewhere(m):
@@ -421,9 +469,11 @@ def _goes_on_elsewhere(m):
     )
 
 
-def _filled(m, divisions):
-    """How many quarters of a measure its notes and rests fill."""
+def _filled(m, divisions, full):
+    """How many quarters of a measure its notes and rests fill, and whether it goes on past the `full` ones of its meter: a
+    note begins there, or is tied on from there. (One that only rings on over the barline moves no bar.)"""
     at = on = most = 0.0
+    on_past = False
     for el in m:
         if el.tag == 'attributes' and el.find('divisions') is not None:
             divisions = _divisions(el, m)
@@ -434,8 +484,32 @@ def _filled(m, divisions):
             if el.find('chord') is None:
                 on, at = at, at + lasts
             most = max(most, on + lasts)
+            if el.find('rest') is None and el.find('cue') is None:
+                tied = any(t.get('type') == 'start' for t in el.findall('tie'))
+                on_past = on_past or on > full - 0.01 or tied and on + lasts > full + 0.01
         most = max(most, at)
-    return most
+    return most, on_past
+
+
+def _fitted(length, num, den):
+    """The bars, each (its beats as written, (beats, beat type)), of a measure with more in it than its meter has room
+    for, as a cadenza written in one measure: bars of that meter, and a last one that holds what is left as well."""
+    bar = 4 * num / den
+    whole = int(length / bar + 0.01) - 1
+    left = length - whole * bar
+    size = 3 if den == 8 and num % 3 == 0 else 2  # its beats in eighths
+    if left < bar + 0.01:
+        last = str(num), (num, den)
+    elif size == 2 and abs(left - round(left)) < 0.01:
+        last = str(round(left)), (round(left), 4)
+    else:  # in eighths, with a rest at its end where even they do not fit
+        n = math.ceil(2 * left - 0.01)
+        over = n % size
+        sizes = [size] * (n // size - (over == 1)) + (
+            [] if not over else [over] if over == 2 else [size + 1] if size == 2 else [2, 2]
+        )
+        last = '+'.join(map(str, sizes)), (n, 8)
+    return [(str(num), (num, den))] * whole + [last]
 
 
 def _halves(measures, order, full, filled):
@@ -524,7 +598,8 @@ def read(source, tune=None, name=None):
             raise ValueError(
                 f'the part {parts[pi].get("id") or pi + 1} has {len(ms)} measures where the first part has {len(measures)}'
             )
-    order = _order(measures)
+    marked = _marked(rows)
+    order = _order(marked, report)
     if any(_goes_on_elsewhere(m) for ms in rows for m in ms):
         report.setdefault('notes', []).append(
             'D.C., D.S., segno and coda are not written out: the score is read as it stands'
@@ -551,12 +626,28 @@ def read(source, tune=None, name=None):
 
     state = [states(ms) for ms in rows]
 
-    # ---- the bars, one grid for every part: a measure is as long as its meter says, but for a first one that is a pickup
-    # and for the two halves of a bar cut in two
+    # ---- the bars, one grid for every part: a measure is as long as its meter says, but for a first one that is a pickup,
+    # for the two halves of a bar cut in two, and for one with notes that begin after its meter's end
     meters = [st['meter'] for st in state[0][1:]]
     full = [4 * num / den for num, den in meters]
-    filled = [max(_filled(ms[k], st[k]['divisions']) for ms, st in zip(rows, state)) for k in range(len(measures))]
-    halves = _halves(measures, order, full, filled)
+    held = [[_filled(ms[k], st[k]['divisions'], full[k]) for ms, st in zip(rows, state)] for k in range(len(measures))]
+    filled = [max(most for most, _ in x) for x in held]
+    longer = {
+        mi: _fitted(filled[mi], *meters[mi])
+        for mi, x in enumerate(held)
+        if filled[mi] > full[mi] + 0.01 and any(on_past for _, on_past in x)
+    }
+    if longer:
+        said = [
+            f'{measures[mi].get("number") or mi + 1} ({filled[mi]:g} quarters in {meters[mi][0]}/{meters[mi][1]})'
+            for mi in longer
+        ]
+        report.setdefault('notes', []).append(
+            f'measures with more in them than their meter has room for, each read as the bars it fills: {", ".join(said)}'
+        )
+    for mi, own in longer.items():
+        full[mi] = filled[mi] = sum(4 * num / den for _, (num, den) in own)
+    halves = _halves(marked, order, full, filled)
     lengths = [filled[mi] if k in halves or k + 1 in halves else full[mi] for k, mi in enumerate(order)]
     first = order[0]
     if filled[first] > EPS and (measures[first].get('implicit') == 'yes' or filled[first] < full[first] - EPS):
@@ -565,15 +656,19 @@ def read(source, tune=None, name=None):
     begins = [0.0]
     for length in lengths:
         begins.append(begins[-1] + length)
-    bar_meters, bar_groups = [], {}
+    # (played again after a bar that is full, a pickup has a bar to itself, and stands at its end as it did in the first)
+    late = {k for k, mi in enumerate(order) if k and mi == first and pickup > EPS and not {k, k + 1} & halves}
+    bar_meters, bar_groups, bar_of = [], {}, []  # `bar_of`: the measure each bar is, or begins with
     for k, mi in enumerate(order):
         if k not in halves:
-            bar_meters.append(meters[mi])
             beats = state[0][mi + 1]['beats']
             beats = beats if '+' in beats else plain.get(meters[mi], beats)
-            if '+' in beats:  # a written grouping, measure by measure
-                bar_groups[len(bar_meters)] = beats
-    numbers = [(measures[mi].get('number') or str(mi + 1))[:8] for k, mi in enumerate(order) if k not in halves]
+            for beats, meter in longer.get(mi, [(beats, meters[mi])]):
+                bar_meters.append(meter)
+                bar_of.append(mi)
+                if '+' in beats:  # a written grouping, measure by measure
+                    bar_groups[len(bar_meters)] = beats
+    numbers = [(measures[mi].get('number') or str(mi + 1))[:8] for mi in bar_of]
     if _printed(numbers):
         report.setdefault('notes', []).append(_printed(numbers))
 
@@ -592,7 +687,7 @@ def read(source, tune=None, name=None):
         drums = False
         lyric_count = 0
         for k, mi in enumerate(order):
-            m, at, st = rows[pi][mi], begins[k], state[pi][mi]
+            m, at, st = rows[pi][mi], begins[k] + pickup * (k in late), state[pi][mi]
             cursor = prev_on = 0.0
             divisions, transpose, by = st['divisions'], st['transpose'], st['by']
             if pi == 0:
@@ -789,9 +884,9 @@ def read(source, tune=None, name=None):
     }
     if clock['tempo'][0][0] > EPS:
         clock['tempo'].insert(0, [0.0, clock['tempo'][0][1]])
-    late = _swings(rows, [mi for k, mi in enumerate(order) if k not in halves], pickup, report)
-    if late is not None:
-        clock['swing'] = late
+    swings = _swings(rows, bar_of, pickup, report)
+    if swings is not None:
+        clock['swing'] = swings
     changes = [[k + 1, list(m)] for k, m in enumerate(bar_meters) if k and m != bar_meters[k - 1]]
     if changes:
         clock['meters'] = [[1, list(bar_meters[0])]] + changes
@@ -872,6 +967,14 @@ def read(source, tune=None, name=None):
             user_tune(project, tune, lambda t: t is named, report)
     else:
         roles(project, tune, report)
+    for t, ms in zip(project['tracks'], rows):
+        bare = _left_out(ms) if t['role'] == 'melody' else []
+        if bare:
+            report.setdefault('notes', []).append(
+                f'nothing is written in measure{"s" if len(bare) > 1 else ""} {", ".join(bare[:12])}'
+                f'{", ..." if len(bare) > 12 else ""} of {t["_name"]}, which has the tune: if the score shows repeated bars '
+                'there (%), write their notes out and export it again'
+            )
     # whose word a role is: our writers' metadata, or this reader's guess
     for t in project['tracks']:
         t['role_source'] = 'file' if meta else 'inferred'
@@ -1039,7 +1142,8 @@ def _bars(ks):
 def roles(project, tune, report):
     """Without metadata: the tune is the part (and voice) the user names, else the voice with words, bar by bar where
     several parts have them, else, of three parts or more, the ones whose notes read as a tune (a full score begins with
-    the flutes), else the first part's top voice (`melody.leading`); the drums are the percussion parts; the bass the lowest part that is
+    the flutes), else the first part's top voice (`melody.leading`); where the singers or the first of two parts rest,
+    another player may have it (`led_by_turns`). The drums are the percussion parts; the bass the lowest part that is
     mostly single notes; the rest harmony."""
     tracks = [t for t in project['tracks'] if t['notes']]
     named = tune_part(project, tune) if tune else None
@@ -1050,12 +1154,18 @@ def roles(project, tune, report):
         singers = sung(project, report)
         if len(singers) > 1:
             named = found(project, report, [t['id'] for t in singers])
-        if named is None and singers:
-            named = max(singers, key=lambda t: t['_lyrics'])
-            report.setdefault('notes', []).append(f'the tune: {named["_name"]}, the part with lyrics')
-        elif named is None and len(pitched) > 2:  # none: refused, with the parts to name, as a MIDI file is
+        if singers:
+            own = singers if named else [max(singers, key=lambda t: t['_lyrics'])]
+            told = led_by_turns(project, own, sung=True)
+            if len(own) == 1:
+                named = own[0]
+                report.setdefault('notes', []).append(f'the tune: {named["_name"]}, the part with lyrics{told}')
+            elif told:  # into what `found` has told of the singers
+                how, others = report['notes'][-1].split(';', 1)
+                report['notes'][-1] = f'{how}{told};{others}'
+        elif len(pitched) > 2:  # none: refused, with the parts to name, as a MIDI file is
             named = found(project, report)
-        elif named is None and pitched:
+        elif pitched:
             from .melody import chords_alone, leading
             from .song import bars_of
 
@@ -1077,17 +1187,75 @@ def roles(project, tune, report):
                 told = cut_down(named, chosen, voices, project)
                 told += told and _under_told(chosen, top)
                 each = f'; {offered(named["_pid"], voices)} names one voice throughout' if told else ''
+                turns = led_by_turns(project, [named]) if len(pitched) > 1 else ''
                 report.setdefault('notes', []).append(
-                    f'the tune: {named["_name"]}, {whose}{told and ": " + told} (name another with --tune={each})'
+                    f'the tune: {named["_name"]}, {whose}{told and ": " + told}{turns} (name another with --tune={each})'
                 )
+    low = lowest(project['tracks'], named)
     for t in project['tracks']:
-        t['role'] = 'drums' if t['drums'] else 'melody' if t is named else None
-    singles = [t for t in project['tracks'] if t['role'] is None and t['notes'] and _single(t['notes'])]
-    if singles:
-        low = min(singles, key=lambda t: sorted(n['pitch'] for n in t['notes'])[len(t['notes']) // 2])
-        low['role'] = 'bass'
-    for t in project['tracks']:
-        t['role'] = t['role'] or 'harmony'
+        t['role'] = 'drums' if t['drums'] else 'melody' if t is named else 'bass' if t is low else 'harmony'
+
+
+HAND = re.compile(
+    r'(?:^|[\s,(_-]+)(?:r\.?h\.?|l\.?h\.?|right|left)(?![a-z]).*$', re.I
+)  # as in 'Piano, rh', 'Left Hand'
+
+
+def led_by_turns(project, own, sung=False):
+    """Where the tune is in none of its parts, `own` (one, or the singers among whom `midifile.found` has shared it out),
+    but in another (`melody.by_turns`), written into the project (`tune_found`). In words for the report: who has it in
+    which bars. Of two parts also the bars in which only the other plays and has no tune, and the passages of four bars or
+    more in which it reads more like the tune than what a first part without words plays (not of two parts with one name,
+    or with a hand's: a pianist's left hand is the accompaniment there)."""
+    from .melody import by_turns, carriers
+    from .song import bars_of
+
+    bars = [(b.start, b.start + b.length) for b in bars_of(project['clock'])]
+    ids, first = {t['id'] for t in own}, own[0]['id']
+    others = [t for t in project['tracks'] if t['notes'] and not t['drums'] and t['id'] not in ids]
+    # (of a part without words `melody.leading` has asked the other voices before: they are its accompaniment)
+    may = [t['id'] for t in others if sung or not t.get('_voices_of')]
+    if not may:
+        return ''
+    played = lambda ts: sorted((n['on'], n['duration'], n['pitch'], n['_velocity']) for t in ts for n in t['notes'])
+    parts = {first: played(own), **{t['id']: played([t]) for t in others}}
+    led, alone = by_turns(parts, bars, sung, may)
+    bare = lambda t: HAND.sub('', t['_name'])
+    called = collections.Counter(bare(t) for t in [*own, *others])
+    name = {t['id']: f'{t["_name"]} ({t["_pid"]})' if called[bare(t)] > 1 else t['_name'] for t in others}
+    starts = [a for a, _ in bars]
+    bar = lambda on: bisect.bisect_right(starts, on + EPS)
+    turns = collections.defaultdict(set)
+    for x, y, p in led:
+        if p != first:
+            turns[p] |= {bar(n[0]) for n in parts[p] if x - EPS < n[0] < y - EPS}
+    turns, told = {p: ks for p, ks in turns.items() if ks}, ''
+    if turns:
+        if len(own) > 1:  # where they sing, the one of them who has it there
+            theirs = [[max(a, x), min(b, y), p] for a, b, q in led if q == first for x, y, p in project['tune_found']]
+            led = sorted([s for s in theirs if s[0] < s[1] - EPS] + [s for s in led if s[2] != first])
+        project['tune_found'] = led
+        rests = 'they rest' if len(own) > 1 else 'it rests' if sung else 'it rests or only holds'
+        told = f', and where {rests}, ' + ', '.join(f'{name[p]} in {_bars(ks)}' for p, ks in turns.items())
+    if len(may) > 1:
+        return told
+    other, its = may[0], turns.get(may[0], set())
+    alone = {k + 1 for k in alone} - its
+    if alone and len(parts) == 2:
+        told += f', none in {_bars(alone)}, where only {name[other]} plays'
+    if not sung and max(called.values()) == 1:
+        mine, two = {bar(n[0]) for n in parts[first]} - its, {p: parts[p] for p in (first, other)}
+        like = [k + 1 in mine and p == other for k, p in enumerate(carriers(two, bars, {other: name[other]}))]
+        runs = [[k + 1 for k in run] for yes, run in itertools.groupby(range(len(bars)), key=like.__getitem__) if yes]
+        more = [k for run in runs if len(run) >= 4 for k in run]
+        told += f', but {name[other]} reads more like it in {_bars(more)}' if more else ''
+    return told
+
+
+def lowest(tracks, named):
+    """The part that is called the bass: of those beside the tune's that are mostly single notes, the lowest; or None."""
+    singles = [t for t in tracks if t is not named and not t['drums'] and t['notes'] and _single(t['notes'])]
+    return min(singles, key=lambda t: sorted(n['pitch'] for n in t['notes'])[len(t['notes']) // 2], default=None)
 
 
 def _single(notes):

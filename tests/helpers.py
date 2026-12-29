@@ -149,6 +149,22 @@ def band_project(meter='4/4', tempo=110, times=2):
     return made
 
 
+def answering_project(meter='4/4', tempo=110, times=1):
+    """The band's viola plays only where the tune waits a beat and a half or more: eighths on the tones of the chord."""
+    from piano_paraphrase.song import Song
+
+    made = band_project(meter, tempo, times)
+    song, viola = Song(made), next(t for t in made['tracks'] if t['id'] == 'viola')
+    viola['notes'], ons = [], sorted({n.on for n in song.tune})
+    for a, b in zip(ons, [*ons[1:], song.bars[-1].end]):
+        for i in range(round(2 * (b - a)) if b - a >= 1.5 - 1e-6 else 0):
+            c = song.chord_at(a + i / 2)
+            tone = sorted(c.pcs, key=lambda p: (p - c.root) % 12)[min((1, 2, 0)[i % 3], len(c.pcs) - 1)]
+            note = {'id': f'viola_{len(viola["notes"]):04d}', 'on': a + i / 2, 'duration': 0.5}
+            viola['notes'].append({**note, 'pitch': 60 + (tone - 60) % 12})
+    return made
+
+
 def variable(n):
     """A MIDI file's variable-length number."""
     out = bytearray([n & 127])
@@ -157,9 +173,10 @@ def variable(n):
     return bytes(out)
 
 
-def midi_file(tracks, tempo=110, meter=(4, 4), words=(), division=480):
-    """A standard MIDI file: tracks as [[(beat, length, pitch), ...]], a loudness after the pitch where it matters, and
-    words as [(beat, type, text)] in the first."""
+def midi_file(tracks, tempo=110, meter=(4, 4), words=(), division=480, programs=()):
+    """A standard MIDI file: tracks as [[(beat, length, pitch), ...]], a loudness after the pitch where it matters, no end
+    where the length is None, and words as [(beat, type, text)] in the first; `programs`, the General MIDI number of each
+    track's instrument."""
 
     def chunk(events):
         body, now = b'', 0
@@ -178,9 +195,10 @@ def midi_file(tracks, tempo=110, meter=(4, 4), words=(), division=480):
         head.append((round(beat * division), bytes([255, kind]) + variable(len(said)) + said))
     chunks = [chunk(head)]
     for channel, notes in enumerate(tracks):
-        events = []
+        events = [(0, bytes([192 + channel, number])) for number in programs[channel : channel + 1]]
         for on, length, pitch, *loud in notes:
             events.append((round(on * division), bytes([144 + channel, pitch, *(loud or [90])])))
-            events.append((round((on + length) * division), bytes([128 + channel, pitch, 0])))
+            if length is not None:
+                events.append((round((on + length) * division), bytes([128 + channel, pitch, 0])))
         chunks.append(chunk(events))
     return b'MThd' + struct.pack('>IHHH', 6, 1, len(chunks), division) + b''.join(chunks)

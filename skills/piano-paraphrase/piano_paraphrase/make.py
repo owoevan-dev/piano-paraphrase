@@ -1,6 +1,6 @@
 """Song and plan in, arrangement out."""
 
-from . import perform
+from . import perform, pieces
 from .check import check
 from .engine import Engine
 from .plan import Frame
@@ -21,6 +21,22 @@ def arrange(song, plan, stand_down=None, variants=True, lifted=(), withheld=()):
     engine.sec = frame.seconds
     engine.run()
     return perform.play(engine)
+
+
+def dry(song, plan):
+    """A plan's engine with its tune set out and the joins' places taken, before a note is laid."""
+    engine = Engine(Frame(song, plan))
+    engine.stand_down, engine.variants, engine.lifted, engine.withheld = set(), True, set(), set()
+    for row in engine.f.rows:
+        engine.row = row
+        engine.complete(row)
+    perform.shape_tempo(engine.f)
+    engine.sec = engine.f.seconds
+    engine.lay_tune()
+    for row in engine.f.rows:
+        engine.row = row
+        pieces.reserve(engine, row)
+    return engine
 
 
 def labelled(song, plan, stand_down=None):

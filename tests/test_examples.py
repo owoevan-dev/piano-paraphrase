@@ -196,9 +196,15 @@ def unlike(midi, score):
     def page_sounds_to(end):  # a key let go where the page's pedal is down sounds on until it lifts
         return next((b for a, b in downs if a + 0.001 < end < b - 0.001), end)
 
+    def crowded(n):
+        """A note of a chord with both voices of its staff in use: let go before the others it has no value of its own, and
+        stands as long as they do (the README's limits: half a beat past its sound at most)."""
+        beside = [m for m in page if m[3] == n[3] and m[0] <= n[0] < m[1] and m[2] != n[2]]
+        return any(m[:2] == n[:2] for m in beside) and any(m[:2] != n[:2] for m in beside)
+
     for n in page:
         x = match(n)
-        if not x or n[4]:
+        if not x or n[4] or n[1] - sounds_to(x) <= HALF and crowded(n):
             continue
         again_at = min(
             [y[0] for y in notes.get(n[3], []) if y[2] == n[2] and y[0] > x[0] + 0.01]

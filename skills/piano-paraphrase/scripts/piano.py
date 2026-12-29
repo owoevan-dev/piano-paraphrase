@@ -1,13 +1,15 @@
 """piano-paraphrase: a song in, a solo-piano version out, plain to florid (setting 1 to 5).
 
     python <skill folder>/scripts/piano.py auto   <song> [<setting 1-5>] <out folder> [--seed=N] [--tune=<part>] [--chords=<track:kind>]
+                                                  [--idea=returning|first|rhythm] [--left=grow|sections|bass] [--shape=rise|full|two|thin]
+                                                  [--arrival=stop|push|hush] [--design=on|off]
                                                   [--wishes=<wishes.json>] [--plan=<earlier plan.json>] [--parts=none|<double,comp,drums,bass,counter>]
                                                   [--difficulty=<1.0-5.0>] [--floridness=<1.0-5.0>] [--freedom=<1.0-5.0>] [--arc=<1.0-5.0>]
                                                   [--hand=octave|ninth|tenth] [--form=own] [--colour=on|off] [--preset=<1-5>]
                                                   [--fingering=key|all|none]
     python <skill folder>/scripts/piano.py build  <song> <plan.json> <out folder> [--tune=<part>] [--chords=<track:kind>] [--fingering=key|all|none]
     python <skill folder>/scripts/piano.py check  <out folder>
-    python <skill folder>/scripts/piano.py bars   <out folder> <first bar> <last bar>
+    python <skill folder>/scripts/piano.py bars   <out folder> <first bar> <last bar> [--as=write]
     python <skill folder>/scripts/piano.py doctor
     python <skill folder>/scripts/piano.py render <out folder> --studio=<music-production studio.py> --config=<its config.json> [--draft]
 
@@ -28,6 +30,11 @@ HERE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HERE))
 OPTIONS = {
     'auto': (
+        'idea',
+        'left',
+        'shape',
+        'arrival',
+        'design',
         'seed',
         'tune',
         'chords',
@@ -46,13 +53,29 @@ OPTIONS = {
     ),
     'build': ('tune', 'chords', 'fingering'),
     'check': (),
-    'bars': (),
+    'bars': ('as',),
     'doctor': (),
     'render': ('studio', 'config', 'draft'),
 }
 BARE = ('draft',)  # options that take no value
 # given twice is refused
-ONCE = ('parts', 'difficulty', 'floridness', 'freedom', 'arc', 'hand', 'form', 'colour', 'preset', 'fingering')
+ONCE = (
+    'idea',
+    'left',
+    'shape',
+    'arrival',
+    'design',
+    'parts',
+    'difficulty',
+    'floridness',
+    'freedom',
+    'arc',
+    'hand',
+    'form',
+    'colour',
+    'preset',
+    'fingering',
+)
 
 
 def fail(msg):
@@ -120,17 +143,23 @@ def with_plan(song, path, what, f):
     return song, plan
 
 
-def read_anew(song_path, plan, f, asked, song=None, earlier=False):
-    """The plan for the song read by a new `--tune` (`song`, as read now): its locked rows and rows that name their
-    tune's phrases or notes get the part their tune came from as the song was read for it (by the plan's own `read`),
-    as that part is named now, so that they keep it; (the plan, what the report says of such rows whose tune came from
-    more than one part, or None, and their bars). The plan as it is where `--tune` is not given anew. Such rows are
-    named with their bars, and as the earlier plan's where a new plan numbers its rows anew (`auto --plan`)."""
+def as_it_was(song_path, plan, f, asked, song):
+    """The song as it was read for an earlier plan: by the plan's own `read` where `--tune` is given anew; else the song."""
     if asked is None or asked == (plan.get('read') or {}).get('tune'):
+        return song
+    return load_song(song_path, {**{k: v for k, v in f.items() if k == 'chords'}, **(plan.get('read') or {})})
+
+
+def read_anew(before, plan, song, earlier=False):
+    """The plan for the song read by a new `--tune` (`song`, as read now; `before`, as it was read for the plan): its
+    locked rows and rows that name their tune's phrases or notes get the part their tune came from then, as that part is
+    named now, so that they keep it; (the plan, what the report says of such rows whose tune came from more than one
+    part, or None, and their bars). The plan as it is where `--tune` is not given anew. Such rows are named with their
+    bars, and as the earlier plan's where a new plan numbers its rows anew (`auto --plan`)."""
+    if before is song:
         return plan, None, set()
     from piano_paraphrase.rules import pinned
 
-    before = load_song(song_path, {**{k: v for k, v in f.items() if k == 'chords'}, **(plan.get('read') or {})})
     plan, mixed, unnamed = pinned(before, plan, song)
     plain = [k for k in mixed if k not in unnamed]
     spans = {(plan['rows'][k - 1]['from'], plan['rows'][k - 1]['to']) for k in mixed}
@@ -243,31 +272,39 @@ def auto(argv):
     f, a = flags(argv, 'auto')
     if len(a) not in (2, 3):
         fail(
-            'auto <song> [<setting 1-5>] <out folder> [--seed=N] [--wishes=<wishes.json>] [--plan=<earlier plan.json>] [--parts=...] '
+            'auto <song> [<setting 1-5>] <out folder> [--idea=...] [--left=...] [--shape=...] [--arrival=...] [--design=on|off] [--seed=N] '
+            '[--wishes=<wishes.json>] [--plan=<earlier plan.json>] [--parts=...] '
             '[--difficulty=1.0-5.0] [--floridness=...] [--freedom=...] [--arc=...] [--hand=octave|ninth|tenth] [--form=own] [--colour=on|off] [--preset=1-5] '
             '[--fingering=key|all|none]'
         )
     if len(a) == 2 and a[1].replace('.', '', 1).isdigit():  # a setting without an out folder is not a folder's name
         fail(f'give the out folder too: auto {a[0]} {a[1]} <out folder> (a folder named {a[1]}: ./{a[1]})')
-    from piano_paraphrase import profile, rules
+    from piano_paraphrase import design, profile, rules
 
     how = printed(f)
-    anew, spans = None, set()
+    try:
+        designed, ticked = design.asked(f)
+    except ValueError as e:
+        fail(str(e))
+    anew, spans, before = None, set(), None
     if f.get('plan'):
         asked = f.get('tune')  # given now, not the plan's own
         song, base = with_plan(a[0], f['plan'], 'the earlier plan', f)
-        base, anew, spans = read_anew(a[0], base, f, asked, song, earlier=True)
+        before = as_it_was(a[0], base, f, asked, song)
+        base, anew, spans = read_anew(before, base, song, earlier=True)
     else:
         song, base = load_song(a[0], f), None
     level = setting(a[1]) if len(a) == 3 else None
-    if not profile.legacy(level, f, song, base):  # new mode: refused before anything is written
+    if designed or not profile.legacy(level, f, song, base):  # new mode: refused before anything is written
+        if base is not None:  # (a row of the old mode has no field for what is written into it here)
+            base = rules.completed(before, design.replaced(before, base))
         try:
             level = profile.resolve(song, level, f)
         except ValueError as e:
             fail(str(e))
     fresh(a[-1])
     try:
-        seed = int(f.get('seed', 1))
+        seed = int(f['seed']) if 'seed' in f else None
     except ValueError:
         fail(f'--seed is a whole number (not {f["seed"]!r})')
     wishes = read_json(f['wishes'], 'the wishes') if f.get('wishes') else None
@@ -286,7 +323,12 @@ def auto(argv):
             )
 
     try:
-        plan, arr, report, log = rules.make_plan(song, level, seed, wishes=wishes, base=base, progress=told)
+        if designed:
+            other = before is not None and before is not song
+            plan, arr, report, log = design.make_plan(song, level, seed, ticked, wishes, base, told, other)
+        else:
+            seed = 1 if seed is None else seed
+            plan, arr, report, log = rules.make_plan(song, level, seed, wishes=wishes, base=base, progress=told)
     except ValueError as e:
         fail(str(e))
     if anew:
@@ -309,19 +351,22 @@ def build(argv):
 
     asked = f.get('tune')  # given now, not the plan's own
     song, plan = with_plan(a[0], a[1], 'the plan', f)
-    plan, anew, _ = read_anew(a[0], plan, f, asked, song)
-    if asked is not None and asked != (plan.get('read') or {}).get('tune'):
-        from piano_paraphrase.rules import rebased
+    before = as_it_was(a[0], plan, f, asked, song)
+    plan, anew, _ = read_anew(before, plan, song)
+    if before is not song:
+        from piano_paraphrase.rules import completed, rebased, stays
 
-        plan = rebased(song, plan)  # the tune read another way: the rows' parts found again, but those named by hand
+        # the tune read another way: the rows' parts found again, but those named by hand, which keep what they play from
+        if 'settings' in plan:  # (an old plan's rows have no fields for it)
+            plan = completed(before, plan, lambda r: 'insert' not in r and stays(r))
+        plan = rebased(song, plan)
     fresh(a[2])
     try:
         # the song's parts read again, every row's left hand and runs as the plan names them
         if 'settings' in plan:
-            from piano_paraphrase import parts, profile
-            from piano_paraphrase.plan import located  # (a row whose bars were changed is another occurrence)
+            from piano_paraphrase import design, parts, profile
 
-            plan = located(plan)
+            plan = design.replaced(song, plan)  # (a row whose bars were changed is another occurrence)
             if isinstance(plan['settings'], dict):
                 plan = {**plan, 'settings': profile.restated(plan['settings'])}
             plan = parts.record(
@@ -362,7 +407,9 @@ def check(argv):
 def bars(argv):
     f, a = flags(argv, 'bars')
     if len(a) != 3:
-        fail('bars <out folder> <first bar> <last bar>')
+        fail('bars <out folder> <first bar> <last bar> [--as=write]')
+    if f.get('as', 'write') != 'write':
+        fail(f'--as is write (not {f["as"]!r}); without it the notes come one by one')
     p = Path(a[0]) / 'arrangement.json'
     if not p.exists():
         fail(f'no arrangement in {a[0]}')
@@ -374,6 +421,8 @@ def bars(argv):
     n = len(arr['bars'])
     if not (1 <= first <= last <= n):
         fail(f'this version has bars 1-{n} (the bars of the version, as the report numbers them; not {first}-{last})')
+    if 'as' in f:
+        return as_write(arr, first, last)
     names = 'C C# D Eb E F F# G G# A Bb B'.split()
     for b in arr['bars']:
         if first <= b['n'] <= last:
@@ -389,6 +438,24 @@ def bars(argv):
     return 0
 
 
+def as_write(arr, first, last):
+    """The same bars hand by hand in the short form a row's `write` takes, to be changed and put there."""
+    from piano_paraphrase.pieces import in_short
+
+    for r, a, b, tune, entries in in_short(arr, first, last):
+        whose = 'its own bars' if r['src'] is None else "the song's bars"
+        print(f'row {r["n"] + 1} in plan.json, {whose} {a}-{b}')
+        for hand, text in tune:
+            print(f'  the tune, which stays ({"right" if hand == "R" else "left"} hand): {text}')
+        for x in entries:
+            print('  ' + json.dumps(x, ensure_ascii=False))
+    print(
+        'Change a line and put it into the list "write" of its row in plan.json, then build. A line takes the place of all its hand plays beside the '
+        'tune from its first beat to its last; "over": false adds to it.'
+    )
+    return 0
+
+
 KEPT = (
     'SKILL.md',
     'LICENSE',
@@ -400,7 +467,8 @@ KEPT = (
 
 
 def doctor(argv):
-    """The package as it was built (MANIFEST.sha256), Python 3.10 or later, and one song arranged at setting 3."""
+    """The package as it was built (MANIFEST.sha256), Python 3.10 or later, and one song arranged at setting 3 as `auto`
+    arranges it."""
     flags(argv, 'doctor')
     problems, said = [], []
     if sys.version_info < (3, 10):
@@ -434,11 +502,11 @@ def doctor(argv):
             said.append(f'the package: {len(lines)} files as built (MANIFEST.sha256)')
     if not problems:
         try:
-            from piano_paraphrase import rules
+            from piano_paraphrase import design, profile
             from piano_paraphrase.song import load
 
             song = load(HERE / 'examples' / 'ink.lead.txt')
-            plan, arr, report, log = rules.make_plan(song, 3, 1)
+            plan, arr, report, _ = design.make_plan(song, profile.resolve(song, 3, {}))
             if not report['ok']:
                 problems.append(
                     'the example arranges with a hard fault: '

@@ -9,7 +9,7 @@ import json
 import re
 
 from . import hands, joins
-from .song import EPS, clock_of
+from .song import EPS, SHORTEST, clock_of
 
 # the lowest place of the lower note of an interval before it turns to mud (the chart the music skill cites, voicing.py)
 LOW_LIMIT = {
@@ -222,7 +222,7 @@ def tune_kept(r):
         stop = min([n['on'] + n['dur']] + [a for a, b, s in arr.get('keeps', []) if s == 'all' and a > n['on'] + EPS])
         length = r.sec(stop) - r.sec(n['on'])
         if not got:
-            (quick if length < 0.06 else lost).append(n)
+            (quick if length < SHORTEST else lost).append(n)
             continue
         used.add(key)
         top = max(e['pitch'] for e in got)
@@ -250,7 +250,7 @@ def tune_kept(r):
     given = [x for x in arr['rows'] if x['n'] in instead]  # and the report names each passage given to a motif
     # of the notes too short to play, those the reading cut short (the song's note was longer: the tune's next note
     # begins under 60 ms after it), and the input's own
-    shortened = [n for n in quick if n.get('whole') and r.sec(n['on'] + n['whole']) - r.sec(n['on']) >= 0.06]
+    shortened = [n for n in quick if n.get('whole') and r.sec(n['on'] + n['whole']) - r.sec(n['on']) >= SHORTEST]
     out['H1 tune kept'] = _res(
         not lost and len(quick) <= 0.01 * len(need) + 1e-9,
         f'{len(need) - len(lost) - len(quick)} of {len(need)} notes of the tune as read'
@@ -890,6 +890,8 @@ def gave_way(x, played):
     left = x.get('left') or {}
     if 'left' not in out and left.get('asked') and left['asked'] != left.get('fig'):
         out['left'] = [left['asked'], left.get('fig')] + ([left['why']] if left.get('why') else [])
+    if 'left' not in out and 'full asked' in left:  # the same figure, less full
+        out['left'] = [f'{left["fig"]} {left["full asked"]:g}', f'{left["full"]:g}', left['why']]
     return out
 
 
@@ -1077,11 +1079,14 @@ def check(arr):
     for e in r2.ev:
         for k in ('_t', '_up'):
             e.pop(k, None)
+    from .design import said  # its four answers, and where they are heard
+
     return {
         'ok': all(v['ok'] for v in hard.values()),
         'hard': hard,
         'soft': soft,
         **({'settings': arr['settings']} if 'settings' in arr else {}),
+        **({'design': said(arr)} if 'design' in arr else {}),
     }
 
 
@@ -1135,6 +1140,8 @@ GAVE_WAY = {
     'room': 'the tune leaves it no room, so the tune goes alone',
     'bass': 'the song has no bass line there for it to follow',
     'drums': 'the song has too few drum strokes there for it',
+    'join': 'the way into the next row takes its only bar',
+    'silence': "the song keeps a silence there, or the band's stop ends the row",
 }
 MARKS = {
     '(incomplete)': 'cleanup or a join left too little of its pattern, or nothing of it',
@@ -1142,6 +1149,7 @@ MARKS = {
     '(added)': 'a row the song does not have',
     '(added a-b)': "the song's bars a-b again, as an added ending",
     'set piece <name>': 'the row plays that piece, no setting of the tune and no left-hand figure',
+    '<figure> <a>><b>': 'the same figure less full, as its row has "full": b for a',
 }
 # why a run, a join or a set piece gave way, beyond the rows' reasons
 MORE = {
@@ -1149,7 +1157,8 @@ MORE = {
     'slows': 'the row slows by its own time already',
     'left tune': 'the left hand has the tune there',
     'kept': 'the song keeps that silence already',
-    'silence': "the song keeps a silence there, or the band's stop ends the row",
+    'heard': 'every way the idea could go there was heard before',
+    'line': 'the part it names has no line of its own there',
     'tune': 'the tune goes on there and holds the hand',
     'pedal': 'semitones want no pedal where a held note wants one',
     'altered': 'over an altered chord the steps lie too close for the pedal',
@@ -1311,6 +1320,10 @@ def show(report):
             + f'; parts {", ".join(st["parts"]) or "none"}; hand {st["hand"]}; harmony colour {"on" if st["colour"] else "off"}'
             + ("; the song's own form" if st.get('form') == 'own' else '')
         )
+    if report.get('design'):
+        from .design import lines as words
+
+        lines += words(report['design'])
     for k, v in (report.get('read') or {}).items():  # what was read from the song
         lines.append(f'read: {k}: {_words(v)}')
     for k, v in (report.get('reading') or {}).items():  # and, from MusicXML or MIDI, what the reader found
@@ -1342,8 +1355,16 @@ def show(report):
     if report.get('repairs'):
         lines.append(repairs(report['repairs'], clean))
         if not clean:
+            # a design's next answers meet the same chord with the same hands; hands a little quicker have time for it
+            hard = st['difficulty'] if st else 5
+            way = (
+                f'A little more difficulty (--difficulty={hard + 0.5:g})'
+                if report.get('design') and hard <= 4.5
+                else ''
+            )
             lines.append(
-                'no version tried passed every check: the one with the fewest faults is written. Another seed (--seed=2, 3, ...) may pass, '
+                'no version tried passed every check: the one with the fewest faults is written. '
+                f'{way or "Another seed (--seed=2, 3, ...)"} may pass, '
                 'or change the rows the faults name (what to change, above) and build it'
             )
     s = report['soft']

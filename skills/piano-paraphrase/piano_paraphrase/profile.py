@@ -21,6 +21,11 @@ PRESETS = {str(n): {s: float(n) for s in SLIDERS} for n in range(1, 6)}
 BARS_Q1, BARS_Q3 = 40, 96
 SPREAD_Q1, SPREAD_Q3 = 0.48, 0.80
 FAMILIES_Q1, FAMILIES_Q3 = 3, 5
+# the design's caps by the floridness: how full the left hand plays at most, how strong a phrase its tune is set for, and
+# how strong one is where the right hand moves on between the tune's notes: up to 4 none is, then the strongest first
+HANDS_FULL = {1: 0.25, 2: 0.39, 3: 0.61, 4: 0.91, 5: 1.0}
+TUNE_FULL = {1: 0.35, 2: 0.61, 3: 0.89, 4: 0.89, 5: 1.0}
+MOVES_FROM = {1: 1.01, 2: 1.01, 3: 1.01, 4: 1.01, 5: 0.36}
 
 
 class Level(int):

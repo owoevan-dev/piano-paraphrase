@@ -109,6 +109,31 @@ def _spans(ctx):
     return [(max(a, c.start), min(b, c.end)) for c in ctx['chords'] if c.end > a + EPS and c.start < b - EPS]
 
 
+def left_until(row):
+    """The beat up to which a row's left hand plays its figure: where a join lays a bar of its own, or the row's end."""
+    j = row.join or {}
+    return row.end - j.get('beats', 0) if j.get('kind') in ('stop', 'push', 'hush') else row.end
+
+
+def idle(fig, row, keeps):
+    """Why a left-hand figure has nothing to play in a row, where its card can say so: a join lays the row's only bar, or
+    the song is silent through it."""
+    if not any(r['why'] == 'join' for r in (card('left', fig) or {}).get('refuses', ())):
+        return None
+    end = left_until(row)
+    if end < row.start + EPS:
+        return 'join'
+    at = row.start
+    for a, b in sorted((a, b) for a, b, scope in keeps if scope == 'all'):
+        at = max(at, b) if a < at + EPS else at
+    return 'silence' if at > end - EPS else None
+
+
+def _figured(ctx):
+    """The row's chords as `_spans` has them, those left out that a join lays."""
+    return _spans({**ctx, 'end': ctx.get('left until', ctx['end'])})
+
+
 def held_chord(evs, ctx):
     """A bass and two more tones over it in a chord: struck together, rolled, or as a second stroke."""
     good = 0
@@ -178,6 +203,40 @@ def repeated_chords(evs, ctx):
         if any(groups.count(g) >= 3 for g in set(groups)):
             return True
     return False
+
+
+def opened_chords(evs, ctx):
+    """A chord opened from its bass, one stroke after another: its lowest key first, three keys in all, or two in a chord
+    too short for a third stroke as far on; in half the row's chords or more."""
+    good, spans = 0, _figured(ctx)
+    for a, b in spans:
+        got = _onsets([e for e in evs if e['hand'] == 'L' and a - EPS <= e['on'] < b - EPS])
+        keys = {e['pitch'] for _, g in got for e in g}
+        step = min([y - x for (x, _), (y, _) in zip(got, got[1:])] + [1.0])
+        want = 3 if b - a > 2 * step + EPS else 2
+        good += len(got) >= want and len(keys) >= want and min(e['pitch'] for e in got[0][1]) == min(keys)
+    return bool(spans) and 2 * good >= len(spans)
+
+
+def bass_then_chords(evs, ctx):
+    """A bass and, after it, chords of two keys or more over it in the same chord of the song, twice or more in a row."""
+    n = 0
+    for a, b in _figured(ctx):
+        low = None
+        for t, g in _onsets([e for e in evs if e['hand'] == 'L' and a - EPS <= e['on'] < b - EPS]):
+            if any(e['kind'] in ('bass1', 'bass') for e in g):
+                low = max(e['pitch'] for e in g)
+            elif len(g) >= 2 and low is not None and min(e['pitch'] for e in g) > low:
+                n, low = n + 1, None
+    return n >= 2
+
+
+def bass_where_it_plays(evs, ctx):
+    """The song's own bass, and what the row's strength leaves of it: half the figure's bass strokes or more on a note of
+    the song's bass, or on the eighth beside it."""
+    song = sorted(t for t in ctx['song_bass'] if ctx['start'] - 0.5 <= t < ctx['end'])
+    mine = {round(e['on'], 3) for e in evs if e['kind'] in ('bass1', 'bass')}
+    return bool(mine) and 2 * sum(any(abs(t - x) <= 0.25 + EPS for x in song) for t in mine) >= len(mine)
 
 
 def follows_bass(evs, ctx):
@@ -827,9 +886,64 @@ def last_arpeggio(evs, ctx):
     )
 
 
+def one_line(evs, ctx):
+    """The idea in a gap: a line of the right hand, one key at a time, two strokes or more."""
+    at = _onsets([e for e in evs if e['hand'] == 'R'])
+    return len(at) >= 2 and all(len(g) == 1 for _, g in at)
+
+
+def parts_line(evs, ctx):
+    """Another part's own line in a gap of the tune: three strokes of the right hand or more, one key at a time, each a
+    note of that part."""
+    at = _onsets([e for e in evs if e['hand'] == 'R'])
+    return len(at) >= 3 and all(len(g) == 1 and g[0].get('match') for _, g in at)
+
+
+def climbs(evs, ctx):
+    """A run up out of the bass: three strokes of the left hand or more, one key at a time, each above the one before."""
+    at = _onsets([e for e in evs if e['hand'] == 'L'])
+    keys = [g[0]['pitch'] for _, g in at if len(g) == 1]
+    return len(keys) >= 3 and len(keys) == len(at) and all(y > x for x, y in zip(keys, keys[1:]))
+
+
+def low_and_still(evs, ctx, strokes=2):
+    """A bar that stands on its chords: the lowest key of each struck first, and `strokes` strokes a chord at the most."""
+    got = []
+    for a, b in _spans(ctx):
+        mine = _onsets([e for e in evs if e['hand'] == 'L' and a - EPS <= e['on'] < b - EPS])
+        if mine:
+            low = min(e['pitch'] for _, g in mine for e in g)
+            got.append(len(mine) <= strokes and low < 50 and low == min(e['pitch'] for e in mine[0][1]))
+    return bool(got) and all(got)
+
+
+def high_over_low(evs, ctx):
+    """The idea alone: three strokes or more of the right hand, all in the upper half of the keyboard, over a low key
+    under half the row's chords or more."""
+    right = _onsets([e for e in evs if e['hand'] == 'R'])
+    spans = _spans(ctx)
+    low = sum(any(e['hand'] == 'L' and e['pitch'] < 50 and a - EPS <= e['on'] < b - EPS for e in evs) for a, b in spans)
+    return (
+        len(right) >= 3 and all(e['pitch'] >= 58 for _, g in right for e in g) and bool(spans) and 2 * low >= len(spans)
+    )
+
+
+def tumbles(evs, ctx):
+    """The idea run together: eight notes of the right hand or more, one after another, over an octave or more, and a low
+    key under them."""
+    right = [g[0]['pitch'] for _, g in _onsets([e for e in evs if e['hand'] == 'R']) if len(g) == 1]
+    return len(right) >= 8 and max(right) - min(right) >= 12 and any(e['hand'] == 'L' and e['pitch'] < 50 for e in evs)
+
+
 SHAPES = {
     f.__name__: f
     for f in (
+        one_line,
+        parts_line,
+        climbs,
+        low_and_still,
+        high_over_low,
+        tumbles,
         motor_steps,
         octave_and_dyads,
         held_and_moving,
@@ -866,6 +980,9 @@ SHAPES = {
         octave_bass,
         repeated_chords,
         follows_bass,
+        opened_chords,
+        bass_then_chords,
+        bass_where_it_plays,
         kick_snare,
         octave_tremolo,
         octave_steps,
@@ -931,6 +1048,7 @@ def techniques(en, f):
             'bars': f.bars[r.first - 1 : r.last],
             'song_bass': [n.on for n in f.bass],
             'kick': kicks,
+            'left until': left_until(r),
         }
         mine = [e for e in ev if e['row'] == r.n]
         spec = r.spec or {}
@@ -1023,7 +1141,8 @@ def techniques(en, f):
                     for (played, why), bs in by.items():
                         add('left', want, played, why, bars=bs)
             elif asks:
-                add('left', r.left.get('asked', fig), fig)
+                why = idle(fig, r, f.keeps)
+                add('left', r.left.get('asked', fig), 'none' if why else fig, why)
         # each run laid or refused, by its place in the engine's list, in a row with a set piece too
         for k, x in enumerate(getattr(en, 'fills', [])):
             if x['row'] == r.n:

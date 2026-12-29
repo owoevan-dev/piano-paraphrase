@@ -58,7 +58,7 @@ def division(bar):
 def shape_tempo(f):
     """The song's tempo map with the plan's freedom in it: arcs over the phrases of free rows, broadening where the plan
     asks."""
-    base = Seconds(f.tempo)
+    base = f.laid = Seconds(f.tempo)  # as the plan lays it, which a figure goes by (`growing`)
     marks = sorted({b for b, _ in f.tempo})
     # and the same map without a broadening join's own rit, against which the join's pattern reads what it adds
     out, unjoined = [], []
@@ -128,6 +128,8 @@ def jazz_changes(f, en):
         return out
     lh = {round(e['on'], 4) for e in en.ev if e['hand'] == 'L'}
     for row in f.rows:
+        if row.pedal == 'held':
+            continue
         cs = f.chords_in(row.start, row.end)
         total = sum(b - a for a, b, _ in cs)
         if not total or sum(b - a for a, b, c in cs if c.tensions) < 0.5 * total:
@@ -149,7 +151,7 @@ def pedal_changes(f, en=None):
                 out |= {round(bar.start + bar.pulses[g[0]][0], 4) for g in bar.groups}
             if how == 'pulse':
                 out |= {round(bar.start + o, 4) for o, _ in bar.pulses}
-            if how == 'bar':
+            if how in ('bar', 'held'):
                 out.add(round(bar.start, 4))
         out.add(round(row.start, 4))
         for a, b, c in f.chords_in(row.start, row.end):
@@ -797,6 +799,7 @@ def arrangement(en, ped):
         'title': f.song.title,
         'floridness': f.floridness,
         **settings,
+        **({'design': f.plan['design']} if 'design' in f.plan else {}),  # the plan's four answers
         'seed': f.seed,
         'length': f.length,
         'tempo': [[b, v] for b, v in f.tempo],
@@ -864,6 +867,17 @@ def arrangement(en, ped):
             }
             for r in f.rows
             if r.left.get('asked')
+        ]
+        + [
+            {
+                'row': r.n,
+                'plan row': r.n + 1,
+                'left': f'{r.left["fig"]} {r.left["full asked"]:g} full',
+                'played': f'{r.left["fig"]} {r.left["full"]:g} full',
+                **({'why': r.left['why']} if r.left.get('why') else {}),
+            }
+            for r in f.rows
+            if 'full asked' in r.left and not r.left.get('asked')
         ],
         'techniques': techniques(en, f),
         **({'hand_over_hand': en.hoh} if getattr(en, 'hoh', None) else {}),

@@ -1,7 +1,7 @@
 {
   "name": "piano-paraphrase",
   "displayName": "Piano Paraphrase",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Turn a song you have into a version for solo piano, from plain to florid: a tune with its chords in (a lead sheet, MusicXML, MIDI or a music-skill project), a playable score with fingering, a MIDI file and a plan you can change out. Every note comes from rules you can read. No audio model and no neural network is involved.",
   "author": {
     "name": "owoevan-dev",

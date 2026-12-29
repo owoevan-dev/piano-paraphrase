@@ -3,10 +3,11 @@ motifs, and notes the plan writes out."""
 
 import re
 
+from .chords import name as spelled
 from .chords import pitch, scale_over, TONICS
 from .figures import arch, inside, middle, near, run_paths, stack, step_below, tones
 from .song import EPS
-from . import hands, left, profile
+from . import growing, hands, idea, left, profile
 
 MARGIN = 1.05
 
@@ -28,11 +29,14 @@ def reserve(en, row):
         en.missing.append(f'bar {row.last}: the row slows by its own time, so no broaden')
         kind = j['kind'] = 'none'
         j['why'] = 'slows'
-    if kind in ('rush_up', 'fall', 'closing', 'walk', 'swell', 'pickup_run') and row.tune.get('set') == 'left':
+    if (
+        kind in ('rush_up', 'fall', 'closing', 'walk', 'swell', 'pickup_run', *WAYS_IN)
+        and row.tune.get('set') == 'left'
+    ):
         en.missing.append(f'bar {row.last}: the left hand has the tune there, so no {kind}')
         kind = j['kind'] = 'none'
         j['why'] = 'left tune'
-    if kind in ('breath', 'rush_up', 'fall', 'closing', 'walk', 'swell', 'pickup_run'):
+    if kind in ('breath', 'rush_up', 'fall', 'closing', 'walk', 'swell', 'pickup_run', *WAYS_IN):
         _, d = en.pulse(row.end - 0.01)
         two = en.tail(row.end, 2)  # the last two pulses by their own lengths (2+2+3: 2.5 quarters, not 3)
         # a breath of an eighth where pulses of two and three eighths share the bar
@@ -47,13 +51,16 @@ def reserve(en, row):
                 'walk': two,
                 'swell': en.f.bars[row.last - 1].length,
                 'pickup_run': two,
+                'stop': en.f.bars[row.last - 1].length,
+                'push': growing.last_pulse(en.f.bars[row.last - 1]),
+                'hush': en.f.bars[row.last - 1].length,
             }[kind],
         )
         j['beats'] = min(j['beats'], row.end - row.start)
         # a join begins in the row's last chord: the one before keeps its bass at its start (in 3/8 two pulses are two
         # bars, and a walk took a chord's bass)
         last = en.f.chord_at(row.end - 0.01)
-        if kind != 'breath' and last is not None and row.end - last.start >= 0.5 - EPS:
+        if kind not in ('breath', 'stop', 'hush') and last is not None and row.end - last.start >= 0.5 - EPS:
             j['beats'] = min(j['beats'], row.end - max(last.start, row.start))
         # the song keeps the breath's own span silent already, in one keep or several
         if kind == 'breath' and covered(
@@ -82,6 +89,8 @@ def reserve(en, row):
         quiet = min(
             (x for x, y, s in en.f.keeps if s == 'all' and a - EPS <= x < row.end - EPS and y > x + EPS), default=None
         )
+        if kind in WAYS_IN and any(s == 'all' and x < a - EPS and y > a + EPS for x, y, s in en.f.keeps):
+            quiet = a  # nor does a way into the arrival begin in one
         if quiet is not None and kind != 'breath':  # the song keeps a silence there: the join ends where it begins
             if quiet - a < d - EPS:
                 en.missing.append(f'bar {row.last}: the song keeps a silence there, so no {kind}')
@@ -119,6 +128,10 @@ def reserve(en, row):
             a = row.end - j['beats']
             if 'end' in j and j['end'] <= a + EPS:
                 del j['end']
+        # nor too few for a run up into the arrival
+        if kind == 'push' and len(growing.climb(en, row, a, b)) < 4:
+            kind = j['kind'] = 'walk'
+            j['why'] = 'steps'
         # a silence leaves room for one step: no walk
         if kind == 'walk' and 'end' in j and len(_join_grid(en, kind, a, b, True)) < 2:
             en.missing.append(f'bar {row.last}: the song keeps a silence there, so no {kind}')
@@ -134,10 +147,11 @@ def reserve(en, row):
             en.f.keeps.append((a, row.end, 'all'))
         else:
             en.busy['L'].append((a, j.get('end', row.end)))
-            if kind != 'walk' and not any(a - EPS <= n.on < row.end - EPS for n in en.notes):
+            if kind not in ('walk', *WAYS_IN) and not any(a - EPS <= n.on < row.end - EPS for n in en.notes):
                 en.busy['R'].append((a, j.get('end', row.end)))
     for w in row.write:
-        a, b, _ = read_written(en, row, w)
+        a, b, items = read_written(en, row, w)
+        en.to_write += [(t, ps) for t, _, ps, _ in items]
         if w.get('over', True):
             en.busy[w.get('hand', 'R')] += (
                 [(x, y) for x, y in en._open(a, b)] if w.get('hand', 'R') == 'R' else [(a, b)]
@@ -468,17 +482,12 @@ def hammer(en, row, notes):
 
 # ---- motifs
 def motifs(en, row):
-    spec = en.f.plan.get('motifs') or {}
-    song = en.f.song
     for m in row.motifs:
-        src = spec[m['use']]
-        a, b = song._where(src['from'][0], src['from'][1] - 1), song._where(src['to'][0], src['to'][1] - 1)
-        line = [n for n in song.tune if a - EPS <= n.on < b - EPS]
+        a, b, line, home = en.f.motif(row, m['use'])
         if not line:
             continue
         here = en.f._place(row, m['at']) if m.get('at') else row.start
         stretch = {'slow': 2.0, 'fast': 0.5}.get(m.get('as'), 1.0)
-        home = song.section_at(a).key
         tr = m.get('transpose')
         if tr is None:
             tr = (TONICS[row.key] - TONICS[home] + 6) % 12 - 6
@@ -504,7 +513,7 @@ def motifs(en, row):
                     continue
                 p, dur = n.pitch + tr + up + step, n.dur * stretch
                 if step:
-                    pcs = scale_over(en.f.chord_at(t), row.key)
+                    pcs = scale_over(en.f.chord_at(t), row.key, row.scale)
                     p = p if p % 12 in pcs else step_below(p, pcs)
                 off = m.get('off', -2 if how == 'low' else -8)
                 g = en.gid()
@@ -559,7 +568,7 @@ def join(en, row):
     cleared = [e for e in en.ev]
     _join(en, row)
     own = [e for e in en.ev if not any(e is x for x in cleared)]
-    if kind in ('rush_up', 'fall', 'closing', 'swell', 'pickup_run') and own and _breaks(en, own):
+    if kind in ('rush_up', 'fall', 'closing', 'swell', 'pickup_run', 'push') and own and _breaks(en, own):
         # what the run took away stays away; its own notes go
         en.ev[:] = [e for e in cleared if any(x is e for x in en.ev)]
         j['kind'], j['why'] = 'walk', 'hand'
@@ -616,6 +625,8 @@ def _join(en, row):
     kind = j.get('kind', 'none')
     a, b, off = row.end - j['beats'], j.get('end', row.end), j.get('off', 0)
     _clear(en, 'L', a, b)
+    if kind in WAYS_IN:  # the right hand keeps what it has there
+        return WAYS_IN[kind](en, row, a, b)
     tune_here = any(a - EPS <= n.on < b - EPS for n in en.notes) or en.f.protected(a, b, 'tune')
     if not tune_here:
         _clear(en, 'R', a, b)
@@ -623,7 +634,7 @@ def _join(en, row):
     low_next = left.low_of(en, en.f.rows[row.n + 1], 28) if row.n + 1 < len(en.f.rows) else 28
     to = left.bass(nxt, low_next)
     c = en.f.chord_at(a)
-    pcs = scale_over(c, row.key)
+    pcs = scale_over(c, row.key, row.scale)
     if kind == 'walk':  # from the bass of this row's figure to the bass of the next one's
         ts = _join_grid(en, kind, a, b, 'end' in j)
         to = left.bass(nxt, left.first_low(en, en.f.rows[row.n + 1])) if row.n + 1 < len(en.f.rows) else to
@@ -757,9 +768,16 @@ def _join(en, row):
             )
 
 
+WAYS_IN = {
+    'stop': growing.stop,
+    'push': growing.push,
+    'hush': growing.hush,
+}  # the left hand's last bar before the arrival
+
+
 def left_strike(en, on, dur, ps, off, kind, **more):
     if not en.f.protected(on, scope='all'):
-        en.chord('L', 'left', on, dur, sorted(ps), off, kind, **more)
+        en.chord('L', 'left', on, dur, sorted(en.may_add(on, ps)), off, kind, **more)
 
 
 # ---- set pieces for inserted bars
@@ -773,6 +791,7 @@ def play(en, row):
         'tag_ending': tag_ending,
         'bells_intro': bells_intro,
         'final_arpeggio': final_arpeggio,
+        **idea.PIECES,
     }[row.piece](en, row)
     for e in en.ev:
         if e['row'] == row.n and row.piece == 'cadenza':
@@ -898,7 +917,8 @@ def flourish(en, row):
     step = new and by_step(en.f.song)
     for bar in en.f.bars[row.first - 1 : row.last]:
         for a, b, c in en.f.chords_in(bar.start, bar.end):
-            if new and run_up(en, row, a, b, c, scale_over(c, row.key) if step else set(c.core) | set(c.tensions)):
+            tones = scale_over(c, row.key, row.scale) if step else set(c.core) | set(c.tensions)
+            if new and run_up(en, row, a, b, c, tones):
                 continue
             div = en.division(a, 11.5 if profile.difficulty(en.level) >= 4 else 7.5)
             hand_over_hand(en, en.grid(a, b, div), c, left.bass(c, 28), 98, -14, -4)
@@ -1222,24 +1242,157 @@ def vamp(en, row):
 
 
 # ---- notes the plan writes out
-_TOKEN = re.compile(r'^([A-Ga-g][#b]{0,2}-?\d(?:,[A-Ga-g][#b]{0,2}-?\d)*|_)(?:\*([\d.]+))?([!><~]*)$')
+_TOKEN = re.compile(r'^([A-Ga-g][#b]{0,2}-?\d(?:,[A-Ga-g][#b]{0,2}-?\d)*|_)(?:\*(\d+(?:\.\d+)?|\.\d+))?([!><~]*)$')
+WRITES = ('hand', 'at', 'step', 'notes', 'off', 'over', 'as', 'why', 'comment')  # an entry's fields
+
+
+def misread(w):
+    """What is wrong with an entry of notes written out, but for its fields' names and its place."""
+    number = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool)
+    bad, notes = [], w.get('notes')
+    if w.get('hand', 'R') not in ('R', 'L'):
+        bad.append(f'hand is "R" or "L" (not {w["hand"]!r})')
+    if not number(w.get('step', 0.5)) or w.get('step', 0.5) <= 0:
+        bad.append(f'step is a number of quarters above 0 (not {w["step"]!r})')
+    if not number(w.get('off', 0)) or not -60 <= w.get('off', 0) <= 60:
+        bad.append(f'off is a loudness offset from -60 to 60 (not {w["off"]!r})')
+    if not isinstance(w.get('over', True), bool):
+        bad.append(f'over is true or false (not {w["over"]!r})')
+    if not isinstance(notes, str) or not notes.split():
+        return [*bad, f'notes is text such as "F#5,A5 _ C6!*2" (not {notes!r})']
+    return bad + [f'notes: cannot read {x!r}' for x in notes.split() if x != '|' and not _TOKEN.match(x)]
 
 
 def read_written(en, row, w):
     """{"hand": "R", "at": [bar, beat], "step": 0.25, "notes": "F#6,A5 _ C7!*2..."} -> (from, to, [(on, beats, pitches,
-    marks)])."""
+    marks)]). A `|` between notes is a bar line for the reader, and nothing else."""
     at = en.f._place(row, w['at'])
     step = w.get('step', 0.5)
     t, out = at, []
     for tok in w['notes'].split():
+        if tok == '|':
+            continue
         m = _TOKEN.match(tok)
         if not m:
             raise ValueError(f'write: cannot read {tok!r}')
         d = step * float(m.group(2) or 1)
+        on = round(t * 96) / 96  # (a third written to a few decimals begins where the beat's third does)
+        on = on if abs(on - t) < 1e-3 else t
         if m.group(1) != '_':
-            out.append((t, d, sorted(pitch(x) for x in m.group(1).split(',')), m.group(3)))
+            out.append((on, d, sorted(pitch(x) for x in m.group(1).split(',')), m.group(3)))
         t += d
     return at, t, out
+
+
+def in_short(arr, first, last):
+    """A version's bars as a plan's `write` takes them, row by row: [(the row, the first and the last bar as the plan
+    counts them, [(hand, its tune as text)], [an entry, ...])]. A hand has a line of what it strikes in turn, and a second
+    one for what begins while the first still holds a key; a key held past the next stroke of its line ends there, as a
+    broken chord is written."""
+    out = []
+    for r in arr['rows']:
+        bars = [b for b in arr['bars'][max(first, r['first']) - 1 : min(last, r['last'])]]
+        if not bars:
+            continue
+        a, b = bars[0]['start'], bars[-1]['start'] + bars[-1]['length']
+        number = lambda x: x['src'] or x['n'] - r['first'] + 1  # (an added row counts its own)
+        here = [e for e in arr['events'] if e['row'] == r['n'] and a - EPS <= e['on'] < b - EPS]
+        tune, entries = [], []
+        for hand in 'RL':
+            mine = [e for e in here if e['hand'] == hand]
+            sung = _in_turn([e for e in mine if e['voice'] == 'tune'], b)[0]
+            if sung:
+                step, text = _text(sung, bars, a, b)
+                tune.append((hand, f'{text} (step {step:g})'))
+            lines = _in_turn([e for e in mine if e['voice'] != 'tune'], b)
+            for k, line in enumerate(x for x in lines if x):
+                start = a if k == 0 else max(x['start'] for x in bars if x['start'] <= line[0][0] + EPS)
+                bar = next(x for x in bars if abs(x['start'] - start) < EPS)
+                off = round(sum(x[3] - _loud(r, x[0]) for x in line) / len(line))
+                line = [[*x[:3], _mark(x[3] - _loud(r, x[0]) - off) + '~' * x[4]] for x in line]
+                step, text = _text(line, bars, start, b if k == 0 else line[-1][1])
+                entry = {'hand': hand, 'at': [number(bar), 1], 'step': step, 'off': max(-60, min(60, off))}
+                entries.append({**entry, **({} if k == 0 else {'over': False}), 'notes': text})
+        out.append((r, number(bars[0]), number(bars[-1]), tune, entries))
+    return out
+
+
+def _loud(r, beat):
+    """How loud a row is at a beat by its plan, as far as a straight line says it."""
+    x = max(0.0, min(1.0, (beat - r['start']) / max(0.01, r['end'] - r['start'])))
+    return r['dyn']['from'] + (r['dyn']['to'] - r['dyn']['from']) * x
+
+
+def _mark(louder):
+    return '!' if louder > 6 else '<' if louder < -5 else ''
+
+
+def _in_turn(events, b):
+    """Two lines of a hand's strokes, each [[on, end, keys, loudness, rolled]], none of a line beginning before the one
+    before it has ended."""
+    strokes = {}
+    for e in events:
+        k = ('rolled', e['group']) if e.get('roll') else (round(e['on'], 3), round(e['on'] + e['dur'], 3))
+        strokes.setdefault(k, []).append(e)
+    found = [
+        [
+            min(e['on'] for e in g),
+            min(b, max(e['on'] + e['dur'] for e in g)),
+            sorted(e['pitch'] for e in g),
+            sum(e['vel'] for e in g) / len(g),
+            len(g) > 1 and bool(g[0].get('roll')),
+        ]
+        for g in strokes.values()
+    ]
+    lines = [], []
+    for x in sorted(found, key=lambda x: (x[0], -x[1])):
+        line = lines[0] if not lines[0] or lines[0][-1][1] <= x[0] + 0.02 else lines[1]
+        if line and line[-1][1] > x[0] + 0.02:
+            if x[0] - line[-1][0] < 0.02:  # struck with the last one, and held for less
+                line[-1][2] = sorted({*line[-1][2], *x[2]})
+                continue
+            line[-1][1] = x[0]
+        line.append(x)
+    return lines
+
+
+def _text(line, bars, a, b):
+    """(the step, the notes) of a line from beat `a` to `b`: a note that ends shortly before the next lasts to it."""
+    spans, t = [], a
+    for (on, end, keys, mark, *_), after in zip(line, [*line[1:], None]):
+        stop = after[0] if after else b
+        spans += [(t, on, '_', '')] if on > t + 0.02 else []
+        t = stop if stop - end < 0.13 else end
+        spans.append((max(on, a), t, ','.join(map(spelled, keys)), mark if isinstance(mark, str) else ''))
+    spans += [(t, b, '_', '')] if b > t + 0.02 else []
+    lengths = [round(y - x, 6) for x, y, _, _ in spans]
+    step = max(sorted(set(lengths)), key=lengths.count)
+    step = int(step) if step == int(step) else step
+    out, at, starts = [], a, [x['start'] for x in bars if x['start'] > a + EPS]
+    for x, y, keys, mark in spans:
+        cuts = [s for s in starts if x + EPS < s < y - EPS] if keys == '_' else []  # a rest is written bar by bar
+        for stop in [*cuts, y]:
+            while starts and starts[0] <= at + 0.02:
+                out.append('|')
+                starts.pop(0)
+            times = round((stop - at) / step, 4)
+            out.append(keys + (f'*{times:g}' if abs(times - 1) > 1e-4 else '') + mark)
+            at += times * step
+    return step, ' '.join(out)
+
+
+def unplayed(en):
+    """What a plan writes out and the version does not play, by its place and keys: a silence or a tune note is kept there,
+    or no hand can hold it."""
+    for row in en.f.rows:
+        for w in row.write:
+            for t, _, ps, marks in read_written(en, row, w)[2]:
+                late = len(ps) * 60 / en.ms(t, t + 1) if '~' in marks else 0  # (a rolled chord's last key)
+                have = {e['pitch'] for e in en.ev if t - 0.01 < e['on'] < t + late + 0.01}
+                gone = ', '.join(spelled(p) for p in ps if p not in have)
+                if gone:
+                    bar = en.f.bar_at(t)
+                    en.missing.append(f'bar {bar.n} beat {t - bar.start + 1:g}: {gone}, written out in the plan')
 
 
 def written(en, row):

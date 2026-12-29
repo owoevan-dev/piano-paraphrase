@@ -57,6 +57,9 @@ FAMILY = {
     'walking': 'line',
     'boogie': 'line',
     'pedal_line': 'line',
+    'grow': 'broken',
+    'grouped': 'bass and chord',
+    'own_bass': 'line',
     'hold': 'still',
     'bells': 'still',
     'drone': 'still',
@@ -100,17 +103,23 @@ def performed(song):
         for group in (song.notes, {p: ns for p, ns in song.notes.items() if p not in drums}):
             ons = [n.on for ns in group.values() for n in ns]
             off = sum(1 for x in ons if min(abs(x * k - round(x * k)) / k for k in (16, 24)) > 0.003)
+            song._off_beat = False
             if 2 * off > len(ons):
                 lead = leads(song)
-                song._performed = (
-                    statistics.fmean(
-                        abs(n.on - lead[p] - straight(song, n.on - lead[p])) for p, ns in group.items() for n in ns
-                    )
-                    < 0.024
+                far = statistics.fmean(
+                    abs(n.on - lead[p] - straight(song, n.on - lead[p])) for p, ns in group.items() for n in ns
                 )
+                song._performed, song._off_beat = far < 0.024, far > 0.035
             if song._performed:
                 break
     return song._performed
+
+
+def off_beat(song):
+    """Whether the notes of the song's file lie about its beats as if by chance: on no fine part of them, and about as far
+    from the sixteenths and eighth triplets as onsets at random (`performed`). A recording turned into MIDI is often written
+    so, at a set tempo whatever its own."""
+    return not performed(song) and song.__dict__.get('_off_beat', False)
 
 
 def leads(song):
@@ -196,12 +205,11 @@ def meant(song):
         lead, tracks = leads(song), []
         for t in song.project['tracks']:
             got = {}
-            for n in t['notes']:
+            for n in song.notes[t['id']]:
                 # no file starts before its first beat: an early part's first note is cut to it
-                on = float(n['on'])
-                key = 0.0 if on < 0.02 else place_meant(song, on - lead[t['id']]), n['pitch']
-                if key not in got or n['duration'] > got[key]['duration']:
-                    got[key] = {**n, 'on': key[0]}
+                key = 0.0 if n.on < 0.02 else place_meant(song, n.on - lead[t['id']]), n.pitch
+                if key not in got or n.dur > got[key]['duration']:
+                    got[key] = {**song.raw[n.part, n.id], 'on': key[0], 'duration': n.dur}
             tracks.append({**t, 'notes': [got[k] for k in sorted(got)]})
         project, report, read = (
             {**song.project, 'tracks': tracks, **without_tail(song, tracks)},
@@ -228,7 +236,7 @@ def meant(song):
             raise no_tune(new)
         if read:
             new.reading = {**read, **report}
-        new._performed, new.played_in = False, True
+        new._performed, new.played_in, new.ornaments = False, True, song.ornaments
         song._meant = new
     return song._meant
 
@@ -698,16 +706,15 @@ def summary(arr):
     """The report's lines: one a source section, then one a row of the song's bars."""
     read = arr.get('parts_sections') or {}
     out = []
+    band = any(x['parts'] or x.get('drums') for x in read.get('sections', []))
+    if not band and 'design' in arr:
+        return out  # a tune alone: no part to say anything of
     have = set().union(
         *(supplied(x) for x in read.get('sections', [])),
         *(supplied(w) for r in arr.get('rows', []) for w in (r.get('parts') or {}).get('found') or []),
     )
     # (a tune alone has no part to find)
-    lack = (
-        [NAMED[f] for f in (arr.get('settings') or {}).get('parts', []) if f not in have]
-        if any(x['parts'] or x.get('drums') for x in read.get('sections', []))
-        else []
-    )
+    lack = [NAMED[f] for f in (arr.get('settings') or {}).get('parts', []) if f not in have] if band else []
     if lack:  # a family asked for that no section has
         out.append(f'parts: not found in this song: {", ".join(lack)}')
     out += [

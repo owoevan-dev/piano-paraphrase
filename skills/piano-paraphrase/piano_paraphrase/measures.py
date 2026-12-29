@@ -84,11 +84,12 @@ def unplayed(arr):
 def taken(arr, counts):
     """The report's line on what the version plays of the song's parts: each card's notes, and how many of the attacks
     it could take there are heard (`count`); the drums' fills by how many found room. None where no card found
-    anything."""
+    anything. A version with a design leaves most of them out in every row and says so once (`design.said`): only what
+    is played is counted there."""
     bits = [
         f'{WORDS[k]} {c["written"]} note{"s" if c["written"] != 1 else ""} ({c["surviving"]} of {c["enabled"]} places)'
         for k, c in counts.items()
-        if k in WORDS and c['enabled']
+        if k in WORDS and c['enabled'] and (c['written'] or 'design' not in arr)
     ]
     fills = [
         t['drum_fill']

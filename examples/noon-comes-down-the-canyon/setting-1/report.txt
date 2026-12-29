@@ -1,4 +1,9 @@
 settings: difficulty 1.0 (preset 1); floridness 1.0 (preset 1); freedom 1.0 (preset 1); arc 1.0 (preset 1); parts double, comp, drums, bass, counter; hand octave; harmony colour off
+design, the idea: returning, E5 A4 E5 B4 (the song's own: the phrase it comes back to most, 2 times); heard in bars 20, 40, 60, 76, 84
+design, the left hand: bass (the song's own: its bass strikes 5.9 times a bar, 58% of it moving)
+design, the strength: two (the song's own: between its first and its last strong phrase it falls to 17%)
+design, the arrival: stop into bar 65 (the song's own: its tune rests before the strongest arrival)
+design, the song's band: played its bass; its snare, as the place of the chords; left out: chords, held or in a rhythm, and figurations; lines of their own; what doubles its tune (a row's parts.set asks for one)
 read: the tune: riff in bars 1-8, 29-32, 61-63, 81-84; lead in bars 9-20; hook in bars 21-28, 45-52, 65-80; tpt in bars 33-45; cello in bars 53-60
 read: the chords: 83 chords, the song's chord symbols
 ok     H1 tune kept: 355 of 355 notes of the tune as read
@@ -6,25 +11,25 @@ ok     H1 tune right: 0 tune notes with another pitch, or doubled at another int
 ok     H1 nothing added to the tune: 0 notes in the tune's voice that are none of its notes
 ok     H1 one octave a row: one shift a row
 ok     H1 the tune sings: 0 of 93 long tune notes stop before three quarters of their length
-ok     H2 right hand: 0 of 368 attacks break a limit; the tune itself strikes faster than this setting's hand at 8 places, the first in bar 17 (the song's own, not counted)
+ok     H2 right hand: 0 of 379 attacks break a limit; the tune itself strikes faster than this setting's hand at 8 places, the first in bar 17 (the song's own, not counted)
 ok     H2 right hand, grips: 0 chords no hand can take
-ok     H2 left hand: 0 of 273 attacks break a limit
+ok     H2 left hand: 0 of 241 attacks break a limit
 ok     H2 left hand, grips: 0 chords no hand can take
 ok     H2a right hand, arm: 0 chord strokes less than 330 ms after the chord before in this hand
 ok     H2a left hand, arm: 0 chord strokes less than 330 ms after the chord before in this hand
-ok     H2 right hand, keys held: 0 of 467 strokes while the hand holds what it cannot
-ok     H2 left hand, keys held: 0 of 501 strokes while the hand holds what it cannot
+ok     H2 right hand, keys held: 0 of 379 strokes while the hand holds what it cannot
+ok     H2 left hand, keys held: 0 of 341 strokes while the hand holds what it cannot
 ok     H3 one key, one note: 0 keys struck while they are down
 ok     H4 no hole: 0 silences over 0.35 s that nothing asks for
-ok     H4 protected silences: 2 of 2 kept
-ok     H5 clear low down: 0 of 288 left-hand attacks under their low interval limit, 0 closer than a fifth below E2
+ok     H4 protected silences: 0 of 0 kept
+ok     H5 clear low down: 0 of 245 left-hand attacks under their low interval limit, 0 closer than a fifth below E2
 ok     H6 no semitone against the tune: 0 of 355 tune notes
 ok     H6 no heap of semitones: 0 strokes into five neighbouring semitones that ring together
 ok     H6 no clash held against the tune: 0 of 21 rows over the old scores' 99 in 100 (at most 1)
 ok     H7 tensions: 57 of 57 chords with tensions sound every tone they name
 ok     H7 bass on the chord: 83 of 83 chords
 ok     H7 defining tones: 83 of 83 chords
-ok     H8 the tune in front: 0 of 129 tune notes less than 6 steps in front, 0 behind
+ok     H8 the tune in front: 0 of 44 tune notes less than 6 steps in front, 0 behind
 ok     H9 pedal clean: 0 chord changes under one pedal
 ok     H9 nothing of the old chord: 0 notes of one chord caught by the pedal of the next
 parts, section intro (bars 1-8): ac1 comping; arp chords in a rhythm; bass bass (lowest at 100%); drums 25 kick and snare strokes, 2 fills, 0 hits
@@ -60,31 +65,29 @@ parts, row 18 (bars 69-72): window 1: ac1 chords in a rhythm; ac2 chords in a rh
 parts, row 19 (bars 73-76): window 1: ac1 chords in a rhythm; ac2 chords in a rhythm; arp chords in a rhythm; bass bass (lowest at 96%); cello a line of its own; grit chords in a rhythm; grit2 chords in a rhythm; riff figuration; tpt doubling; tpt2 second line; voices chords in a rhythm; drums 31 kick and snare strokes, 0 fills, 0 hits
 parts, row 20 (bars 77-80): window 1: ac1 chords in a rhythm; ac2 chords in a rhythm; arp chords in a rhythm; bass bass (lowest at 100%); cello figuration; grit chords in a rhythm; grit2 comping; riff figuration; tpt doubling; tpt2 between; voices accents; drums 38 kick and snare strokes, 2 fills, 6 hits
 parts, row 21 (bars 81-84): window 1: ac1 accents; ac2 accents; arp accents; bass bass (lowest at 100%); grit accents; grit2 accents; drums 3 kick and snare strokes, 0 fills, 1 hit
-from the song's parts: accents 10 notes (10 of 10 places); the drums' hits 16 notes (8 of 23 places)
-968 notes, 150.9 s, 6.41 a second; 0 hand jumps of eight semitones or more quicker than measured pianists make them (this setting allows them: a measure of difficulty, not a fault)
+720 notes, 150.9 s, 4.77 a second; 0 hand jumps of eight semitones or more quicker than measured pianists make them (this setting allows them: a measure of difficulty, not a fault)
 form: 84 bars: the song's bars 1-84
-rows: number in plan.json | bars of this version (the song's own bars in brackets) | section | strength 0-1 | tune setting | left hand | notes a second | share of right-hand octaves | keys a stroke | mean velocity | lowest-highest note (MIDI). asked>played (why): what the plan asked gave way: hand, the hand model cannot keep it at this setting and tempo; steps, its shape cannot form here; pulses, no pattern for these bars' pulses; hands, the setting of the tune takes both hands, so no figure or run beside it; room, the tune leaves it no room, so the tune goes alone; bass, the song has no bass line there for it to follow; drums, the song has too few drum strokes there for it. Marks: (incomplete) cleanup or a join left too little of its pattern, or nothing of it; (no tune here) no tune note sounds in the row (the tune rests there, or the row takes none); (added) a row the song does not have; (added a-b) the song's bars a-b again, as an added ending; set piece <name> the row plays that piece, no setting of the tune and no left-hand figure
-  row   1 bars   1-  4 (1-4)     intro          E0.38 single   montuno>bounce (hand)   6.7/s octaves 0.00 keys 1.20 vel  63 38-76
-  row   2 bars   5-  8 (5-8)     intro          E0.50 thirds   kit (incomplete)   9.0/s octaves 0.00 keys 1.41 vel  66 38-76
-  row   3 bars   9- 12 (9-12)    verse1         E0.22 single   hold       4.7/s octaves 0.00 keys 1.55 vel  54 38-69
-  row   4 bars  13- 16 (13-16)   verse1         E0.44 single   kit        7.1/s octaves 0.00 keys 1.55 vel  62 38-83
-  row   5 bars  17- 20 (17-20)   lift1          E0.55 thirds   walking    6.7/s octaves 0.00 keys 1.26 vel  68 38-85
-  row   6 bars  21- 24 (21-24)   chorus1        E0.68 single   kit        6.1/s octaves 0.00 keys 1.69 vel  71 38-78
-  row   7 bars  25- 28 (25-28)   chorus1        E0.80 sixths   kit        7.5/s octaves 0.00 keys 1.86 vel  76 38-78
-  row   8 bars  29- 32 (29-32)   turn           E0.65 thirds   montuno>bounce (hand)   7.2/s octaves 0.00 keys 1.30 vel  74 38-88
-  row   9 bars  33- 36 (33-36)   verse2         E0.32 single   kit (incomplete)   5.9/s octaves 0.00 keys 1.62 vel  56 38-83
-  row  10 bars  37- 40 (37-40)   verse2         E0.54 thirds   kit (incomplete)   7.0/s octaves 0.00 keys 1.72 vel  65 38-83
-  row  11 bars  41- 44 (41-44)   lift2          E0.65 sixths   walking    6.7/s octaves 0.00 keys 1.20 vel  73 38-90
-  row  12 bars  45- 48 (45-48)   chorus2        E0.78 single   kit        6.0/s octaves 0.00 keys 1.65 vel  75 38-90
-  row  13 bars  49- 52 (49-52)   chorus2        E0.90 sixths   kit        6.7/s octaves 0.00 keys 1.71 vel  82 37-90
-  row  14 bars  53- 56 (53-56)   bridge         E0.17 single   hold       3.2/s octaves 0.00 keys 1.53 vel  50 40-77
-  row  15 bars  57- 60 (57-60)   bridge         E0.39 sixths   kit        5.1/s octaves 0.00 keys 1.76 vel  57 38-93
-  row  16 bars  61- 64 (61-64)   climb          E0.60 thirds   walking    7.3/s octaves 0.12 keys 1.27 vel  72 37-88
-  row  17 bars  65- 68 (65-68)   chorus3        E0.93 sixths   kit (incomplete)   6.8/s octaves 0.00 keys 1.88 vel  82 37-78
-  row  18 bars  69- 72 (69-72)   chorus3        E0.97 sixths   walking    6.4/s octaves 0.00 keys 1.35 vel  88 36-78
-  row  19 bars  73- 76 (73-76)   chorus3        E0.98 thirds   kit (incomplete)   7.4/s octaves 0.00 keys 1.71 vel  84 37-80
-  row  20 bars  77- 80 (77-80)   chorus3        E1.00 octaves  kit (incomplete)   6.0/s octaves 0.44 keys 1.87 vel  85 37-93
-  row  21 bars  81- 84 (81-84)   outro          E0.25 single   hold       5.2/s octaves 0.00 keys 1.41 vel  53 38-76
-the tune settings named here: octaves, the tune in octaves; single, the tune alone, an inner tone under its long notes; sixths, a sixth, else a third, under the tune; thirds, the tune with a third under it
-the left hands named here: bounce, bass and chord in turn by token patterns; hold, a bass and its chord rolled through it, or placed after it; kit, the left hand as the drummer: bass on the song's kick, chords on its snare; montuno, a bass, then chords off the beat in turns; walking, a walking bass, a note a pulse, into the next chord
-runs, joins and set pieces that gave way: row 1 fill scale>none (room); row 1 fill turn>none (room); row 1 fill echo>none (room); row 2 fill scale>none (room); row 2 fill turn>none (room); row 2 fill echo>none (room); row 3 fill scale>none (room); row 3 fill turn>none (room); row 3 fill echo>none (room); row 4 fill scale>none (room); row 4 fill turn>none (room); row 4 fill echo>none (room); row 5 fill scale>none (room); row 5 fill turn>none (room); row 5 fill echo>none (room); row 6 fill scale>none (room); row 6 fill turn>none (room); row 6 fill echo>none (room); row 7 fill scale>none (room); row 7 fill turn>none (room); row 7 fill echo>none (room); row 8 fill scale>none (room); row 8 fill turn>none (room); row 8 fill echo>none (room); row 9 fill scale>none (room); row 9 fill turn>none (room); row 9 fill echo>none (room); row 10 fill scale>none (room); row 10 fill turn>none (room); row 10 fill echo>none (room); row 11 fill scale>none (room); row 11 fill turn>none (room); row 11 fill echo>none (room); row 12 fill scale>none (room); row 12 fill turn>none (room); row 12 fill echo>none (room); row 13 fill scale>none (room); row 13 fill turn>none (room); row 13 fill echo>none (room); row 16 fill scale>none (room); row 16 fill turn>none (room); row 16 fill echo>none (room); row 17 fill scale>none (room); row 17 fill turn>none (room); row 17 fill echo>none (room); row 18 fill scale>none (room); row 18 fill turn>none (room); row 18 fill echo>none (room); row 20 fill scale>none (room); row 20 fill turn>none (room); row 20 fill echo>none (room); row 21 fill scale>none (room); row 21 fill turn>none (room); row 21 fill echo>none (room). Beyond the rows' reasons: end, the song ends there, so nothing to join into; slows, the row slows by its own time already; left tune, the left hand has the tune there; kept, the song keeps that silence already; silence, the song keeps a silence there, or the band's stop ends the row; tune, the tune goes on there and holds the hand; pedal, semitones want no pedal where a held note wants one; altered, over an altered chord the steps lie too close for the pedal; second, the song has no second line there to echo; motif, the plan names no motif there, or the call has no room for its head
+rows: number in plan.json | bars of this version (the song's own bars in brackets) | section | strength 0-1 | tune setting | left hand | notes a second | share of right-hand octaves | keys a stroke | mean velocity | lowest-highest note (MIDI). asked>played (why): what the plan asked gave way: hand, the hand model cannot keep it at this setting and tempo; steps, its shape cannot form here; pulses, no pattern for these bars' pulses; hands, the setting of the tune takes both hands, so no figure or run beside it; room, the tune leaves it no room, so the tune goes alone; bass, the song has no bass line there for it to follow; drums, the song has too few drum strokes there for it; join, the way into the next row takes its only bar; silence, the song keeps a silence there, or the band's stop ends the row. Marks: (incomplete) cleanup or a join left too little of its pattern, or nothing of it; (no tune here) no tune note sounds in the row (the tune rests there, or the row takes none); (added) a row the song does not have; (added a-b) the song's bars a-b again, as an added ending; set piece <name> the row plays that piece, no setting of the tune and no left-hand figure; <figure> <a>><b> the same figure less full, as its row has "full": b for a
+  row   1 bars   1-  4 (1-4)     intro          E0.38 single   grow       6.1/s octaves 0.00 keys 1.00 vel  67 33-76
+  row   2 bars   5-  8 (5-8)     intro          E0.50 single   own_bass   6.4/s octaves 0.00 keys 1.07 vel  69 28-76
+  row   3 bars   9- 12 (9-12)    verse1         E0.22 single   own_bass   4.2/s octaves 0.00 keys 1.15 vel  57 33-69
+  row   4 bars  13- 16 (13-16)   verse1         E0.44 single   own_bass   4.6/s octaves 0.00 keys 1.14 vel  67 33-83
+  row   5 bars  17- 20 (17-20)   lift1          E0.55 single   own_bass>hold (hand)   6.7/s octaves 0.00 keys 1.33 vel  69 37-85
+  row   6 bars  21- 24 (21-24)   chorus1        E0.68 single   own_bass   3.9/s octaves 0.00 keys 1.22 vel  74 33-78
+  row   7 bars  25- 28 (25-28)   chorus1        E0.80 single   own_bass   4.3/s octaves 0.00 keys 1.24 vel  79 35-78
+  row   8 bars  29- 32 (29-32)   turn           E0.65 single   own_bass   6.4/s octaves 0.00 keys 1.07 vel  76 28-88
+  row   9 bars  33- 36 (33-36)   verse2         E0.32 single   own_bass   4.2/s octaves 0.00 keys 1.15 vel  61 33-71
+  row  10 bars  37- 40 (37-40)   verse2         E0.54 single   own_bass   5.2/s octaves 0.00 keys 1.12 vel  70 33-83
+  row  11 bars  41- 44 (41-44)   lift2          E0.65 single   own_bass>hold (hand)   6.7/s octaves 0.00 keys 1.33 vel  74 37-90
+  row  12 bars  45- 48 (45-48)   chorus2        E0.78 single   own_bass   3.9/s octaves 0.00 keys 1.22 vel  79 33-78
+  row  13 bars  49- 52 (49-52)   chorus2        E0.90 single   own_bass   4.3/s octaves 0.00 keys 1.24 vel  83 35-78
+  row  14 bars  53- 56 (53-56)   bridge         E0.17 single   own_bass   3.1/s octaves 0.00 keys 1.16 vel  54 28-65
+  row  15 bars  57- 60 (57-60)   bridge         E0.39 single   own_bass   4.0/s octaves 0.00 keys 1.26 vel  63 38-86
+  row  16 bars  61- 64 (61-64)   climb          E0.60 single   own_bass>hold (hand)   5.3/s octaves 0.00 keys 1.22 vel  76 28-76
+  row  17 bars  65- 68 (65-68)   chorus3        E0.93 single   own_bass   3.9/s octaves 0.00 keys 1.22 vel  85 33-90
+  row  18 bars  69- 72 (69-72)   chorus3        E0.97 single   own_bass   4.9/s octaves 0.00 keys 1.21 vel  87 35-90
+  row  19 bars  73- 76 (73-76)   chorus3        E0.98 single   own_bass   4.2/s octaves 0.00 keys 1.20 vel  86 35-90
+  row  20 bars  77- 80 (77-80)   chorus3        E1.00 single   own_bass>grow (hand)   3.1/s octaves 0.00 keys 1.00 vel  88 33-93
+  row  21 bars  81- 84 (81-84)   outro          E0.25 single   own_bass>grow (hand)   4.8/s octaves 0.00 keys 1.00 vel  60 33-76
+the tune settings named here: single, the tune alone, an inner tone under its long notes
+the left hands named here: grow, each chord opened from its bass, in three strokes where the row is quiet, then in four, in eighths, in sixteenths with an inner line, at last from low octaves; hold, a bass and its chord rolled through it, or placed after it; own_bass, the song's own bass, its first notes, its moves or all of it as the row is strong, with the chord where the snare answers it

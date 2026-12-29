@@ -290,6 +290,48 @@ class Keys(unittest.TestCase):
             page = notation.page(arrangement(line(len(keys), 0.5, lambda k: keys[k])))
             self.assertEqual(page['signatures'][0], fifths, tonic)
 
+    def test_what_the_hands_add_does_not_change_a_song_s_signature(self):
+        """A florid left hand full of a song's one raised note, and a plain one without it, stand under one signature; bars
+        that are not the song's take the signature of those beside them."""
+        tune = line(24, 1, lambda k: (69, 71, 73, 74, 76, 78)[k % 6])  # A major without its G sharp
+        rows = [
+            {'n': 0, 'section': 'A', 'first': 1, 'last': 6, 'start': 0.0, 'end': 24.0},
+            {'n': 1, 'section': 'end', 'first': 7, 'last': 8, 'start': 24.0, 'end': 32.0, 'insert': 2},
+        ]
+        chord = {'symbol': 'E', 'start': 8.0, 'end': 12.0, 'bass': 4, 'pcs': [4, 8, 11]}
+        added = [(24 + k, 1, 61 + k % 7, {'kind': 'inner'}) for k in range(8)]
+        found = []
+        for left in ([], line(48, 0.5, lambda k: 44 + 12 * (k % 2)), line(48, 0.5, lambda k: 43 + 12 * (k % 2))):
+            arr = {**arrangement(tune + added, left, n=8, rows=rows), 'chords': [chord]}
+            found.append(notation.page(arr)['signatures'])
+        self.assertEqual(found, [[3] * 8] * 3)
+
+    def test_a_song_comes_back_to_its_own_signature(self):
+        """Eight bars of D major, five in B flat, and an end that one sharp and two sharps suit alike."""
+        d_major, b_flat = (62, 64, 66, 67, 69, 71, 73, 74), (70, 72, 74, 75, 77, 79, 81, 82)
+        either = (62, 64, 66, 67, 69, 71, 72, 73)  # D major with its C raised once and plain once
+        keys = [*d_major * 8, *b_flat * 5, *either * 4]
+        rows = [
+            {'n': 0, 'section': 'A', 'first': 1, 'last': 8, 'start': 0.0, 'end': 32.0},
+            {'n': 1, 'section': 'B', 'first': 9, 'last': 13, 'start': 32.0, 'end': 52.0},
+            {'n': 2, 'section': 'A2', 'first': 14, 'last': 17, 'start': 52.0, 'end': 68.0},
+        ]
+        arr = arrangement(line(len(keys), 0.5, lambda k: keys[k]), n=17, rows=rows)
+        self.assertEqual(notation.page(arr)['signatures'], [2] * 8 + [-2] * 5 + [2] * 4)
+
+    def test_two_signatures_that_suit_alike_take_the_one_the_song_has_elsewhere(self):
+        """A chorus without its leading tone, a bridge in another key, and the chorus again with that tone in it."""
+        a_major, c_major = (69, 71, 73, 74, 76, 78, 80, 81), (72, 74, 76, 77, 79, 81, 83, 84)
+        without = (69, 71, 73, 74, 76, 78, 76, 74)
+        keys = [*without * 8, *c_major * 8, *a_major * 4]
+        rows = [
+            {'n': 0, 'section': 'chorus', 'first': 1, 'last': 8, 'start': 0.0, 'end': 32.0},
+            {'n': 1, 'section': 'bridge', 'first': 9, 'last': 16, 'start': 32.0, 'end': 64.0},
+            {'n': 2, 'section': 'chorus2', 'first': 17, 'last': 20, 'start': 64.0, 'end': 80.0},
+        ]
+        arr = arrangement(line(len(keys), 0.5, lambda k: keys[k]), n=20, rows=rows)
+        self.assertEqual(notation.page(arr)['signatures'], [3] * 8 + [0] * 8 + [3] * 4)
+
     def test_a_leading_tone_is_raised_and_a_note_falling_is_lowered(self):
         white = [60, 62, 64, 65, 67, 69, 71, 72] * 3
         for pitch, name in ((66, ('F', 1)), (68, ('A', -1))):

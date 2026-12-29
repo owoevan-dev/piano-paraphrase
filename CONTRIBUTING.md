@@ -44,9 +44,9 @@ The skill is in `skills/piano-paraphrase/`: `scripts/piano.py` holds the command
 |---|---|---|
 | Reading a song | `song.py`, `leadsheet.py`, `musicxml.py`, `midifile.py`, `melody.py` (which part has the tune), `recognise.py`, `sources.py`, `chords.py`, `meter.py` | `test_reading.py` |
 | Swing, from reading to the files | `swing.py` | `test_swing.py` |
-| The plan: one row a phrase | `plan.py`, `rules.py`, `profile.py` | `test_versions.py` |
+| The plan: one row a phrase | `plan.py`, `design.py` (the four answers and what they make of the rows), `rules.py`, `profile.py` | `test_design.py`, `test_versions.py` |
 | The song's own parts | `parts.py`, `variants.py`, `borrow.py`, `colour.py`, `resolve.py`, `measures.py` | `test_versions.py` |
-| The techniques and their cards | `cards.py`, `cards.json`, `families.py`, `left.py`, `figures.py`, `pieces.py` | `test_cards.py` |
+| The techniques and their cards | `cards.py`, `cards.json`, `families.py`, `left.py`, `growing.py`, `idea.py`, `figures.py`, `pieces.py` | `test_cards.py`, `test_design.py` |
 | The notes, the hands and the playing | `engine.py`, `settle.py`, `hands.py`, `perform.py`, `make.py` | `test_versions.py` |
 | The checks and the report | `check.py`, `joins.py` | `test_versions.py` |
 | The score | `notation.py`, `marks.py`, `fingering.py`, `score.py` | `test_score.py` |
